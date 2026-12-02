@@ -1,11 +1,10 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
 import { auditMessagesJa } from "../../apps/kumibase/src/i18n/audit-messages-ja.ts";
-import { messagesJa } from "../../apps/kumibase/src/i18n/messages-ja.ts";
+import { auditActions, translationViolations } from "./source-checks.ts";
 
 const root = new URL("../../", import.meta.url).pathname;
 const japanese = /[ぁ-んァ-ヶ一-龠]/u;
@@ -28,20 +27,7 @@ describe("bilingual source coverage", () => {
       for (const file of files(join(root, "packages", folder, "src")).filter(
         (path) => path.endsWith(".ts") && !path.endsWith(".test.ts") && !path.includes("/testing/"),
       )) {
-        const source = ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true);
-        function collect(node: ts.Node) {
-          if (ts.isStringLiteral(node) && /^[a-z_]+\.[a-z_]+$/.test(node.text)) actions.add(node.text);
-          ts.forEachChild(node, collect);
-        }
-        function visit(node: ts.Node) {
-          if (
-            ts.isCallExpression(node) &&
-            /(AuditAction\.of|\.event|\.changed|\.revised)$/.test(node.expression.getText(source))
-          )
-            node.arguments.forEach(collect);
-          ts.forEachChild(node, visit);
-        }
-        visit(source);
+        for (const action of auditActions(file, readFileSync(file, "utf8"))) actions.add(action);
       }
     }
     for (const action of actions) expect(Object.hasOwn(auditMessagesJa, `audit.action.${action}`), action).toBe(true);
@@ -51,42 +37,7 @@ describe("bilingual source coverage", () => {
     for (const file of files(join(root, "apps/kumibase/src/client")).filter(
       (path) => /\.tsx?$/.test(path) && !path.endsWith(".test.ts"),
     )) {
-      const source = ts.createSourceFile(
-        file,
-        readFileSync(file, "utf8"),
-        ts.ScriptTarget.Latest,
-        true,
-        file.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
-      );
-      function visit(node: ts.Node) {
-        if (
-          ts.isImportDeclaration(node) &&
-          ts.isStringLiteral(node.moduleSpecifier) &&
-          ["i18next", "react-i18next"].includes(node.moduleSpecifier.text) &&
-          !file.endsWith("/i18n.ts")
-        )
-          failures.push(`${file}: import translations through the application adapter`);
-        if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isJsxText(node)) {
-          if (japanese.test(node.text)) {
-            const parent = node.parent;
-            const isKey =
-              ts.isCallExpression(parent) &&
-              ts.isIdentifier(parent.expression) &&
-              parent.expression.text === "t" &&
-              parent.arguments[0] === node;
-            const documentTitle = file.endsWith("/i18n.ts") && node.text === "kumibase — 勤怠と労務";
-            if (isKey) {
-              let scope: ts.Node | undefined = parent.parent;
-              while (scope && !ts.isFunctionLike(scope) && !ts.isSourceFile(scope)) scope = scope.parent;
-              if (!scope || ts.isSourceFile(scope))
-                failures.push(`${file}: translation frozen at module load: ${node.text}`);
-              if (!Object.hasOwn(messagesJa, node.text)) failures.push(`${file}: missing ${node.text}`);
-            } else if (!documentTitle) failures.push(`${file}: untranslated ${node.text}`);
-          }
-        }
-        ts.forEachChild(node, visit);
-      }
-      visit(source);
+      failures.push(...translationViolations(file, readFileSync(file, "utf8")));
     }
     expect(failures).toEqual([]);
   });

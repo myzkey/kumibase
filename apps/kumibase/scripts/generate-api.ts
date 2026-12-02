@@ -7,7 +7,7 @@ import { generate } from "orval";
 import { openapiDocument } from "../src/api/openapi.ts";
 import { orvalConfig } from "./orval.config.ts";
 
-const apiDirectory = fileURLToPath(new URL("../src/api/", import.meta.url));
+const apiDirectory = fileURLToPath(new URL("../src/client/shared/api/", import.meta.url));
 const generated = join(apiDirectory, "generated");
 const staging = await mkdtemp(join(apiDirectory, ".orval-"));
 const check = process.argv.includes("--check");

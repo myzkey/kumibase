@@ -13,7 +13,7 @@
     "**/.wrangler/**",
     "**/.rspress/**",
     "**/worker-configuration.d.ts",
-    "apps/kumibase/src/api/generated/**",
+    "apps/kumibase/src/client/shared/api/generated/**",
     "docs/api/openapi.json",
     "apps/support/docs/public/openapi.json"
   ]

@@ -88,6 +88,8 @@ packages/auth-better-auth        認証の境界
 packages/datetime                日付・時刻
 ```
 
+React画面の `apps/kumibase/src/client/` はFeature-Sliced Designで構成する。依存は `app → pages → widgets → features → entities → shared` の下方向に限定し、他スライスの公開APIは `index.ts` から参照する。層・スライスの境界と循環参照は `pnpm check` で検査する。[画面の構成と開発ルール](apps/support/docs/ja/developers/index.mdx#フロントエンドの構成)を参照。
+
 ## 開発
 
 ```sh
@@ -103,9 +105,11 @@ pnpm --filter @kumibase/app exec playwright install chromium # 初回だけ
 pnpm --filter @kumibase/app test:e2e # アプリ・サポートサイトのビルド後、一時DBとローカルサーバーで検証
 ```
 
-Node 24 以上と pnpm が必要。PostgreSQL のテストはローカルの `initdb` を使い、無ければ飛ばす。テストは実装の隣(`*.test.ts`)に置く。画面全体の E2E は `apps/kumibase/e2e`。各テストが一時 DB と Node サーバーを作成・破棄する。重要操作の反復は `pnpm --filter @kumibase/app test:e2e --grep @critical --repeat-each=5`。
+Node 24 以上と pnpm が必要。アプリ・パッケージ・サポートサイトの型チェックはTypeScript 7.0.2、翻訳のソース検査は `oxc-parser` を使う。PostgreSQL のテストはローカルの `initdb` を使い、無ければ飛ばす。テストは実装の隣(`*.test.ts`)に置く。画面全体の E2E は `apps/kumibase/e2e`。各テストが一時 DB と Node サーバーを作成・破棄する。重要操作の反復は `pnpm --filter @kumibase/app test:e2e --grep @critical --repeat-each=5`。
 
-コミットメッセージは [Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/) に従い、`feat(attendance): 打刻の確認画面を追加`、`fix(i18n): localize audit records` のように書く。scope（括弧内）は省略できる。`pnpm install` のprepare処理でHuskyの `commit-msg` フックを設定し、commitlintで形式を検査する。既存インストールの再利用等でprepare処理が省略された場合は、`pnpm prepare` を実行する。CI・本番用インストール・Git管理外のソースではフック設定を省略する。GitHub Actionsではpushの最新コミットとPR内の全コミットを検査する。直近のコミットは `pnpm commitlint --last --verbose` でも確認できる。
+Huskyの `pre-commit` フックで作業ツリー全体に対して `pnpm lint`、`pnpm typecheck` を順に実行し、失敗した場合はコミットを中止する。
+
+コミットメッセージは [Conventional Commits](https://www.conventionalcommits.org/ja/v1.0.0/) に従い、`feat(attendance): 打刻の確認画面を追加`、`fix(i18n): localize audit records` のように書く。scope（括弧内）は省略できる。`pnpm install` のprepare処理でHuskyのフックを設定し、`commit-msg` フックでcommitlintを実行する。既存インストールの再利用等でprepare処理が省略された場合は、`pnpm prepare` を実行する。CI・本番用インストール・Git管理外のソースではフック設定を省略する。GitHub Actionsではpushの最新コミットとPR内の全コミットを検査する。直近のコミットは `pnpm commitlint --last --verbose` でも確認できる。
 
 ## ドキュメント
 

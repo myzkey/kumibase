@@ -65,6 +65,6 @@
     "**/dist/**",
     "**/.wrangler/**",
     "**/.rspress/**",
-    "apps/kumibase/src/api/generated/**"
+    "apps/kumibase/src/client/shared/api/generated/**"
   ]
 }

@@ -17,7 +17,10 @@ export function orvalConfig(directory: string): Options {
       override: {
         useTypeOverInterfaces: true,
         fetch: { includeHttpResponseReturnType: false },
-        mutator: { path: fileURLToPath(new URL("../src/client/api.ts", import.meta.url)), name: "customFetch" },
+        mutator: {
+          path: fileURLToPath(new URL("../src/client/shared/api/api.ts", import.meta.url)),
+          name: "customFetch",
+        },
       },
     },
   };

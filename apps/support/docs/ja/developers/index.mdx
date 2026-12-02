@@ -22,6 +22,23 @@ import { withBase } from "@rspress/core/runtime";
 
 計算ロジックの存在と、公開している業務の対応範囲は分けています。初期の制度制限や完全性チェックを、API連携で迂回しないでください。
 
+## フロントエンドの構成
+
+React画面は `apps/kumibase/src/client/` で[Feature-Sliced Design](https://feature-sliced.design/docs/reference/layers)を採用します。
+
+| 層         | 責務                                                                        |
+| ---------- | --------------------------------------------------------------------------- |
+| `app`      | 起動、ルーティング、セッションと会社の組み立て、全体スタイル                |
+| `pages`    | 打刻、勤怠、従業員、申請、休暇、締め、権限、設定等の画面                    |
+| `widgets`  | アカウントメニュー、36協定の設定、実績・予兆の表示                          |
+| `features` | 言語変更、打刻の再送状態                                                    |
+| `entities` | 会社内の作業コンテキスト、従業員の選択、勤怠の表示、勤務時刻の入力          |
+| `shared`   | 生成APIと通信、翻訳、共通UI、日付・フォーム・画面遷移・再送キーのライブラリ |
+
+依存は `app → pages → widgets → features → entities → shared` の下方向だけにします。同じ層の別スライスには依存せず、他スライスからは `index.ts` の公開APIを参照します。`app` と `shared` にはスライスを作らず、責務を表すセグメントを置きます。API生成物は `shared/api/generated/` に配置し、手編集しません。サーバーと共有する翻訳辞書・エラーメッセージは既存の共通契約を使います。
+
+単一ページだけで使う部品はそのページ内に置き、再利用の必要がある部品を下位層へ分離します。層の依存方向、スライスの独立性、公開API、循環参照を `tools/test/frontend-boundaries.test.ts` で検査し、`pnpm check` に含めます。法令の判定や認可の正本は引き続きサーバーのドメイン・アプリケーション層です。
+
 ## OpenAPI
 
 <a href={withBase("/openapi.json")} download>

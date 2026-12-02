@@ -92,6 +92,48 @@ async function joinMember(page: Page, url: string) {
   await expect(page.getByRole("button", { name: "出勤", exact: true })).toBeEnabled();
 }
 
+test("分離した業務ページは直接開けて、申請と休暇の従業員選択はマイページを挟んでも保たれる", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await createCompany(page);
+  await page.getByRole("link", { name: "従業員台帳", exact: true }).click();
+  await page.getByRole("button", { name: "＋ 従業員を登録", exact: true }).click();
+  const form = page.getByRole("form", { name: "従業員登録" });
+  for (const [code, name] of [
+    ["E001", "従業員 一郎"],
+    ["E002", "従業員 二郎"],
+  ]) {
+    await form.getByLabel("社員番号").fill(code!);
+    await form.getByLabel("氏名", { exact: true }).fill(name!);
+    await form.getByLabel("入社日").fill(firstOfMonth());
+    await form.getByRole("button", { name: "従業員を登録", exact: true }).click();
+    await expect(page.getByRole("button", { name: new RegExp(`${name} ${code}`) })).toBeVisible();
+  }
+  await page.getByRole("link", { name: "申請・承認", exact: true }).click();
+  await page.getByLabel("対象の従業員", { exact: true }).selectOption({ label: "E002　従業員 二郎" });
+  const selected = await page.getByLabel("対象の従業員", { exact: true }).inputValue();
+  await page.getByRole("link", { name: "休暇管理", exact: true }).click();
+  await expect(page.getByLabel("対象の従業員", { exact: true })).toHaveValue(selected);
+  await page.getByRole("button", { name: /アカウントメニュー/ }).click();
+  await page.getByRole("link", { name: "マイページ", exact: true }).click();
+  await page.getByRole("link", { name: "元の画面へ戻る", exact: true }).click();
+  await expect(page.getByLabel("対象の従業員", { exact: true })).toHaveValue(selected);
+  await page.getByRole("link", { name: "申請・承認", exact: true }).click();
+  await expect(page.getByLabel("対象の従業員", { exact: true })).toHaveValue(selected);
+  for (const [path, heading] of [
+    ["/requests", "申請・承認"],
+    ["/leave", "休暇管理"],
+    ["/closing", "締め・帳簿・給与出力"],
+    ["/members", "利用者の権限"],
+  ]) {
+    await page.goto(path!);
+    await expect(page.getByRole("heading", { name: heading!, exact: true })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole("heading", { name: heading!, exact: true })).toBeVisible();
+  }
+  expect(errors).toEqual([]);
+});
+
 test("休暇管理は雇用条件の未設定を日英で案内し、設定不足とサーバー障害を区別して付与を停止する", async ({ page }) => {
   await createCompany(page);
   await page.getByRole("link", { name: "従業員台帳", exact: true }).click();

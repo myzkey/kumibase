@@ -20,6 +20,23 @@ import { withBase } from "@rspress/core/runtime";
 
 Calculation components and exposed operational scope differ. API integrations must not bypass initial scope/completeness checks.
 
+## Frontend structure
+
+The React UI in `apps/kumibase/src/client/` follows [Feature-Sliced Design](https://feature-sliced.design/docs/reference/layers).
+
+| Layer      | Responsibility                                                                                   |
+| ---------- | ------------------------------------------------------------------------------------------------ |
+| `app`      | Startup, routing, session/company composition and global styles.                                 |
+| `pages`    | Punch, attendance, employees, requests, leave, closing, membership and settings screens.         |
+| `widgets`  | Account menu, agreement settings and compliance summary.                                         |
+| `features` | Language selection and pending punch retries.                                                    |
+| `entities` | Company workspace context, employee selection, attendance labels and work schedule inputs.       |
+| `shared`   | Generated API and transport, translations, UI, and focused date/form/navigation/retry libraries. |
+
+Dependencies only point down: `app → pages → widgets → features → entities → shared`. Separate slices on the same layer cannot import each other. Other slices use the explicit public API in `index.ts`. App and Shared contain responsibility-based segments rather than slices. Generated API files live in `shared/api/generated/` and must not be edited manually. Translation dictionaries and problem messages shared with the server remain common contracts.
+
+Keep components used by only one page inside that page; extract reusable components into lower layers. `tools/test/frontend-boundaries.test.ts`, included in `pnpm check`, checks dependency direction, slice isolation, public APIs and cycles. Legal decisions and authorisation remain owned by the server domain/application layers.
+
 ## OpenAPI
 
 <a href={withBase("/openapi.json")} download>
