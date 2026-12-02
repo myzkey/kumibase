@@ -92,6 +92,57 @@ async function joinMember(page: Page, url: string) {
   await expect(page.getByRole("button", { name: "出勤", exact: true })).toBeEnabled();
 }
 
+test("休暇管理は雇用条件の未設定を日英で案内し、設定不足とサーバー障害を区別して付与を停止する", async ({ page }) => {
+  await createCompany(page);
+  await page.getByRole("link", { name: "従業員台帳", exact: true }).click();
+  await page.getByRole("button", { name: "＋ 従業員を登録", exact: true }).click();
+  const employee = page.getByRole("form", { name: "従業員登録" });
+  await employee.getByLabel("社員番号").fill("E001");
+  await employee.getByLabel("氏名", { exact: true }).fill("設定前 太郎");
+  await employee.getByLabel("入社日").fill("2000-01-01");
+  await employee.getByRole("button", { name: "従業員を登録", exact: true }).click();
+  await expect(employee.getByRole("status")).toContainText("従業員を登録しました");
+  await expect(page.getByRole("button", { name: /設定前 太郎 E001/ })).toBeVisible();
+  const response = page.waitForResponse((reply) => /\/api\/attendance\/employees\/[^/]+\/leave\?/.test(reply.url()));
+  await page.getByRole("link", { name: "休暇管理", exact: true }).click();
+  const failed = await response;
+  expect(failed.status()).toBe(409);
+  expect((await failed.json()).code).toBe("employment_not_effective");
+  await expect(page.getByRole("status").filter({ hasText: "対象日に適用できる雇用条件がありません。" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "従業員台帳で雇用条件・勤怠の割り当てを確認" })).toHaveAttribute(
+    "href",
+    "/employees",
+  );
+  await expect(page.getByRole("button", { name: "確認して付与", exact: true })).toBeDisabled();
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  await page.getByRole("button", { name: "アカウントメニュー" }).click();
+  await page.getByRole("link", { name: "マイページ", exact: true }).click();
+  await page.getByLabel("表示言語").selectOption("en");
+  await page.getByRole("link", { name: "Back to previous screen", exact: true }).click();
+  await expect(page.getByRole("status").filter({ hasText: "No employment terms apply on that date." })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Check employment terms and attendance assignment in the employee register" }),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Review and grant", exact: true })).toBeDisabled();
+  await page.route("**/api/attendance/employees/*/leave?*", async (route) => {
+    await route.fulfill({
+      status: 500,
+      contentType: "application/problem+json",
+      body: JSON.stringify({
+        type: new URL("/api/problems/internal_error", route.request().url()).href,
+        code: "internal_error",
+        status: 500,
+      }),
+    });
+  });
+  await page.reload();
+  await expect(page.getByRole("alert")).toContainText("Could not complete the operation. Please try again later.");
+  await expect(
+    page.getByRole("link", { name: "Check employment terms and attendance assignment in the employee register" }),
+  ).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Review and grant", exact: true })).toBeDisabled();
+});
+
 test("会社の36協定条件を保存・再表示・版管理し、不正条件と法定上限超過を拒否する @critical", async ({
   page,
 }, testInfo) => {
@@ -254,6 +305,14 @@ test("初期登録から設定・台帳・招待・本人の打刻・日次月�
     await expect(member.getByText(/通常勤務 9〜18時 ／ 通常付与/)).toBeVisible();
     await expect(member.getByRole("button", { name: "個人情報", exact: true })).toHaveCount(0);
     expect(privileged).toEqual([]);
+    await member.getByRole("button", { name: "アカウントメニュー" }).click();
+    await member.getByRole("link", { name: "マイページ", exact: true }).click();
+    await expect(member).toHaveURL(/\/account$/);
+    await expect(member.getByRole("heading", { name: "マイページ", exact: true })).toBeVisible();
+    await expect(member.locator("main")).toContainText("member@example.test");
+    await expect(member.locator("main")).toContainText("山田 太郎");
+    expect(privileged).toEqual([]);
+    await member.getByRole("button", { name: "アカウントメニュー" }).click();
     await member.getByRole("button", { name: "ログアウト", exact: true }).click();
     await member.getByLabel("メールアドレス", { exact: true }).fill("member@example.test");
     await member.getByLabel("パスワード", { exact: true }).fill("wrong-password-123456");
@@ -554,7 +613,8 @@ test("本人の訂正申請から別担当の承認・休業記録・締め・�
     await expect(page.getByText(/解除 勤務記録の再確認のため/)).toBeVisible();
     await page.getByRole("link", { name: "監査履歴", exact: true }).click();
     await expect(page.getByRole("heading", { name: "監査履歴", exact: true })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "closing.close", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "月次勤怠を確定", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "月次勤怠の確定を解除", exact: true })).toBeVisible();
     await page.getByRole("link", { name: "労務文書と保存", exact: true }).click();
     const template = page.getByRole("form", { name: "通知書ひな形" });
     await template.getByRole("button", { name: "作成用ひな形を表示" }).click();

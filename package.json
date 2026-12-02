@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prepare": "node .husky/install.mjs",
+    "commitlint": "commitlint",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
@@ -18,8 +20,11 @@
     "data:check": "node tools/data/generate-holidays.mjs --check"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@types/node": "^24.0.0",
     "@vitest/coverage-v8": "3.2.7",
+    "husky": "^9.1.7",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
     "oxlint-tsgolint": "^7.0.2009",

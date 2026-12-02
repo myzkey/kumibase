@@ -119,10 +119,21 @@ describe("Workers の入口(workerd + D1)", () => {
     });
     expect(accepted.status).toBe(201);
     expect(cookie).toContain("kumibase.session_token");
-    expect(
-      (await call("POST", "/api/employees", { employeeCode: "0001", name: "山田 太郎", hireDate: "2026-04-01" }))
-        .status,
-    ).toBe(201);
+    const registered = await call("POST", "/api/employees", {
+      employeeCode: "0001",
+      name: "山田 太郎",
+      hireDate: "2026-04-01",
+    });
+    expect(registered.status).toBe(201);
+    const unconfiguredLeave = await call(
+      "GET",
+      `/api/attendance/employees/${String(registered.json!.id)}/leave?asOf=2026-04-01`,
+    );
+    expect(unconfiguredLeave.status).toBe(409);
+    expect(unconfiguredLeave.json).toMatchObject({
+      code: "employment_not_effective",
+      detail: expect.stringContaining("雇用条件と適用開始日"),
+    });
     expect((await call("GET", "/api/audit/verification")).json).toMatchObject({ ok: true });
     expect((await call("GET", "/.well-known/kumibase")).json).toMatchObject({ product: "kumibase" });
   });
@@ -151,6 +162,9 @@ describe("Workers の入口(workerd + D1)", () => {
         })
       ).status,
     ).toBe(200);
+    const unassignedLeave = await call("GET", `/api/attendance/employees/${employeeId}/leave?asOf=2026-04-01`);
+    expect(unassignedLeave.status).toBe(409);
+    expect(unassignedLeave.json).toMatchObject({ code: "attendance_not_effective" });
     expect(
       (
         await call("PUT", `/api/workplaces/${workplaceId}/work-rule`, {

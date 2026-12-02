@@ -135,6 +135,13 @@ export const problemMessagesEn: Record<string, string> = {
   employee_link_required: "This account is not linked to an employee.",
   attendance_not_configured: "Configure employment terms and the attendance assignment.",
   employment_not_configured: "Configure employment terms first.",
+  employment_not_effective:
+    "No employment terms apply on that date. Check the employee's employment terms and effective date in the employee register.",
+  workplace_not_configured:
+    "The workplace referenced by the employment terms is missing. Check the workplace and employment terms.",
+  work_system_not_configured: "The assigned work system is missing. Check the work system and attendance assignment.",
+  calendar_not_effective:
+    "No work rules or holiday calendar apply on that date. Check the workplace settings and effective dates.",
   work_rule_not_configured: "Configure the workplace's work rules first.",
   calendar_not_configured: "Configure the workplace's work rules and holiday calendar.",
   attendance_not_effective: "No attendance settings apply on that date.",

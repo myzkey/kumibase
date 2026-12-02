@@ -13,7 +13,7 @@ import {
 } from "react";
 
 import type { ApiArgs, ApiFunction } from "./api.ts";
-import { messageOf } from "./api.ts";
+import { ApiError, messageOf } from "./api.ts";
 import { t, useTranslation } from "./i18n.ts";
 import type { RequestApi } from "./types.ts";
 
@@ -35,11 +35,13 @@ export function usePath() {
 export function Link({
   href,
   children,
+  onNavigate,
   ...props
 }: {
   href: string;
   children: ReactNode;
   className?: string;
+  onNavigate?: () => void;
   "aria-current"?: "page" | undefined;
 }) {
   useTranslation();
@@ -50,6 +52,7 @@ export function Link({
       onClick={(e) => {
         if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
           e.preventDefault();
+          onNavigate?.();
           navigate(href);
         }
       }}
@@ -157,7 +160,12 @@ export function useResource<T>(loader: ((signal: AbortSignal) => Promise<T>) | n
   const reload = useCallback(() => setRevision((v) => v + 1), []);
   const current =
     loader !== state.loader ? { data: undefined, loaded: false, loading: Boolean(loader), error: null } : state;
-  return { ...current, error: current.error === null ? null : messageOf(current.error), reload };
+  return {
+    ...current,
+    error: current.error === null ? null : messageOf(current.error),
+    errorCode: current.error instanceof ApiError ? current.error.code : null,
+    reload,
+  };
 }
 export function useGet<Args extends unknown[], Result>(
   request: RequestApi,

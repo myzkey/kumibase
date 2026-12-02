@@ -118,6 +118,12 @@ export const problemMessages: Record<string, string> = {
   employee_link_required: "このアカウントは従業員と紐付いていません。",
   attendance_not_configured: "雇用条件・勤怠の割り当てを設定してください。",
   employment_not_configured: "先に雇用条件を設定してください。",
+  employment_not_effective:
+    "対象日に適用できる雇用条件がありません。従業員台帳で雇用条件と適用開始日を確認してください。",
+  workplace_not_configured: "雇用条件に対応する事業場がありません。事業場と雇用条件を確認してください。",
+  work_system_not_configured: "割り当てられた勤務制度がありません。勤務制度と勤怠の割り当てを確認してください。",
+  calendar_not_effective:
+    "対象日に適用できる就業規則・休日カレンダーがありません。事業場の設定と適用開始日を確認してください。",
   work_rule_not_configured: "先に事業場の就業規則を設定してください。",
   calendar_not_configured: "事業場の就業規則・休日カレンダーを設定してください。",
   attendance_not_effective: "対象日に適用できる勤怠設定がありません。",

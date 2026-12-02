@@ -12,6 +12,7 @@ import {
   Field,
   FormStatus,
   LoadState,
+  Link,
   Notice,
   PageTitle,
   Panel,
@@ -403,6 +404,24 @@ function Leave({ workspace: w, employee }: { workspace: Workspace; employee: str
   useTranslation();
   const [date, setDate] = useState(today);
   const leave = useGet(w.request, ep.employeeLeave, [employee, { asOf: date }, undefined]);
+  const setupPage = [
+    "employment_not_effective",
+    "employment_not_configured",
+    "attendance_not_effective",
+    "attendance_not_configured",
+  ].includes(leave.errorCode ?? "")
+    ? "/employees"
+    : [
+          "workplace_not_configured",
+          "work_system_not_configured",
+          "work_system_not_effective",
+          "work_rule_not_configured",
+          "work_rule_not_effective",
+          "calendar_not_configured",
+          "calendar_not_effective",
+        ].includes(leave.errorCode ?? "")
+      ? "/settings"
+      : null;
   const form = useForm(
     async (d) => {
       await w.request(ep.grantEmployeeLeave, [
@@ -435,7 +454,22 @@ function Leave({ workspace: w, employee }: { workspace: Workspace; employee: str
       <Field label={t("確認する日")}>
         <input type="date" value={date} required onChange={(e) => setDate(e.currentTarget.value)} />
       </Field>
-      <LoadState {...leave} />
+      {setupPage ? (
+        <Notice>
+          <p>{leave.error}</p>
+          {w.canManage ? (
+            <Link href={setupPage}>
+              {setupPage === "/employees"
+                ? t("従業員台帳で雇用条件・勤怠の割り当てを確認")
+                : t("設定で勤務制度・就業規則・休日を確認")}
+            </Link>
+          ) : (
+            <p>{t("労務担当者に設定の確認を依頼してください。")}</p>
+          )}
+        </Notice>
+      ) : (
+        <LoadState {...leave} />
+      )}
       {leave.data && (
         <Panel title={t("年次有給休暇")}>
           <p>
@@ -512,7 +546,9 @@ function Leave({ workspace: w, employee }: { workspace: Workspace; employee: str
             <Field label={t("確認した根拠・理由")}>
               <textarea name="reason" required maxLength={1000} />
             </Field>
-            <Submit busy={form.busy}>{t("確認して付与")}</Submit>
+            <Submit busy={form.busy} disabled={!leave.data || leave.loading || Boolean(leave.error)}>
+              {t("確認して付与")}
+            </Submit>
             <FormStatus form={form} />
           </form>
         </Panel>

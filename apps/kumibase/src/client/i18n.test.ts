@@ -99,6 +99,21 @@ describe("Japanese/English application language", () => {
     expect(messageOf(new ApiError(400, "unknown_too_long"))).toBe(t("入力が文字数の上限を超えています。"));
     expect(messageOf(new ApiError(500, "__proto__"))).not.toMatch(/\[object|secret/);
   });
+  it("explains missing leave prerequisites in both languages rather than suggesting a transient failure", async () => {
+    for (const code of [
+      "employment_not_effective",
+      "workplace_not_configured",
+      "work_system_not_configured",
+      "calendar_not_effective",
+    ]) {
+      const error = new ApiError(409, code);
+      expect(messageOf(error)).not.toBe(t("処理を完了できませんでした。時間をおいて再試行してください。"));
+      await setLanguage("en");
+      expect(messageOf(error)).toBe(problemMessagesEn[code]);
+      expect(messageOf(error)).not.toMatch(/[ぁ-んァ-ヶ一-龠]/u);
+      await setLanguage("ja");
+    }
+  });
   it("sends language with the original mutation body, tenant and idempotency key", async () => {
     await setLanguage("en");
     const fetcher = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ ok: true }));

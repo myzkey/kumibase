@@ -2,6 +2,18 @@ import { auditMessagesEn } from "./audit-messages-en.ts";
 import type { messagesJa } from "./messages-ja.ts";
 export const messagesEn = {
   ...auditMessagesEn,
+  アカウントメニュー: "Account menu",
+  アカウント設定: "Account settings",
+  マイページ: "My account",
+  アカウント情報: "Account information",
+  表示設定: "Display settings",
+  "従業員台帳で雇用条件・勤怠の割り当てを確認":
+    "Check employment terms and attendance assignment in the employee register",
+  "設定で勤務制度・就業規則・休日を確認": "Check work systems, work rules and holidays in Settings",
+  "労務担当者に設定の確認を依頼してください。": "Ask HR to check these settings.",
+  元の画面へ戻る: "Back to previous screen",
+  "アカウント情報の確認と表示言語の設定を行います。": "View your account information and set your display language.",
+  "表示言語の設定はこのブラウザーに保存されます。": "Your language preference is saved in this browser.",
   "入力または選択してください。": "Enter a value or make a selection.",
   "有効なメールアドレスを入力してください。": "Enter a valid email address.",
   "{{value1}}以上の値を入力してください。": "Enter a value of at least {{value1}}.",

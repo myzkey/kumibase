@@ -4,7 +4,9 @@ description: Switch Japanese/English without changing attendance rules, entered 
 ---
 # Language settings
 
-Use **Language** on the sign-in/setup screen or at the top of the workspace to select Japanese or English. Selection updates the current screen, navigation, labels, warnings, errors and dates without reloading or clearing an unfinished form. The browser saves the choice for later visits and shares it with other tabs. If storage is unavailable, the choice still works for the current session.
+After signing in, click your account name at the bottom of the sidebar, then choose **My account** → **Language** to select Japanese or English. On mobile, the account button appears above the navigation. My account opens on its own page (`/account`). Use **Back to previous screen** to return to your work. Unfinished input is retained while moving between My account and that screen in the same tab. Reloading the page does not retain unsaved input. On the sign-in/setup screen, use the **Language** selector shown on that screen.
+
+Selection updates the current screen, navigation, labels, warnings, errors and dates. The browser saves the choice for later visits and shares it with other tabs. If storage is unavailable, the choice still works for the current session.
 
 Required-field, email-format and numeric-range validation messages also use the selected language. Editing a field or changing language clears stale validation text before the next validation. Native browser widgets such as date pickers may use the environment's own display conventions.
 

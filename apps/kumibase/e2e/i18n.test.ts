@@ -9,8 +9,14 @@ const company = "株式会社 くみベース",
   person = "管理者 花子",
   workplaceName = "東京本社";
 async function switchLanguage(page: Page, language: "ja" | "en") {
+  const inAccount = !(await page.locator(".language-selector select").isVisible());
+  if (inAccount) {
+    await page.getByRole("button", { name: /アカウントメニュー|Account menu/ }).click();
+    await page.getByRole("link", { name: /^(マイページ|My account)$/ }).click();
+  }
   await page.locator(".language-selector select").selectOption(language);
   await expect(page.locator("html")).toHaveAttribute("lang", language);
+  if (inAccount) await page.getByRole("link", { name: /^(元の画面へ戻る|Back to previous screen)$/ }).click();
 }
 async function noUntranslatedText(page: Page) {
   let text = await page.locator("body").innerText();
@@ -171,6 +177,77 @@ test("English administration, live success messages and all primary screens reta
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByLabel(en("会社"), { exact: true })).toContainText(company);
+});
+
+test("my account is a full page with retained work, keyboard navigation, mobile layout and language persistence", async ({
+  page,
+}, testInfo) => {
+  await createCompany(page);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.getByRole("link", { name: en("設定"), exact: true }).click();
+  const form = page.getByRole("form", { name: en("事業場登録") });
+  await form.getByLabel(en("事業場名")).fill("Unfinished workplace");
+  await expect(page.getByLabel(en("表示言語"), { exact: true })).toHaveCount(0);
+  const headingBounds = await page.locator("main h1").boundingBox();
+  expect(headingBounds?.y).toBeLessThan(80);
+  const trigger = page.getByRole("button", { name: en("アカウントメニュー") });
+  const triggerBounds = await trigger.boundingBox();
+  expect(triggerBounds?.y).toBeGreaterThan(850);
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  await expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("link", { name: en("マイページ"), exact: true })).toBeVisible();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.screenshot({ path: testInfo.outputPath("account-menu-desktop.png") });
+  await page.keyboard.press("Escape");
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await page.locator("main h1").click();
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await trigger.click();
+  await page.getByRole("link", { name: en("マイページ"), exact: true }).click();
+  await expect(page).toHaveURL(/\/account$/);
+  await expect(page.getByRole("heading", { name: en("マイページ"), exact: true })).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(form).not.toBeVisible();
+  await expect(page.locator("main")).toBeFocused();
+  await expect(page.locator("main")).toContainText("admin@example.test");
+  await expect(page.getByRole("button", { name: en("アカウントメニュー") })).toHaveAttribute("aria-expanded", "false");
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.screenshot({ path: testInfo.outputPath("account-page-desktop.png") });
+  await page.getByLabel(en("表示言語")).selectOption("ja");
+  await expect(page.getByRole("heading", { name: "マイページ", exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "元の画面へ戻る", exact: true }).click();
+  await expect(page.getByRole("form", { name: "事業場登録" }).getByLabel("事業場名")).toHaveValue(
+    "Unfinished workplace",
+  );
+  await page.goBack();
+  await expect(page).toHaveURL(/\/account$/);
+  await expect(page.getByRole("heading", { name: "マイページ", exact: true })).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(/\/settings$/);
+  await expect(page.getByRole("form", { name: "事業場登録" }).getByLabel("事業場名")).toHaveValue(
+    "Unfinished workplace",
+  );
+  await page.getByRole("button", { name: "アカウントメニュー" }).click();
+  await page.getByRole("link", { name: "マイページ", exact: true }).click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+  await expect(page.getByRole("heading", { name: "マイページ", exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "元の画面へ戻る", exact: true })).toHaveAttribute("href", "/punch");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "アカウントメニュー" }).click();
+  await noOverflow(page);
+  await page.screenshot({ path: testInfo.outputPath("account-menu-mobile.png"), fullPage: true });
+  await page.getByRole("link", { name: "マイページ", exact: true }).click();
+  await noOverflow(page);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.screenshot({ path: testInfo.outputPath("account-page-mobile.png"), fullPage: true });
+  await page.getByLabel("表示言語").selectOption("en");
+  await page.getByRole("button", { name: "Account menu" }).click();
+  await page.getByRole("button", { name: en("ログアウト"), exact: true }).click();
+  await expect(page.getByRole("button", { name: en("ログイン"), exact: true })).toBeVisible();
 });
 
 test("browser preferences, saved priority, cross-tab changes and storage failure", async ({ browser, appURL }) => {

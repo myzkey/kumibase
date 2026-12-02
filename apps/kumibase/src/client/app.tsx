@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 
 import * as endpoints from "../api/generated/client.ts";
+import { AccountMenu } from "./account-menu.tsx";
+import { AccountPage } from "./account-page.tsx";
 import { authApi, api, selectTenant, selectedTenant } from "./api.ts";
 import { AttendancePage } from "./attendance-page.tsx";
 import { AuditPage } from "./audit-page.tsx";
@@ -140,6 +142,9 @@ function Company({
       : []),
   ];
   const current = path === "/" ? "/punch" : path;
+  const [workspacePath, setWorkspacePath] = useState<string | null>(current === "/account" ? null : current);
+  // Keep the current work screen mounted during an account-page visit so unfinished input survives returning.
+  if (current !== "/account" && workspacePath !== current) setWorkspacePath(current);
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main">
@@ -168,60 +173,57 @@ function Company({
             </Link>
           ))}
         </nav>
-        <div className="account">
-          <span className="account-email">{me.user.email}</span>
-          <button
-            onClick={() => {
-              void authApi("signOut", {})
-                .then(() => navigate("/login"))
-                .catch(() => setLogoutError(true));
-            }}
-          >
-            {t("ログアウト")}
-          </button>
-        </div>
+        <AccountMenu
+          email={me.user.email}
+          name={workspace.employees.find((employee) => employee.id === membership.employeeId)?.name}
+          signOut={() => {
+            void authApi("signOut", {})
+              .then(() => navigate("/login"))
+              .catch(() => setLogoutError(true));
+          }}
+        />
       </aside>
       <main id="main" className="main-content" tabIndex={-1}>
-        <div className="workspace-top">
-          <span>{membership.tenantName}</span>
-          <LanguageSelector />
-        </div>
         {logoutError && <Notice tone="error">{t("ログアウトできませんでした。もう一度お試しください。")}</Notice>}
         <LoadState {...employees} />
-        {employees.loaded &&
-          !employees.error &&
-          (current === "/punch" ? (
-            <PunchPage workspace={workspace} />
-          ) : current === "/attendance" ? (
-            <AttendancePage workspace={workspace} />
-          ) : current === "/labor" ? (
-            <LaborPage workspace={workspace} />
-          ) : current === "/audit" && canManage ? (
-            <AuditPage workspace={workspace} />
-          ) : ["/requests", "/leave", "/closing", "/members"].includes(current) ? (
-            <OperationsPage
-              workspace={workspace}
-              mode={
-                current === "/requests"
-                  ? "requests"
-                  : current === "/leave"
-                    ? "leave"
-                    : current === "/members"
-                      ? "members"
-                      : "closing"
-              }
-            />
-          ) : current === "/employees" ? (
-            <EmployeesPage workspace={workspace} />
-          ) : current === "/settings" && canManage ? (
-            <SettingsPage workspace={workspace} />
-          ) : current === "/invitations" && canManage ? (
-            <InvitationsPage workspace={workspace} />
-          ) : (
-            <Empty title={t("ページが見つかりません")}>
-              <Link href="/punch">{t("打刻画面へ戻る")}</Link>
-            </Empty>
-          ))}
+        <div hidden={current === "/account"}>
+          {workspacePath &&
+            employees.loaded &&
+            !employees.error &&
+            (workspacePath === "/punch" ? (
+              <PunchPage workspace={workspace} />
+            ) : workspacePath === "/attendance" ? (
+              <AttendancePage workspace={workspace} />
+            ) : workspacePath === "/labor" ? (
+              <LaborPage workspace={workspace} />
+            ) : workspacePath === "/audit" && canManage ? (
+              <AuditPage workspace={workspace} />
+            ) : ["/requests", "/leave", "/closing", "/members"].includes(workspacePath) ? (
+              <OperationsPage
+                workspace={workspace}
+                mode={
+                  workspacePath === "/requests"
+                    ? "requests"
+                    : workspacePath === "/leave"
+                      ? "leave"
+                      : workspacePath === "/members"
+                        ? "members"
+                        : "closing"
+                }
+              />
+            ) : workspacePath === "/employees" ? (
+              <EmployeesPage workspace={workspace} />
+            ) : workspacePath === "/settings" && canManage ? (
+              <SettingsPage workspace={workspace} />
+            ) : workspacePath === "/invitations" && canManage ? (
+              <InvitationsPage workspace={workspace} />
+            ) : (
+              <Empty title={t("ページが見つかりません")}>
+                <Link href="/punch">{t("打刻画面へ戻る")}</Link>
+              </Empty>
+            ))}
+        </div>
+        {current === "/account" && <AccountPage workspace={workspace} returnTo={workspacePath ?? "/punch"} />}
         <footer className="workspace-footer">
           kumibase<span>{t("毎日の記録を、確かな管理へ。")}</span>
         </footer>
