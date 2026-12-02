@@ -1,0 +1,16 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ✓ apps/kumibase/src/client/api.test.ts (6 tests) 7ms
+ ✓ apps/kumibase/src/client/i18n.test.ts (8 tests) 32ms
+ ✓ apps/kumibase/src/client/i18n-validation.test.ts (3 tests) 3ms
+ ✓ apps/kumibase/src/i18n/locale.test.ts (17 tests) 2ms
+ ✓ tools/test/i18n.test.ts (2 tests) 84ms
+ ✓ apps/kumibase/src/client/format.test.ts (3 tests) 2ms
+ ✓ apps/kumibase/src/server/problem-locale.test.ts (4 tests) 23ms
+
+ Test Files  7 passed (7)
+      Tests  43 passed (43)
+   Start at  09:55:10
+   Duration  618ms (transform 433ms, setup 0ms, collect 1.06s, tests 153ms, environment 1ms, prepare 257ms)
+

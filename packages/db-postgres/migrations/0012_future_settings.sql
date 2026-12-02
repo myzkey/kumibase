@@ -1,0 +1,35 @@
+CREATE TABLE "future_setting_revisions" (
+	"tenant_id" text NOT NULL,
+	"kind" text NOT NULL,
+	"aggregate_id" text NOT NULL,
+	"effective_from" text NOT NULL,
+	"revision_no" bigint NOT NULL,
+	"operation" text NOT NULL,
+	"payload" text,
+	"reason" text,
+	"actor_user_id" text,
+	"recorded_at" bigint NOT NULL,
+	CONSTRAINT "future_setting_revisions_tenant_id_kind_aggregate_id_effective_from_revision_no_pk" PRIMARY KEY("tenant_id","kind","aggregate_id","effective_from","revision_no"),
+	CONSTRAINT "future_setting_identity" CHECK ((aggregate_id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') IS TRUE AND (actor_user_id IS NULL OR (actor_user_id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') IS TRUE)),
+	CONSTRAINT "future_setting_date" CHECK ((effective_from ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' AND substring(effective_from,1,4) BETWEEN '0001' AND '9999' AND to_char(effective_from::date,'YYYY-MM-DD')=effective_from) IS TRUE),
+	CONSTRAINT "future_setting_integers" CHECK (revision_no BETWEEN 1 AND 9007199254740991 AND revision_no=CAST(revision_no AS BIGINT) AND recorded_at=CAST(recorded_at AS BIGINT)),
+	CONSTRAINT "future_setting_kind" CHECK (kind IN ('system','assignment','rule','calendar')),
+	CONSTRAINT "future_setting_revision" CHECK (revision_no >= 1 AND recorded_at BETWEEN 0 AND 253402300799),
+	CONSTRAINT "future_setting_operation" CHECK ((operation = 'append' AND payload IS NOT NULL AND reason IS NULL AND actor_user_id IS NULL) OR (operation = 'replace' AND payload IS NOT NULL AND reason IS NOT NULL AND actor_user_id IS NOT NULL) OR (operation = 'cancel' AND payload IS NULL AND reason IS NOT NULL AND actor_user_id IS NOT NULL)),
+	CONSTRAINT "future_setting_reason" CHECK (reason IS NULL OR char_length(trim(reason)) BETWEEN 1 AND 1000),
+	CONSTRAINT "future_setting_payload" CHECK (payload IS NULL OR (octet_length(payload) <= 65536 AND jsonb_typeof(payload::jsonb) = 'object'))
+);
+--> statement-breakpoint
+ALTER TABLE "future_setting_revisions" ADD CONSTRAINT "future_setting_revisions_tenant_id_tenants_id_fk" FOREIGN KEY ("tenant_id") REFERENCES "public"."tenants"("id") ON DELETE no action ON UPDATE no action;
+--> statement-breakpoint
+ALTER TABLE future_setting_revisions ENABLE ROW LEVEL SECURITY;
+--> statement-breakpoint
+ALTER TABLE future_setting_revisions FORCE ROW LEVEL SECURITY;
+--> statement-breakpoint
+CREATE POLICY tenant_isolation ON future_setting_revisions USING (tenant_id=NULLIF(current_setting('app.tenant_id',true),'')) WITH CHECK (tenant_id=NULLIF(current_setting('app.tenant_id',true),''));
+--> statement-breakpoint
+CREATE FUNCTION future_setting_guard() RETURNS trigger LANGUAGE plpgsql AS $$ DECLARE previous_operation text; base_exists boolean; BEGIN IF TG_OP <> 'INSERT' THEN RAISE EXCEPTION 'future_setting_append_only' USING ERRCODE='23514'; END IF; IF NEW.revision_no <> (SELECT COALESCE(MAX(revision_no),0)+1 FROM future_setting_revisions WHERE tenant_id=NEW.tenant_id AND kind=NEW.kind AND aggregate_id=NEW.aggregate_id AND effective_from=NEW.effective_from) THEN RAISE EXCEPTION 'future_setting_revision_invalid' USING ERRCODE='23514'; END IF; SELECT operation INTO previous_operation FROM future_setting_revisions WHERE tenant_id=NEW.tenant_id AND kind=NEW.kind AND aggregate_id=NEW.aggregate_id AND effective_from=NEW.effective_from ORDER BY revision_no DESC LIMIT 1; IF NEW.kind='system' THEN IF NOT EXISTS(SELECT 1 FROM work_systems WHERE tenant_id=NEW.tenant_id AND id=NEW.aggregate_id) THEN RAISE EXCEPTION 'future_setting_header_missing' USING ERRCODE='23514'; END IF; IF NEW.payload IS NOT NULL AND ((NEW.payload::jsonb->>'tenant_id') IS DISTINCT FROM NEW.tenant_id OR (NEW.payload::jsonb->>'work_system_id') IS DISTINCT FROM NEW.aggregate_id OR (NEW.payload::jsonb->>'effective_from') IS DISTINCT FROM NEW.effective_from) THEN RAISE EXCEPTION 'future_setting_identity_invalid' USING ERRCODE='23514'; END IF; SELECT EXISTS(SELECT 1 FROM work_system_versions WHERE tenant_id=NEW.tenant_id AND work_system_id=NEW.aggregate_id AND effective_from=NEW.effective_from) INTO base_exists; ELSIF NEW.kind='assignment' THEN IF NOT EXISTS(SELECT 1 FROM attendance_assignment_histories WHERE tenant_id=NEW.tenant_id AND employee_id=NEW.aggregate_id) THEN RAISE EXCEPTION 'future_setting_header_missing' USING ERRCODE='23514'; END IF; IF NEW.payload IS NOT NULL AND ((NEW.payload::jsonb->>'tenant_id') IS DISTINCT FROM NEW.tenant_id OR (NEW.payload::jsonb->>'employee_id') IS DISTINCT FROM NEW.aggregate_id OR (NEW.payload::jsonb->>'effective_from') IS DISTINCT FROM NEW.effective_from) THEN RAISE EXCEPTION 'future_setting_identity_invalid' USING ERRCODE='23514'; END IF; SELECT EXISTS(SELECT 1 FROM attendance_assignments WHERE tenant_id=NEW.tenant_id AND employee_id=NEW.aggregate_id AND effective_from=NEW.effective_from) INTO base_exists; IF NEW.payload IS NOT NULL AND NOT EXISTS(SELECT 1 FROM work_systems WHERE tenant_id=NEW.tenant_id AND id=(NEW.payload::jsonb->>'work_system_id')) THEN RAISE EXCEPTION 'future_setting_system_missing' USING ERRCODE='23514'; END IF; ELSIF NEW.kind='rule' THEN IF NOT EXISTS(SELECT 1 FROM work_rule_histories WHERE tenant_id=NEW.tenant_id AND workplace_id=NEW.aggregate_id) THEN RAISE EXCEPTION 'future_setting_header_missing' USING ERRCODE='23514'; END IF; IF NEW.payload IS NOT NULL AND ((NEW.payload::jsonb->>'tenant_id') IS DISTINCT FROM NEW.tenant_id OR (NEW.payload::jsonb->>'workplace_id') IS DISTINCT FROM NEW.aggregate_id OR (NEW.payload::jsonb->>'effective_from') IS DISTINCT FROM NEW.effective_from) THEN RAISE EXCEPTION 'future_setting_identity_invalid' USING ERRCODE='23514'; END IF; SELECT EXISTS(SELECT 1 FROM work_rules WHERE tenant_id=NEW.tenant_id AND workplace_id=NEW.aggregate_id AND effective_from=NEW.effective_from) INTO base_exists; ELSIF NEW.kind='calendar' THEN IF NOT EXISTS(SELECT 1 FROM holiday_calendar_histories WHERE tenant_id=NEW.tenant_id AND workplace_id=NEW.aggregate_id) THEN RAISE EXCEPTION 'future_setting_header_missing' USING ERRCODE='23514'; END IF; IF NEW.payload IS NOT NULL AND ((NEW.payload::jsonb->>'tenant_id') IS DISTINCT FROM NEW.tenant_id OR (NEW.payload::jsonb->>'workplace_id') IS DISTINCT FROM NEW.aggregate_id OR (NEW.payload::jsonb->>'effective_from') IS DISTINCT FROM NEW.effective_from) THEN RAISE EXCEPTION 'future_setting_identity_invalid' USING ERRCODE='23514'; END IF; SELECT EXISTS(SELECT 1 FROM holiday_calendars WHERE tenant_id=NEW.tenant_id AND workplace_id=NEW.aggregate_id AND effective_from=NEW.effective_from) INTO base_exists; END IF; IF (NEW.operation='append' AND (base_exists OR previous_operation IS NOT NULL) AND COALESCE(previous_operation,'')<>'cancel') OR (NEW.operation IN ('replace','cancel') AND ((NOT base_exists AND previous_operation IS NULL) OR previous_operation='cancel')) THEN RAISE EXCEPTION 'future_setting_transition_invalid' USING ERRCODE='23514'; END IF; RETURN NEW; END; $$;
+--> statement-breakpoint
+CREATE TRIGGER future_setting_guard BEFORE INSERT OR UPDATE OR DELETE ON future_setting_revisions FOR EACH ROW EXECUTE FUNCTION future_setting_guard();
+--> statement-breakpoint
+UPDATE schema_version SET version=12 WHERE id=1;

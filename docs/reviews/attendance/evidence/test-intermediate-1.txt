@@ -1,0 +1,263 @@
+$ vitest run
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+stderr | packages/poc-auth/src/app.test.ts > sqlite > 他サイトの Origin からの受諾・ログインは拒否する(CSRF)
+2026-12-01T13:16:47.801Z ERROR [Better Auth]: Invalid origin: https://evil.example
+
+stderr | packages/poc-auth/src/app.test.ts > sqlite > ログイン・ログアウトとセッション
+2026-12-01T13:16:47.861Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/worker.test.ts > workerd 上で、招待の受諾・ログイン・業務データの取得ができる
+2026-12-01T13:16:48.018Z WARN [Better Auth]: Rate limiting could not determine a client IP and is falling back to a single shared per-path bucket. Ensure your runtime forwards a trusted client IP header, then set `advanced.ipAddress.ipAddressHeaders` or `advanced.ipAddress.trustedProxies` so the address can be resolved.
+
+stdout | packages/poc-auth/src/worker.test.ts > workerd 上で、招待の受諾・ログイン・業務データの取得ができる
+[workerd] ログイン(scrypt の検証を含む)の所要 68ms
+
+ ✓ packages/poc-auth/src/worker.test.ts (1 test) 2160ms
+stderr | packages/poc-auth/src/app.test.ts > sqlite > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T13:16:48.157Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/app.test.ts > sqlite > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T13:16:48.202Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/app.test.ts > sqlite > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T13:16:48.247Z WARN [Better Auth]: Invalid password
+
+ ✓ apps/kumibase/src/api/openapi.test.ts (8 tests) 78ms
+ ✓ apps/kumibase/src/server/timezone.test.ts (1 test) 10ms
+stdout | packages/poc-db/src/core.test.ts > sqlite(方式B) > 同時に30件書いても競合せず、すべて1回で確定する
+[sqlite] 方式B: 30件の同時書き込み 8ms
+
+stdout | packages/poc-db/src/executors.test.ts > sqlite > 同時に追記しても監査ログのチェーンは分岐しない
+[sqlite] 30件の同時追記: 試行回数の合計 122, 最大 8
+
+ ✓ apps/kumibase/src/server/problem.test.ts (7 tests) 34ms
+ ✓ packages/poc-db/src/schema.test.ts (9 tests) 2520ms
+ ✓ tools/test/conventions.test.ts (1 test) 14ms
+stdout | packages/poc-db/src/core.test.ts > d1(方式B) > 同時に30件書いても競合せず、すべて1回で確定する
+[d1] 方式B: 30件の同時書き込み 665ms
+
+ ✓ packages/attendance-domain/src/report/attendance-book.test.ts (4 tests) 47ms
+ ✓ packages/attendance-domain/src/report/payroll-export.test.ts (3 tests) 37ms
+ ✓ tools/test/boundaries.test.ts (15 tests) 31ms
+ ✓ packages/db-sqlite/src/migrations.test.ts (2 tests) 3904ms
+   ✓ D1: 既存の従業員・監査記録を残して同じ追加マイグレーションを適用する  3878ms
+ ✓ packages/attendance-engine/src/fixed.test.ts (12 tests) 15ms
+ ✓ packages/attendance-engine/src/spans.test.ts (10 tests) 17ms
+ ✓ packages/platform-domain/src/workplace/workplace.test.ts (2 tests) 132ms
+ ✓ packages/db-postgres/src/migrations.test.ts (1 test) 4680ms
+   ✓ PostgreSQL: 既存のデータ・監査保護・RLS を残して移行し、権限を更新できる  4679ms
+ ✓ packages/attendance-engine/src/daily.test.ts (12 tests) 10ms
+stderr | packages/poc-auth/src/app.test.ts > d1 > 他サイトの Origin からの受諾・ログインは拒否する(CSRF)
+2026-12-01T13:16:51.749Z ERROR [Better Auth]: Invalid origin: https://evil.example
+
+ ✓ packages/attendance-engine/src/index.test.ts (7 tests) 23ms
+ ✓ packages/attendance-engine/src/flex.test.ts (15 tests) 7ms
+ ✓ apps/kumibase/src/client/api.test.ts (6 tests) 7ms
+stderr | packages/poc-auth/src/app.test.ts > d1 > ログイン・ログアウトとセッション
+2026-12-01T13:16:51.908Z WARN [Better Auth]: Invalid password
+
+ ✓ apps/kumibase/src/server/response-validation.test.ts (4 tests) 13ms
+ ✓ packages/platform-domain/src/shared/values.test.ts (13 tests) 6ms
+ ✓ packages/attendance-engine/src/variable.test.ts (8 tests) 10ms
+ ✓ packages/attendance-domain/src/punch/punch-event.test.ts (5 tests) 4ms
+ ✓ packages/attendance-domain/src/shared/values.test.ts (10 tests) 5ms
+ ✓ packages/platform-domain/src/access/scoped-role.test.ts (6 tests) 6ms
+ ✓ packages/attendance-domain/src/leave/leave.test.ts (4 tests) 3ms
+ ✓ packages/attendance-domain/src/leave/leave-grant-proposal.test.ts (5 tests) 5ms
+ ✓ packages/platform-domain/src/invitation/invitation.test.ts (4 tests) 9ms
+stderr | packages/poc-auth/src/app.test.ts > d1 > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T13:16:52.560Z WARN [Better Auth]: Invalid password
+
+ ✓ packages/attendance-domain/src/leave/leave-obligation.test.ts (3 tests) 4ms
+stderr | packages/poc-auth/src/app.test.ts > d1 > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T13:16:53.176Z WARN [Better Auth]: Invalid password
+
+ ✓ apps/kumibase/src/server/personnel-key.test.ts (1 test) 13ms
+ ✓ packages/attendance-compliance/src/agreement36.test.ts (17 tests) 17ms
+ ✓ packages/platform-domain/src/personnel/personnel-record.test.ts (5 tests) 6ms
+stderr | packages/poc-auth/src/app.test.ts > d1 > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T13:16:53.444Z WARN [Better Auth]: Invalid password
+
+ ✓ packages/platform-domain/src/register/worker-register.test.ts (3 tests) 6ms
+ ✓ packages/attendance-domain/src/request/attendance-request.test.ts (6 tests) 6ms
+ ✓ packages/platform-domain/src/notification/notification.test.ts (4 tests) 6ms
+ ✓ packages/attendance-domain/src/overtime-agreement/overtime-agreement.test.ts (3 tests) 5ms
+ ✓ packages/datetime/src/index.test.ts (8 tests) 5ms
+ ✓ packages/attendance-domain/src/calendar/holiday-calendar.test.ts (6 tests) 4ms
+ ✓ packages/attendance-domain/src/closing/closing-period.test.ts (4 tests) 3ms
+ ❯ packages/platform-domain/src/retention/record-retention.test.ts (3 tests | 2 failed) 9ms
+   ✓ 保存期間と退職者の匿名化 > 法域の最低年数未満を拒否し、延長と閏日の応当日を扱う 1ms
+   × 保存期間と退職者の匿名化 > 退職日だけで判定せず、最後の記入日より遅い支払期日を優先する 6ms
+     → expected [Function] to throw error matching /retention_not_elapsed/ but got 'record.origin.equals is not a function'
+   × 保存期間と退職者の匿名化 > 在職者、未来の退職、欠けた棚卸し、重複区分、違う退職日を拒否する 1ms
+     → expected [Function] to throw error matching /retention_subject_mismatch/ but got 'record.origin.equals is not a function'
+ ✓ packages/platform-domain/src/shared/history.test.ts (3 tests) 3ms
+ ✓ packages/attendance-leave/src/grant.test.ts (8 tests) 4ms
+ ✓ packages/attendance-leave/src/ledger.test.ts (11 tests) 3ms
+ ✓ apps/kumibase/src/client/format.test.ts (2 tests) 1ms
+ ✓ apps/kumibase/src/server/http.test.ts (16 tests) 7456ms
+   ✓ HTTP の API(PostgreSQL) > 招待した従業員は、本人の従業員だけを見られ、登録はできない  316ms
+   ✓ HTTP の API(PostgreSQL) > 勤怠の設定API → 本人の打刻 → 日次・月次集計と暗号化された台帳を扱える  2242ms
+ ✓ packages/platform-domain/src/employment/employment.test.ts (3 tests) 3ms
+ ✓ packages/platform-domain/src/employee/employee.test.ts (3 tests) 4ms
+ ✓ packages/platform-domain/src/department/department.test.ts (5 tests) 3ms
+ ✓ packages/attendance-domain/src/work-system/work-system.test.ts (3 tests) 3ms
+ ✓ packages/platform-domain/src/access/access.test.ts (5 tests) 23ms
+ ✓ apps/kumibase/src/client/punch-state.test.ts (7 tests) 2ms
+ ✓ packages/attendance-domain/src/closing/flex-closing-summary.test.ts (2 tests) 4ms
+ ✓ apps/kumibase/src/client/problem.test.ts (3 tests) 2ms
+ ✓ packages/attendance-domain/src/shift/shift-assignment.test.ts (1 test) 2ms
+ ✓ packages/jp/src/resolve.test.ts (7 tests) 2ms
+ ✓ packages/jp/src/holidays.test.ts (1 test) 2ms
+ ✓ tools/test/traceability.test.ts (3 tests) 2ms
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers の入口(workerd + D1) > 配布用バンドルのまま、設定・暗号化台帳・本人打刻・再送・集計を扱う
+[mail] to=worker-member@example.com subject=株式会社ワーカー への招待
+次のリンクから登録してください(7日間有効)。
+https://kumibase.example/invite/hLZdyzy7f-rWJFMyHvKDt8wJxo1tF1tALoDn-GMNv58
+
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers の API 構築前のエラー > missing-secret でも Problem Details を返す
+[kumibase] request_failed: urn:uuid:0f2c89da-3719-406f-8e96-f0e2713ed04e
+
+stdout | packages/poc-db/src/core.test.ts > postgres(方式B) > 同時に30件書いても競合せず、すべて1回で確定する
+[postgres] 方式B: 30件の同時書き込み 15ms
+
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers の API 構築前のエラー > invalid-public-url でも Problem Details を返す
+[kumibase] request_failed: urn:uuid:dbb1659f-73a7-41c8-bf5d-ee038b40ca3a
+
+ ✓ packages/db-postgres/src/index.test.ts (48 tests) 9649ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 従業員: 退職日が入社日より前  425ms
+   ✓ リポジトリと作業単位の契約(PostgreSQL) > 初期登録は、正しいトークンでだけ、1回だけできる(同時に走っても1件)  436ms
+   ✓ リポジトリと作業単位の契約(PostgreSQL) > 招待は1回しか受諾できない(同時に受諾しても1件だけ)  336ms
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers の API 構築前のエラー > invalid-personnel-key でも Problem Details を返す
+[kumibase] request_failed: urn:uuid:feaa966d-0b07-4997-8baf-aeab8e609499
+
+ ✓ packages/poc-db/src/core.test.ts (18 tests) 10242ms
+   ✓ d1(方式B) > 同時に30件書いても競合せず、すべて1回で確定する  720ms
+   ✓ d1(方式B) > 封印すると、追記された順にチェーンが付く  1909ms
+   ✓ d1(方式B) > 封印処理が同時に走ってもチェーンは分岐しない  4244ms
+ ✓ apps/kumibase/src/entry-worker.test.ts (5 tests) 9847ms
+   ✓ Workers の入口(workerd + D1) > 初期登録 → 招待の受諾 → 従業員の登録 → 監査ログの検証  438ms
+   ✓ Workers の入口(workerd + D1) > 配布用バンドルのまま、設定・暗号化台帳・本人打刻・再送・集計を扱う  386ms
+stderr | packages/poc-auth/src/app.test.ts > postgres > 他サイトの Origin からの受諾・ログインは拒否する(CSRF)
+2026-12-01T13:16:57.219Z ERROR [Better Auth]: Invalid origin: https://evil.example
+
+stderr | packages/poc-auth/src/app.test.ts > postgres > ログイン・ログアウトとセッション
+2026-12-01T13:16:57.265Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/app.test.ts > postgres > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T13:16:57.367Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/app.test.ts > postgres > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T13:16:57.412Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/app.test.ts > postgres > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T13:16:57.456Z WARN [Better Auth]: Invalid password
+
+ ✓ packages/poc-auth/src/app.test.ts (36 tests | 4 skipped) 10590ms
+   ✓ d1 > 招待の無いメールアドレスでは、サーバー内からでもユーザーを作れない  570ms
+   ✓ d1 > 初期管理者の招待を受諾すると、ログインした状態で管理者の所属ができる  395ms
+   ✓ d1 > 招待で作ったユーザーはメールアドレスの確認が済んでいる  1076ms
+   ✓ d1 > ログイン・ログアウトとセッション  652ms
+   ✓ d1 > 同じ IP からのログインの試行は回数で制限する(DB に記録)  1167ms
+   ✓ d1 > パスワードの再設定は差し替え可能なメール送信を使い、既存のセッションを失効させる  1722ms
+   ✓ d1 > 認証と認可は別: ログインしていても、権限が無ければ業務データは見えない  588ms
+ ✓ packages/db-sqlite/src/sqlite.test.ts (82 tests | 2 skipped) 10826ms
+   ✓ リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 初期登録は、正しいトークンでだけ、1回だけできる(同時に走っても1件)  659ms
+   ✓ リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 招待は1回しか受諾できない(同時に受諾しても1件だけ)  711ms
+   ✓ リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 期限切れの招待・別のメールアドレス宛ての招待は受諾できない  323ms
+   ✓ リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 楽観ロック: 古い版をもとにした更新は競合になる(同時に更新しても1件だけ)  455ms
+   ✓ リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 認可: 従業員のロールは登録・招待できず、一覧には本人だけが見える  1104ms
+   ✓ リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 監査ログ: 操作ごとに追記され、封印でチェーンが付き、同時の封印でも分岐しない  1490ms
+ ✓ packages/db-postgres/src/business.test.ts (122 tests) 11278ms
+   ✓ 業務の永続化(PostgreSQL) > 個人情報は暗号文で保存し、鍵・従業員・列が違えば復号できず、匿名化は元に戻せない  431ms
+   ✓ 業務の永続化(PostgreSQL) > PostgreSQL の RLS は新しいすべての表を、WHERE の指定が無くても分離する  594ms
+stdout | packages/poc-db/src/executors.test.ts > d1 > 同時に追記しても監査ログのチェーンは分岐しない
+[d1] 30件の同時追記: 試行回数の合計 377, 最大 23
+
+stdout | packages/poc-db/src/executors.test.ts > d1 (drizzle) > 同時に追記しても監査ログのチェーンは分岐しない
+[d1 (drizzle)] 30件の同時追記: 試行回数の合計 423, 最大 24
+
+stdout | packages/poc-db/src/executors.test.ts > postgres > 同時に追記しても監査ログのチェーンは分岐しない
+[postgres] 30件の同時追記: 試行回数の合計 129, 最大 8
+
+ ✓ packages/poc-db/src/executors.test.ts (28 tests) 31264ms
+   ✓ d1 > 前提条件が崩れた書き込みは、組の全体を取り消す  617ms
+   ✓ d1 > 業務の書き込みと監査ログは一緒に確定する  495ms
+   ✓ d1 > 同時に追記しても監査ログのチェーンは分岐しない  14800ms
+   ✓ d1 (drizzle) > 同時に追記しても監査ログのチェーンは分岐しない  11477ms
+ ✓ packages/db-sqlite/src/business.test.ts (244 tests | 2 skipped) 37676ms
+   ✓ 業務の永続化(D1(miniflare)) > 事業場・部署を保存して復元し、変更は commit まで見えず、他テナントからは見えない  383ms
+   ✓ 業務の永続化(D1(miniflare)) > 雇用条件は新しい版だけを追記し、過去の日の値と版を保つ  323ms
+   ✓ 業務の永続化(D1(miniflare)) > 勤務制度は固定・フレックス・変形の履歴を復元し、改名だけの更新でも版を進める  557ms
+   ✓ 業務の永続化(D1(miniflare)) > 勤怠の割り当て・就業規則・休日カレンダーは履歴を追記し、個別指定は追加・削除する  1586ms
+   ✓ 業務の永続化(D1(miniflare)) > 個人情報は暗号文で保存し、鍵・従業員・列が違えば復号できず、匿名化は元に戻せない  387ms
+   ✓ 業務の永続化(D1(miniflare)) > シフトの置換は履歴を残し、同じ旧シフトの同時置換は1件だけ確定する  401ms
+   ✓ 業務の永続化(D1(miniflare)) > 多段承認は判断を追記して復元し、同時承認は1件だけ、監査記録も一緒に取り消す  566ms
+   ✓ 業務の永続化(D1(miniflare)) > 全ての版付き集約は古い版の更新を拒否する  645ms
+   ✓ 業務のDB制約(D1(miniflare)) > 名前・理由・コメントはコードポイントで数え、上限ちょうどの値を保存できる  799ms
+   ✓ 業務のDB制約(D1(miniflare)) > 追記のみの表は UPDATE と DELETE を拒否し、打刻の証跡は消去だけを許す  1358ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 設定 → 打刻 → 月次・日次まで接続し、秒を丸めず集計する  1253ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 同じキーの同時送信も1件だけ保存し、後日の再送でも元の時刻と ID を返す  766ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 異なるキーで同時に打刻しても、月度の作成競合を読み直して保存する  745ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 未退勤の勤務は推測で埋めず、本人以外の閲覧・設定・打刻を拒否する  796ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > HR・管理者でも自分自身の雇用条件・勤怠の割り当てを変えられない  472ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 過去の打刻の直接追加・未来の打刻・修正経路の偽装と不正なキーを拒否する  334ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 日またぎの退勤は、出勤日の月度が締められていれば新しい月度も打刻も保存しない  637ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 週の40時間超は、日次APIでも月次APIと同じ結果になる  2164ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 2か月・3か月フレックスは前月を読み、清算期間全体の所定時間を重複加算しない  2468ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 月途中の入社は入社前の所定を数えず、祝日データも暦に反映する  735ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 個人情報は暗号化して保存し、期待版の一致と労務担当の権限を要求する  387ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 未来の暦の個別指定は監査つきで追加・削除できる  552ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 変形制のシフトは期間開始前に保存・置換し、締め済みの月度では変更しない  747ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 変形制の勤務日と明示的な休日を区別して集計する  876ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 夏時間を含む期間を固定オフセットで誤計算しない  467ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/platform-domain/src/retention/record-retention.test.ts > 保存期間と退職者の匿名化 > 退職日だけで判定せず、最後の記入日より遅い支払期日を優先する
+AssertionError: expected [Function] to throw error matching /retention_not_elapsed/ but got 'record.origin.equals is not a function'
+
+- Expected: 
+/retention_not_elapsed/
+
++ Received: 
+"record.origin.equals is not a function"
+
+ ❯ packages/platform-domain/src/retention/record-retention.test.ts:31:7
+     29|     expect(() =>
+     30|       RetirementAnonymization.authorize({ employee: e, records: record…
+     31|     ).toThrow(/retention_not_elapsed/);
+       |       ^
+     32|     const proof = RetirementAnonymization.authorize({
+     33|       employee: e,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/platform-domain/src/retention/record-retention.test.ts > 保存期間と退職者の匿名化 > 在職者、未来の退職、欠けた棚卸し、重複区分、違う退職日を拒否する
+AssertionError: expected [Function] to throw error matching /retention_subject_mismatch/ but got 'record.origin.equals is not a function'
+
+- Expected: 
+/retention_subject_mismatch/
+
++ Received: 
+"record.origin.equals is not a function"
+
+ ❯ packages/platform-domain/src/retention/record-retention.test.ts:78:7
+     76|         on: date("2032-01-01"),
+     77|       }),
+     78|     ).toThrow(/retention_subject_mismatch/);
+       |       ^
+     79|   });
+     80| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 63 passed (64)
+      Tests  2 failed | 894 passed | 8 skipped (904)
+   Start at  22:16:44
+   Duration  40.61s (transform 2.74s, setup 0ms, collect 32.51s, tests 152.76s, environment 6ms, prepare 5.21s)
+
+[ELIFECYCLE] Test failed. See above for more details.

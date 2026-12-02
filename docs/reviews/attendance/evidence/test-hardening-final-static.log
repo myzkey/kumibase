@@ -1,0 +1,31 @@
+$ tsx scripts/generate-api.ts --check
+🎉 kumibase API - Your OpenAPI spec has been converted into ready to use orval!
+$ tsc -p tsconfig.json --noEmit
+$ oxlint --type-aware --deny-warnings .
+$ oxfmt --check
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 85ms on 373 files using 14 threads.
+$ pnpm --filter @kumibase/support check
+$ pnpm typecheck && pnpm build
+$ tsc -p tsconfig.json --noEmit
+$ node scripts/sync-api.mjs && rspress build
+🔥 Rspress v2.1.5
+
+info    build started...
+info    Rendering md pages...
+success Markdown rendered in 62 ms.
+info    Generate sitemap.xml for 23 pages.
+ready   built in 0.23s (node_md)
+info    Rendering pages...
+success Pages rendered in 89 ms.
+ready   built in 0.34s (node)
+ready   built in 0.34s (web)
+
+Total size (web): 974.2 kB (304.7 kB gzipped)
+
+Total size (node): 651.4 kB (153.8 kB gzipped)
+
+Total size (node_md): 202.2 kB (81.3 kB gzipped)
+

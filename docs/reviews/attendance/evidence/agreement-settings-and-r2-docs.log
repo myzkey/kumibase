@@ -1,0 +1,22 @@
+$ pnpm --filter @kumibase/support check
+$ pnpm typecheck && pnpm build
+$ tsc -p tsconfig.json --noEmit
+$ node scripts/sync-api.mjs && rspress build
+🔥 Rspress v2.1.5
+
+info    build started...
+info    Rendering md pages...
+success Markdown rendered in 63 ms.
+info    Generate sitemap.xml for 23 pages.
+ready   built in 0.30s (node_md)
+info    Rendering pages...
+success Pages rendered in 104 ms.
+ready   built in 0.45s (node)
+ready   built in 0.45s (web)
+
+Total size (web): 1021.1 kB (319.3 kB gzipped)
+
+Total size (node): 677.5 kB (162.5 kB gzipped)
+
+Total size (node_md): 241.9 kB (95.6 kB gzipped)
+

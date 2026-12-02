@@ -1,0 +1,411 @@
+$ vitest run --coverage --reporter=default --reporter=json --outputFile.json=/tmp/kumibase-final-tests.json
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+      Coverage enabled with v8
+
+ ✓ tools/test/domain-model-coverage.test.ts (3 tests) 5ms
+stdout | packages/poc-db/src/executors.test.ts > sqlite > 同時に追記しても監査ログのチェーンは分岐しない
+[sqlite] 30件の同時追記: 試行回数の合計 134, 最大 8
+
+stdout | packages/poc-db/src/executors.test.ts > d1 > 同時に追記しても監査ログのチェーンは分岐しない
+[d1] 30件の同時追記: 試行回数の合計 409, 最大 23
+
+ ✓ packages/db-sqlite/src/sqlite.test.ts (90 tests | 2 skipped) 15525ms
+   ✓ リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > [AT-001] 初期登録は、正しいトークンでだけ、1回だけできる(同時に走っても1件)  3205ms
+   ✓ リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > [AT-002] 認証作成後の所属commit失敗でも、再ログインした同じ利用者が既存招待を受諾して回復できる  3140ms
+   ✓ リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 監査ログ: 操作ごとに追記され、封印でチェーンが付き、同時の封印でも分岐しない  684ms
+   ✓ リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 初期管理者の従業員リンクは唯一性と自己再割当禁止を守り、監査つきで確定する  404ms
+stdout | packages/poc-db/src/executors.test.ts > d1 (drizzle) > 同時に追記しても監査ログのチェーンは分岐しない
+[d1 (drizzle)] 30件の同時追記: 試行回数の合計 420, 最大 24
+
+stdout | packages/poc-db/src/executors.test.ts > postgres > 同時に追記しても監査ログのチェーンは分岐しない
+[postgres] 30件の同時追記: 試行回数の合計 142, 最大 9
+
+ ✓ packages/db-sqlite/src/migrations.test.ts (6 tests) 8809ms
+   ✓ D1: 既存の従業員・監査記録を残して同じ追加マイグレーションを適用する  3020ms
+   ✓ D1: 子行を同一migration batchで退避して36協定の判定履歴を保持する  2760ms
+   ✓ D1: schema12から13のmigration batchでも36協定原本と未設定を保持する  2922ms
+ ✓ packages/poc-db/src/executors.test.ts (28 tests) 25334ms
+   ✓ d1 > 同時に追記しても監査ログのチェーンは分岐しない  11381ms
+   ✓ d1 (drizzle) > 同時に追記しても監査ログのチェーンは分岐しない  11598ms
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers の API 構築前のエラー > missing-secret でも Problem Details を返す
+[kumibase] request_failed: urn:uuid:1d1a35ac-8a6b-407e-9b0b-8d28da36fa3b
+
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers の API 構築前のエラー > missing-secret でも Problem Details を返す
+{"event":"worker_http_failed","executionId":"250b8fac-e91c-4250-a30e-885ab0627ca3","correlationId":"urn:uuid:1d1a35ac-8a6b-407e-9b0b-8d28da36fa3b","status":500,"outcome":"exception"}
+
+ ✓ packages/db-postgres/src/business.test.ts (137 tests) 5121ms
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers の API 構築前のエラー > invalid-public-url でも Problem Details を返す
+[kumibase] request_failed: urn:uuid:894e55bc-71ab-41d9-86b5-86d1e0b3e4ee
+
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers の API 構築前のエラー > invalid-public-url でも Problem Details を返す
+{"event":"worker_http_failed","executionId":"c1526494-cf23-49e1-bdce-7f99839b2591","correlationId":"urn:uuid:894e55bc-71ab-41d9-86b5-86d1e0b3e4ee","status":500,"outcome":"exception"}
+
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers の API 構築前のエラー > invalid-personnel-key でも Problem Details を返す
+[kumibase] request_failed: urn:uuid:dd251701-ea24-4e44-acf3-51b24bb7b078
+
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers の API 構築前のエラー > invalid-personnel-key でも Problem Details を返す
+{"event":"worker_http_failed","executionId":"578e94bd-8dad-4249-82fd-e882fbdba52a","correlationId":"urn:uuid:dd251701-ea24-4e44-acf3-51b24bb7b078","status":500,"outcome":"exception"}
+
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers execution events in real R2 > records failed scheduled work when audit corruption is detected, even after notification
+[kumibase] audit_attention_required tenant=cee48b5c-82a4-42c8-a80b-4ad41ca037ad; configure KUMIBASE_AUDIT_ALERT_EMAIL and mail
+
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers execution events in real R2 > records failed scheduled work when audit corruption is detected, even after notification
+{"event":"worker_scheduled_failed","executionId":"d466c76b-9bf8-4ef7-bf04-163555212b9c"}
+
+ ✓ apps/kumibase/src/entry-worker.test.ts (9 tests) 8879ms
+   ✓ Workers の入口(workerd + D1) > 配布用バンドルのまま、設定・暗号化台帳・本人打刻・再送・集計を扱う  315ms
+   ✓ Workers の API 構築前のエラー > missing-secret でも Problem Details を返す  709ms
+   ✓ Workers の API 構築前のエラー > invalid-public-url でも Problem Details を返す  694ms
+   ✓ Workers の API 構築前のエラー > invalid-personnel-key でも Problem Details を返す  700ms
+   ✓ Workers execution events in real R2 > records HTTP 200 and handled 401 without URL query, headers or response body  801ms
+   ✓ Workers execution events in real R2 > records failed scheduled work when audit corruption is detected, even after notification  572ms
+stderr | packages/poc-auth/src/app.test.ts > sqlite > 他サイトの Origin からの受諾・ログインは拒否する(CSRF)
+2026-12-01T17:40:21.581Z ERROR [Better Auth]: Invalid origin: https://evil.example
+
+stderr | packages/poc-auth/src/app.test.ts > sqlite > ログイン・ログアウトとセッション
+2026-12-01T17:40:21.624Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/app.test.ts > sqlite > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T17:40:21.714Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/app.test.ts > sqlite > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T17:40:21.757Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/app.test.ts > sqlite > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T17:40:21.800Z WARN [Better Auth]: Invalid password
+
+ ✓ packages/db-postgres/src/index.test.ts (52 tests) 5204ms
+   ✓ リポジトリと作業単位の契約(PostgreSQL) > [AT-001] 初期登録は、正しいトークンでだけ、1回だけできる(同時に走っても1件)  951ms
+   ✓ リポジトリと作業単位の契約(PostgreSQL) > [AT-002] 認証作成後の所属commit失敗でも、再ログインした同じ利用者が既存招待を受諾して回復できる  1046ms
+stderr | packages/poc-auth/src/app.test.ts > d1 > 他サイトの Origin からの受諾・ログインは拒否する(CSRF)
+2026-12-01T17:40:22.995Z ERROR [Better Auth]: Invalid origin: https://evil.example
+
+stderr | packages/poc-auth/src/app.test.ts > d1 > ログイン・ログアウトとセッション
+2026-12-01T17:40:23.075Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/app.test.ts > d1 > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T17:40:23.356Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/app.test.ts > d1 > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T17:40:23.441Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/app.test.ts > d1 > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T17:40:23.525Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/app.test.ts > postgres > 他サイトの Origin からの受諾・ログインは拒否する(CSRF)
+2026-12-01T17:40:25.416Z ERROR [Better Auth]: Invalid origin: https://evil.example
+
+stderr | packages/poc-auth/src/app.test.ts > postgres > ログイン・ログアウトとセッション
+2026-12-01T17:40:25.460Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/app.test.ts > postgres > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T17:40:25.552Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/app.test.ts > postgres > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T17:40:25.597Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/app.test.ts > postgres > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T17:40:25.641Z WARN [Better Auth]: Invalid password
+
+ ✓ packages/poc-auth/src/app.test.ts (36 tests | 4 skipped) 4873ms
+   ✓ d1 > 同じ IP からのログインの試行は回数で制限する(DB に記録)  311ms
+   ✓ d1 > パスワードの再設定は差し替え可能なメール送信を使い、既存のセッションを失効させる  480ms
+ ✓ apps/kumibase/src/server/operations-http.test.ts (6 tests) 4550ms
+   ✓ 業務APIの独立した結合試験(PostgreSQL) > 公開契約上の全保護ルートで未認証を拒否し、すべての変更ルートで他Originを拒否する  1169ms
+   ✓ 業務APIの独立した結合試験(PostgreSQL) > 本人の設定資料閲覧を拒否しても、本人用contextと打刻は利用できる  1348ms
+   ✓ 業務APIの独立した結合試験(PostgreSQL) > 本人申請→別担当承認→締め→CSV旧版再現→解除を実APIで検証し、権限違反は変更を残さない  1289ms
+stdout | packages/poc-db/src/core.test.ts > sqlite(方式B) > 同時に30件書いても競合せず、すべて1回で確定する
+[sqlite] 方式B: 30件の同時書き込み 5ms
+
+stdout | packages/poc-db/src/core.test.ts > d1(方式B) > 同時に30件書いても競合せず、すべて1回で確定する
+[d1] 方式B: 30件の同時書き込み 194ms
+
+ ✓ packages/db-postgres/src/operations.test.ts (50 tests) 3652ms
+stdout | packages/poc-db/src/core.test.ts > postgres(方式B) > 同時に30件書いても競合せず、すべて1回で確定する
+[postgres] 方式B: 30件の同時書き込み 10ms
+
+ ✓ packages/poc-db/src/core.test.ts (18 tests) 3218ms
+   ✓ d1(方式B) > 封印すると、追記された順にチェーンが付く  521ms
+   ✓ d1(方式B) > 封印処理が同時に走ってもチェーンは分岐しない  1201ms
+ ✓ packages/db-sqlite/src/d1.test.ts (1 test) 2993ms
+   ✓ D1は適用済みschema世代を確認し、新しいDBへ古いWorkerが書き込まない  2993ms
+ ✓ packages/db-postgres/src/migrations.test.ts (2 tests) 2562ms
+   ✓ PostgreSQL: 既存のデータ・監査保護・RLS を残して移行し、権限を更新できる  1167ms
+   ✓ PostgreSQL: schema12→13でも旧36条件はnullを保ち追記権限だけを与える  1394ms
+ ✓ apps/kumibase/src/server/portable-archive.test.ts (2 tests) 1611ms
+   ✓ SQLite→PostgreSQL→SQLiteで暗号文、打刻、締め原本、日時と監査を保持する  1430ms
+ ✓ apps/kumibase/src/server/http.test.ts (16 tests) 2049ms
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > stores HTTP success using canonical route only, without either body, query, headers or person data
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > records 403 with safe known problem identity
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > records 500 with safe known problem identity
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > distinguishes an outer exception from a handled 500
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > does not trust unknown or inherited code constructor
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > does not trust unknown or inherited code toString
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > does not trust unknown or inherited code unknown-secret@example.test
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > bounds and rejects untrusted Problem Details: oversize
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > bounds and rejects untrusted Problem Details: invalid-json
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > bounds and rejects untrusted Problem Details: wrong-status
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > bounds and rejects untrusted Problem Details: wrong-content-type
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > does not wait indefinitely for a never-ending problem stream
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > bounds a slow 400 identity read while leaving the eventual response body intact
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > classifies unmatched/auth paths and methods without persisting their variable contents
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > records scheduled execution, failed=false
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > records scheduled execution, failed=true
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > does not require an R2 binding
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > concurrent executions have unique immutable keys; duplicate execution cannot overwrite
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > rejects failed persistence with only a safe operational error
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > persistence throw preserves the original HTTP status and body
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > persistence conflict preserves the original HTTP status and body
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > records a safe fallback when an error body has already been consumed
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > enforces the final serialized byte limit before calling R2
+
+
+ ✓ apps/kumibase/src/server/r2-runtime-log.test.ts (23 tests) 897ms
+ ✓ apps/kumibase/src/server/maintenance-postgres.test.ts (1 test) 1211ms
+   ✓ PostgreSQLのnative backupを空DBへ復元して原本とRLSを保つ  1210ms
+ ✓ packages/poc-db/src/schema.test.ts (9 tests) 902ms
+ ✓ apps/kumibase/src/server/audit-archive.test.ts (8 tests) 895ms
+ ✓ packages/datetime/src/invariants.test.ts (4 tests) 482ms
+   ✓ 整数秒の区間に関する恒久不変条件 > [AT-005] 固定seed1000例を秒ごとの集合差で検証し、量・境界・決定性・原本を保持する  481ms
+stderr | packages/poc-auth/src/worker.test.ts > workerd 上で、招待の受諾・ログイン・業務データの取得ができる
+2026-12-01T17:40:40.160Z WARN [Better Auth]: Rate limiting could not determine a client IP and is falling back to a single shared per-path bucket. Ensure your runtime forwards a trusted client IP header, then set `advanced.ipAddress.ipAddressHeaders` or `advanced.ipAddress.trustedProxies` so the address can be resolved.
+
+stdout | packages/poc-auth/src/worker.test.ts > workerd 上で、招待の受諾・ログイン・業務データの取得ができる
+[workerd] ログイン(scrypt の検証を含む)の所要 45ms
+
+ ✓ packages/poc-auth/src/worker.test.ts (1 test) 553ms
+ ✓ packages/attendance-engine/src/invariants.test.ts (3 tests) 203ms
+stderr | apps/kumibase/src/server/audit-monitor.test.ts > R2失敗を健康異常とし、メール失敗claimを解除して次回に再送する
+[kumibase] audit_archive_failed
+
+stderr | apps/kumibase/src/server/audit-monitor.test.ts > R2失敗を健康異常とし、メール失敗claimを解除して次回に再送する
+[kumibase] audit_alert_delivery_failed
+
+stderr | apps/kumibase/src/server/audit-monitor.test.ts > R2失敗を健康異常とし、メール失敗claimを解除して次回に再送する
+[kumibase] audit_archive_failed
+
+stderr | apps/kumibase/src/server/audit-monitor.test.ts > R2失敗を健康異常とし、メール失敗claimを解除して次回に再送する
+[kumibase] audit_archive_failed
+
+ ✓ apps/kumibase/src/server/audit-monitor.test.ts (6 tests) 201ms
+ ✓ apps/kumibase/src/api/openapi.test.ts (49 tests) 173ms
+ ✓ apps/kumibase/src/server/maintenance.test.ts (2 tests) 97ms
+ ✓ apps/kumibase/src/server/mail.test.ts (4 tests) 135ms
+ ✓ apps/kumibase/src/api/compatibility.test.ts (1 test) 39ms
+ ✓ packages/attendance-application/src/compliance-service.test.ts (13 tests) 35ms
+ ✓ packages/attendance-leave/src/ledger-independent.test.ts (5 tests) 18ms
+ ✓ apps/kumibase/src/server/problem.test.ts (7 tests) 24ms
+ ✓ packages/attendance-engine/src/daily.test.ts (12 tests) 19ms
+ ✓ packages/attendance-domain/src/report/payroll-export.test.ts (3 tests) 18ms
+ ✓ packages/attendance-engine/src/fixed.test.ts (12 tests) 18ms
+ ✓ packages/attendance-domain/src/report/attendance-book.test.ts (4 tests) 18ms
+ ✓ packages/attendance-engine/src/spans.test.ts (10 tests) 17ms
+ ✓ packages/attendance-domain/src/report/payroll-export-format.test.ts (2 tests) 15ms
+ ✓ tools/test/conventions.test.ts (1 test) 55ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts (21 tests) 12ms
+ ✓ packages/attendance-engine/src/index.test.ts (7 tests) 12ms
+ ✓ packages/attendance-application/src/payroll-handoff.test.ts (10 tests) 12ms
+ ✓ packages/attendance-compliance/src/agreement-conditions.test.ts (14 tests) 11ms
+ ✓ apps/kumibase/src/server/response-validation.test.ts (4 tests) 11ms
+ ✓ packages/platform-domain/src/workplace/workplace.test.ts (2 tests) 11ms
+ ✓ packages/attendance-engine/src/flex.test.ts (15 tests) 10ms
+ ✓ packages/attendance-engine/src/variable.test.ts (8 tests) 11ms
+ ✓ tools/test/boundaries.test.ts (15 tests) 20ms
+ ✓ packages/attendance-application/src/labor-records.test.ts (8 tests) 12ms
+ ✓ packages/attendance-leave/src/ledger.test.ts (23 tests) 10ms
+ ✓ apps/kumibase/src/server/timezone.test.ts (1 test) 10ms
+ ✓ packages/attendance-application/src/special-clause-activation.test.ts (14 tests) 10ms
+ ✓ packages/attendance-domain/src/leave/leave-obligation.test.ts (4 tests) 9ms
+ ✓ packages/attendance-application/src/payroll-absence.test.ts (4 tests) 8ms
+ ✓ packages/attendance-compliance/src/agreement36.test.ts (26 tests) 8ms
+ ✓ apps/kumibase/src/client/api.test.ts (6 tests) 8ms
+ ✓ packages/platform-domain/src/shared/values.test.ts (13 tests) 6ms
+ ✓ packages/attendance-engine/src/remediation.test.ts (3 tests) 7ms
+ ✓ packages/attendance-compliance/src/agreement36-independent.test.ts (7 tests) 6ms
+ ✓ packages/attendance-domain/src/shared/values.test.ts (10 tests) 5ms
+ ✓ packages/platform-domain/src/register/worker-register.test.ts (4 tests) 4ms
+ ✓ packages/attendance-domain/src/leave/leave-grant-proposal.test.ts (5 tests) 5ms
+ ✓ packages/attendance-domain/src/overtime-agreement/overtime-agreement.test.ts (5 tests) 4ms
+ ✓ packages/platform-domain/src/shared/history.test.ts (3 tests) 4ms
+ ✓ packages/platform-domain/src/invitation/invitation.test.ts (4 tests) 5ms
+ ✓ packages/attendance-leave/src/grant.test.ts (10 tests) 4ms
+ ✓ packages/attendance-domain/src/request/attendance-request.test.ts (6 tests) 4ms
+ ✓ packages/attendance-application/src/agreement-day-figures.test.ts (19 tests) 4ms
+ ✓ apps/kumibase/src/server/personnel-key.test.ts (1 test) 4ms
+ ✓ packages/attendance-domain/src/punch/punch-event.test.ts (5 tests) 3ms
+ ✓ packages/attendance-domain/src/closing/closing-period.test.ts (5 tests) 4ms
+ ✓ packages/attendance-domain/src/leave/leave.test.ts (4 tests) 3ms
+ ✓ packages/attendance-domain/src/calendar/holiday-calendar.test.ts (6 tests) 4ms
+ ✓ packages/platform-domain/src/access/scoped-role.test.ts (6 tests) 3ms
+ ✓ packages/platform-domain/src/personnel/personnel-record.test.ts (5 tests) 3ms
+ ✓ packages/platform-domain/src/retention/record-retention.test.ts (3 tests) 3ms
+ ✓ packages/platform-domain/src/notification/notification.test.ts (4 tests) 3ms
+ ✓ packages/platform-domain/src/employment/employment.test.ts (3 tests) 3ms
+ ✓ packages/attendance-domain/src/overtime-agreement/agreement-conditions.test.ts (2 tests) 3ms
+ ✓ packages/platform-domain/src/employee/employee.test.ts (3 tests) 3ms
+ ✓ packages/jp/src/resolve.test.ts (7 tests) 2ms
+ ✓ packages/datetime/src/index.test.ts (8 tests) 3ms
+ ✓ packages/platform-domain/src/access/access.test.ts (5 tests) 3ms
+ ✓ packages/attendance-domain/src/shared/future-history.test.ts (3 tests) 2ms
+ ✓ packages/attendance-domain/src/work-system/work-system.test.ts (3 tests) 3ms
+ ✓ packages/attendance-domain/src/leave/absence.test.ts (2 tests) 3ms
+ ✓ packages/platform-domain/src/department/department.test.ts (5 tests) 3ms
+ ✓ packages/attendance-domain/src/assignment/hourly-leave-agreement.test.ts (3 tests) 3ms
+ ✓ packages/jp/src/isolation-audit.test.ts (5 tests) 2ms
+ ✓ packages/datetime/src/validation-audit.test.ts (13 tests) 2ms
+ ✓ packages/attendance-application/src/hourly-leave-conversion.test.ts (3 tests) 2ms
+ ✓ packages/db-sql/src/single-tenant.test.ts (1 test) 2ms
+ ✓ packages/platform-domain/src/audit/audit.test.ts (1 test) 3ms
+ ✓ packages/attendance-domain/src/work-system/operational-scope.test.ts (3 tests) 2ms
+ ✓ packages/attendance-domain/src/shift/shift-assignment.test.ts (1 test) 2ms
+ ✓ packages/attendance-domain/src/closing/flex-closing-summary.test.ts (3 tests) 2ms
+ ✓ packages/attendance-domain/src/assignment/leave-qualification.test.ts (3 tests) 2ms
+ ✓ apps/kumibase/src/client/punch-state.test.ts (7 tests) 2ms
+ ✓ packages/jp/src/absence.test.ts (4 tests) 2ms
+ ✓ packages/attendance-application/src/period-boundary.test.ts (2 tests) 2ms
+ ✓ apps/kumibase/src/client/problem.test.ts (3 tests) 2ms
+ ✓ tools/test/traceability.test.ts (3 tests) 2ms
+ ✓ packages/jp/src/holidays.test.ts (1 test) 2ms
+ ✓ apps/kumibase/src/client/format.test.ts (2 tests) 1ms
+ ✓ packages/db-sqlite/src/business.test.ts (274 tests | 2 skipped) 63725ms
+   ✓ 業務の永続化(D1(miniflare)) > 36条件: 旧協定は未設定のまま、版ごとの原本と資料・理由を追記してtenant分離する  451ms
+   ✓ 業務の永続化(D1(miniflare)) > 未来設定訂正は原本を保持し、取消後の再追記とtenant境界を保つ  357ms
+   ✓ 業務の永続化(D1(miniflare)) > 勤怠の割り当て・就業規則・休日カレンダーは履歴を追記し、個別指定は追加・削除する  326ms
+   ✓ 業務の永続化(D1(miniflare)) > 多段承認は判断を追記して復元し、同時承認は1件だけ、監査記録も一緒に取り消す  303ms
+   ✓ 業務の永続化(D1(miniflare)) > 36協定は届出後に変更できず、指摘の重複と二重通知を防ぐ  313ms
+   ✓ 業務の永続化(D1(miniflare)) > 全ての版付き集約は古い版の更新を拒否する  852ms
+   ✓ 業務のDB制約(D1(miniflare)) > 名前・理由・コメントはコードポイントで数え、上限ちょうどの値を保存できる  838ms
+   ✓ 業務のDB制約(D1(miniflare)) > 追記のみの表は UPDATE と DELETE を拒否し、打刻の証跡は消去だけを許す  1412ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 設定 → 打刻 → 月次・日次まで接続し、秒を丸めず集計する  1865ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 同じキーの同時送信も1件だけ保存し、後日の再送でも元の時刻と ID を返す  1190ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 異なるキーで同時に打刻しても、月度の作成競合を読み直して保存する  1163ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 未退勤の勤務は推測で埋めず、本人以外の閲覧・設定・打刻を拒否する  1320ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > HR・管理者でも自分自身の雇用条件・勤怠の割り当てを変えられない  756ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 過去の打刻の直接追加・未来の打刻・修正経路の偽装と不正なキーを拒否する  579ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 日またぎの退勤は、出勤日の月度が締められていれば新しい月度も打刻も保存しない  972ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 週の40時間超は、日次APIでも月次APIと同じ結果になる  5932ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 休憩自動控除・資格なし休日変更・所定と不一致の比例付与を設定時に拒否する  753ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > [AT-027] 前倒し付与の重複義務期間が未検証の間は一斉基準日設定を拒否し入社日基準の履歴を保つ  655ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > [POL-005] 未来カレンダーを同日差替え・取消し、取り消した原本より前の日付へ新しい予約を設定できる  1203ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > [POL-005] 未来就業規則の差替え・取消でも週と締めの起算変更を解放しない  1052ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > [POL-005] 未来勤怠割当は他者が理由付きで同日訂正・取消でき、本人と旧版の変更を拒否する  1102ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > [POL-005] 未参照の未来勤務制度を差替え・取消し、初回版取消と参照中の所定量変更を拒否する  3786ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > [POL-005] 同じ未来版への差替えと取消の競合は一方だけ成功し、失敗側の監査を残さない  1027ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > [POL-005] 未来日の予約でもその月度が締め済みなら取消を拒否し、有効履歴を変えない  852ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 2か月・3か月フレックスは前月を読み、清算期間全体の所定時間を重複加算しない  5760ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 月途中の入社は入社前の所定を数えず、祝日データも暦に反映する  1586ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 個人情報は暗号化して保存し、期待版の一致と労務担当の権限を要求する  649ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 未来の暦の個別指定は監査つきで追加・削除できる  852ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 変形制のシフトは期間開始前に保存・置換し、締め済みの月度では変更しない  992ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 変形制の勤務日と明示的な休日を区別して集計する  1777ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 夏時間を含む期間を固定オフセットで誤計算しない  634ms
+ ✓ packages/db-sqlite/src/operations.test.ts (100 tests) 130888ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の設定は履歴・資料・理由を保持し、他者/他tenant・旧版・締め後変更を拒否する  2479ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の同時設定は一方だけ確定し、失敗側の原本と監査を残さない  641ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の日一般2時間と実績7200秒を正確に比較し、超過は例外記録を保持する  2910ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の日一般2時間と実績7201秒を正確に比較し、超過は例外記録を保持する  3188ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の日別特別値は発動証跡と事前の時系列が必要で、日だけの超過を月超過にしない  2432ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の対象者に含まれない実績は正常確定せず違反確認を保持する  3159ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の休日実区間・日数・時間を照合する: '休日不許可'  2744ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の休日実区間・日数・時間を照合する: '1日8時間/1日数/9時18時の境界ちょうど'  2393ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の休日実区間・日数・時間を照合する: '1日4時間を超える'  2777ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の休日実区間・日数・時間を照合する: '17時許可までに18時退勤'  2908ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の休日実区間・日数・時間を照合する: '1日数許可に日曜2回'  4236ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 有効な別人承認者の人数を超える段数や承認者不在の申請を作成しない  1449ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 月中の事業場異動者を転入先の締めから黙って除外しない  1211ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 本人対象の代理申請も本人adminが自己承認できず他者だけが反映できる  1800ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 全日と時間休業は両順序で重複を拒否し、取消理由を監査へ保持する  2856ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 休業取消の理由を原子的な監査へ残す  870ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 固定8時間の時間年休協定を1日1時間と設定できない  396ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 旧原本の全日と時間休業の重複も警告し、理由付き締めを拒否する  815ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 時間休業は所定1日8時間を超えて登録できず、同日の合計も超えない  784ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 所定内8時間の実労働と時間休業の二重計上を検出して締めない  3839ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 2023年中小60時間率改正を跨ぐ月度は確認理由があっても締めない  923ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 比例法定7日へ会社が10日付与しても5日取得義務と誤認しない  665ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 所定枠との分類が未確認の遅出・遅退勤は確認理由でも締められない  1668ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 半日年休だけで残り半日の勤務記録が無い日は締めない  2092ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 2時間単位協定では1時間申請・旧不適合申請の承認を拒否する  1903ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 旧協定の未確認単位を1時間と推測せず、日単位残高は閲覧できる  1462ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 36条件未設定は参照や例外理由で迂回できず、構造化設定後だけ条件内の実績を締める  4809ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 翌月を表示日とする当月打刻訂正の未決申請も当月締めを止める  3236ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 終日休業と年休の追加を両順序で拒否し旧二重データも警告で締めを止める  4239ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 事業場の適用条件確認は全条件・管理権限を要し撤回後は打刻と締めを停止する  3437ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 労働条件の交付本人受領と保全追加解除を監査に永続化し再送で重複しない  886ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 未来・在籍期間外訂正を申請時にも旧申請の承認時にも拒否し原本を保つ  4723ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 24か月先の締めに影響する過去年休申請を解除前に追加しない  2572ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 非年休休業の有給無給差分と取消除外を確定CSVへ保存し旧v1/v2出力を再現する  6009ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 申請の同一キー再送・同時再送は一件になり内容を変えた再送を拒否する  2187ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 給与受領の同時再送は一件で保存され、再締めの版差分と旧版の要再照合を保持する  5763ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 未退勤を訂正申請し、自己承認は拒否・他者承認で8時間になり原本を変更しない  2296ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 古い承認版・別テナント・他者取下げを拒否し、多段承認は異なる担当者で進める  2585ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 同じ版への競合承認は1件だけ確定し、訂正打刻も一度だけ作る  2435ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 締めsnapshotと同版給与CSVは改姓後も一致し、解除・訂正・再締めで旧版を保持する  5001ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 承認待ちがある期間を締めず、失敗した締めイベントやsnapshotを保存しない  2370ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 打刻も休暇もない所定日をmissing_work_recordとして検出して締めを拒否  1289ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 無給育児休業は年休残高を消化せず、年休と別に記録・取消する  1892ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 従業員と他テナント管理者は締め・出力・労務更新の権限境界を越えられない  1325ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 競合した締めは1件だけ確定し、同じ従業員のsnapshotを重複させない  3333ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 残年休1日の異なる2申請を同時承認しても一件だけ消化し残高を負にしない  2686ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 年休の法定初回10日付与から本人申請・他者承認で1日だけ消化して締められる  4357ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 取れなかった休憩は架空控除せず、他者の理由付き確認で実労働8時間と警告を確定出力する  3710ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 未退勤・勤務記録不足は例外確認理由があっても締めを確定しない  3210ms
+
+ Test Files  104 passed (104)
+      Tests  1411 passed | 8 skipped (1419)
+   Start at  02:39:45
+   Duration  132.54s (transform 968ms, setup 0ms, collect 11.81s, tests 295.36s, environment 9ms, prepare 3.37s)
+
+JSON report written to /tmp/kumibase-final-tests.json
+ % Coverage report from v8
+
+=============================== Coverage summary ===============================
+Statements   : 77.61% ( 25180/32444 )
+Branches     : 88.5% ( 6113/6907 )
+Functions    : 92.02% ( 1546/1680 )
+Lines        : 77.61% ( 25180/32444 )
+================================================================================

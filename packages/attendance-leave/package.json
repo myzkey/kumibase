@@ -1,0 +1,19 @@
+{
+  "name": "@kumibase/attendance-leave",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@kumibase/datetime": "workspace:*"
+  },
+  "devDependencies": {
+    "@kumibase/jp": "workspace:*"
+  },
+  "kumibase": {
+    "layer": "domain",
+    "module": "attendance"
+  }
+}

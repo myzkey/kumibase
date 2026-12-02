@@ -1,0 +1,142 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > [LL-7.1] 2010施行をまたぐ月度は施行日前72hを60h閾値に使わず、施行後10hは割増区分0h 3ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > [LL-7.1] 2010施行後60hちょうどと1秒超を、施行前実績とは独立に比較する 2ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > 非有限/小数の打刻秒 NaN を正常な0hの結果として返さない 0ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > 非有限/小数の打刻秒 Infinity を正常な0hの結果として返さない 0ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > 非有限/小数の打刻秒 -Infinity を正常な0hの結果として返さない 0ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > 非有限/小数の打刻秒 0.5 を正常な0hの結果として返さない 0ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：勤務帰属と前月週の不完全データ > [LL-11.5] 月末勤務の翌月退勤時に発見した未終了休憩を、始業月の警告から落とさない 3ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：勤務帰属と前月週の不完全データ > [LL-4.3] 月初と同じ週の前月未退勤を隠さず、週40h判定の入力不備を伝える 1ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 逆転した集計期間を正常な0hにしない 0ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 有給みなし秒 -1 の不正な数量を拒否する 0ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 有給みなし秒 NaN の不正な数量を拒否する 0ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 有給みなし秒 Infinity の不正な数量を拒否する 0ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 有給みなし秒 0.5 の不正な数量を拒否する 0ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 不正な所定 {"start":32400,"end":64800,"breakSeconds":null} でNaNや負の分類を作らない 0ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 不正な所定 {"start":32400,"end":64800,"breakSeconds":-1} でNaNや負の分類を作らない 0ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 不正な所定 {"start":32400,"end":64800,"breakSeconds":32401} でNaNや負の分類を作らない 0ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 非有限の法定閾値を拒否する 0ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 小数のフレックス清算月数を制度として受理しない 0ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > [LL-3.1] 全暦日の休憩で区間が途切れても、再開日の早朝深夜と法定休日の秒を落とさない 0ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > [LL-7.2] 中小2023の施行跨月は参考値を確定判定にせず、未確認経過措置の警告を必ず返す 1ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > [LL-4.6] 時間数だけの所定内が実在する所定時間帯の労働を超えると警告し、会社規程未確認の正常締めを防ぐ 2ms
+ ✓ packages/attendance-engine/src/fixed.test.ts > 固定時間制 > [LL-4.1] 所定どおりの勤務は所定内だけになる 3ms
+ ✓ packages/attendance-engine/src/fixed.test.ts > 固定時間制 > [LL-4.1] 1日8時間を超えた分は時間外 1ms
+ ✓ packages/attendance-engine/src/fixed.test.ts > 固定時間制 > [LL-4.4] 所定7時間の人の所定外・8時間以内は法定内残業 1ms
+ ✓ packages/attendance-engine/src/fixed.test.ts > 固定時間制 > [LL-4.2] [AT-006] 週40時間を超えた分は、超えた日の時間外(日の時間外は二重に数えない) 1ms
+ ✓ packages/attendance-engine/src/fixed.test.ts > 固定時間制 > [LL-4.3] [AT-007] 月をまたぐ週は、前月の日も含めて週40時間を判定する 2ms
+ ✓ packages/attendance-engine/src/fixed.test.ts > 固定時間制 > [LL-4.5] 特例措置対象事業場は週44時間で判定する 2ms
+ ✓ packages/attendance-engine/src/fixed.test.ts > 固定時間制 > [LL-4.2] 区分の合計は実労働時間と一致する 1ms
+ ✓ packages/attendance-engine/src/fixed.test.ts > 固定時間制の境界 > [LL-4.1] [LL-1.1] 1日8時間ちょうどは時間外にならず、1秒超えると1秒が時間外 2ms
+ ✓ packages/attendance-engine/src/fixed.test.ts > 固定時間制の境界 > [LL-4.2] 週40時間ちょうどは時間外にならず、1秒超えると1秒が時間外 2ms
+ ✓ packages/attendance-engine/src/fixed.test.ts > 固定時間制の境界 > [LL-4.2] 週の超過は、法定内残業が無ければ所定内から振り替える 1ms
+ ✓ packages/attendance-engine/src/fixed.test.ts > 固定時間制の境界 > [LL-4.3] 週の起算曜日を変えると判定する週が変わる 3ms
+ ✓ packages/attendance-engine/src/fixed.test.ts > 固定時間制の境界 > [LL-4.6] 所定内は時間帯ではなく時間数で判定する(制約) 1ms
+ ✓ packages/attendance-engine/src/invariants.test.ts > 固定時間制の不変条件 > [LL-4.2] 固定seed300週を独立した日8h/週40h手計算と照合し、原本・決定性・量を保持する 97ms
+ ✓ packages/attendance-engine/src/invariants.test.ts > 固定時間制の不変条件 > [LL-4.3] [AT-007] 月・年・うるう日の境界でも週をリセットせず、土曜の8hを時間外にする 1ms
+ ✓ packages/attendance-engine/src/invariants.test.ts > 日跨ぎの労働量と休日・深夜の交差 > [LL-2.1] [LL-3.1] [AT-009] 暦日休日と深夜の交差を秒集合から求め、二重加算せず保持する 47ms
+ ✓ packages/attendance-engine/src/spans.test.ts > 固定時間制 > [LL-2.1] 日をまたぐ勤務は始業日の1勤務として1日8時間を判定する 5ms
+ ✓ packages/attendance-engine/src/spans.test.ts > 固定時間制 > [LL-2.2] 翌日の所定始業時刻を過ぎて続いた勤務は、全体を始業日に帰属させて警告する(翌日への切り分けは未対応) 1ms
+ ✓ packages/attendance-engine/src/spans.test.ts > 固定時間制 > [LL-11.1] 退勤の無い勤務は集計せず警告する 1ms
+ ✓ packages/attendance-engine/src/spans.test.ts > 打刻の解釈 > [LL-11.2] 退勤を忘れたまま翌日に出勤しても、前日から続く勤務を作らない 1ms
+ ✓ packages/attendance-engine/src/spans.test.ts > 打刻の解釈 > [LL-11.3] 同じ時刻の退勤と出勤は、入力の並びに左右されない 2ms
+ ✓ packages/attendance-engine/src/spans.test.ts > 打刻の解釈 > [LL-11.4] 同じ時刻の出勤と退勤だけの打刻は勤務にならず、それぞれ警告する 1ms
+ ✓ packages/attendance-engine/src/spans.test.ts > 打刻の解釈 > [LL-11.5] 不正な並びの打刻はそれぞれ警告する 4ms
+ ✓ packages/attendance-engine/src/spans.test.ts > 打刻の解釈 > [LL-11.1] 期間の外の打刻は期間内の集計に影響しない 1ms
+ ✓ packages/attendance-engine/src/spans.test.ts > 打刻の解釈 > [LL-2.3] 0時以降に出勤した勤務は、その暦日の勤務になる(日の区切りは持たない) 1ms
+ ✓ packages/attendance-engine/src/spans.test.ts > 打刻の解釈 > [LL-2.1] 翌日の所定始業時刻ちょうどに終わる勤務は警告しない 1ms
+ ✓ packages/attendance-engine/src/daily.test.ts > 固定時間制 > [LL-3.1] [LL-3.2] [AT-009] 法定休日の労働は暦日の0時〜24時で判定し、法定労働時間の判定から外す 4ms
+ ✓ packages/attendance-engine/src/daily.test.ts > 固定時間制 > [LL-3.1] 法定休日に始まった勤務が翌日に及んでも、0時以降は休日労働ではない 1ms
+ ✓ packages/attendance-engine/src/daily.test.ts > 固定時間制 > [LL-8.1] 休憩が足りないときは既定では警告だけ 1ms
+ ✓ packages/attendance-engine/src/daily.test.ts > 固定時間制 > [LL-8.3] [AT-003] [CAL-004] 旧自動控除設定が有効でも実績のない休憩を作らない 3ms
+ ✓ packages/attendance-engine/src/daily.test.ts > 固定時間制 > [LL-8.5] 自動控除は本人の申立てで取り消せる 1ms
+ ✓ packages/attendance-engine/src/daily.test.ts > 固定時間制 > [LL-8.2] 中抜けの時間は休憩として数える 1ms
+ ✓ packages/attendance-engine/src/daily.test.ts > 深夜と休日の境界 > [LL-1.1] 深夜帯は22:00を含み5:00を含まない(秒単位) 2ms
+ ✓ packages/attendance-engine/src/daily.test.ts > 深夜と休日の境界 > [LL-3.1] 法定休日の0:00ちょうどが境界 2ms
+ ✓ packages/attendance-engine/src/daily.test.ts > 深夜と休日の境界 > [LL-3.2] 法定休日労働は週40時間の判定に数えない 1ms
+ ✓ packages/attendance-engine/src/daily.test.ts > 深夜と休日の境界 > [LL-3.2] フレックスの実労働にも法定休日労働を数えない 0ms
+ ✓ packages/attendance-engine/src/daily.test.ts > 休憩の境界 > [LL-8.3] [CAL-004] 6時間を1秒超える実労働を保持して45分の休憩不足を報告する 1ms
+ ✓ packages/attendance-engine/src/daily.test.ts > 休憩の境界 > [LL-8.4] [AT-004] [CAL-004] 推定休憩によって深夜・時間外を減らさない 1ms
+ ✓ packages/attendance-engine/src/index.test.ts > 固定時間制 > [LL-7.1] 月60時間超は、超えた日以降の時間外を数える 4ms
+ ✓ packages/attendance-engine/src/index.test.ts > 固定時間制 > [LL-7.2] 中小企業は2023年3月まで60時間超の区分がない 3ms
+ ✓ packages/attendance-engine/src/index.test.ts > 月60時間超の境界 > [LL-7.1] 60時間ちょうどは60時間超に入らず、1秒超えると1秒 2ms
+ ✓ packages/attendance-engine/src/index.test.ts > 月60時間超の境界 > [LL-7.2] 中小2023施行跨月の参考値は対象期間だけ累計し、経過措置の確認まで警告で確定を止める 3ms
+ ✓ packages/attendance-engine/src/index.test.ts > 規則の注入 > 注入した1日の上限・休憩・タイムゾーンで集計する 0ms
+ ✓ packages/attendance-engine/src/index.test.ts > 規則の注入 > 日付ごとに規則を切り替えられる 0ms
+ ✓ packages/attendance-engine/src/index.test.ts > 規則の注入 > 0時をまたがない深夜帯も扱える 0ms
+ ✓ packages/attendance-engine/src/variable.test.ts > 1か月単位の変形労働時間制 > [LL-5.1] 所定が8時間を超える日は、その所定を超えた分だけが時間外 3ms
+ ✓ packages/attendance-engine/src/variable.test.ts > 1か月単位の変形労働時間制 > [LL-5.1] 所定6時間の日の8時間までは法定内残業 1ms
+ ✓ packages/attendance-engine/src/variable.test.ts > 1か月単位の変形労働時間制 > [LL-5.2] 週の所定が40時間以下なら、週40時間を超えた分が時間外 1ms
+ ✓ packages/attendance-engine/src/variable.test.ts > 1か月単位の変形労働時間制 > [LL-5.3] 変形期間の総枠を超えた分は、期間の終わりに時間外とする 1ms
+ ✓ packages/attendance-engine/src/variable.test.ts > 1か月単位の変形労働時間制 > [LL-5.5] 所定の無い勤務日は警告する 1ms
+ ✓ packages/attendance-engine/src/variable.test.ts > 1か月単位の変形労働時間制の境界 > [LL-5.4] 期間の境で週を切る(前月の日は週の累計に入らない。制約) 1ms
+ ✓ packages/attendance-engine/src/variable.test.ts > 1か月単位の変形労働時間制の境界 > [LL-5.2] 週の所定が40時間を超える週は、その所定がしきい値 1ms
+ ✓ packages/attendance-engine/src/variable.test.ts > 1か月単位の変形労働時間制の境界 > [LL-5.3] [LL-5.6] 変形期間の総枠は、渡された期間の暦日数で計算する 1ms
+ ✓ packages/attendance-engine/src/flex.test.ts > フレックスタイム制(清算期間1か月) > [LL-6.3] 法定の総枠を超えた実労働が時間外 5ms
+ ✓ packages/attendance-engine/src/flex.test.ts > フレックスタイム制(清算期間1か月) > [LL-6.1] [LL-6.2] [AT-015] 有給休暇は過不足の清算に含めるが、時間外の判定には含めない 1ms
+ ✓ packages/attendance-engine/src/flex.test.ts > フレックスタイム制(清算期間1か月) > [LL-6.2] 所定の総労働時間に足りない分は不足 1ms
+ ✓ packages/attendance-engine/src/flex.test.ts > フレックスタイム制(清算期間1か月) > [LL-6.7] 前月の不足の繰越は、法定の総枠を超えない範囲まで 0ms
+ ✓ packages/attendance-engine/src/flex.test.ts > フレックスタイム制(清算期間1か月) > [LL-6.4] 完全週休2日制の特例では、所定労働日数 × 8時間を総枠にできる 0ms
+ ✓ packages/attendance-engine/src/flex.test.ts > フレックスタイム制(清算期間3か月) > [LL-6.6] 各月は週平均50時間超、最終月は清算期間全体の総枠超の残りを時間外とする 1ms
+ ✓ packages/attendance-engine/src/flex.test.ts > フレックスタイム制(清算期間3か月) > [LL-6.6] 2019年3月以前は清算期間1か月を超えられない 0ms
+ ✓ packages/attendance-engine/src/flex.test.ts > フレックスタイム制の境界 > [LL-6.3] 28・29・30・31日の月の総枠(秒、端数切り捨て) 0ms
+ ✓ packages/attendance-engine/src/flex.test.ts > フレックスタイム制の境界 > [LL-6.5] 特例措置対象事業場の週44時間は清算期間1か月のときだけ 0ms
+ ✓ packages/attendance-engine/src/flex.test.ts > フレックスタイム制の境界 > [LL-6.6] [LL-6.2] 3か月清算の最終月で、不足と法定内の超過を清算期間全体で確定する 1ms
+ ✓ packages/attendance-engine/src/flex.test.ts > フレックスタイム制の境界 > [LL-6.6] 清算期間の月数と何か月目かが合わなければ例外 0ms
+ ✓ packages/attendance-engine/src/flex.test.ts > フレックスタイム制の境界 > [LL-6.8] 清算期間1か月で所定が総枠を超えれば警告して頭打ちにする 0ms
+ ✓ packages/attendance-engine/src/flex.test.ts > フレックスタイム制の境界 > [LL-6.8] 3か月清算の所定は清算期間全体で判定する(月ごとには頭打ちにしない) 1ms
+ ✓ packages/attendance-engine/src/flex.test.ts > フレックスタイム制の境界 > [LL-6.7] 不足の繰越は、総枠の範囲内ならそのまま上乗せする 0ms
+ ✓ packages/attendance-engine/src/flex.test.ts > フレックスタイム制の境界 > [LL-6.8] 清算期間全体の所定が与えられた場合は、月ごとの所定の合計と重複しない 0ms
+ ✓ packages/datetime/src/index.test.ts > datetime > 日付の検証と曜日 1ms
+ ✓ packages/datetime/src/index.test.ts > datetime > 1000年より前の年は扱わない(Date.UTC が 0〜99 年を 1900 年代として解釈するため) 0ms
+ ✓ packages/datetime/src/index.test.ts > datetime > JST の暦日と瞬間の変換 1ms
+ ✓ packages/datetime/src/index.test.ts > datetime > 応当日が無い月は翌月1日 0ms
+ ✓ packages/datetime/src/index.test.ts > datetime > 月度 0ms
+ ✓ packages/datetime/src/index.test.ts > datetime > 28日締めの月度は、平年の3月度が 3/1 から始まる 0ms
+ ✓ packages/datetime/src/index.test.ts > datetime > [AT-005] 重複する休憩区間は和集合として一度だけ控除し勤務外へ切り詰める 0ms
+ ✓ packages/datetime/src/index.test.ts > datetime > [LL-1.2] 分への換算は切り上げ 0ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 日数 NaN を有効な暦日へ丸めない 1ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 日数 Infinity を有効な暦日へ丸めない 0ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 日数 -Infinity を有効な暦日へ丸めない 0ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 日数 0.5 を有効な暦日へ丸めない 0ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 対応年の上下限を超えた不正なLocalDateを生成しない 0ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 不正なエポック秒 NaN を暦日に変換しない 0ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 不正なエポック秒 Infinity を暦日に変換しない 0ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 不正なエポック秒 -Infinity を暦日に変換しない 0ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 不正なエポック秒 0.5 を暦日に変換しない 0ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 不正な休憩端点 NaN で有効な勤務を消去しない 0ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 不正な休憩端点 Infinity で有効な勤務を消去しない 0ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 不正な休憩端点 -Infinity で有効な勤務を消去しない 0ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 不正な休憩端点 0.5 で有効な勤務を消去しない 0ms
+ ✓ packages/attendance-engine/src/remediation.test.ts > 複月清算の正確な法定枠 > [LL-6.3] [AT-014] [CAL-003] 31+30日の清算を月別丸めの和にせず、総61日の有理数で照合する 1ms
+ ✓ packages/attendance-engine/src/remediation.test.ts > 複月清算の正確な法定枠 > [LL-6.3] [CAL-003] 28〜31日を2〜3月組み合わせても秒を失わず、分割した枠の和が全体と一致する 7ms
+ ✓ packages/attendance-engine/src/remediation.test.ts > 複月清算の正確な法定枠 > [CAL-003] 過去の丸め済み枠しかない場合は端数を推測せず再計算を要求する 0ms
+ ✓ packages/datetime/src/invariants.test.ts > 整数秒の区間に関する恒久不変条件 > [AT-005] 固定seed1000例を秒ごとの集合差で検証し、量・境界・決定性・原本を保持する 451ms
+ ✓ packages/datetime/src/invariants.test.ts > 整数秒の区間に関する恒久不変条件 > 半開区間は境界の秒を一度だけ数え、隣接区間を分割しても量を失わない 0ms
+ ✓ packages/datetime/src/invariants.test.ts > 暦境界と固定オフセットの不変条件 > [AT-010] 年末・うるう日の暦を飛ばさず、連続する各日を一度だけ列挙する 0ms
+ ✓ packages/datetime/src/invariants.test.ts > 暦境界と固定オフセットの不変条件 > 固定オフセットでは0時直前/直後と翌日への変換を秒単位で往復する（夏時間は対象外） 1ms
+ ✓ packages/jp/src/absence.test.ts > 法定休業と会社休暇の出勤率効果 > [LL-9.5] [AT-025] 無給の法定産前産後・育児・出生時育児・介護休業・労災療養もみなし出勤 1ms
+ ✓ packages/jp/src/absence.test.ts > 法定休業と会社休暇の出勤率効果 > [LL-9.5] 使用者都合休業は、有給であっても年休率の分母から除外 0ms
+ ✓ packages/jp/src/absence.test.ts > 法定休業と会社休暇の出勤率効果 > [LL-9.5] 看護等・介護休暇・生理・特別・私傷病は法定みなしと会社の上乗せを分ける 0ms
+ ✓ packages/jp/src/absence.test.ts > 法定休業と会社休暇の出勤率効果 > 出生時育児休業の施行前・未知種別・不正日付を推測で認定しない 0ms
+ ✓ packages/jp/src/isolation-audit.test.ts > 規則解決の独立性 > 1呼出の戻り値の編集が別日・別providerの法定値を破壊しない 1ms
+ ✓ packages/jp/src/isolation-audit.test.ts > 規則解決の独立性 > 外部profileの後からの変更が、日付cacheの有無で適用される規則を変えない 0ms
+ ✓ packages/jp/src/isolation-audit.test.ts > 規則解決の独立性 > 妥当でない暦日を法令施行済と推測しない 0ms
+ ✓ packages/jp/src/isolation-audit.test.ts > 公開した改正メタデータから後続計算の施行日を書き換えられない 0ms
+ ✓ packages/jp/src/isolation-audit.test.ts > 同一provider・日付のキャッシュと直接解決結果を呼出元の編集から守る 0ms
+ ✓ packages/jp/src/resolve.test.ts > 法令の版 > 改正は施行日の古い順に並んでいる 1ms
+ ✓ packages/jp/src/resolve.test.ts > 法令の版 > [LL-7.2] 60時間超の割増は大企業 2010-04、中小企業 2023-04 から 0ms
+ ✓ packages/jp/src/resolve.test.ts > 法令の版 > [LL-10.6] 上限規制は大企業 2019-04、中小企業 2020-04 から 0ms
+ ✓ packages/jp/src/resolve.test.ts > 法令の版 > 改正で変わらない値は基準のまま 0ms
+ ✓ packages/jp/src/resolve.test.ts > 法令の版 > [LL-4.5] 特例措置対象事業場は週44時間 0ms
+ ✓ packages/jp/src/resolve.test.ts > 法令の版 > [LL-8.1] 休憩は6時間・8時間を「超える」ときに必要 0ms
+ ✓ packages/jp/src/resolve.test.ts > 法令の版 > 扱える最古の日付より前は例外 0ms
+ ✓ packages/jp/src/holidays.test.ts > 内閣府の祝日・振替休日・国民の休日を読み、範囲外は拒否する 1ms
+
+ Test Files  16 passed (16)
+      Tests  133 passed (133)
+   Start at  01:30:16
+   Duration  729ms (transform 181ms, setup 0ms, collect 414ms, tests 722ms, environment 1ms, prepare 460ms)
+

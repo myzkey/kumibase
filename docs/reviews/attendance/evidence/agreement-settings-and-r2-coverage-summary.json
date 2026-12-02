@@ -1,0 +1,4922 @@
+{
+  "total": {
+    "lines": {
+      "total": 32444,
+      "covered": 25180,
+      "skipped": 0,
+      "pct": 77.61
+    },
+    "statements": {
+      "total": 32444,
+      "covered": 25180,
+      "skipped": 0,
+      "pct": 77.61
+    },
+    "functions": {
+      "total": 1680,
+      "covered": 1546,
+      "skipped": 0,
+      "pct": 92.02
+    },
+    "branches": {
+      "total": 6907,
+      "covered": 6113,
+      "skipped": 0,
+      "pct": 88.5
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "apps/kumibase/src/entry-node.ts": {
+    "lines": {
+      "total": 137,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 137,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/entry-worker.ts": {
+    "lines": {
+      "total": 68,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 68,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/maintenance-node.ts": {
+    "lines": {
+      "total": 15,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 15,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/worker-types.ts": {
+    "lines": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/api/agreement-condition-contracts.ts": {
+    "lines": {
+      "total": 81,
+      "covered": 81,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 81,
+      "covered": 81,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "apps/kumibase/src/api/contracts.ts": {
+    "lines": {
+      "total": 388,
+      "covered": 388,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 388,
+      "covered": 388,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "apps/kumibase/src/api/labor-contracts.ts": {
+    "lines": {
+      "total": 225,
+      "covered": 225,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 225,
+      "covered": 225,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "apps/kumibase/src/api/openapi.ts": {
+    "lines": {
+      "total": 31,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 31,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "apps/kumibase/src/api/operation-contracts.ts": {
+    "lines": {
+      "total": 709,
+      "covered": 709,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 709,
+      "covered": 709,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "apps/kumibase/src/api/problem-messages.ts": {
+    "lines": {
+      "total": 166,
+      "covered": 166,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 166,
+      "covered": 166,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "apps/kumibase/src/api/schemas.ts": {
+    "lines": {
+      "total": 419,
+      "covered": 419,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 419,
+      "covered": 419,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "apps/kumibase/src/client/agreement-settings-panel.tsx": {
+    "lines": {
+      "total": 326,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 326,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/client/api.ts": {
+    "lines": {
+      "total": 69,
+      "covered": 56,
+      "skipped": 0,
+      "pct": 81.15
+    },
+    "functions": {
+      "total": 7,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 71.42
+    },
+    "statements": {
+      "total": 69,
+      "covered": 56,
+      "skipped": 0,
+      "pct": 81.15
+    },
+    "branches": {
+      "total": 20,
+      "covered": 16,
+      "skipped": 0,
+      "pct": 80
+    }
+  },
+  "apps/kumibase/src/client/app.tsx": {
+    "lines": {
+      "total": 203,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 203,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/client/attendance-page.tsx": {
+    "lines": {
+      "total": 317,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 317,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/client/audit-page.tsx": {
+    "lines": {
+      "total": 42,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 42,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/client/auth.tsx": {
+    "lines": {
+      "total": 133,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 133,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/client/compliance-panel.tsx": {
+    "lines": {
+      "total": 51,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 51,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/client/employee-assignment.tsx": {
+    "lines": {
+      "total": 374,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 374,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/client/employee-detail.tsx": {
+    "lines": {
+      "total": 376,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 376,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/client/employees-page.tsx": {
+    "lines": {
+      "total": 122,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 122,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/client/format.ts": {
+    "lines": {
+      "total": 86,
+      "covered": 61,
+      "skipped": 0,
+      "pct": 70.93
+    },
+    "functions": {
+      "total": 10,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 30
+    },
+    "statements": {
+      "total": 86,
+      "covered": 61,
+      "skipped": 0,
+      "pct": 70.93
+    },
+    "branches": {
+      "total": 7,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 71.42
+    }
+  },
+  "apps/kumibase/src/client/future-settings-panel.tsx": {
+    "lines": {
+      "total": 143,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 143,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/client/invitations-page.tsx": {
+    "lines": {
+      "total": 115,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 115,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/client/labor-page.tsx": {
+    "lines": {
+      "total": 339,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 339,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/client/main.tsx": {
+    "lines": {
+      "total": 11,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 11,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "apps/kumibase/src/client/operations-page.tsx": {
+    "lines": {
+      "total": 829,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 829,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/client/payroll-handoff-panel.tsx": {
+    "lines": {
+      "total": 151,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 151,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/client/problem.ts": {
+    "lines": {
+      "total": 33,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 93.93
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 33,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 93.93
+    },
+    "branches": {
+      "total": 34,
+      "covered": 32,
+      "skipped": 0,
+      "pct": 94.11
+    }
+  },
+  "apps/kumibase/src/client/punch-page.tsx": {
+    "lines": {
+      "total": 236,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 236,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/client/punch-state.ts": {
+    "lines": {
+      "total": 44,
+      "covered": 43,
+      "skipped": 0,
+      "pct": 97.72
+    },
+    "functions": {
+      "total": 6,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 44,
+      "covered": 43,
+      "skipped": 0,
+      "pct": 97.72
+    },
+    "branches": {
+      "total": 31,
+      "covered": 30,
+      "skipped": 0,
+      "pct": 96.77
+    }
+  },
+  "apps/kumibase/src/client/request-replay.ts": {
+    "lines": {
+      "total": 38,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 38,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "apps/kumibase/src/client/settings-forms.tsx": {
+    "lines": {
+      "total": 88,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 88,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/client/settings-page.tsx": {
+    "lines": {
+      "total": 342,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 342,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/client/supported-scope-panel.tsx": {
+    "lines": {
+      "total": 68,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 68,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/client/types.ts": {
+    "lines": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/client/ui.tsx": {
+    "lines": {
+      "total": 225,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 225,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/client/workplace-rules.tsx": {
+    "lines": {
+      "total": 278,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 278,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "apps/kumibase/src/server/attendance-http.ts": {
+    "lines": {
+      "total": 245,
+      "covered": 192,
+      "skipped": 0,
+      "pct": 78.36
+    },
+    "functions": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 245,
+      "covered": 192,
+      "skipped": 0,
+      "pct": 78.36
+    },
+    "branches": {
+      "total": 35,
+      "covered": 26,
+      "skipped": 0,
+      "pct": 74.28
+    }
+  },
+  "apps/kumibase/src/server/audit-archive.ts": {
+    "lines": {
+      "total": 244,
+      "covered": 238,
+      "skipped": 0,
+      "pct": 97.54
+    },
+    "functions": {
+      "total": 16,
+      "covered": 16,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 244,
+      "covered": 238,
+      "skipped": 0,
+      "pct": 97.54
+    },
+    "branches": {
+      "total": 117,
+      "covered": 100,
+      "skipped": 0,
+      "pct": 85.47
+    }
+  },
+  "apps/kumibase/src/server/audit-monitor.ts": {
+    "lines": {
+      "total": 70,
+      "covered": 65,
+      "skipped": 0,
+      "pct": 92.85
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 70,
+      "covered": 65,
+      "skipped": 0,
+      "pct": 92.85
+    },
+    "branches": {
+      "total": 25,
+      "covered": 21,
+      "skipped": 0,
+      "pct": 84
+    }
+  },
+  "apps/kumibase/src/server/compose.ts": {
+    "lines": {
+      "total": 120,
+      "covered": 103,
+      "skipped": 0,
+      "pct": 85.83
+    },
+    "functions": {
+      "total": 14,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 50
+    },
+    "statements": {
+      "total": 120,
+      "covered": 103,
+      "skipped": 0,
+      "pct": 85.83
+    },
+    "branches": {
+      "total": 15,
+      "covered": 9,
+      "skipped": 0,
+      "pct": 60
+    }
+  },
+  "apps/kumibase/src/server/http.ts": {
+    "lines": {
+      "total": 191,
+      "covered": 187,
+      "skipped": 0,
+      "pct": 97.9
+    },
+    "functions": {
+      "total": 6,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 191,
+      "covered": 187,
+      "skipped": 0,
+      "pct": 97.9
+    },
+    "branches": {
+      "total": 66,
+      "covered": 63,
+      "skipped": 0,
+      "pct": 95.45
+    }
+  },
+  "apps/kumibase/src/server/mail.ts": {
+    "lines": {
+      "total": 43,
+      "covered": 38,
+      "skipped": 0,
+      "pct": 88.37
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 43,
+      "covered": 38,
+      "skipped": 0,
+      "pct": 88.37
+    },
+    "branches": {
+      "total": 17,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 64.7
+    }
+  },
+  "apps/kumibase/src/server/maintenance-agreement-fixture.ts": {
+    "lines": {
+      "total": 52,
+      "covered": 52,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 52,
+      "covered": 52,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "apps/kumibase/src/server/maintenance.ts": {
+    "lines": {
+      "total": 197,
+      "covered": 158,
+      "skipped": 0,
+      "pct": 80.2
+    },
+    "functions": {
+      "total": 13,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 61.53
+    },
+    "statements": {
+      "total": 197,
+      "covered": 158,
+      "skipped": 0,
+      "pct": 80.2
+    },
+    "branches": {
+      "total": 50,
+      "covered": 29,
+      "skipped": 0,
+      "pct": 58
+    }
+  },
+  "apps/kumibase/src/server/operations-http.ts": {
+    "lines": {
+      "total": 298,
+      "covered": 144,
+      "skipped": 0,
+      "pct": 48.32
+    },
+    "functions": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    },
+    "statements": {
+      "total": 298,
+      "covered": 144,
+      "skipped": 0,
+      "pct": 48.32
+    },
+    "branches": {
+      "total": 27,
+      "covered": 21,
+      "skipped": 0,
+      "pct": 77.77
+    }
+  },
+  "apps/kumibase/src/server/personnel-key.ts": {
+    "lines": {
+      "total": 14,
+      "covered": 14,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 14,
+      "covered": 14,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 8,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "apps/kumibase/src/server/portable-archive.ts": {
+    "lines": {
+      "total": 638,
+      "covered": 619,
+      "skipped": 0,
+      "pct": 97.02
+    },
+    "functions": {
+      "total": 39,
+      "covered": 33,
+      "skipped": 0,
+      "pct": 84.61
+    },
+    "statements": {
+      "total": 638,
+      "covered": 619,
+      "skipped": 0,
+      "pct": 97.02
+    },
+    "branches": {
+      "total": 294,
+      "covered": 231,
+      "skipped": 0,
+      "pct": 78.57
+    }
+  },
+  "apps/kumibase/src/server/problem.ts": {
+    "lines": {
+      "total": 71,
+      "covered": 69,
+      "skipped": 0,
+      "pct": 97.18
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 71,
+      "covered": 69,
+      "skipped": 0,
+      "pct": 97.18
+    },
+    "branches": {
+      "total": 33,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 93.93
+    }
+  },
+  "apps/kumibase/src/server/r2-runtime-log.ts": {
+    "lines": {
+      "total": 155,
+      "covered": 155,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 9,
+      "covered": 9,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 155,
+      "covered": 155,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 79,
+      "covered": 75,
+      "skipped": 0,
+      "pct": 94.93
+    }
+  },
+  "apps/kumibase/src/server/response-validation.ts": {
+    "lines": {
+      "total": 37,
+      "covered": 37,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 37,
+      "covered": 37,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 30,
+      "covered": 30,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "apps/kumibase/src/server/timezone.ts": {
+    "lines": {
+      "total": 37,
+      "covered": 34,
+      "skipped": 0,
+      "pct": 91.89
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 37,
+      "covered": 34,
+      "skipped": 0,
+      "pct": 91.89
+    },
+    "branches": {
+      "total": 17,
+      "covered": 13,
+      "skipped": 0,
+      "pct": 76.47
+    }
+  },
+  "packages/attendance-application/src/agreement-conditions.ts": {
+    "lines": {
+      "total": 86,
+      "covered": 86,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 86,
+      "covered": 86,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 34,
+      "covered": 32,
+      "skipped": 0,
+      "pct": 94.11
+    }
+  },
+  "packages/attendance-application/src/agreement-day-figures.ts": {
+    "lines": {
+      "total": 87,
+      "covered": 87,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 87,
+      "covered": 87,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 59,
+      "covered": 57,
+      "skipped": 0,
+      "pct": 96.61
+    }
+  },
+  "packages/attendance-application/src/attendance.ts": {
+    "lines": {
+      "total": 557,
+      "covered": 536,
+      "skipped": 0,
+      "pct": 96.22
+    },
+    "functions": {
+      "total": 19,
+      "covered": 19,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 557,
+      "covered": 536,
+      "skipped": 0,
+      "pct": 96.22
+    },
+    "branches": {
+      "total": 270,
+      "covered": 205,
+      "skipped": 0,
+      "pct": 75.92
+    }
+  },
+  "packages/attendance-application/src/closing-guard.ts": {
+    "lines": {
+      "total": 25,
+      "covered": 25,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 25,
+      "covered": 25,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 3,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 66.66
+    }
+  },
+  "packages/attendance-application/src/compliance-service.ts": {
+    "lines": {
+      "total": 213,
+      "covered": 212,
+      "skipped": 0,
+      "pct": 99.53
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 213,
+      "covered": 212,
+      "skipped": 0,
+      "pct": 99.53
+    },
+    "branches": {
+      "total": 109,
+      "covered": 91,
+      "skipped": 0,
+      "pct": 83.48
+    }
+  },
+  "packages/attendance-application/src/hourly-leave-conversion.ts": {
+    "lines": {
+      "total": 17,
+      "covered": 16,
+      "skipped": 0,
+      "pct": 94.11
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 17,
+      "covered": 16,
+      "skipped": 0,
+      "pct": 94.11
+    },
+    "branches": {
+      "total": 21,
+      "covered": 20,
+      "skipped": 0,
+      "pct": 95.23
+    }
+  },
+  "packages/attendance-application/src/index.ts": {
+    "lines": {
+      "total": 9,
+      "covered": 9,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 9,
+      "covered": 9,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/attendance-application/src/labor-records.ts": {
+    "lines": {
+      "total": 396,
+      "covered": 391,
+      "skipped": 0,
+      "pct": 98.73
+    },
+    "functions": {
+      "total": 24,
+      "covered": 24,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 396,
+      "covered": 391,
+      "skipped": 0,
+      "pct": 98.73
+    },
+    "branches": {
+      "total": 142,
+      "covered": 122,
+      "skipped": 0,
+      "pct": 85.91
+    }
+  },
+  "packages/attendance-application/src/operations.ts": {
+    "lines": {
+      "total": 1483,
+      "covered": 1383,
+      "skipped": 0,
+      "pct": 93.25
+    },
+    "functions": {
+      "total": 48,
+      "covered": 44,
+      "skipped": 0,
+      "pct": 91.66
+    },
+    "statements": {
+      "total": 1483,
+      "covered": 1383,
+      "skipped": 0,
+      "pct": 93.25
+    },
+    "branches": {
+      "total": 590,
+      "covered": 466,
+      "skipped": 0,
+      "pct": 78.98
+    }
+  },
+  "packages/attendance-application/src/payroll-absence.ts": {
+    "lines": {
+      "total": 65,
+      "covered": 65,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 65,
+      "covered": 65,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 49,
+      "covered": 46,
+      "skipped": 0,
+      "pct": 93.87
+    }
+  },
+  "packages/attendance-application/src/payroll-handoff.ts": {
+    "lines": {
+      "total": 295,
+      "covered": 293,
+      "skipped": 0,
+      "pct": 99.32
+    },
+    "functions": {
+      "total": 18,
+      "covered": 18,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 295,
+      "covered": 293,
+      "skipped": 0,
+      "pct": 99.32
+    },
+    "branches": {
+      "total": 119,
+      "covered": 106,
+      "skipped": 0,
+      "pct": 89.07
+    }
+  },
+  "packages/attendance-application/src/period-boundary.ts": {
+    "lines": {
+      "total": 11,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 11,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/attendance-application/src/ports.ts": {
+    "lines": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "packages/attendance-application/src/settings.ts": {
+    "lines": {
+      "total": 616,
+      "covered": 589,
+      "skipped": 0,
+      "pct": 95.61
+    },
+    "functions": {
+      "total": 28,
+      "covered": 28,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 616,
+      "covered": 589,
+      "skipped": 0,
+      "pct": 95.61
+    },
+    "branches": {
+      "total": 230,
+      "covered": 163,
+      "skipped": 0,
+      "pct": 70.86
+    }
+  },
+  "packages/attendance-application/src/special-clause-activation.ts": {
+    "lines": {
+      "total": 178,
+      "covered": 170,
+      "skipped": 0,
+      "pct": 95.5
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 178,
+      "covered": 170,
+      "skipped": 0,
+      "pct": 95.5
+    },
+    "branches": {
+      "total": 113,
+      "covered": 105,
+      "skipped": 0,
+      "pct": 92.92
+    }
+  },
+  "packages/attendance-application/src/supported-scope.ts": {
+    "lines": {
+      "total": 101,
+      "covered": 101,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 7,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 101,
+      "covered": 101,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 40,
+      "covered": 37,
+      "skipped": 0,
+      "pct": 92.5
+    }
+  },
+  "packages/attendance-compliance/src/agreement-conditions.ts": {
+    "lines": {
+      "total": 149,
+      "covered": 149,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 9,
+      "covered": 9,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 149,
+      "covered": 149,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 99,
+      "covered": 98,
+      "skipped": 0,
+      "pct": 98.98
+    }
+  },
+  "packages/attendance-compliance/src/agreement36.ts": {
+    "lines": {
+      "total": 199,
+      "covered": 195,
+      "skipped": 0,
+      "pct": 97.98
+    },
+    "functions": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 199,
+      "covered": 195,
+      "skipped": 0,
+      "pct": 97.98
+    },
+    "branches": {
+      "total": 95,
+      "covered": 93,
+      "skipped": 0,
+      "pct": 97.89
+    }
+  },
+  "packages/attendance-compliance/src/index.ts": {
+    "lines": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/attendance-compliance/src/rules.ts": {
+    "lines": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "packages/attendance-domain/src/index.ts": {
+    "lines": {
+      "total": 23,
+      "covered": 23,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 23,
+      "covered": 23,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/attendance-domain/src/test-helpers.ts": {
+    "lines": {
+      "total": 10,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 7,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 10,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 7,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/attendance-domain/src/assignment/attendance-assignment.ts": {
+    "lines": {
+      "total": 117,
+      "covered": 117,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 16,
+      "covered": 16,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 117,
+      "covered": 117,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 29,
+      "covered": 27,
+      "skipped": 0,
+      "pct": 93.1
+    }
+  },
+  "packages/attendance-domain/src/assignment/hourly-leave-agreement.ts": {
+    "lines": {
+      "total": 62,
+      "covered": 60,
+      "skipped": 0,
+      "pct": 96.77
+    },
+    "functions": {
+      "total": 10,
+      "covered": 9,
+      "skipped": 0,
+      "pct": 90
+    },
+    "statements": {
+      "total": 62,
+      "covered": 60,
+      "skipped": 0,
+      "pct": 96.77
+    },
+    "branches": {
+      "total": 19,
+      "covered": 16,
+      "skipped": 0,
+      "pct": 84.21
+    }
+  },
+  "packages/attendance-domain/src/assignment/leave-qualification.ts": {
+    "lines": {
+      "total": 50,
+      "covered": 50,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 50,
+      "covered": 50,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 36,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 86.11
+    }
+  },
+  "packages/attendance-domain/src/calendar/holiday-calendar.ts": {
+    "lines": {
+      "total": 180,
+      "covered": 180,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 31,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 180,
+      "covered": 180,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 54,
+      "covered": 53,
+      "skipped": 0,
+      "pct": 98.14
+    }
+  },
+  "packages/attendance-domain/src/closing/calculation-manifest.ts": {
+    "lines": {
+      "total": 73,
+      "covered": 71,
+      "skipped": 0,
+      "pct": 97.26
+    },
+    "functions": {
+      "total": 6,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 73,
+      "covered": 71,
+      "skipped": 0,
+      "pct": 97.26
+    },
+    "branches": {
+      "total": 20,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 55
+    }
+  },
+  "packages/attendance-domain/src/closing/closing-period.ts": {
+    "lines": {
+      "total": 178,
+      "covered": 178,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 28,
+      "covered": 28,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 178,
+      "covered": 178,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 79,
+      "covered": 76,
+      "skipped": 0,
+      "pct": 96.2
+    }
+  },
+  "packages/attendance-domain/src/closing/flex-closing-summary.ts": {
+    "lines": {
+      "total": 83,
+      "covered": 83,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 7,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 83,
+      "covered": 83,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 30,
+      "covered": 30,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/attendance-domain/src/leave/absence.ts": {
+    "lines": {
+      "total": 101,
+      "covered": 101,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 21,
+      "covered": 21,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 101,
+      "covered": 101,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 53,
+      "covered": 46,
+      "skipped": 0,
+      "pct": 86.79
+    }
+  },
+  "packages/attendance-domain/src/leave/leave-grant-proposal.ts": {
+    "lines": {
+      "total": 163,
+      "covered": 156,
+      "skipped": 0,
+      "pct": 95.7
+    },
+    "functions": {
+      "total": 18,
+      "covered": 15,
+      "skipped": 0,
+      "pct": 83.33
+    },
+    "statements": {
+      "total": 163,
+      "covered": 156,
+      "skipped": 0,
+      "pct": 95.7
+    },
+    "branches": {
+      "total": 63,
+      "covered": 56,
+      "skipped": 0,
+      "pct": 88.88
+    }
+  },
+  "packages/attendance-domain/src/leave/leave-obligation.ts": {
+    "lines": {
+      "total": 76,
+      "covered": 76,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 76,
+      "covered": 76,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 35,
+      "covered": 32,
+      "skipped": 0,
+      "pct": 91.42
+    }
+  },
+  "packages/attendance-domain/src/leave/leave.ts": {
+    "lines": {
+      "total": 174,
+      "covered": 174,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 35,
+      "covered": 35,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 174,
+      "covered": 174,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 63,
+      "covered": 61,
+      "skipped": 0,
+      "pct": 96.82
+    }
+  },
+  "packages/attendance-domain/src/overtime-agreement/agreement-conditions.ts": {
+    "lines": {
+      "total": 62,
+      "covered": 60,
+      "skipped": 0,
+      "pct": 96.77
+    },
+    "functions": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 62,
+      "covered": 60,
+      "skipped": 0,
+      "pct": 96.77
+    },
+    "branches": {
+      "total": 13,
+      "covered": 12,
+      "skipped": 0,
+      "pct": 92.3
+    }
+  },
+  "packages/attendance-domain/src/overtime-agreement/overtime-agreement.ts": {
+    "lines": {
+      "total": 193,
+      "covered": 193,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 36,
+      "covered": 36,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 193,
+      "covered": 193,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 62,
+      "covered": 62,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/attendance-domain/src/punch/punch-event.ts": {
+    "lines": {
+      "total": 165,
+      "covered": 165,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 25,
+      "covered": 25,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 165,
+      "covered": 165,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 71,
+      "covered": 69,
+      "skipped": 0,
+      "pct": 97.18
+    }
+  },
+  "packages/attendance-domain/src/report/attendance-book.ts": {
+    "lines": {
+      "total": 145,
+      "covered": 145,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 11,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 145,
+      "covered": 145,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 42,
+      "covered": 35,
+      "skipped": 0,
+      "pct": 83.33
+    }
+  },
+  "packages/attendance-domain/src/report/payroll-export-format.ts": {
+    "lines": {
+      "total": 60,
+      "covered": 60,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 6,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 60,
+      "covered": 60,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 29,
+      "covered": 26,
+      "skipped": 0,
+      "pct": 89.65
+    }
+  },
+  "packages/attendance-domain/src/report/payroll-export.ts": {
+    "lines": {
+      "total": 65,
+      "covered": 65,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 9,
+      "covered": 9,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 65,
+      "covered": 65,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 26,
+      "covered": 24,
+      "skipped": 0,
+      "pct": 92.3
+    }
+  },
+  "packages/attendance-domain/src/report/test-helpers.ts": {
+    "lines": {
+      "total": 50,
+      "covered": 50,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 50,
+      "covered": 50,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/attendance-domain/src/request/attendance-request.ts": {
+    "lines": {
+      "total": 169,
+      "covered": 169,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 28,
+      "covered": 28,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 169,
+      "covered": 169,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 74,
+      "covered": 74,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/attendance-domain/src/shared/future-history.ts": {
+    "lines": {
+      "total": 17,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 17,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 15,
+      "covered": 15,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/attendance-domain/src/shared/future-setting-correction.ts": {
+    "lines": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "packages/attendance-domain/src/shared/values.ts": {
+    "lines": {
+      "total": 399,
+      "covered": 363,
+      "skipped": 0,
+      "pct": 90.97
+    },
+    "functions": {
+      "total": 100,
+      "covered": 82,
+      "skipped": 0,
+      "pct": 82
+    },
+    "statements": {
+      "total": 399,
+      "covered": 363,
+      "skipped": 0,
+      "pct": 90.97
+    },
+    "branches": {
+      "total": 130,
+      "covered": 128,
+      "skipped": 0,
+      "pct": 98.46
+    }
+  },
+  "packages/attendance-domain/src/shift/shift-assignment.ts": {
+    "lines": {
+      "total": 60,
+      "covered": 60,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 14,
+      "covered": 14,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 60,
+      "covered": 60,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 16,
+      "covered": 16,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/attendance-domain/src/work-rule/work-rule.ts": {
+    "lines": {
+      "total": 112,
+      "covered": 110,
+      "skipped": 0,
+      "pct": 98.21
+    },
+    "functions": {
+      "total": 20,
+      "covered": 19,
+      "skipped": 0,
+      "pct": 95
+    },
+    "statements": {
+      "total": 112,
+      "covered": 110,
+      "skipped": 0,
+      "pct": 98.21
+    },
+    "branches": {
+      "total": 25,
+      "covered": 23,
+      "skipped": 0,
+      "pct": 92
+    }
+  },
+  "packages/attendance-domain/src/work-system/operational-scope.ts": {
+    "lines": {
+      "total": 21,
+      "covered": 21,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 21,
+      "covered": 21,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 12,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 83.33
+    }
+  },
+  "packages/attendance-domain/src/work-system/work-system.ts": {
+    "lines": {
+      "total": 177,
+      "covered": 177,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 24,
+      "covered": 24,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 177,
+      "covered": 177,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 83,
+      "covered": 78,
+      "skipped": 0,
+      "pct": 93.97
+    }
+  },
+  "packages/attendance-engine/src/classify.ts": {
+    "lines": {
+      "total": 57,
+      "covered": 57,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 57,
+      "covered": 57,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 13,
+      "covered": 12,
+      "skipped": 0,
+      "pct": 92.3
+    }
+  },
+  "packages/attendance-engine/src/daily.ts": {
+    "lines": {
+      "total": 81,
+      "covered": 81,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 81,
+      "covered": 81,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 26,
+      "covered": 24,
+      "skipped": 0,
+      "pct": 92.3
+    }
+  },
+  "packages/attendance-engine/src/fixed.ts": {
+    "lines": {
+      "total": 13,
+      "covered": 13,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 13,
+      "covered": 13,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/attendance-engine/src/flex.ts": {
+    "lines": {
+      "total": 100,
+      "covered": 89,
+      "skipped": 0,
+      "pct": 89
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 100,
+      "covered": 89,
+      "skipped": 0,
+      "pct": 89
+    },
+    "branches": {
+      "total": 38,
+      "covered": 35,
+      "skipped": 0,
+      "pct": 92.1
+    }
+  },
+  "packages/attendance-engine/src/index.ts": {
+    "lines": {
+      "total": 194,
+      "covered": 194,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 8,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 194,
+      "covered": 194,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 100,
+      "covered": 99,
+      "skipped": 0,
+      "pct": 99
+    }
+  },
+  "packages/attendance-engine/src/rules.ts": {
+    "lines": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/attendance-engine/src/spans.ts": {
+    "lines": {
+      "total": 71,
+      "covered": 71,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 71,
+      "covered": 71,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 32,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 96.87
+    }
+  },
+  "packages/attendance-engine/src/test-helpers.ts": {
+    "lines": {
+      "total": 58,
+      "covered": 58,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 10,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 58,
+      "covered": 58,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 21,
+      "covered": 21,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/attendance-engine/src/types.ts": {
+    "lines": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "packages/attendance-engine/src/validation.ts": {
+    "lines": {
+      "total": 71,
+      "covered": 71,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 71,
+      "covered": 71,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 42,
+      "covered": 37,
+      "skipped": 0,
+      "pct": 88.09
+    }
+  },
+  "packages/attendance-engine/src/variable.ts": {
+    "lines": {
+      "total": 28,
+      "covered": 28,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 28,
+      "covered": 28,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 12,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 91.66
+    }
+  },
+  "packages/attendance-leave/src/grant.ts": {
+    "lines": {
+      "total": 64,
+      "covered": 64,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 64,
+      "covered": 64,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 35,
+      "covered": 34,
+      "skipped": 0,
+      "pct": 97.14
+    }
+  },
+  "packages/attendance-leave/src/index.ts": {
+    "lines": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/attendance-leave/src/ledger.ts": {
+    "lines": {
+      "total": 237,
+      "covered": 237,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 13,
+      "covered": 13,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 237,
+      "covered": 237,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 160,
+      "covered": 150,
+      "skipped": 0,
+      "pct": 93.75
+    }
+  },
+  "packages/attendance-leave/src/rules.ts": {
+    "lines": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "packages/auth-better-auth/src/index.ts": {
+    "lines": {
+      "total": 102,
+      "covered": 87,
+      "skipped": 0,
+      "pct": 85.29
+    },
+    "functions": {
+      "total": 9,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 88.88
+    },
+    "statements": {
+      "total": 102,
+      "covered": 87,
+      "skipped": 0,
+      "pct": 85.29
+    },
+    "branches": {
+      "total": 22,
+      "covered": 20,
+      "skipped": 0,
+      "pct": 90.9
+    }
+  },
+  "packages/datetime/src/index.ts": {
+    "lines": {
+      "total": 175,
+      "covered": 162,
+      "skipped": 0,
+      "pct": 92.57
+    },
+    "functions": {
+      "total": 30,
+      "covered": 26,
+      "skipped": 0,
+      "pct": 86.66
+    },
+    "statements": {
+      "total": 175,
+      "covered": 162,
+      "skipped": 0,
+      "pct": 92.57
+    },
+    "branches": {
+      "total": 97,
+      "covered": 93,
+      "skipped": 0,
+      "pct": 95.87
+    }
+  },
+  "packages/db-postgres/src/auth-schema.ts": {
+    "lines": {
+      "total": 115,
+      "covered": 100,
+      "skipped": 0,
+      "pct": 86.95
+    },
+    "functions": {
+      "total": 3,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 115,
+      "covered": 100,
+      "skipped": 0,
+      "pct": 86.95
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/db-postgres/src/business-schema.ts": {
+    "lines": {
+      "total": 947,
+      "covered": 367,
+      "skipped": 0,
+      "pct": 38.75
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 947,
+      "covered": 367,
+      "skipped": 0,
+      "pct": 38.75
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/db-postgres/src/index.ts": {
+    "lines": {
+      "total": 120,
+      "covered": 120,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 10,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 120,
+      "covered": 120,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 45,
+      "covered": 36,
+      "skipped": 0,
+      "pct": 80
+    }
+  },
+  "packages/db-postgres/src/operation-schema.ts": {
+    "lines": {
+      "total": 168,
+      "covered": 91,
+      "skipped": 0,
+      "pct": 54.16
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 168,
+      "covered": 91,
+      "skipped": 0,
+      "pct": 54.16
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/db-postgres/src/platform-schema.ts": {
+    "lines": {
+      "total": 185,
+      "covered": 115,
+      "skipped": 0,
+      "pct": 62.16
+    },
+    "functions": {
+      "total": 9,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 11.11
+    },
+    "statements": {
+      "total": 185,
+      "covered": 115,
+      "skipped": 0,
+      "pct": 62.16
+    },
+    "branches": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/db-postgres/src/schema.ts": {
+    "lines": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/db-sql/src/absence-repository.ts": {
+    "lines": {
+      "total": 75,
+      "covered": 75,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 75,
+      "covered": 75,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 11,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 54.54
+    }
+  },
+  "packages/db-sql/src/agreement-conditions-repository.ts": {
+    "lines": {
+      "total": 58,
+      "covered": 58,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 58,
+      "covered": 58,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 7,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/db-sql/src/attendance-application-testing.ts": {
+    "lines": {
+      "total": 760,
+      "covered": 760,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 17,
+      "covered": 15,
+      "skipped": 0,
+      "pct": 88.23
+    },
+    "statements": {
+      "total": 760,
+      "covered": 760,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 68,
+      "covered": 67,
+      "skipped": 0,
+      "pct": 98.52
+    }
+  },
+  "packages/db-sql/src/attendance-history-repositories.ts": {
+    "lines": {
+      "total": 374,
+      "covered": 373,
+      "skipped": 0,
+      "pct": 99.73
+    },
+    "functions": {
+      "total": 27,
+      "covered": 27,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 374,
+      "covered": 373,
+      "skipped": 0,
+      "pct": 99.73
+    },
+    "branches": {
+      "total": 86,
+      "covered": 84,
+      "skipped": 0,
+      "pct": 97.67
+    }
+  },
+  "packages/db-sql/src/attendance-repositories.ts": {
+    "lines": {
+      "total": 380,
+      "covered": 380,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 33,
+      "covered": 33,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 380,
+      "covered": 380,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 97,
+      "covered": 89,
+      "skipped": 0,
+      "pct": 91.75
+    }
+  },
+  "packages/db-sql/src/business-constraint-testing.ts": {
+    "lines": {
+      "total": 456,
+      "covered": 456,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 456,
+      "covered": 456,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 25,
+      "covered": 25,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/db-sql/src/business-testing.ts": {
+    "lines": {
+      "total": 1425,
+      "covered": 1423,
+      "skipped": 0,
+      "pct": 99.85
+    },
+    "functions": {
+      "total": 16,
+      "covered": 15,
+      "skipped": 0,
+      "pct": 93.75
+    },
+    "statements": {
+      "total": 1425,
+      "covered": 1423,
+      "skipped": 0,
+      "pct": 99.85
+    },
+    "branches": {
+      "total": 98,
+      "covered": 98,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/db-sql/src/closing-repository.ts": {
+    "lines": {
+      "total": 170,
+      "covered": 168,
+      "skipped": 0,
+      "pct": 98.82
+    },
+    "functions": {
+      "total": 11,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 170,
+      "covered": 168,
+      "skipped": 0,
+      "pct": 98.82
+    },
+    "branches": {
+      "total": 52,
+      "covered": 47,
+      "skipped": 0,
+      "pct": 90.38
+    }
+  },
+  "packages/db-sql/src/executor.ts": {
+    "lines": {
+      "total": 17,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 2,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 17,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 18,
+      "covered": 18,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/db-sql/src/idempotency-repository.ts": {
+    "lines": {
+      "total": 32,
+      "covered": 32,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 32,
+      "covered": 32,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/db-sql/src/index.ts": {
+    "lines": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/db-sql/src/operations-testing.ts": {
+    "lines": {
+      "total": 2078,
+      "covered": 2078,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 39,
+      "covered": 34,
+      "skipped": 0,
+      "pct": 87.17
+    },
+    "statements": {
+      "total": 2078,
+      "covered": 2078,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 194,
+      "covered": 194,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/db-sql/src/personnel-cipher.ts": {
+    "lines": {
+      "total": 36,
+      "covered": 36,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 36,
+      "covered": 36,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 10,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 70
+    }
+  },
+  "packages/db-sql/src/platform-repositories.ts": {
+    "lines": {
+      "total": 253,
+      "covered": 253,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 23,
+      "covered": 23,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 253,
+      "covered": 253,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 87,
+      "covered": 84,
+      "skipped": 0,
+      "pct": 96.55
+    }
+  },
+  "packages/db-sql/src/repository-context.ts": {
+    "lines": {
+      "total": 168,
+      "covered": 168,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 11,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 168,
+      "covered": 168,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 48,
+      "covered": 42,
+      "skipped": 0,
+      "pct": 87.5
+    }
+  },
+  "packages/db-sql/src/request-repository.ts": {
+    "lines": {
+      "total": 137,
+      "covered": 137,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 10,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 137,
+      "covered": 137,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 47,
+      "covered": 45,
+      "skipped": 0,
+      "pct": 95.74
+    }
+  },
+  "packages/db-sql/src/row.ts": {
+    "lines": {
+      "total": 42,
+      "covered": 34,
+      "skipped": 0,
+      "pct": 80.95
+    },
+    "functions": {
+      "total": 10,
+      "covered": 10,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 42,
+      "covered": 34,
+      "skipped": 0,
+      "pct": 80.95
+    },
+    "branches": {
+      "total": 26,
+      "covered": 20,
+      "skipped": 0,
+      "pct": 76.92
+    }
+  },
+  "packages/db-sql/src/schema-version.ts": {
+    "lines": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/db-sql/src/single-tenant.ts": {
+    "lines": {
+      "total": 32,
+      "covered": 32,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 32,
+      "covered": 32,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 21,
+      "covered": 21,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/db-sql/src/testing.ts": {
+    "lines": {
+      "total": 142,
+      "covered": 142,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 33,
+      "covered": 33,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 142,
+      "covered": 142,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 69,
+      "covered": 69,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/db-sql/src/unit-of-work.ts": {
+    "lines": {
+      "total": 415,
+      "covered": 415,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 43,
+      "covered": 43,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 415,
+      "covered": 415,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 109,
+      "covered": 96,
+      "skipped": 0,
+      "pct": 88.07
+    }
+  },
+  "packages/db-sqlite/src/auth-schema.ts": {
+    "lines": {
+      "total": 127,
+      "covered": 112,
+      "skipped": 0,
+      "pct": 88.18
+    },
+    "functions": {
+      "total": 3,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 127,
+      "covered": 112,
+      "skipped": 0,
+      "pct": 88.18
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/db-sqlite/src/business-schema.ts": {
+    "lines": {
+      "total": 980,
+      "covered": 367,
+      "skipped": 0,
+      "pct": 37.44
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 980,
+      "covered": 367,
+      "skipped": 0,
+      "pct": 37.44
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/db-sqlite/src/d1.ts": {
+    "lines": {
+      "total": 44,
+      "covered": 44,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 44,
+      "covered": 44,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 17,
+      "covered": 17,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/db-sqlite/src/migrations.ts": {
+    "lines": {
+      "total": 13,
+      "covered": 13,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 13,
+      "covered": 13,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 4,
+      "covered": 2,
+      "skipped": 0,
+      "pct": 50
+    }
+  },
+  "packages/db-sqlite/src/node.ts": {
+    "lines": {
+      "total": 82,
+      "covered": 76,
+      "skipped": 0,
+      "pct": 92.68
+    },
+    "functions": {
+      "total": 6,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 82,
+      "covered": 76,
+      "skipped": 0,
+      "pct": 92.68
+    },
+    "branches": {
+      "total": 33,
+      "covered": 29,
+      "skipped": 0,
+      "pct": 87.87
+    }
+  },
+  "packages/db-sqlite/src/operation-schema.ts": {
+    "lines": {
+      "total": 165,
+      "covered": 91,
+      "skipped": 0,
+      "pct": 55.15
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 165,
+      "covered": 91,
+      "skipped": 0,
+      "pct": 55.15
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/db-sqlite/src/platform-schema.ts": {
+    "lines": {
+      "total": 184,
+      "covered": 115,
+      "skipped": 0,
+      "pct": 62.5
+    },
+    "functions": {
+      "total": 8,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 184,
+      "covered": 115,
+      "skipped": 0,
+      "pct": 62.5
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/db-sqlite/src/schema.ts": {
+    "lines": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/jp/src/absence.ts": {
+    "lines": {
+      "total": 64,
+      "covered": 62,
+      "skipped": 0,
+      "pct": 96.87
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 64,
+      "covered": 62,
+      "skipped": 0,
+      "pct": 96.87
+    },
+    "branches": {
+      "total": 26,
+      "covered": 25,
+      "skipped": 0,
+      "pct": 96.15
+    }
+  },
+  "packages/jp/src/freeze.ts": {
+    "lines": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 7,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/jp/src/holidays.ts": {
+    "lines": {
+      "total": 1077,
+      "covered": 1077,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 1077,
+      "covered": 1077,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/jp/src/index.ts": {
+    "lines": {
+      "total": 7,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 7,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/jp/src/providers.ts": {
+    "lines": {
+      "total": 50,
+      "covered": 50,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 50,
+      "covered": 50,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 11,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/jp/src/resolve.ts": {
+    "lines": {
+      "total": 33,
+      "covered": 33,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 5,
+      "covered": 5,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 33,
+      "covered": 33,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 21,
+      "covered": 20,
+      "skipped": 0,
+      "pct": 95.23
+    }
+  },
+  "packages/jp/src/rules.ts": {
+    "lines": {
+      "total": 43,
+      "covered": 43,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 43,
+      "covered": 43,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/jp/src/timezone.ts": {
+    "lines": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/jp/src/versions.ts": {
+    "lines": {
+      "total": 57,
+      "covered": 57,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 57,
+      "covered": 57,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/platform-application/src/dto.ts": {
+    "lines": {
+      "total": 11,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 11,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 4,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 75
+    }
+  },
+  "packages/platform-application/src/index.ts": {
+    "lines": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/platform-application/src/organization.ts": {
+    "lines": {
+      "total": 202,
+      "covered": 162,
+      "skipped": 0,
+      "pct": 80.19
+    },
+    "functions": {
+      "total": 16,
+      "covered": 14,
+      "skipped": 0,
+      "pct": 87.5
+    },
+    "statements": {
+      "total": 202,
+      "covered": 162,
+      "skipped": 0,
+      "pct": 80.19
+    },
+    "branches": {
+      "total": 75,
+      "covered": 45,
+      "skipped": 0,
+      "pct": 60
+    }
+  },
+  "packages/platform-application/src/platform.ts": {
+    "lines": {
+      "total": 371,
+      "covered": 366,
+      "skipped": 0,
+      "pct": 98.65
+    },
+    "functions": {
+      "total": 22,
+      "covered": 22,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 371,
+      "covered": 366,
+      "skipped": 0,
+      "pct": 98.65
+    },
+    "branches": {
+      "total": 160,
+      "covered": 117,
+      "skipped": 0,
+      "pct": 73.12
+    }
+  },
+  "packages/platform-application/src/ports.ts": {
+    "lines": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "statements": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 0
+    }
+  },
+  "packages/platform-domain/src/index.ts": {
+    "lines": {
+      "total": 19,
+      "covered": 19,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 19,
+      "covered": 19,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/platform-domain/src/test-helpers.ts": {
+    "lines": {
+      "total": 15,
+      "covered": 15,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 15,
+      "covered": 15,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/platform-domain/src/access/access.ts": {
+    "lines": {
+      "total": 130,
+      "covered": 130,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 7,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 130,
+      "covered": 130,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 36,
+      "covered": 36,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/platform-domain/src/access/scoped-role.ts": {
+    "lines": {
+      "total": 95,
+      "covered": 93,
+      "skipped": 0,
+      "pct": 97.89
+    },
+    "functions": {
+      "total": 13,
+      "covered": 12,
+      "skipped": 0,
+      "pct": 92.3
+    },
+    "statements": {
+      "total": 95,
+      "covered": 93,
+      "skipped": 0,
+      "pct": 97.89
+    },
+    "branches": {
+      "total": 49,
+      "covered": 45,
+      "skipped": 0,
+      "pct": 91.83
+    }
+  },
+  "packages/platform-domain/src/audit/audit.ts": {
+    "lines": {
+      "total": 67,
+      "covered": 67,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 67,
+      "covered": 67,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 23,
+      "covered": 21,
+      "skipped": 0,
+      "pct": 91.3
+    }
+  },
+  "packages/platform-domain/src/department/department.ts": {
+    "lines": {
+      "total": 172,
+      "covered": 172,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 28,
+      "covered": 28,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 172,
+      "covered": 172,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 92,
+      "covered": 83,
+      "skipped": 0,
+      "pct": 90.21
+    }
+  },
+  "packages/platform-domain/src/employee/employee.ts": {
+    "lines": {
+      "total": 79,
+      "covered": 79,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 16,
+      "covered": 16,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 79,
+      "covered": 79,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 24,
+      "covered": 22,
+      "skipped": 0,
+      "pct": 91.66
+    }
+  },
+  "packages/platform-domain/src/employment/employment.ts": {
+    "lines": {
+      "total": 63,
+      "covered": 63,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 13,
+      "covered": 13,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 63,
+      "covered": 63,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 16,
+      "covered": 16,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/platform-domain/src/invitation/invitation.ts": {
+    "lines": {
+      "total": 83,
+      "covered": 83,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 16,
+      "covered": 16,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 83,
+      "covered": 83,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 20,
+      "covered": 20,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/platform-domain/src/membership/membership.ts": {
+    "lines": {
+      "total": 108,
+      "covered": 96,
+      "skipped": 0,
+      "pct": 88.88
+    },
+    "functions": {
+      "total": 20,
+      "covered": 19,
+      "skipped": 0,
+      "pct": 95
+    },
+    "statements": {
+      "total": 108,
+      "covered": 96,
+      "skipped": 0,
+      "pct": 88.88
+    },
+    "branches": {
+      "total": 47,
+      "covered": 36,
+      "skipped": 0,
+      "pct": 76.59
+    }
+  },
+  "packages/platform-domain/src/notification/notification.ts": {
+    "lines": {
+      "total": 89,
+      "covered": 89,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 20,
+      "covered": 20,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 89,
+      "covered": 89,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 31,
+      "covered": 31,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/platform-domain/src/personnel/personnel-record.ts": {
+    "lines": {
+      "total": 101,
+      "covered": 101,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 16,
+      "covered": 16,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 101,
+      "covered": 101,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 47,
+      "covered": 45,
+      "skipped": 0,
+      "pct": 95.74
+    }
+  },
+  "packages/platform-domain/src/personnel/statutory-personnel.ts": {
+    "lines": {
+      "total": 45,
+      "covered": 44,
+      "skipped": 0,
+      "pct": 97.77
+    },
+    "functions": {
+      "total": 7,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 45,
+      "covered": 44,
+      "skipped": 0,
+      "pct": 97.77
+    },
+    "branches": {
+      "total": 26,
+      "covered": 20,
+      "skipped": 0,
+      "pct": 76.92
+    }
+  },
+  "packages/platform-domain/src/register/worker-register.ts": {
+    "lines": {
+      "total": 79,
+      "covered": 79,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 79,
+      "covered": 79,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 46,
+      "covered": 44,
+      "skipped": 0,
+      "pct": 95.65
+    }
+  },
+  "packages/platform-domain/src/retention/record-retention.ts": {
+    "lines": {
+      "total": 82,
+      "covered": 82,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 14,
+      "covered": 14,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 82,
+      "covered": 82,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 44,
+      "covered": 41,
+      "skipped": 0,
+      "pct": 93.18
+    }
+  },
+  "packages/platform-domain/src/shared/errors.ts": {
+    "lines": {
+      "total": 24,
+      "covered": 24,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 6,
+      "covered": 6,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 24,
+      "covered": 24,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 7,
+      "covered": 7,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/platform-domain/src/shared/events.ts": {
+    "lines": {
+      "total": 11,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 11,
+      "covered": 11,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 3,
+      "covered": 3,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/platform-domain/src/shared/history.ts": {
+    "lines": {
+      "total": 41,
+      "covered": 41,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 9,
+      "covered": 9,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 41,
+      "covered": 41,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 25,
+      "covered": 24,
+      "skipped": 0,
+      "pct": 96
+    }
+  },
+  "packages/platform-domain/src/shared/values.ts": {
+    "lines": {
+      "total": 495,
+      "covered": 461,
+      "skipped": 0,
+      "pct": 93.13
+    },
+    "functions": {
+      "total": 124,
+      "covered": 107,
+      "skipped": 0,
+      "pct": 86.29
+    },
+    "statements": {
+      "total": 495,
+      "covered": 461,
+      "skipped": 0,
+      "pct": 93.13
+    },
+    "branches": {
+      "total": 217,
+      "covered": 217,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/platform-domain/src/tenant/tenant.ts": {
+    "lines": {
+      "total": 32,
+      "covered": 32,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 8,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 32,
+      "covered": 32,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 8,
+      "covered": 8,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "packages/platform-domain/src/workplace/workplace.ts": {
+    "lines": {
+      "total": 69,
+      "covered": 67,
+      "skipped": 0,
+      "pct": 97.1
+    },
+    "functions": {
+      "total": 16,
+      "covered": 16,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 69,
+      "covered": 67,
+      "skipped": 0,
+      "pct": 97.1
+    },
+    "branches": {
+      "total": 20,
+      "covered": 19,
+      "skipped": 0,
+      "pct": 95
+    }
+  }
+}

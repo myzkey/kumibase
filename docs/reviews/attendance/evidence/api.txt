@@ -1,0 +1,2 @@
+$ tsx scripts/generate-api.ts --check
+🎉 kumibase API - Your OpenAPI spec has been converted into ready to use orval!

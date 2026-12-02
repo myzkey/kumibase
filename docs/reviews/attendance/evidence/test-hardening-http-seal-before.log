@@ -1,0 +1,48 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ✓ apps/kumibase/src/server/http.test.ts (16 tests) 1965ms
+ ❯ apps/kumibase/src/server/operations-http.test.ts (6 tests | 2 failed) 4173ms
+   ✓ 業務APIの独立した結合試験(SQLite) > 公開契約上の全保護ルートで未認証を拒否し、すべての変更ルートで他Originを拒否する 197ms
+   ✓ 業務APIの独立した結合試験(SQLite) > 本人の設定資料閲覧を拒否しても、本人用contextと打刻は利用できる 240ms
+   × 業務APIの独立した結合試験(SQLite) > 本人申請→別担当承認→締め→CSV旧版再現→解除を実APIで検証し、権限違反は変更を残さない 266ms
+     → expected { ok: true, sealed: 24, unsealed: 1 } to match object { ok: true, unsealed: +0 }
+(1 matching property omitted from actual)
+   ✓ 業務APIの独立した結合試験(PostgreSQL) > 公開契約上の全保護ルートで未認証を拒否し、すべての変更ルートで他Originを拒否する  1130ms
+   ✓ 業務APIの独立した結合試験(PostgreSQL) > 本人の設定資料閲覧を拒否しても、本人用contextと打刻は利用できる  1172ms
+   × 業務APIの独立した結合試験(PostgreSQL) > 本人申請→別担当承認→締め→CSV旧版再現→解除を実APIで検証し、権限違反は変更を残さない 1167ms
+     → expected { ok: true, sealed: 24, unsealed: 1 } to match object { ok: true, unsealed: +0 }
+(1 matching property omitted from actual)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/kumibase/src/server/operations-http.test.ts > 業務APIの独立した結合試験(SQLite) > 本人申請→別担当承認→締め→CSV旧版再現→解除を実APIで検証し、権限違反は変更を残さない
+ FAIL  apps/kumibase/src/server/operations-http.test.ts > 業務APIの独立した結合試験(PostgreSQL) > 本人申請→別担当承認→締め→CSV旧版再現→解除を実APIで検証し、権限違反は変更を残さない
+AssertionError: expected { ok: true, sealed: 24, unsealed: 1 } to match object { ok: true, unsealed: +0 }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "ok": true,
+-   "unsealed": 0,
++   "unsealed": 1,
+  }
+
+ ❯ apps/kumibase/src/server/operations-http.test.ts:290:71
+    288|     member.setTenant(tenantId);
+    289|     await h.settle();
+    290|     expect((await admin.call("GET", "/api/audit/verification")).json).…
+       |                                                                       ^
+    291|   });
+    292| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 20 passed (22)
+   Start at  01:24:22
+   Duration  5.27s (transform 373ms, setup 0ms, collect 1.93s, tests 6.14s, environment 0ms, prepare 63ms)
+

@@ -1,0 +1,17 @@
+{
+  "name": "@kumibase/auth-better-auth",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@kumibase/platform-application": "workspace:*",
+    "@kumibase/platform-domain": "workspace:*",
+    "better-auth": "1.7.29"
+  },
+  "kumibase": {
+    "layer": "adapter"
+  }
+}

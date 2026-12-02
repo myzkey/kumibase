@@ -1,0 +1,231 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ × packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 日数 NaN を有効な暦日へ丸めない 2ms
+   → expected function to throw an error, but it didn't
+ × packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 日数 Infinity を有効な暦日へ丸めない 0ms
+   → expected function to throw an error, but it didn't
+ × packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 日数 -Infinity を有効な暦日へ丸めない 0ms
+   → expected function to throw an error, but it didn't
+ × packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 日数 0.5 を有効な暦日へ丸めない 0ms
+   → expected function to throw an error, but it didn't
+ × packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 対応年の上下限を超えた不正なLocalDateを生成しない 0ms
+   → expected function to throw an error, but it didn't
+ × packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 不正なエポック秒 NaN を暦日に変換しない 0ms
+   → expected function to throw an error, but it didn't
+ × packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 不正なエポック秒 Infinity を暦日に変換しない 0ms
+   → expected function to throw an error, but it didn't
+ × packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 不正なエポック秒 -Infinity を暦日に変換しない 0ms
+   → expected function to throw an error, but it didn't
+ × packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 不正なエポック秒 0.5 を暦日に変換しない 0ms
+   → expected function to throw an error, but it didn't
+ × packages/jp/src/isolation-audit.test.ts > 規則解決の独立性 > 1呼出の戻り値の編集が別日・別providerの法定値を破壊しない 3ms
+   → expected +0 to be 79200 // Object.is equality
+ × packages/jp/src/isolation-audit.test.ts > 規則解決の独立性 > 外部profileの後からの変更が、日付cacheの有無で適用される規則を変えない 0ms
+   → expected 216000 to be null
+ × packages/jp/src/isolation-audit.test.ts > 規則解決の独立性 > 妥当でない暦日を法令施行済と推測しない 0ms
+   → expected function to throw an error, but it didn't
+ × packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > [LL-7.1] 2010施行をまたぐ月度は施行日前72hを60h閾値に使わず、施行後10hは割増区分0h 5ms
+   → expected 36000 to be +0 // Object.is equality
+ × packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > [LL-7.1] 2010施行後60hちょうどと1秒超を、施行前実績とは独立に比較する 1ms
+   → expected 21600 to be +0 // Object.is equality
+ × packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > 非有限/小数の打刻秒 NaN を正常な0hの結果として返さない 0ms
+   → expected function to throw an error, but it didn't
+ × packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > 非有限/小数の打刻秒 Infinity を正常な0hの結果として返さない 0ms
+   → expected function to throw an error, but it didn't
+ × packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > 非有限/小数の打刻秒 -Infinity を正常な0hの結果として返さない 0ms
+   → expected function to throw an error, but it didn't
+ × packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > 非有限/小数の打刻秒 0.5 を正常な0hの結果として返さない 0ms
+   → expected function to throw an error, but it didn't
+ × packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：勤務帰属と前月週の不完全データ > [LL-11.5] 月末勤務の翌月退勤時に発見した未終了休憩を、始業月の警告から落とさない 2ms
+   → expected [] to deep equally contain ObjectContaining{…}
+ × packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：勤務帰属と前月週の不完全データ > [LL-4.3] 月初と同じ週の前月未退勤を隠さず、週40h判定の入力不備を伝える 1ms
+   → expected [] to deep equally contain ObjectContaining{…}
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > [LL-7.1] 2010施行をまたぐ月度は施行日前72hを60h閾値に使わず、施行後10hは割増区分0h
+AssertionError: expected 36000 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 36000
+
+ ❯ packages/attendance-engine/src/independent-audit.test.ts:16:50
+     14|     const result = calc({ period: periodOf(2010,4,15), profile:LARGE, …
+     15|     expect(result.totals.overtimeSeconds).toBe(82*HOUR);
+     16|     expect(result.totals.overtimeOver60hSeconds).toBe(0);
+       |                                                  ^
+     17|   });
+     18|   it("[LL-7.1] 2010施行後60hちょうどと1秒超を、施行前実績とは独立に比較する", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+
+ FAIL  packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > [LL-7.1] 2010施行後60hちょうどと1秒超を、施行前実績とは独立に比較する
+AssertionError: expected 21600 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 21600
+
+ ❯ packages/attendance-engine/src/independent-audit.test.ts:23:59
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+
+ FAIL  packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > 非有限/小数の打刻秒 NaN を正常な0hの結果として返さない
+ FAIL  packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > 非有限/小数の打刻秒 Infinity を正常な0hの結果として返さない
+ FAIL  packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > 非有限/小数の打刻秒 -Infinity を正常な0hの結果として返さない
+ FAIL  packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > 非有限/小数の打刻秒 0.5 を正常な0hの結果として返さない
+AssertionError: expected function to throw an error, but it didn't
+ ❯ packages/attendance-engine/src/independent-audit.test.ts:28:36
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+
+ FAIL  packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：勤務帰属と前月週の不完全データ > [LL-11.5] 月末勤務の翌月退勤時に発見した未終了休憩を、始業月の警告から落とさない
+AssertionError: expected [] to deep equally contain ObjectContaining{…}
+
+- Expected: 
+ObjectContaining {
+  "code": "break_not_ended",
+  "date": "2026-04-30",
+}
+
++ Received: 
+[]
+
+ ❯ packages/attendance-engine/src/independent-audit.test.ts:41:29
+     39|     const result = calc({period:periodOf(2026,4,0),profile:LARGE,workS…
+     40|     expect(result.totals.workedSeconds).toBe(3*HOUR);
+     41|     expect(result.warnings).toContainEqual(expect.objectContaining({co…
+       |                             ^
+     42|   });
+     43|   it("[LL-4.3] 月初と同じ週の前月未退勤を隠さず、週40h判定の入力不備を伝える", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+
+ FAIL  packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：勤務帰属と前月週の不完全データ > [LL-4.3] 月初と同じ週の前月未退勤を隠さず、週40h判定の入力不備を伝える
+AssertionError: expected [] to deep equally contain ObjectContaining{…}
+
+- Expected: 
+ObjectContaining {
+  "code": "missing_clock_out",
+  "date": "2026-03-30",
+}
+
++ Received: 
+[]
+
+ ❯ packages/attendance-engine/src/independent-audit.test.ts:49:29
+     47|     ];
+     48|     const result = calc({period:periodOf(2026,4,0),profile:LARGE,workS…
+     49|     expect(result.warnings).toContainEqual(expect.objectContaining({co…
+       |                             ^
+     50|     expect(result.totals.workedSeconds).toBe(32*HOUR);
+     51|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+
+ FAIL  packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 日数 NaN を有効な暦日へ丸めない
+ FAIL  packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 日数 Infinity を有効な暦日へ丸めない
+ FAIL  packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 日数 -Infinity を有効な暦日へ丸めない
+ FAIL  packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 日数 0.5 を有効な暦日へ丸めない
+AssertionError: expected function to throw an error, but it didn't
+ ❯ packages/datetime/src/validation-audit.test.ts:6:37
+      4| describe("暦演算の不正入力と対応範囲", () => {
+      5|   it.each([NaN,Infinity,-Infinity,0.5])("日数 %s を有効な暦日へ丸めない", (value) =…
+      6|     expect(()=>fromEpochDay(value)).toThrow(RangeError);
+       |                                     ^
+      7|     expect(()=>addDays("2026-04-01",value)).toThrow(RangeError);
+      8|     expect(()=>anniversaryAfterMonths("2026-04-01",value)).toThrow(Ran…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯
+
+ FAIL  packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 対応年の上下限を超えた不正なLocalDateを生成しない
+AssertionError: expected function to throw an error, but it didn't
+ ❯ packages/datetime/src/validation-audit.test.ts:11:41
+      9|   });
+     10|   it("対応年の上下限を超えた不正なLocalDateを生成しない", () => {
+     11|     expect(()=>addDays("9999-12-31",1)).toThrow(RangeError);
+       |                                         ^
+     12|     expect(()=>addDays("1000-01-01",-1)).toThrow(RangeError);
+     13|     expect(()=>periodOf(999,12,0)).toThrow(RangeError);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯
+
+ FAIL  packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 不正なエポック秒 NaN を暦日に変換しない
+ FAIL  packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 不正なエポック秒 Infinity を暦日に変換しない
+ FAIL  packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 不正なエポック秒 -Infinity を暦日に変換しない
+ FAIL  packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 不正なエポック秒 0.5 を暦日に変換しない
+AssertionError: expected function to throw an error, but it didn't
+ ❯ packages/datetime/src/validation-audit.test.ts:17:42
+     15|   });
+     16|   it.each([NaN,Infinity,-Infinity,0.5])("不正なエポック秒 %s を暦日に変換しない", (valu…
+     17|     expect(()=>localDateOf(value,32400)).toThrow(RangeError);
+       |                                          ^
+     18|   });
+     19| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/20]⎯
+
+ FAIL  packages/jp/src/isolation-audit.test.ts > 規則解決の独立性 > 1呼出の戻り値の編集が別日・別providerの法定値を破壊しない
+AssertionError: expected +0 to be 79200 // Object.is equality
+
+- Expected
++ Received
+
+- 79200
++ 0
+
+ ❯ packages/jp/src/isolation-audit.test.ts:12:83
+     10|       first.lateNight.start = 0;
+     11|       first.flex.maxSettlementMonths = 99;
+     12|       expect(createJpRules(profile).workingTime.on("2026-04-02").lateN…
+       |                                                                                   ^
+     13|       expect(createJpRules(profile).workingTime.on("2026-04-02").flex.…
+     14|     } finally { first.lateNight.start = originalNight; first.flex.maxS…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/20]⎯
+
+ FAIL  packages/jp/src/isolation-audit.test.ts > 規則解決の独立性 > 外部profileの後からの変更が、日付cacheの有無で適用される規則を変えない
+AssertionError: expected 216000 to be null
+
+- Expected: 
+null
+
++ Received: 
+216000
+
+ ❯ packages/jp/src/isolation-audit.test.ts:20:76
+     18|     expect(provider.workingTime.on("2022-04-01").overtimePremiumThresh…
+     19|     mutable.sme = false; mutable.specialMeasureWorkplace = true;
+     20|     expect(provider.workingTime.on("2022-04-02").overtimePremiumThresh…
+       |                                                                            ^
+     21|     expect(provider.workingTime.on("2022-04-01").weeklyLimit).toBe(40*…
+     22|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/20]⎯
+
+ FAIL  packages/jp/src/isolation-audit.test.ts > 規則解決の独立性 > 妥当でない暦日を法令施行済と推測しない
+AssertionError: expected function to throw an error, but it didn't
+ ❯ packages/jp/src/isolation-audit.test.ts:24:53
+     22|   });
+     23|   it("妥当でない暦日を法令施行済と推測しない", () => {
+     24|     expect(() => lawRulesOn("2026-02-30", profile)).toThrow(RangeError…
+       |                                                     ^
+     25|     expect(() => lawRulesOn("2026-99-99", profile)).toThrow(RangeError…
+     26|     expect(() => isNationalHoliday("2026-02-30")).toThrow(RangeError);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/20]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  20 failed (20)
+   Start at  01:19:45
+   Duration  202ms (transform 95ms, setup 0ms, collect 141ms, tests 17ms, environment 0ms, prepare 101ms)
+

@@ -1,0 +1,250 @@
+[
+  {
+    "id": "LL-1.1",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-1.2",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-2.1",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-2.2",
+    "status": "unsupported"
+  },
+  {
+    "id": "LL-2.3",
+    "status": "constraint"
+  },
+  {
+    "id": "LL-3.1",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-3.2",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-3.3",
+    "status": "unsupported"
+  },
+  {
+    "id": "LL-3.4",
+    "status": "unsupported"
+  },
+  {
+    "id": "LL-4.1",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-4.2",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-4.3",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-4.4",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-4.5",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-4.6",
+    "status": "constraint"
+  },
+  {
+    "id": "LL-5.1",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-5.2",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-5.3",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-5.4",
+    "status": "constraint"
+  },
+  {
+    "id": "LL-5.5",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-5.6",
+    "status": "constraint"
+  },
+  {
+    "id": "LL-6.1",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-6.2",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-6.3",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-6.4",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-6.5",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-6.6",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-6.7",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-6.8",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-6.9",
+    "status": "unsupported"
+  },
+  {
+    "id": "LL-7.1",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-7.2",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-8.1",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-8.2",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-8.3",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-8.4",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-8.5",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-8.6",
+    "status": "unsupported"
+  },
+  {
+    "id": "LL-9.1",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-9.2",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-9.3",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-9.4",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-9.5",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-9.6",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-9.7",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-9.8",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-9.9",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-9.10",
+    "status": "unsupported"
+  },
+  {
+    "id": "LL-10.1",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-10.2",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-10.3",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-10.4",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-10.5",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-10.6",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-10.7",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-10.8",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-10.9",
+    "status": "unsupported"
+  },
+  {
+    "id": "LL-11.1",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-11.2",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-11.3",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-11.4",
+    "status": "implemented"
+  },
+  {
+    "id": "LL-11.5",
+    "status": "implemented"
+  }
+]

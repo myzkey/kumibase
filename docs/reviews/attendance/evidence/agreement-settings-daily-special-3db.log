@@ -1,0 +1,12 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ✓ packages/db-postgres/src/operations.test.ts (50 tests | 49 skipped) 1278ms
+ ✓ packages/db-sqlite/src/operations.test.ts (100 tests | 98 skipped) 6159ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の日別特別値は発動証跡と事前の時系列が必要で、日だけの超過を月超過にしない  2739ms
+
+ Test Files  2 passed (2)
+      Tests  3 passed | 147 skipped (150)
+   Start at  02:22:13
+   Duration  7.12s (transform 330ms, setup 0ms, collect 1.45s, tests 7.44s, environment 0ms, prepare 73ms)
+

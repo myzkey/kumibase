@@ -1,0 +1,170 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ❯ packages/attendance-domain/src/closing/closing-period.test.ts (5 tests | 1 failed | 4 skipped) 4ms
+   ↓ 月度の締め > 締めると勤怠を変えられず、理由を付けて解除してから締め直せる。経緯はすべて残る
+   ↓ 月度の締め > 締めていない月度は解除できず、集計の写しも作れない
+   × 月度の締め > [再監査] 月次reportと給与用totalsが相違する締め写しを作成・復元しない 4ms
+     → expected [Function] to throw an error
+   ↓ 月度の締め > 区分別の時間数は 0 以上の整数で、内訳は合計を超えない
+   ↓ 月度の締め > 出来事の列が崩れている(連番の飛び・締めの連続・理由の無い解除)行は、読み込みの時点で拒否する
+ ❯ packages/db-sqlite/src/operations.test.ts (52 tests | 4 failed | 48 skipped) 7750ms
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 有効な別人承認者の人数を超える段数や承認者不在の申請を作成しない
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 月中の事業場異動者を転入先の締めから黙って除外しない
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 本人対象の代理申請も本人adminが自己承認できず他者だけが反映できる
+   × 勤怠修正・締めの業務契約(SQLite) > [再監査] 全日と時間休業は両順序で重複を拒否し、取消理由を監査へ保持する 13ms
+     → promise resolved "{ …(11) }" instead of rejecting
+   × 勤怠修正・締めの業務契約(SQLite) > [再監査] 翌月を表示日とする当月打刻訂正の未決申請も当月締めを止める 17ms
+     → promise resolved "{ …(5) }" instead of rejecting
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 終日休業と年休の追加を両順序で拒否し旧二重データも警告で締めを止める
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 事業場の適用条件確認は全条件・管理権限を要し撤回後は打刻と締めを停止する
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 労働条件の交付本人受領と保全追加解除を監査に永続化し再送で重複しない
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 未来・在籍期間外へ移す訂正は承認できず申請と打刻を変更しない
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 24か月先の締めに影響する過去年休申請を解除前に追加しない
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 非年休休業の有給無給差分と取消除外を確定CSVへ保存し旧v1/v2出力を再現する
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 申請の同一キー再送・同時再送は一件になり内容を変えた再送を拒否する
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 給与受領の同時再送は一件で保存され、再締めの版差分と旧版の要再照合を保持する
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 未退勤を訂正申請し、自己承認は拒否・他者承認で8時間になり原本を変更しない
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 古い承認版・別テナント・他者取下げを拒否し、多段承認は異なる担当者で進める
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 同じ版への競合承認は1件だけ確定し、訂正打刻も一度だけ作る
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 締めsnapshotと同版給与CSVは改姓後も一致し、解除・訂正・再締めで旧版を保持する
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 承認待ちがある期間を締めず、失敗した締めイベントやsnapshotを保存しない
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 打刻も休暇もない所定日をmissing_work_recordとして検出して締めを拒否
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 無給育児休業は年休残高を消化せず、年休と別に記録・取消する
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 従業員と他テナント管理者は締め・出力・労務更新の権限境界を越えられない
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 競合した締めは1件だけ確定し、同じ従業員のsnapshotを重複させない
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 残年休1日の異なる2申請を同時承認しても一件だけ消化し残高を負にしない
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 年休の法定初回10日付与から本人申請・他者承認で1日だけ消化して締められる
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 取れなかった休憩は架空控除せず、他者の理由付き確認で実労働8時間と警告を確定出力する
+   ↓ 勤怠修正・締めの業務契約(SQLite) > 未退勤・勤務記録不足は例外確認理由があっても締めを確定しない
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 有効な別人承認者の人数を超える段数や承認者不在の申請を作成しない
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 月中の事業場異動者を転入先の締めから黙って除外しない
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 本人対象の代理申請も本人adminが自己承認できず他者だけが反映できる
+   × 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 全日と時間休業は両順序で重複を拒否し、取消理由を監査へ保持する 920ms
+     → promise resolved "{ …(11) }" instead of rejecting
+   × 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 翌月を表示日とする当月打刻訂正の未決申請も当月締めを止める 3553ms
+     → promise resolved "{ …(5) }" instead of rejecting
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 終日休業と年休の追加を両順序で拒否し旧二重データも警告で締めを止める
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 事業場の適用条件確認は全条件・管理権限を要し撤回後は打刻と締めを停止する
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 労働条件の交付本人受領と保全追加解除を監査に永続化し再送で重複しない
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 未来・在籍期間外へ移す訂正は承認できず申請と打刻を変更しない
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 24か月先の締めに影響する過去年休申請を解除前に追加しない
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 非年休休業の有給無給差分と取消除外を確定CSVへ保存し旧v1/v2出力を再現する
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 申請の同一キー再送・同時再送は一件になり内容を変えた再送を拒否する
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 給与受領の同時再送は一件で保存され、再締めの版差分と旧版の要再照合を保持する
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 未退勤を訂正申請し、自己承認は拒否・他者承認で8時間になり原本を変更しない
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 古い承認版・別テナント・他者取下げを拒否し、多段承認は異なる担当者で進める
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 同じ版への競合承認は1件だけ確定し、訂正打刻も一度だけ作る
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 締めsnapshotと同版給与CSVは改姓後も一致し、解除・訂正・再締めで旧版を保持する
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 承認待ちがある期間を締めず、失敗した締めイベントやsnapshotを保存しない
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 打刻も休暇もない所定日をmissing_work_recordとして検出して締めを拒否
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 無給育児休業は年休残高を消化せず、年休と別に記録・取消する
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 従業員と他テナント管理者は締め・出力・労務更新の権限境界を越えられない
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 競合した締めは1件だけ確定し、同じ従業員のsnapshotを重複させない
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 残年休1日の異なる2申請を同時承認しても一件だけ消化し残高を負にしない
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 年休の法定初回10日付与から本人申請・他者承認で1日だけ消化して締められる
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 取れなかった休憩は架空控除せず、他者の理由付き確認で実労働8時間と警告を確定出力する
+   ↓ 勤怠修正・締めの業務契約(D1(miniflare)) > 未退勤・勤務記録不足は例外確認理由があっても締めを確定しない
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/db-sqlite/src/operations.test.ts > 勤怠修正・締めの業務契約(SQLite) > [再監査] 全日と時間休業は両順序で重複を拒否し、取消理由を監査へ保持する
+ FAIL  packages/db-sqlite/src/operations.test.ts > 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 全日と時間休業は両順序で重複を拒否し、取消理由を監査へ保持する
+AssertionError: promise resolved "{ …(11) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "attendanceTreatment": "ordinary_absence",
++   "cancelledAt": null,
++   "employeeId": "8c13cbc7-7a67-477c-bdd4-46dfa0299f2e",
++   "end": "2026-04-01",
++   "id": "d703c8cf-3db0-4fa0-aadc-f1fe9a6afa65",
++   "kind": "child_nursing",
++   "paid": false,
++   "reference": "本人申出資料 / 法定のみなし出勤対象と自動認定しない。会社規則・個別事実の確認が必要 https://www.mhlw.go.jp/content/11909000/001662496.pdf",
++   "secondsPerDay": 3600,
++   "start": "2026-04-01",
++   "unit": "hours",
+  }
+
+ ❯ packages/db-sql/src/operations-testing.ts:283:110
+    281|         const f = await fixture();
+    282|         const initial = await attendance.operations.recordAbsence(f.hr…
+    283|         await expect(attendance.operations.recordAbsence(f.hr,input(f,…
+       |                                                                                                              ^
+    284|         expect(await attendance.operations.absences(f.hr,f.employee.id…
+    285|         await attendance.operations.cancelAbsence(f.hr,{employeeId:f.e…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  packages/db-sqlite/src/operations.test.ts > 勤怠修正・締めの業務契約(SQLite) > [再監査] 翌月を表示日とする当月打刻訂正の未決申請も当月締めを止める
+AssertionError: promise resolved "{ …(5) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "closingSeq": 1,
++   "employees": 1,
++   "isClosed": true,
++   "month": "2026-04",
++   "workplaceId": "e38b00ad-636b-4c85-a660-d38dfd663a7a",
+  }
+
+ ❯ packages/db-sql/src/operations-testing.ts:300:61
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  packages/db-sqlite/src/operations.test.ts > 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 翌月を表示日とする当月打刻訂正の未決申請も当月締めを止める
+AssertionError: promise resolved "{ …(5) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "closingSeq": 1,
++   "employees": 1,
++   "isClosed": true,
++   "month": "2026-04",
++   "workplaceId": "26988aae-0a78-47aa-b014-7be351ba7cf4",
+  }
+
+ ❯ packages/db-sql/src/operations-testing.ts:300:61
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  packages/attendance-domain/src/closing/closing-period.test.ts > 月度の締め > [再監査] 月次reportと給与用totalsが相違する締め写しを作成・復元しない
+AssertionError: expected [Function] to throw an error
+
+- Expected: 
+null
+
++ Received: 
+undefined
+
+ ❯ packages/attendance-domain/src/closing/closing-period.test.ts:71:57
+     69|     const report: CalculationResult = {period:{start:"2026-04-01",end:…
+     70|     const input = {employeeId:employeeId(),totals:AttendanceTotals.of(…
+     71|     expect(()=>ClosingSnapshot.take({period,...input})).toThrow("closi…
+       |                                                         ^
+     72|     expect(()=>ClosingSnapshot.reconstitute({...input,closingPeriodId:…
+     73|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 52 skipped (57)
+   Start at  01:19:18
+   Duration  8.67s (transform 319ms, setup 0ms, collect 896ms, tests 7.75s, environment 0ms, prepare 65ms)
+

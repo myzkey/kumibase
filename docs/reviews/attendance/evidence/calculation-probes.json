@@ -1,0 +1,72 @@
+{
+  "reviewDate": "2026-12-01",
+  "results": [
+    {
+      "id": "CAL-001",
+      "case": "historical balance with future usage",
+      "expected": {
+        "days": 10,
+        "hours": 0
+      },
+      "actual": {
+        "days": 9,
+        "hours": 0
+      },
+      "basis": "10 granted - 0 used as of 2026-04-01 = 10; future reservations must be separate"
+    },
+    {
+      "id": "CAL-002",
+      "case": "agreement renewal average",
+      "expected": "law_multi_month_average_80h, (90+90)/2=90h",
+      "actualDefault": [],
+      "actualWithHistory": ["law_multi_month_average_80h"],
+      "basis": "Labour Standards Act 36(6)(3); prior agreement assumed subject to same caps"
+    },
+    {
+      "id": "CAL-003",
+      "case": "two-month frame rounding",
+      "expectedFrame": 1254857,
+      "actualFrame": 1254856,
+      "actualTotalWork": 1254857,
+      "expectedOvertime": 0,
+      "actualOvertime": 1,
+      "basis": "single 61-day settlement frame: floor(61*40*3600/7)=1254857 seconds"
+    },
+    {
+      "id": "CAL-004",
+      "case": "automatic deduction without evidence of actual break",
+      "expectedWorkedIfActuallyContinuouslyWorking": 28800,
+      "actualWorked": 26100,
+      "actualDeducted": 2700,
+      "warnings": ["auto_break_deducted"],
+      "basis": "8h actual continuous work; legal break duty does not establish that 45min break occurred"
+    },
+    {
+      "id": "CAL-006",
+      "case": "change contracted day length 8h to 4h",
+      "hoursPerDay": 8,
+      "actualErrors": [],
+      "actualBalance": {
+        "days": 9,
+        "hours": 1
+      },
+      "basis": "a previously valid 7h usage must remain a valid historical transaction; conversion of residual hours needs agreed date-effective rules"
+    },
+    {
+      "id": "CAL-006",
+      "case": "change contracted day length 8h to 4h",
+      "hoursPerDay": 4,
+      "actualErrors": [
+        {
+          "code": "invalid_hours",
+          "usageId": "historic-seven-hours"
+        }
+      ],
+      "actualBalance": {
+        "days": 10,
+        "hours": 0
+      },
+      "basis": "a previously valid 7h usage must remain a valid historical transaction; conversion of residual hours needs agreed date-effective rules"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+
+Running 2 tests using 2 workers
+
+(node:31386) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31387) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 e2e/support-i18n.test.ts:56:1 › all support pages preserve Japanese URLs and serve complete English HTML (519ms)
+  ✓  1 e2e/support-i18n.test.ts:70:1 › support language switch keeps the page, English navigation/search stay English and mobile fits (1.7s)
+
+  2 passed (2.4s)

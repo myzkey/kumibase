@@ -1,0 +1,439 @@
+{
+  "numTotalTestSuites": 5,
+  "numPassedTestSuites": 5,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 48,
+  "numPassedTests": 6,
+  "numFailedTests": 0,
+  "numPendingTests": 42,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1796134576801,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 未来・在籍期間外へ移す訂正は承認できず申請と打刻を変更しない",
+          "status": "skipped",
+          "title": "未来・在籍期間外へ移す訂正は承認できず申請と打刻を変更しない",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 24か月先の締めに影響する過去年休申請を解除前に追加しない",
+          "status": "skipped",
+          "title": "24か月先の締めに影響する過去年休申請を解除前に追加しない",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 申請の同一キー再送・同時再送は一件になり内容を変えた再送を拒否する",
+          "status": "passed",
+          "title": "申請の同一キー再送・同時再送は一件になり内容を変えた再送を拒否する",
+          "duration": 56.30270899999982,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 給与受領の同時再送は一件で保存され、再締めの版差分と旧版の要再照合を保持する",
+          "status": "passed",
+          "title": "給与受領の同時再送は一件で保存され、再締めの版差分と旧版の要再照合を保持する",
+          "duration": 80.380541,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 未退勤を訂正申請し、自己承認は拒否・他者承認で8時間になり原本を変更しない",
+          "status": "skipped",
+          "title": "未退勤を訂正申請し、自己承認は拒否・他者承認で8時間になり原本を変更しない",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 古い承認版・別テナント・他者取下げを拒否し、多段承認は異なる担当者で進める",
+          "status": "skipped",
+          "title": "古い承認版・別テナント・他者取下げを拒否し、多段承認は異なる担当者で進める",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 同じ版への競合承認は1件だけ確定し、訂正打刻も一度だけ作る",
+          "status": "skipped",
+          "title": "同じ版への競合承認は1件だけ確定し、訂正打刻も一度だけ作る",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 締めsnapshotと同版給与CSVは改姓後も一致し、解除・訂正・再締めで旧版を保持する",
+          "status": "skipped",
+          "title": "締めsnapshotと同版給与CSVは改姓後も一致し、解除・訂正・再締めで旧版を保持する",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 承認待ちがある期間を締めず、失敗した締めイベントやsnapshotを保存しない",
+          "status": "skipped",
+          "title": "承認待ちがある期間を締めず、失敗した締めイベントやsnapshotを保存しない",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 打刻も休暇もない所定日をmissing_work_recordとして検出して締めを拒否",
+          "status": "skipped",
+          "title": "打刻も休暇もない所定日をmissing_work_recordとして検出して締めを拒否",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 無給育児休業は年休残高を消化せず、年休と別に記録・取消する",
+          "status": "skipped",
+          "title": "無給育児休業は年休残高を消化せず、年休と別に記録・取消する",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 従業員と他テナント管理者は締め・出力・労務更新の権限境界を越えられない",
+          "status": "skipped",
+          "title": "従業員と他テナント管理者は締め・出力・労務更新の権限境界を越えられない",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 競合した締めは1件だけ確定し、同じ従業員のsnapshotを重複させない",
+          "status": "skipped",
+          "title": "競合した締めは1件だけ確定し、同じ従業員のsnapshotを重複させない",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 年休の法定初回10日付与から本人申請・他者承認で1日だけ消化して締められる",
+          "status": "skipped",
+          "title": "年休の法定初回10日付与から本人申請・他者承認で1日だけ消化して締められる",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 取れなかった休憩は架空控除せず、他者の理由付き確認で実労働8時間と警告を確定出力する",
+          "status": "skipped",
+          "title": "取れなかった休憩は架空控除せず、他者の理由付き確認で実労働8時間と警告を確定出力する",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 未退勤・勤務記録不足は例外確認理由があっても締めを確定しない",
+          "status": "skipped",
+          "title": "未退勤・勤務記録不足は例外確認理由があっても締めを確定しない",
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1796134578559,
+      "endTime": 1796134578695.3806,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/y_miyazaki/src/blog/kumibase/packages/db-postgres/src/operations.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 未来・在籍期間外へ移す訂正は承認できず申請と打刻を変更しない",
+          "status": "skipped",
+          "title": "未来・在籍期間外へ移す訂正は承認できず申請と打刻を変更しない",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 24か月先の締めに影響する過去年休申請を解除前に追加しない",
+          "status": "skipped",
+          "title": "24か月先の締めに影響する過去年休申請を解除前に追加しない",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 申請の同一キー再送・同時再送は一件になり内容を変えた再送を拒否する",
+          "status": "passed",
+          "title": "申請の同一キー再送・同時再送は一件になり内容を変えた再送を拒否する",
+          "duration": 13.233207999999877,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 給与受領の同時再送は一件で保存され、再締めの版差分と旧版の要再照合を保持する",
+          "status": "passed",
+          "title": "給与受領の同時再送は一件で保存され、再締めの版差分と旧版の要再照合を保持する",
+          "duration": 21.891833000000133,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 未退勤を訂正申請し、自己承認は拒否・他者承認で8時間になり原本を変更しない",
+          "status": "skipped",
+          "title": "未退勤を訂正申請し、自己承認は拒否・他者承認で8時間になり原本を変更しない",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 古い承認版・別テナント・他者取下げを拒否し、多段承認は異なる担当者で進める",
+          "status": "skipped",
+          "title": "古い承認版・別テナント・他者取下げを拒否し、多段承認は異なる担当者で進める",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 同じ版への競合承認は1件だけ確定し、訂正打刻も一度だけ作る",
+          "status": "skipped",
+          "title": "同じ版への競合承認は1件だけ確定し、訂正打刻も一度だけ作る",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 締めsnapshotと同版給与CSVは改姓後も一致し、解除・訂正・再締めで旧版を保持する",
+          "status": "skipped",
+          "title": "締めsnapshotと同版給与CSVは改姓後も一致し、解除・訂正・再締めで旧版を保持する",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 承認待ちがある期間を締めず、失敗した締めイベントやsnapshotを保存しない",
+          "status": "skipped",
+          "title": "承認待ちがある期間を締めず、失敗した締めイベントやsnapshotを保存しない",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 打刻も休暇もない所定日をmissing_work_recordとして検出して締めを拒否",
+          "status": "skipped",
+          "title": "打刻も休暇もない所定日をmissing_work_recordとして検出して締めを拒否",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 無給育児休業は年休残高を消化せず、年休と別に記録・取消する",
+          "status": "skipped",
+          "title": "無給育児休業は年休残高を消化せず、年休と別に記録・取消する",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 従業員と他テナント管理者は締め・出力・労務更新の権限境界を越えられない",
+          "status": "skipped",
+          "title": "従業員と他テナント管理者は締め・出力・労務更新の権限境界を越えられない",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 競合した締めは1件だけ確定し、同じ従業員のsnapshotを重複させない",
+          "status": "skipped",
+          "title": "競合した締めは1件だけ確定し、同じ従業員のsnapshotを重複させない",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 年休の法定初回10日付与から本人申請・他者承認で1日だけ消化して締められる",
+          "status": "skipped",
+          "title": "年休の法定初回10日付与から本人申請・他者承認で1日だけ消化して締められる",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 取れなかった休憩は架空控除せず、他者の理由付き確認で実労働8時間と警告を確定出力する",
+          "status": "skipped",
+          "title": "取れなかった休憩は架空控除せず、他者の理由付き確認で実労働8時間と警告を確定出力する",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 未退勤・勤務記録不足は例外確認理由があっても締めを確定しない",
+          "status": "skipped",
+          "title": "未退勤・勤務記録不足は例外確認理由があっても締めを確定しない",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 未来・在籍期間外へ移す訂正は承認できず申請と打刻を変更しない",
+          "status": "skipped",
+          "title": "未来・在籍期間外へ移す訂正は承認できず申請と打刻を変更しない",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 24か月先の締めに影響する過去年休申請を解除前に追加しない",
+          "status": "skipped",
+          "title": "24か月先の締めに影響する過去年休申請を解除前に追加しない",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 申請の同一キー再送・同時再送は一件になり内容を変えた再送を拒否する",
+          "status": "passed",
+          "title": "申請の同一キー再送・同時再送は一件になり内容を変えた再送を拒否する",
+          "duration": 1458.507541,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 給与受領の同時再送は一件で保存され、再締めの版差分と旧版の要再照合を保持する",
+          "status": "passed",
+          "title": "給与受領の同時再送は一件で保存され、再締めの版差分と旧版の要再照合を保持する",
+          "duration": 3370.356290999999,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 未退勤を訂正申請し、自己承認は拒否・他者承認で8時間になり原本を変更しない",
+          "status": "skipped",
+          "title": "未退勤を訂正申請し、自己承認は拒否・他者承認で8時間になり原本を変更しない",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 古い承認版・別テナント・他者取下げを拒否し、多段承認は異なる担当者で進める",
+          "status": "skipped",
+          "title": "古い承認版・別テナント・他者取下げを拒否し、多段承認は異なる担当者で進める",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 同じ版への競合承認は1件だけ確定し、訂正打刻も一度だけ作る",
+          "status": "skipped",
+          "title": "同じ版への競合承認は1件だけ確定し、訂正打刻も一度だけ作る",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 締めsnapshotと同版給与CSVは改姓後も一致し、解除・訂正・再締めで旧版を保持する",
+          "status": "skipped",
+          "title": "締めsnapshotと同版給与CSVは改姓後も一致し、解除・訂正・再締めで旧版を保持する",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 承認待ちがある期間を締めず、失敗した締めイベントやsnapshotを保存しない",
+          "status": "skipped",
+          "title": "承認待ちがある期間を締めず、失敗した締めイベントやsnapshotを保存しない",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 打刻も休暇もない所定日をmissing_work_recordとして検出して締めを拒否",
+          "status": "skipped",
+          "title": "打刻も休暇もない所定日をmissing_work_recordとして検出して締めを拒否",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 無給育児休業は年休残高を消化せず、年休と別に記録・取消する",
+          "status": "skipped",
+          "title": "無給育児休業は年休残高を消化せず、年休と別に記録・取消する",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 従業員と他テナント管理者は締め・出力・労務更新の権限境界を越えられない",
+          "status": "skipped",
+          "title": "従業員と他テナント管理者は締め・出力・労務更新の権限境界を越えられない",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 競合した締めは1件だけ確定し、同じ従業員のsnapshotを重複させない",
+          "status": "skipped",
+          "title": "競合した締めは1件だけ確定し、同じ従業員のsnapshotを重複させない",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 年休の法定初回10日付与から本人申請・他者承認で1日だけ消化して締められる",
+          "status": "skipped",
+          "title": "年休の法定初回10日付与から本人申請・他者承認で1日だけ消化して締められる",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 取れなかった休憩は架空控除せず、他者の理由付き確認で実労働8時間と警告を確定出力する",
+          "status": "skipped",
+          "title": "取れなかった休憩は架空控除せず、他者の理由付き確認で実労働8時間と警告を確定出力する",
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 未退勤・勤務記録不足は例外確認理由があっても締めを確定しない",
+          "status": "skipped",
+          "title": "未退勤・勤務記録不足は例外確認理由があっても締めを確定しない",
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1796134577904,
+      "endTime": 1796134585886.3562,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/y_miyazaki/src/blog/kumibase/packages/db-sqlite/src/operations.test.ts"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ × packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > [LL-7.1] 2010施行をまたぐ月度は施行日前72hを60h閾値に使わず、施行後10hは割増区分0h 5ms
+   → expected 36000 to be +0 // Object.is equality
+ × packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > [LL-7.1] 2010施行後60hちょうどと1秒超を、施行前実績とは独立に比較する 1ms
+   → expected 21600 to be +0 // Object.is equality
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > 非有限/小数の打刻秒 NaN を正常な0hの結果として返さない 0ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > 非有限/小数の打刻秒 Infinity を正常な0hの結果として返さない 0ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > 非有限/小数の打刻秒 -Infinity を正常な0hの結果として返さない 0ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > 非有限/小数の打刻秒 0.5 を正常な0hの結果として返さない 0ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：勤務帰属と前月週の不完全データ > [LL-11.5] 月末勤務の翌月退勤時に発見した未終了休憩を、始業月の警告から落とさない 1ms
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：勤務帰属と前月週の不完全データ > [LL-4.3] 月初と同じ週の前月未退勤を隠さず、週40h判定の入力不備を伝える 1ms
+ × packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 逆転した集計期間を正常な0hにしない 0ms
+   → expected function to throw an error, but it didn't
+ × packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 有給みなし秒 -1 の不正な数量を拒否する 0ms
+   → expected function to throw an error, but it didn't
+ × packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 有給みなし秒 NaN の不正な数量を拒否する 0ms
+   → expected function to throw an error, but it didn't
+ × packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 有給みなし秒 Infinity の不正な数量を拒否する 0ms
+   → expected function to throw an error, but it didn't
+ × packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 有給みなし秒 0.5 の不正な数量を拒否する 0ms
+   → expected function to throw an error, but it didn't
+ × packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 不正な所定 {"start":32400,"end":64800,"breakSeconds":null} でNaNや負の分類を作らない 0ms
+   → expected function to throw an error, but it didn't
+ × packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 不正な所定 {"start":32400,"end":64800,"breakSeconds":-1} でNaNや負の分類を作らない 0ms
+   → expected function to throw an error, but it didn't
+ × packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 不正な所定 {"start":32400,"end":64800,"breakSeconds":32401} でNaNや負の分類を作らない 0ms
+   → expected function to throw an error, but it didn't
+ × packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 非有限の法定閾値を拒否する 0ms
+   → expected function to throw an error, but it didn't
+ × packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 小数のフレックス清算月数を制度として受理しない 0ms
+   → expected function to throw an error, but it didn't
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > [LL-7.1] 2010施行をまたぐ月度は施行日前72hを60h閾値に使わず、施行後10hは割増区分0h
+AssertionError: expected 36000 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 36000
+
+ ❯ packages/attendance-engine/src/independent-audit.test.ts:25:50
+     23|     });
+     24|     expect(result.totals.overtimeSeconds).toBe(82 * HOUR);
+     25|     expect(result.totals.overtimeOver60hSeconds).toBe(0);
+       |                                                  ^
+     26|   });
+     27|   it("[LL-7.1] 2010施行後60hちょうどと1秒超を、施行前実績とは独立に比較する", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > [LL-7.1] 2010施行後60hちょうどと1秒超を、施行前実績とは独立に比較する
+AssertionError: expected 21600 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 21600
+
+ ❯ packages/attendance-engine/src/independent-audit.test.ts:39:59
+     37|         dayContext: calendar(),
+     38|       });
+     39|     expect(result("17:00").totals.overtimeOver60hSeconds).toBe(0);
+       |                                                           ^
+     40|     expect(result("17:00:01").totals.overtimeOver60hSeconds).toBe(1);
+     41|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 逆転した集計期間を正常な0hにしない
+AssertionError: expected function to throw an error, but it didn't
+ ❯ packages/attendance-engine/src/independent-audit.test.ts:108:85
+    106|   });
+    107|   it("逆転した集計期間を正常な0hにしない",()=>{
+    108|     expect(()=>calculate({...base(),period:{start:"2026-04-30",end:"20…
+       |                                                                                     ^
+    109|   });
+    110|   it.each([-1,NaN,Infinity,0.5])("有給みなし秒 %s の不正な数量を拒否する",(seconds)=>{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 有給みなし秒 -1 の不正な数量を拒否する
+ FAIL  packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 有給みなし秒 NaN の不正な数量を拒否する
+ FAIL  packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 有給みなし秒 Infinity の不正な数量を拒否する
+ FAIL  packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 有給みなし秒 0.5 の不正な数量を拒否する
+AssertionError: expected function to throw an error, but it didn't
+ ❯ packages/attendance-engine/src/independent-audit.test.ts:111:80
+    109|   });
+    110|   it.each([-1,NaN,Infinity,0.5])("有給みなし秒 %s の不正な数量を拒否する",(seconds)=>{
+    111|     expect(()=>calculate({...base(),paidLeave:[{date:"2026-04-01",seco…
+       |                                                                                ^
+    112|   });
+    113|   it.each([{start:32400,end:64800,breakSeconds:NaN},{start:32400,end:6…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 不正な所定 {"start":32400,"end":64800,"breakSeconds":null} でNaNや負の分類を作らない
+ FAIL  packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 不正な所定 {"start":32400,"end":64800,"breakSeconds":-1} でNaNや負の分類を作らない
+ FAIL  packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 不正な所定 {"start":32400,"end":64800,"breakSeconds":32401} でNaNや負の分類を作らない
+AssertionError: expected function to throw an error, but it didn't
+ ❯ packages/attendance-engine/src/independent-audit.test.ts:114:110
+    112|   });
+    113|   it.each([{start:32400,end:64800,breakSeconds:NaN},{start:32400,end:6…
+    114|     expect(()=>calculate({...base(),dayContext:()=>({legalHoliday:fals…
+       |                                                                                                              ^
+    115|   });
+    116|   it("非有限の法定閾値を拒否する",()=>{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 非有限の法定閾値を拒否する
+AssertionError: expected function to throw an error, but it didn't
+ ❯ packages/attendance-engine/src/independent-audit.test.ts:118:82
+    116|   it("非有限の法定閾値を拒否する",()=>{
+    117|     const input=base(), rules=input.rules.on("2026-04-01");
+    118|     expect(()=>calculate({...input,rules:{on:()=>({...rules,dailyLimit…
+       |                                                                                  ^
+    119|   });
+    120|   it("小数のフレックス清算月数を制度として受理しない",()=>{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 小数のフレックス清算月数を制度として受理しない
+AssertionError: expected function to throw an error, but it didn't
+ ❯ packages/attendance-engine/src/independent-audit.test.ts:121:129
+    119|   });
+    120|   it("小数のフレックス清算月数を制度として受理しない",()=>{
+    121|     expect(()=>calculate({...base(),workSystem:{kind:"flex",frameBasis…
+       |                                                                                                                                 ^
+    122|   });
+    123| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  12 failed | 6 passed (18)
+   Start at  01:22:25
+   Duration  210ms (transform 63ms, setup 0ms, collect 72ms, tests 11ms, environment 0ms, prepare 30ms)
+

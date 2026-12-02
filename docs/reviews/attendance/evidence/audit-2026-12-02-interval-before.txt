@@ -1,0 +1,44 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ✓ packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 日数 NaN を有効な暦日へ丸めない 1ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 日数 Infinity を有効な暦日へ丸めない 0ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 日数 -Infinity を有効な暦日へ丸めない 0ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 日数 0.5 を有効な暦日へ丸めない 0ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 対応年の上下限を超えた不正なLocalDateを生成しない 0ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 不正なエポック秒 NaN を暦日に変換しない 0ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 不正なエポック秒 Infinity を暦日に変換しない 0ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 不正なエポック秒 -Infinity を暦日に変換しない 0ms
+ ✓ packages/datetime/src/validation-audit.test.ts > 暦演算の不正入力と対応範囲 > 不正なエポック秒 0.5 を暦日に変換しない 0ms
+ × packages/datetime/src/validation-audit.test.ts > 不正な休憩端点 NaN で有効な勤務を消去しない 2ms
+   → expected function to throw an error, but it didn't
+ × packages/datetime/src/validation-audit.test.ts > 不正な休憩端点 Infinity で有効な勤務を消去しない 0ms
+   → expected function to throw an error, but it didn't
+ × packages/datetime/src/validation-audit.test.ts > 不正な休憩端点 -Infinity で有効な勤務を消去しない 0ms
+   → expected function to throw an error, but it didn't
+ × packages/datetime/src/validation-audit.test.ts > 不正な休憩端点 0.5 で有効な勤務を消去しない 0ms
+   → expected function to throw an error, but it didn't
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/datetime/src/validation-audit.test.ts > 不正な休憩端点 NaN で有効な勤務を消去しない
+ FAIL  packages/datetime/src/validation-audit.test.ts > 不正な休憩端点 Infinity で有効な勤務を消去しない
+ FAIL  packages/datetime/src/validation-audit.test.ts > 不正な休憩端点 -Infinity で有効な勤務を消去しない
+ FAIL  packages/datetime/src/validation-audit.test.ts > 不正な休憩端点 0.5 で有効な勤務を消去しない
+AssertionError: expected function to throw an error, but it didn't
+ ❯ packages/datetime/src/validation-audit.test.ts:23:80
+     21| it.each([NaN,Infinity,-Infinity,0.5])("不正な休憩端点 %s で有効な勤務を消去しない", async…
+     22|   const {subtractIntervals,intervalLength,overlap}=await import("./ind…
+     23|   expect(()=>subtractIntervals([{start:0,end:3600}],[{start:value,end:…
+       |                                                                                ^
+     24|   expect(()=>intervalLength({start:0,end:value})).toThrow(RangeError);
+     25|   expect(()=>overlap({start:0,end:3600},{start:value,end:1800})).toThr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 9 passed (13)
+   Start at  01:27:43
+   Duration  159ms (transform 26ms, setup 0ms, collect 23ms, tests 4ms, environment 0ms, prepare 35ms)
+

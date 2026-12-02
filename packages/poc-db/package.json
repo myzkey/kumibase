@@ -1,0 +1,28 @@
+{
+  "name": "@kumibase/poc-db",
+  "version": "0.0.0",
+  "private": true,
+  "description": "PoC: PostgreSQL / SQLite / D1 のトランザクション・同時更新・テナント分離・監査ログ",
+  "type": "module",
+  "exports": {
+    "./core": "./src/core.ts",
+    "./executors": "./src/executors.ts",
+    "./schema": "./src/schema.ts",
+    "./test-setup": "./src/test-setup.ts",
+    "./executors-d1": "./src/executors-d1.ts"
+  },
+  "dependencies": {
+    "@kumibase/platform-domain": "workspace:*",
+    "better-sqlite3": "^13.2.0",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/pg": "^8.23.1",
+    "miniflare": "^4.20260730.0"
+  },
+  "kumibase": {
+    "layer": "poc"
+  }
+}

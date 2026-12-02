@@ -1,0 +1,1150 @@
+[
+  {
+    "path": "apps/kumibase/Dockerfile",
+    "sha256": "5d9c6c40447e40dbf9ecfa476d856b6a023a688b9eeb5757ab3f01bbf9ed8d49"
+  },
+  {
+    "path": "apps/kumibase/compose.yaml",
+    "sha256": "3bd7f05597d0686e41f2c285b456bd57e1d31d8884bd7d2512925595aaf261be"
+  },
+  {
+    "path": "apps/kumibase/compose/init-roles.sh",
+    "sha256": "b154bed877b5ae63a5d759996beaf7ef3ac0e9506b4ee40ff3d96ab2a6214e60"
+  },
+  {
+    "path": "apps/kumibase/e2e/attendance.test.ts",
+    "sha256": "aaeb2293c82f61e186ce43f806b1fd0bbef26e76a34f29256f3bff33332f6cd2"
+  },
+  {
+    "path": "apps/kumibase/e2e/fixtures.ts",
+    "sha256": "e6999c7ab23544b60aff6fdb47642d87ea8e9ff4f2069e27dd0c15a7f3ccb443"
+  },
+  {
+    "path": "apps/kumibase/index.html",
+    "sha256": "756f9637fed4bce83d67232cd76ec68dc627c2592767f638cd211839f63aeeff"
+  },
+  {
+    "path": "apps/kumibase/package.json",
+    "sha256": "ab984bd97586b0016db059bb62793ab82a79d36707aa79cc9a398a0542111825"
+  },
+  {
+    "path": "apps/kumibase/playwright.config.ts",
+    "sha256": "4db55891008bf0e16e51fd607692961dbd8e589a621b1bab3cb7e140d18d7b50"
+  },
+  {
+    "path": "apps/kumibase/scripts/build-node.mjs",
+    "sha256": "723aa004288f9f0ab65505e59b67473a373cac718f738f1d6c46ff3624471901"
+  },
+  {
+    "path": "apps/kumibase/scripts/generate-api.ts",
+    "sha256": "a13fbaf3672edc7edb35a132f3d7f477f284ddf33953f3b9ca4092e800b51b92"
+  },
+  {
+    "path": "apps/kumibase/scripts/orval.config.ts",
+    "sha256": "ca97ab23654b5cd22413e0c4086a0f3bbbb3d44b7ac58e7709fec9cf5cc15d11"
+  },
+  {
+    "path": "apps/kumibase/src/api/contracts.ts",
+    "sha256": "4b79e184f24fffe54bb2e6345850160de4b297729e6f1737d792bfc548061a44"
+  },
+  {
+    "path": "apps/kumibase/src/api/generated/client.ts",
+    "sha256": "7e854ea01944e800106d50fa8dbcb67015617ea46d4078c327dc257230bd3650"
+  },
+  {
+    "path": "apps/kumibase/src/api/generated/models.ts",
+    "sha256": "092d881acf483fa33ecd76b6dd4d39d866e2aba18fa286d189461c04929c8401"
+  },
+  {
+    "path": "apps/kumibase/src/api/openapi.test.ts",
+    "sha256": "462d1342e0e1e737e8d7b14c45a88089ff730f6cb70a72f4ed794258a4fe15c3"
+  },
+  {
+    "path": "apps/kumibase/src/api/openapi.ts",
+    "sha256": "e5839622a54f6aca4f73c3c37eeb5db4a27464c4d6e6f19ad471159d6f3cc62d"
+  },
+  {
+    "path": "apps/kumibase/src/api/problem-messages.ts",
+    "sha256": "75cce0ed35198bf0facf9b2505355a484e02d0f0786755f38b59f3eebf98ddc2"
+  },
+  {
+    "path": "apps/kumibase/src/api/schemas.ts",
+    "sha256": "0fc8798b4fe16468b043bedb03528709326a5d5d7b7395d59776c31c5e6bd3a5"
+  },
+  {
+    "path": "apps/kumibase/src/client/App.tsx",
+    "sha256": "aa0cfde0010dafadb28f93bb5e7be254392d95f123a4ea9ec7912a5f6d642900"
+  },
+  {
+    "path": "apps/kumibase/src/client/AttendancePage.tsx",
+    "sha256": "1ff7a0693b77cc8947626fb85fc9e69a415f15a6b98c264c5beafc902dc1a5ba"
+  },
+  {
+    "path": "apps/kumibase/src/client/EmployeeAssignment.tsx",
+    "sha256": "fcb0441ab67d9eac8257c4ecacc00b5111bd5451c4bd7bd4b67d224d7a3d0647"
+  },
+  {
+    "path": "apps/kumibase/src/client/EmployeeDetail.tsx",
+    "sha256": "2ce9a8a0df9497420020916a21346f211a24403c3c19331eba4a342b0791f2c4"
+  },
+  {
+    "path": "apps/kumibase/src/client/EmployeesPage.tsx",
+    "sha256": "2027d06860db1517354c1974973e7c5f141c4e0f4570def08685de662b9505c3"
+  },
+  {
+    "path": "apps/kumibase/src/client/InvitationsPage.tsx",
+    "sha256": "0515f5c2871d23b66ca6c60bfabcfc6dd75a8176d2dabcf3af1807c59517693d"
+  },
+  {
+    "path": "apps/kumibase/src/client/PunchPage.tsx",
+    "sha256": "3640c83ef1be5f33964467e9e30883ce81aa936ebad431767528a0ecf2859305"
+  },
+  {
+    "path": "apps/kumibase/src/client/SettingsPage.tsx",
+    "sha256": "e81849a2b6c12606fb50ea4f391d33fadcd2e2771dc39fff1b6886000c3989da"
+  },
+  {
+    "path": "apps/kumibase/src/client/WorkplaceRules.tsx",
+    "sha256": "31370a29a0e032223b7bf07f4828edd32c59023766bfa4f4c88bd24cd58e9f0c"
+  },
+  {
+    "path": "apps/kumibase/src/client/api.test.ts",
+    "sha256": "9b26cdd12be91cf2fa294e0227bfb7aefb8699a0505aa5bc00e9e03b07eb01b1"
+  },
+  {
+    "path": "apps/kumibase/src/client/api.ts",
+    "sha256": "73b8f3723ca42705a15c16143ad19748703d3736920f41a4a2897b02c9fbb433"
+  },
+  {
+    "path": "apps/kumibase/src/client/auth.tsx",
+    "sha256": "9050bd9eb1282717b9401053fe8e1ecc935b30fd8875fea792eb5a75ef7472cc"
+  },
+  {
+    "path": "apps/kumibase/src/client/format.test.ts",
+    "sha256": "0ce1f5e5b7c9136e3f895e3b4e0af4d6eb9c2e6df008ac6a0dd47a874c1e1e05"
+  },
+  {
+    "path": "apps/kumibase/src/client/format.ts",
+    "sha256": "45f7832cdecd2644a43326437a7fe8e26de4dfbabd909028e984faf094cd0c72"
+  },
+  {
+    "path": "apps/kumibase/src/client/main.tsx",
+    "sha256": "bc3354666fe9a30e44d51b88f767261658375c89f5364f19becb12dfadbe8b7f"
+  },
+  {
+    "path": "apps/kumibase/src/client/problem.test.ts",
+    "sha256": "33d7da30962193d89b6f8ed9f8637d5b8fc9b4556dd683c685a6a8aac08adcac"
+  },
+  {
+    "path": "apps/kumibase/src/client/problem.ts",
+    "sha256": "fb384cf30251e78f8fefb4fee0954cd0338e6a99e88dca02f283065cb15e0d41"
+  },
+  {
+    "path": "apps/kumibase/src/client/punch-state.test.ts",
+    "sha256": "847278eee9389cb62f6e68eecfeb2c82363c29830b8028d352f502ac8c81523c"
+  },
+  {
+    "path": "apps/kumibase/src/client/punch-state.ts",
+    "sha256": "54b16af7db6497de2eb539861d1bb3fb1877029cdb95598d1abceb85241067ea"
+  },
+  {
+    "path": "apps/kumibase/src/client/settings-forms.tsx",
+    "sha256": "c32523a60e651d9c995e84d0ee61aee24cfceceb168ceaa928836637a980cef1"
+  },
+  {
+    "path": "apps/kumibase/src/client/styles.css",
+    "sha256": "b93832e13a3f84b4af926e159d844bae2deb5ab67f17bd7898d0c79813431224"
+  },
+  {
+    "path": "apps/kumibase/src/client/types.ts",
+    "sha256": "cad58856ea5c9f3cd1ab6229e02edc11a0279051435987df87fcf01ce2200c3c"
+  },
+  {
+    "path": "apps/kumibase/src/client/ui.tsx",
+    "sha256": "4a90a5809741e2ee6054416f6d97b1bb85131ad46d7217c74c06ddf3a8518fd3"
+  },
+  {
+    "path": "apps/kumibase/src/entry-node.ts",
+    "sha256": "7af8a1396ae606489347c562f170e4db554f8388804132c78ea1be74748bcac6"
+  },
+  {
+    "path": "apps/kumibase/src/entry-worker.test.ts",
+    "sha256": "5b29809b3f2603c7e62875783dd4d4591f1f805c94c0aa88d84a7d875aa88178"
+  },
+  {
+    "path": "apps/kumibase/src/entry-worker.ts",
+    "sha256": "1cd513b4e9520590ecc46e2d40f2e70fac3255d7c734e0a9576a58de1f38b9e4"
+  },
+  {
+    "path": "apps/kumibase/src/server/attendance-http.ts",
+    "sha256": "c0e85c24a7e4d7ddf5b3e427f0f09b874041481dea5d69ec9c98d78f8c605d52"
+  },
+  {
+    "path": "apps/kumibase/src/server/compose.ts",
+    "sha256": "14dd79abddf3fc86ffed92cb583a57ea8f54c515551cd4b88802bfc17cf90839"
+  },
+  {
+    "path": "apps/kumibase/src/server/http.test.ts",
+    "sha256": "12a5d1e46eb346c1acbee0285bce8ae80d84a8aebcd70cbbfd9d7db725a9aeb3"
+  },
+  {
+    "path": "apps/kumibase/src/server/http.ts",
+    "sha256": "8706f4dfd42e803a446ef063bd5b467efc12ea72795b17add18d3c41261b0306"
+  },
+  {
+    "path": "apps/kumibase/src/server/personnel-key.test.ts",
+    "sha256": "50f45f3abc5a4cbba58de30815d21a908401766904afdbf3217d902743064221"
+  },
+  {
+    "path": "apps/kumibase/src/server/personnel-key.ts",
+    "sha256": "483eb3fa29870fcb3898b752fb8f91f2a8a1d32b48c35e30d3a2aa221d6a69a7"
+  },
+  {
+    "path": "apps/kumibase/src/server/problem.test.ts",
+    "sha256": "582fd54dec4b6c16dd9bae6217c7b18639f8d8be397d6f48b079e47562d8e03c"
+  },
+  {
+    "path": "apps/kumibase/src/server/problem.ts",
+    "sha256": "9eb786bd76d4aa65bb49920698215c37fa220e6ee16e47d7d4d2249e267d9610"
+  },
+  {
+    "path": "apps/kumibase/src/server/response-validation.test.ts",
+    "sha256": "76e31949e9e5c7915c206bad8a5448909e19e7bcba5ee30162d5e1a79e63819c"
+  },
+  {
+    "path": "apps/kumibase/src/server/response-validation.ts",
+    "sha256": "5960ecdc7caea2049a77d27efaffc110e2453fe53aa691fa0af9b2710487d1b6"
+  },
+  {
+    "path": "apps/kumibase/src/server/timezone.test.ts",
+    "sha256": "aae7bafae5ef3ec5c5f68ee2fa05b1b7843ca2a22c6b7ca5525509f1163f2c0d"
+  },
+  {
+    "path": "apps/kumibase/src/server/timezone.ts",
+    "sha256": "b2e6f52be5507584b6928609aa882d17f103147494a98cc626d5bf4edfd9fa91"
+  },
+  {
+    "path": "apps/kumibase/src/worker-configuration.d.ts",
+    "sha256": "1d78cc5efbdbb4704427db95b23a2fd0dc1478b2f397f2b6551af44b478eedd7"
+  },
+  {
+    "path": "apps/kumibase/src/worker-types.ts",
+    "sha256": "cf6e96efe40aaa0f19dfc02bcdfe2a04eae4eae75bcf6cf0109e5f4dbc7108f8"
+  },
+  {
+    "path": "apps/kumibase/vite.config.ts",
+    "sha256": "8e327110c5c11fb27dd8250996d07f23b08c6037d0114d1f07abf9ee568147ba"
+  },
+  {
+    "path": "apps/kumibase/wrangler.jsonc",
+    "sha256": "0e6388d36a63e5758ba6bc868dc9d16cce4d6da100720c8e7bedf5c50e4e12b8"
+  },
+  {
+    "path": "packages/attendance-application/package.json",
+    "sha256": "019a8d3ed0bd7712a9750947aab929e0dae8c5eaafd3015be7fb3b2edef0587e"
+  },
+  {
+    "path": "packages/attendance-application/src/attendance.ts",
+    "sha256": "c1fcc8d68096e037ab407d6a2c0f775011df1ae9e306849052c9d9888505147c"
+  },
+  {
+    "path": "packages/attendance-application/src/closing-guard.ts",
+    "sha256": "faf23499c3aa32036fa872ee448959c40307a8e9ab39fa3bdefa4c11b19db642"
+  },
+  {
+    "path": "packages/attendance-application/src/index.ts",
+    "sha256": "e66b44cf9327eff6286df8c8282fd586dac5bf42e94c67d62b8ec1682d1f4800"
+  },
+  {
+    "path": "packages/attendance-application/src/ports.ts",
+    "sha256": "7b428ada9772c96526ceb89fccf2806b209abca426e90554de14b163282c7cc1"
+  },
+  {
+    "path": "packages/attendance-application/src/settings.ts",
+    "sha256": "c9376e1b80d612a99071e46ce7dce8552e3dd36c6ed2128e67d5c87a3847154d"
+  },
+  {
+    "path": "packages/attendance-compliance/package.json",
+    "sha256": "9a983ecb8587d9027980cfbacc87f7c8cfd052abee066e53cef2896d1b6c3b09"
+  },
+  {
+    "path": "packages/attendance-compliance/src/agreement36.test.ts",
+    "sha256": "f9e04c5b368b16106d6b7694da5fe4b665865205e2a47124c686bdb8eb3a3a6e"
+  },
+  {
+    "path": "packages/attendance-compliance/src/agreement36.ts",
+    "sha256": "82c7d980df614e1c1312a83e7ed1cd36d167762b11ec346e9295405b4c1c7c4f"
+  },
+  {
+    "path": "packages/attendance-compliance/src/index.ts",
+    "sha256": "607ef7f585e3ea87b03ac478ab7870bc1e470c6b43e46d75ac253027c24afa2c"
+  },
+  {
+    "path": "packages/attendance-compliance/src/rules.ts",
+    "sha256": "a18eceecf2a34292eb4a15e89f72042f0e45b62fb24b9ca64c9344848fc67e0c"
+  },
+  {
+    "path": "packages/attendance-domain/package.json",
+    "sha256": "9298b586f00f26fa853c92fd4149b7a3f15795c295d1a16859f0cac3ae6f2007"
+  },
+  {
+    "path": "packages/attendance-domain/src/assignment/attendance-assignment.ts",
+    "sha256": "9d62596e6a405d45d92bc2c100e55dfd1ca19ce96cda330184180bcbab132e4a"
+  },
+  {
+    "path": "packages/attendance-domain/src/calendar/holiday-calendar.test.ts",
+    "sha256": "f960aac5fba4fc3db2d9fe9cfa1d4df125e105d4c9e949ebe286d21890e5c115"
+  },
+  {
+    "path": "packages/attendance-domain/src/calendar/holiday-calendar.ts",
+    "sha256": "c1a110ad4eb6dcd784c9a28471ec38b3d8ceeb916d934a812fad6dd516ecc7e1"
+  },
+  {
+    "path": "packages/attendance-domain/src/closing/closing-period.test.ts",
+    "sha256": "b568f0cc34626f8019863367226d9fe7dde85ca8043d62ecb729d4078b88d4b6"
+  },
+  {
+    "path": "packages/attendance-domain/src/closing/closing-period.ts",
+    "sha256": "fb4e3cc0cf0588d433dd2bdcb8eea782917cd39af0baa6a3b38f2c76e723b187"
+  },
+  {
+    "path": "packages/attendance-domain/src/closing/flex-closing-summary.test.ts",
+    "sha256": "b105cddad35598a92c2556f31c24b2c2d6b2c6af10bf2e25662b5f620309eaef"
+  },
+  {
+    "path": "packages/attendance-domain/src/closing/flex-closing-summary.ts",
+    "sha256": "a2ad16cd01b01d3dd2989eeea5c37ea96afa8d03393a466442ef83d9ecd1fd9d"
+  },
+  {
+    "path": "packages/attendance-domain/src/index.ts",
+    "sha256": "9ae393507a27cbcb5e130987254331fd63e7698aa7a175fba9f597b8cd8d6620"
+  },
+  {
+    "path": "packages/attendance-domain/src/leave/leave-grant-proposal.test.ts",
+    "sha256": "3634fd5b8a47713aa8c0e73e52de277c689dc41defd52359e1201e48d7aa62f6"
+  },
+  {
+    "path": "packages/attendance-domain/src/leave/leave-grant-proposal.ts",
+    "sha256": "df31104af88fe797c3b42316932325d8ed1ee3a9acfe085c2020d4e01fb834fc"
+  },
+  {
+    "path": "packages/attendance-domain/src/leave/leave-obligation.test.ts",
+    "sha256": "19913837cd55305cba4fedba5fca59237a892ee3bd8b4184861caf6b4c759820"
+  },
+  {
+    "path": "packages/attendance-domain/src/leave/leave-obligation.ts",
+    "sha256": "3fa38264971ba2d7d1fcfebe31dd48a6c944704bed223bb0ae3f8cf179a4c1d9"
+  },
+  {
+    "path": "packages/attendance-domain/src/leave/leave.test.ts",
+    "sha256": "02502b84f6f3487b27f283ecd084a33593916cc612308dcf5de864fc72243205"
+  },
+  {
+    "path": "packages/attendance-domain/src/leave/leave.ts",
+    "sha256": "8982fb20643d2dd4ece25bb4f7b53567562f911fee8e0345052b25941cf9cf48"
+  },
+  {
+    "path": "packages/attendance-domain/src/overtime-agreement/overtime-agreement.test.ts",
+    "sha256": "3c59b5e3ca1f583213355e60955b3102923cbea978ede412ed1ba857e698e197"
+  },
+  {
+    "path": "packages/attendance-domain/src/overtime-agreement/overtime-agreement.ts",
+    "sha256": "d2dd065ecec126569375b687c92bacb65bf438095e8c18849fe9db04dad7b2c7"
+  },
+  {
+    "path": "packages/attendance-domain/src/punch/punch-event.test.ts",
+    "sha256": "19ef319749b5d935033321a330d1891575d11ac56e3ac6a4ba961df9fbdf32a7"
+  },
+  {
+    "path": "packages/attendance-domain/src/punch/punch-event.ts",
+    "sha256": "73326d2ff207037d15748a1ca01183caef9f937dd61b3d6dba0af542634c8ee9"
+  },
+  {
+    "path": "packages/attendance-domain/src/report/attendance-book.test.ts",
+    "sha256": "7d005de25f1ada785984cf30a9fc5a721254febc9e4b15457dafa3ebb007715c"
+  },
+  {
+    "path": "packages/attendance-domain/src/report/attendance-book.ts",
+    "sha256": "09394cef922111c68b945337d80829ab78ae4abd0e1e99388196d0be0fdbb7a7"
+  },
+  {
+    "path": "packages/attendance-domain/src/report/payroll-export-format.test.ts",
+    "sha256": "1235d0921595ac2ac329c2aa801a8bb65f04e0f24443c2666f446046d251f9d0"
+  },
+  {
+    "path": "packages/attendance-domain/src/report/payroll-export-format.ts",
+    "sha256": "42e855ef07b9d3630ec3840c0cbb3b715286f6d3a24dd8f2da1c74accb857c00"
+  },
+  {
+    "path": "packages/attendance-domain/src/report/payroll-export.test.ts",
+    "sha256": "a83e9d93a5261134ad984313962f1e22672814c94b2b3c95ab7ce99db7a1badd"
+  },
+  {
+    "path": "packages/attendance-domain/src/report/payroll-export.ts",
+    "sha256": "be9f77bc6ef7141e8e38b6156feff203c349c384e3fb3b9bfb2582296c56c257"
+  },
+  {
+    "path": "packages/attendance-domain/src/report/test-helpers.ts",
+    "sha256": "22f6f00b2d147b231ab063d991e7fbce89acc3f7588d95b2354e163f02663d9a"
+  },
+  {
+    "path": "packages/attendance-domain/src/request/attendance-request.test.ts",
+    "sha256": "c2a8aa0332b25c2fb2eae916f2730413d12a8b2afc0a682ca67ab8ed2603fda9"
+  },
+  {
+    "path": "packages/attendance-domain/src/request/attendance-request.ts",
+    "sha256": "657ee845393c3693ba7f4a9e8cfa3a10384571a2627c86cd2a9e912cdd379e21"
+  },
+  {
+    "path": "packages/attendance-domain/src/shared/values.test.ts",
+    "sha256": "6fd990afa1e7d4601770562ee184cdfa82f220f0ecdbd30d0d7aeb37fe0f2683"
+  },
+  {
+    "path": "packages/attendance-domain/src/shared/values.ts",
+    "sha256": "eb93ec574de0e9c832071f2f9b393432eabe4ccab9b0e964d0ad56f607655630"
+  },
+  {
+    "path": "packages/attendance-domain/src/shift/shift-assignment.test.ts",
+    "sha256": "700a0f62bd4b0d59b245ad6a1c4ce3d7096da0819d981e320c6d232272d2f7c0"
+  },
+  {
+    "path": "packages/attendance-domain/src/shift/shift-assignment.ts",
+    "sha256": "25923d0c95e661411227d8cfa44f652face0c902bda653e47cd2ea5d62082eda"
+  },
+  {
+    "path": "packages/attendance-domain/src/test-helpers.ts",
+    "sha256": "dbe59077645dbd0099cdc430aacf28c2869803bec943ba967759e56db0b71a2c"
+  },
+  {
+    "path": "packages/attendance-domain/src/work-rule/work-rule.ts",
+    "sha256": "99637cfce4189786c190f039486bb58cfc8352f42a539e64f08e00927fe1be01"
+  },
+  {
+    "path": "packages/attendance-domain/src/work-system/work-system.test.ts",
+    "sha256": "9be92fde65b0f4a7d24b8ca0c312252109f506028b237a04fe36284640769dc5"
+  },
+  {
+    "path": "packages/attendance-domain/src/work-system/work-system.ts",
+    "sha256": "ceb56b86dc91bde7f97b8c8b18843b5c206c87d1a2b22ccb12ef1cc02254305c"
+  },
+  {
+    "path": "packages/attendance-engine/package.json",
+    "sha256": "bc6f7e84c3d1bf67279be8ab1c8421845eefef82a0c9a08c45d05330ba37729d"
+  },
+  {
+    "path": "packages/attendance-engine/src/classify.ts",
+    "sha256": "bd0bfb8cbbba623528821bda22a2ae973693526a1bf24bc8457249d645a17ff2"
+  },
+  {
+    "path": "packages/attendance-engine/src/daily.test.ts",
+    "sha256": "c03c44389584c7804078e7d53d9f2b2b39776fee4c942b26aec90d40fed38437"
+  },
+  {
+    "path": "packages/attendance-engine/src/daily.ts",
+    "sha256": "ba3b3be65260729ff49914fbc7299872a6391f1b278400213ae53a1e189715b8"
+  },
+  {
+    "path": "packages/attendance-engine/src/fixed.test.ts",
+    "sha256": "c08fca31eb411a743db64cf648273c82913ee8f3b297e1ad8591772599dea528"
+  },
+  {
+    "path": "packages/attendance-engine/src/fixed.ts",
+    "sha256": "c4c11935ccb526e6dcbb58fe6e75d780b97a0b02ca7884c6503499d047d947e5"
+  },
+  {
+    "path": "packages/attendance-engine/src/flex.test.ts",
+    "sha256": "e0835d3be39223997f1265396c4d9bb33f76757f7df5cd67fb4e2e9f12e8f11d"
+  },
+  {
+    "path": "packages/attendance-engine/src/flex.ts",
+    "sha256": "415561721006a39c53f4d4a9e19b91a516a17a83e33d289603aa9f9f3a0b63c4"
+  },
+  {
+    "path": "packages/attendance-engine/src/index.test.ts",
+    "sha256": "2e11c12c1624918f42655d719f5351458c81916206ee7124b7ae56cf0f4933ff"
+  },
+  {
+    "path": "packages/attendance-engine/src/index.ts",
+    "sha256": "7915f8b2adffcc311d722374837d58bfa456c5dd5a64b0f30c2b3ced329457d0"
+  },
+  {
+    "path": "packages/attendance-engine/src/rules.ts",
+    "sha256": "c561391df7618468605412145859cd5500cafada48d838cffe39909491cbe7c0"
+  },
+  {
+    "path": "packages/attendance-engine/src/spans.test.ts",
+    "sha256": "fc335f379566052c153995529cfda536ac65ec45b36c97e3ecf11f7f29bc3bc5"
+  },
+  {
+    "path": "packages/attendance-engine/src/spans.ts",
+    "sha256": "3e120728e1ebbdfb6ed3e8294d5044f1065460152fbadde4f47dd16da4c77abe"
+  },
+  {
+    "path": "packages/attendance-engine/src/test-helpers.ts",
+    "sha256": "c801d8e74c64a0c0fa884445bd9944d8a615099e9ae6ec35d8b2f41109c44edd"
+  },
+  {
+    "path": "packages/attendance-engine/src/types.ts",
+    "sha256": "70b10cedd5160a44dab496a69b25035f1ea10a4583fc80efee0ab74e2d5b6fb3"
+  },
+  {
+    "path": "packages/attendance-engine/src/variable.test.ts",
+    "sha256": "e5c69437f8c55d619867f5654de8be18efad9da9625b45716750a58e0c1bcf7e"
+  },
+  {
+    "path": "packages/attendance-engine/src/variable.ts",
+    "sha256": "cd82ffdcb1e6ceef796d5c64c5e58ba4e2ab637d4c695f578dbc560d93518af6"
+  },
+  {
+    "path": "packages/attendance-leave/package.json",
+    "sha256": "afc1789414c85135d0006a11eba4cffe15793f272599b973b3338d4d6d7e3c0b"
+  },
+  {
+    "path": "packages/attendance-leave/src/grant.test.ts",
+    "sha256": "7b3394d97914d1b257a80942f1628f691bbe06f042f0d42519f193a1850adde6"
+  },
+  {
+    "path": "packages/attendance-leave/src/grant.ts",
+    "sha256": "2455eccfeafd9c1c71f555017ed10220a20fd869d47bf211ac388b1e92cdab27"
+  },
+  {
+    "path": "packages/attendance-leave/src/index.ts",
+    "sha256": "de95b29562c4a87dab6352c648b0929ef4b0d7abf671db9ea1417c3443926208"
+  },
+  {
+    "path": "packages/attendance-leave/src/ledger.test.ts",
+    "sha256": "3f047d1d9eaf05bce69b811acb11d051e7771f0e43f5d001eddf9f8aa3a26302"
+  },
+  {
+    "path": "packages/attendance-leave/src/ledger.ts",
+    "sha256": "4e9fb4abd37104fb824d3e06ef1cb37b26158f65d57012ee3641deafea7dc2d1"
+  },
+  {
+    "path": "packages/attendance-leave/src/rules.ts",
+    "sha256": "47a2be4425856333bbfdfb4fd8d2beb7bc3c458175a2e3df9a8666f010da6a33"
+  },
+  {
+    "path": "packages/auth-better-auth/package.json",
+    "sha256": "d72bf766e558d40a018abf871a5934c913db62e641be8e41b759a94d4c6e258d"
+  },
+  {
+    "path": "packages/auth-better-auth/src/index.ts",
+    "sha256": "d251ab07b06b51882011eb3ad3e744a929f335f97d827b5ed8ea9d162937ba97"
+  },
+  {
+    "path": "packages/datetime/package.json",
+    "sha256": "b250a318a3379b62e67674dbfb84e622e8cab087cb9efa13ad7cb5fb2509ecd6"
+  },
+  {
+    "path": "packages/datetime/src/index.test.ts",
+    "sha256": "aad01ccf34cfa43d2899eb0d9e41b1653377361d34ed497681670a966dbe0d60"
+  },
+  {
+    "path": "packages/datetime/src/index.ts",
+    "sha256": "36294371849a83d3799a138d5e93e67582e8b6b2a9647c61653830e368f86e84"
+  },
+  {
+    "path": "packages/db-postgres/drizzle.config.ts",
+    "sha256": "9af795a8b5195c57d8bd9f43108b3337c69b98b17b5e976ba8ebf97dc6d1a6d4"
+  },
+  {
+    "path": "packages/db-postgres/migrations/0000_init.sql",
+    "sha256": "274f7c3a282104dea379175d3f3a21852088acda86902832d1b703e244556153"
+  },
+  {
+    "path": "packages/db-postgres/migrations/0001_audit_and_rls.sql",
+    "sha256": "1a8513efecfa14a01bc1d5f53630fbcd12652f777d88fdd969c9c0c538b20332"
+  },
+  {
+    "path": "packages/db-postgres/migrations/0002_business_aggregates.sql",
+    "sha256": "448e12af8cccbdab1ec9ea2a67b8f39c67f25f6019ecf17aa65f03c878c6fa81"
+  },
+  {
+    "path": "packages/db-postgres/migrations/0003_business_guards.sql",
+    "sha256": "9f4fe29b60b325d326395d985fa8e0f8e576ae69d8f6d402eab78ee3aab9cf1f"
+  },
+  {
+    "path": "packages/db-postgres/migrations/0004_idempotency.sql",
+    "sha256": "c1ce605f36401237c527773ed09948b53465cf2cab81cb21bf195f3b11162217"
+  },
+  {
+    "path": "packages/db-postgres/migrations/meta/0000_snapshot.json",
+    "sha256": "755304e684428b9fd7c7a7912388a85536aff50f3852a86a04181d3e4d72f412"
+  },
+  {
+    "path": "packages/db-postgres/migrations/meta/0001_snapshot.json",
+    "sha256": "a565d1c8cb9dd863d5acac374e9872e0d8971e6f51ccb624c4eda8ac8b4d876f"
+  },
+  {
+    "path": "packages/db-postgres/migrations/meta/0002_snapshot.json",
+    "sha256": "60f4e820aa2047d271478b807cc601a127dfd48f7ed341bd38bd1051a0fe4a4c"
+  },
+  {
+    "path": "packages/db-postgres/migrations/meta/0003_snapshot.json",
+    "sha256": "10afa3539b08ba0cd36cbe84257162f5caf7ca41f7fd4b2eb1f20c706aeca989"
+  },
+  {
+    "path": "packages/db-postgres/migrations/meta/0004_snapshot.json",
+    "sha256": "fd063ffc4cf6a614ea5fce6a09d033137d61b17ac6757c2ff5b199cd31d62666"
+  },
+  {
+    "path": "packages/db-postgres/migrations/meta/_journal.json",
+    "sha256": "df948b6e433f6dafd87de1b12548fe0fbf9ff0eac27c9c783eadf23280a66ed8"
+  },
+  {
+    "path": "packages/db-postgres/package.json",
+    "sha256": "ff956dbfe00dc24c20164bdb5ba9f6bda2a66bb2739517cbcf8e050076ba89fe"
+  },
+  {
+    "path": "packages/db-postgres/src/auth-schema.ts",
+    "sha256": "3b78bf225b8ef42456fb2dcd6e4afd4b27150e30e1e779ed5179aac0b7f884a7"
+  },
+  {
+    "path": "packages/db-postgres/src/business-schema.ts",
+    "sha256": "2e4913809cb59983c7af835ba75dd4abb4621711a43ad9c88dcec21efc1075e3"
+  },
+  {
+    "path": "packages/db-postgres/src/business.test.ts",
+    "sha256": "e1bba54944d3226d96df0a60ed47f68685d93a878fa5d0d845a26e1e8d58dfb4"
+  },
+  {
+    "path": "packages/db-postgres/src/index.test.ts",
+    "sha256": "6a212c674a5605ba7d40ba25fbfa21893978c77e785a6bf94b65bd664de34a4c"
+  },
+  {
+    "path": "packages/db-postgres/src/index.ts",
+    "sha256": "3ac0841f37402e04d3ccbc908b7230120bc59109ec396269fecc438373ee4969"
+  },
+  {
+    "path": "packages/db-postgres/src/migrations.test.ts",
+    "sha256": "f6d7c0d967f3969d9fe3b4ee43943dff74d2e44b9e9d78aea25d51de64ed1926"
+  },
+  {
+    "path": "packages/db-postgres/src/operation-schema.ts",
+    "sha256": "54d412793a2ce4efd075c983325372f425e6640729d5eb48a1a5818b204812e8"
+  },
+  {
+    "path": "packages/db-postgres/src/platform-schema.ts",
+    "sha256": "a09d6e92c92a331b670b3e4dfceca569011f04e676a11d11a48b149d1d22686a"
+  },
+  {
+    "path": "packages/db-postgres/src/schema.ts",
+    "sha256": "44ee86f36d21a9d027b1ae025bb5351909bbb1a3c84c3360f2f9874213b02f91"
+  },
+  {
+    "path": "packages/db-postgres/src/test-setup.ts",
+    "sha256": "d59c37f656ac5cec28576a379220c903c17b17c87fddf1c6e82acfd1d97e0489"
+  },
+  {
+    "path": "packages/db-sql/package.json",
+    "sha256": "b261f4acb498769f5395bcb1fd5a2a10700e378cf13fedaecbe9abc0367aed41"
+  },
+  {
+    "path": "packages/db-sql/src/attendance-application-testing.ts",
+    "sha256": "34a9674c3672ea3436caee7f171fd478c075ac6d6282800071d5e0ad91219821"
+  },
+  {
+    "path": "packages/db-sql/src/attendance-history-repositories.ts",
+    "sha256": "c457c2ba7b4f6af275f8d3c6d27c93301178e31225e28be6f47c76c3c528e029"
+  },
+  {
+    "path": "packages/db-sql/src/attendance-repositories.ts",
+    "sha256": "0a80946a664cbc0cf75b5cef48e072077d2a92285bbf8a1620e5246c32cd9411"
+  },
+  {
+    "path": "packages/db-sql/src/business-constraint-testing.ts",
+    "sha256": "83fe24940f90b7a4fbe88d57ce1b39d1fe7a257f51e3909b4759e8d38a2939bf"
+  },
+  {
+    "path": "packages/db-sql/src/business-testing.ts",
+    "sha256": "43b6ce84ebdedb2fb4e583437260b611fb6db2d5035eaf3ee8f549b86f6acb08"
+  },
+  {
+    "path": "packages/db-sql/src/closing-repository.ts",
+    "sha256": "af7ab5ee504fc81b1b2b3eaaa3ea86a532688fffdcc7dbcc57eaad909a89dc77"
+  },
+  {
+    "path": "packages/db-sql/src/executor.ts",
+    "sha256": "e2339e5657313a406065ea7d76ccf260a6823cb75ae306e9fe74377a5a7cdf22"
+  },
+  {
+    "path": "packages/db-sql/src/idempotency-repository.ts",
+    "sha256": "6ddf1ad962b6790152e243ae5e47ceaf3675b6ea026bd69d6558a2db270bb0e2"
+  },
+  {
+    "path": "packages/db-sql/src/index.ts",
+    "sha256": "9c8809d384ec43eb6f7ba5407507f56fbf30732913f0fcd2c7ee0cdeb452645a"
+  },
+  {
+    "path": "packages/db-sql/src/personnel-cipher.ts",
+    "sha256": "203a510d9a5ba6c55443b542f26dda8927e3cc82d2c3d6ad68382aba6fcf1dcd"
+  },
+  {
+    "path": "packages/db-sql/src/platform-repositories.ts",
+    "sha256": "0fc4bd65580327d1a6f555f53cc3d2ade015856b8b16843dbbc1cd51cfdf0ce6"
+  },
+  {
+    "path": "packages/db-sql/src/repository-context.ts",
+    "sha256": "6c8614aba7561800fc864928698b8da7e390b751e1c3918f65a44d5a7ac0afd6"
+  },
+  {
+    "path": "packages/db-sql/src/request-repository.ts",
+    "sha256": "7ec5f65744bc5a8db9b9ea38d112c07d76bf63917474e770eb80d670eedd54f4"
+  },
+  {
+    "path": "packages/db-sql/src/row.ts",
+    "sha256": "043a5a690acb0f00e50e7a06d67fcb4d85e95093373efaeef109a0097ff41179"
+  },
+  {
+    "path": "packages/db-sql/src/testing.ts",
+    "sha256": "07b2cc5e1e99a65df1eb7df48bce52ba0cc17024e456373aa8acc97fa567358a"
+  },
+  {
+    "path": "packages/db-sql/src/unit-of-work.ts",
+    "sha256": "b198b0bdae4ce4391aa845c33492fccd16b4c5b547464c5adb9637833ac77337"
+  },
+  {
+    "path": "packages/db-sqlite/drizzle.config.ts",
+    "sha256": "a59caf96276841bf367150e180523b6ae5028df70f7611e9a44f6aab547b852f"
+  },
+  {
+    "path": "packages/db-sqlite/migrations/0000_init.sql",
+    "sha256": "20107534f51bbe7ddda7cc1884d8ea48cf13e8a25fd8c905237113478677067a"
+  },
+  {
+    "path": "packages/db-sqlite/migrations/0001_audit_append_only.sql",
+    "sha256": "7c2324e0b5e80bb6b6d450f3b59c4bb96ddc693d719b9dfe5426eda3478b10e1"
+  },
+  {
+    "path": "packages/db-sqlite/migrations/0002_business_aggregates.sql",
+    "sha256": "00f2e2928f23977b9547e018f72bc7ba8af5de3dce3e35779f44edabc9b72d8b"
+  },
+  {
+    "path": "packages/db-sqlite/migrations/0003_business_guards.sql",
+    "sha256": "9578f5e7a4e888f50d7e6f337b94e516d0cf70972aa11120b165c2298c3cfab7"
+  },
+  {
+    "path": "packages/db-sqlite/migrations/0004_idempotency.sql",
+    "sha256": "cddafaf38dcb45eccead2fb8c0894c113858f8369ae55c3ba6614bc1765a4b6e"
+  },
+  {
+    "path": "packages/db-sqlite/migrations/meta/0000_snapshot.json",
+    "sha256": "fd46c50da71619cc9f027ad4a342bdc271627a40cad9d8a679ffe00368421711"
+  },
+  {
+    "path": "packages/db-sqlite/migrations/meta/0001_snapshot.json",
+    "sha256": "dbdde6d4fad36df6457638d061de5a494666aa1272d545bd74707e7d50cf20c1"
+  },
+  {
+    "path": "packages/db-sqlite/migrations/meta/0002_snapshot.json",
+    "sha256": "e34bb1c2c264d750c5c4d4aa45ad8a3b1c7db8c430079a40017cab1438c6657e"
+  },
+  {
+    "path": "packages/db-sqlite/migrations/meta/0003_snapshot.json",
+    "sha256": "1457822f8fd1808ba0d442c3dcd5cef787d0056530c62873f310f861afaac17e"
+  },
+  {
+    "path": "packages/db-sqlite/migrations/meta/0004_snapshot.json",
+    "sha256": "4a48dc4987ca5c75b4460b9826ca626d3aced5fba2ea3490e91530532de16626"
+  },
+  {
+    "path": "packages/db-sqlite/migrations/meta/_journal.json",
+    "sha256": "28947acc22844fcb9e4a3fdb66dbc21d8ded042caeee74ec7514e4105413601b"
+  },
+  {
+    "path": "packages/db-sqlite/package.json",
+    "sha256": "28e7d3eb1e7cb0e8cc3c5c4b8ace9a2934a8c5dbadc9ff4b9a73118f3c0ba90f"
+  },
+  {
+    "path": "packages/db-sqlite/src/auth-schema.ts",
+    "sha256": "a3cf2e46072e0c3e6194e956d1be0770168b1f53e33410be85978aa2fb7bc76c"
+  },
+  {
+    "path": "packages/db-sqlite/src/business-schema.ts",
+    "sha256": "88ff93bc568cc011f8f84ce0927a19b1877401910cb47bcfef940a9224b06411"
+  },
+  {
+    "path": "packages/db-sqlite/src/business.test.ts",
+    "sha256": "6999c78fc8af861f2308ade87273d92356d7ae7386b8977ff465830690201eb0"
+  },
+  {
+    "path": "packages/db-sqlite/src/d1.ts",
+    "sha256": "57ac5e082f536943702d970903a7f0cd0ac90811a73d15c1d36c09670494f87a"
+  },
+  {
+    "path": "packages/db-sqlite/src/migrations.test.ts",
+    "sha256": "9c166fc62a51474bc0deeddab290eb5c67f1502d653939fbbb4b7a4c5eb83862"
+  },
+  {
+    "path": "packages/db-sqlite/src/node.ts",
+    "sha256": "a1a7cd77589f9229108b13bc95be2a5a8381dcf3258f1c8a426c279fa792c158"
+  },
+  {
+    "path": "packages/db-sqlite/src/operation-schema.ts",
+    "sha256": "69ca8c39c2847c2e01f4513dad312b3fcfbbde9178c70818af541dc93ce866fe"
+  },
+  {
+    "path": "packages/db-sqlite/src/platform-schema.ts",
+    "sha256": "e71c9f736087e36e73db3f6ec49f39e94ace609b225d7a5d513c1dadf7534da6"
+  },
+  {
+    "path": "packages/db-sqlite/src/schema.ts",
+    "sha256": "44ee86f36d21a9d027b1ae025bb5351909bbb1a3c84c3360f2f9874213b02f91"
+  },
+  {
+    "path": "packages/db-sqlite/src/sqlite.test.ts",
+    "sha256": "14ca1d6f18e14e29e7ff4d49b1edce495b8e025e30a07cfb6524953895443f95"
+  },
+  {
+    "path": "packages/jp/package.json",
+    "sha256": "ab0dcd90808468abb4f663633643d54bbfd87602e8a002e8da9716aaac551db6"
+  },
+  {
+    "path": "packages/jp/src/holidays.test.ts",
+    "sha256": "a53fc42e83410cbcc613a30cada0d341016d6ce587e996595920964d6726271f"
+  },
+  {
+    "path": "packages/jp/src/holidays.ts",
+    "sha256": "46e6c3f12faadd7a9e64edc8afec2d941c633515b9fa388fc3c1a0cf18c92345"
+  },
+  {
+    "path": "packages/jp/src/index.ts",
+    "sha256": "533d91888bf945ead760355db72ecd05109d8c287c6ced863350f42c135cbdbd"
+  },
+  {
+    "path": "packages/jp/src/providers.ts",
+    "sha256": "936224ce378e5a0d7e303165a4c64012f5052b9359b9d6ba51cbeca62c4cb542"
+  },
+  {
+    "path": "packages/jp/src/resolve.test.ts",
+    "sha256": "c3ffda96e73acbfd67ae55c93fb0611ea11f04ab58c60b1e1c25ca8f3e4d7709"
+  },
+  {
+    "path": "packages/jp/src/resolve.ts",
+    "sha256": "9c5751f42c3654f8cec942b71ad3d61ed77162e1fccb0ed1810bc05c07976681"
+  },
+  {
+    "path": "packages/jp/src/rules.ts",
+    "sha256": "3a138317bc1a9a82d42a4e014c4c1815261effebb95e8701b2521cfbfcfe5340"
+  },
+  {
+    "path": "packages/jp/src/timezone.ts",
+    "sha256": "0b927ddbfdeca3556d9cbc7235ccf808fae0572fafa634a7aaf45a4c357c078d"
+  },
+  {
+    "path": "packages/jp/src/versions.ts",
+    "sha256": "1edbfa592eac9409378d8ad0cdf34bfb9eb00901082791ee672386eef6d9f896"
+  },
+  {
+    "path": "packages/platform-application/package.json",
+    "sha256": "821737d71adee0bc60528fbe73da75346f498b2e9632b93684a4929b57b685dd"
+  },
+  {
+    "path": "packages/platform-application/src/dto.ts",
+    "sha256": "9aa5ace8883e4cc53bd5a3afb52dc526a5dc61f62cf3ab67a0d282beb0097d8a"
+  },
+  {
+    "path": "packages/platform-application/src/index.ts",
+    "sha256": "08f72e07fd4e1886fe4bd3eb8e0a924b0b7bbe9f09ae183e92ea81974a05ec2a"
+  },
+  {
+    "path": "packages/platform-application/src/organization.ts",
+    "sha256": "1ebe41a980fae6780d7510ed77edd6b22d2120d59028941945c997c3c680731c"
+  },
+  {
+    "path": "packages/platform-application/src/platform.ts",
+    "sha256": "e47a5b4d659b42dc604b1e436575fdf922b5e2902f3476f00c0fcb9d989a15ac"
+  },
+  {
+    "path": "packages/platform-application/src/ports.ts",
+    "sha256": "539d98564b2fd20961cca690ac093fede127dfc987576195c614962c6b6fd821"
+  },
+  {
+    "path": "packages/platform-application/src/testing/index.ts",
+    "sha256": "a3eb388eac637c069dc5621fd00c7edbaa74c6e8c3bc226410e31968fde99924"
+  },
+  {
+    "path": "packages/platform-domain/package.json",
+    "sha256": "6e77501c62537d9c5081bf72d1fd385ad257d17833a0e54eaa71aef5ca411b6f"
+  },
+  {
+    "path": "packages/platform-domain/src/access/access.test.ts",
+    "sha256": "ff68710ce3d3f48f81e31b35f113ec560bf52654b90137bf7d40f1c238b2036f"
+  },
+  {
+    "path": "packages/platform-domain/src/access/access.ts",
+    "sha256": "0447c273d53f462fb2048aa04d4369e21f47986845637485a932e75b460f9743"
+  },
+  {
+    "path": "packages/platform-domain/src/access/scoped-role.test.ts",
+    "sha256": "5708b3116af86f3295655d0a060700de8d626707d5e49e5603220068f4b9412e"
+  },
+  {
+    "path": "packages/platform-domain/src/access/scoped-role.ts",
+    "sha256": "585b688a2821c44c000b50089e8e9457e40e3950394220b421da339e812f4ce0"
+  },
+  {
+    "path": "packages/platform-domain/src/audit/audit.ts",
+    "sha256": "28428b87fa1138aca7d3f2f15dbf3ae1a32e3d43dcb2fa7e44fc20a4bb7c171f"
+  },
+  {
+    "path": "packages/platform-domain/src/department/department.test.ts",
+    "sha256": "7bd3f2e4099303b7ca130107f5b1b39ed858a0c471724465793efa544936033e"
+  },
+  {
+    "path": "packages/platform-domain/src/department/department.ts",
+    "sha256": "1f6fcfd2dcf79c31170af77afa2dab79a44367b22a3605634c7aeee8402854ac"
+  },
+  {
+    "path": "packages/platform-domain/src/employee/employee.test.ts",
+    "sha256": "0868dda6cdb91e78a1adef2b672f157cb475efad710b3acd5fdd541a7dbcc90c"
+  },
+  {
+    "path": "packages/platform-domain/src/employee/employee.ts",
+    "sha256": "c5460e7f4ca5d15265e50c37863b01a81b7b7fa68194a0277e40a7590dc2e311"
+  },
+  {
+    "path": "packages/platform-domain/src/employment/employment.test.ts",
+    "sha256": "d7025baca00a44ad4c140103f7e37065b165411cd3e4ff431bacc78de3049073"
+  },
+  {
+    "path": "packages/platform-domain/src/employment/employment.ts",
+    "sha256": "3919a2e54190afec09bad91ad39c57f31b869bdb4e924fdcc7cd632d6c91d8e0"
+  },
+  {
+    "path": "packages/platform-domain/src/index.ts",
+    "sha256": "1e2305a394f0b97c707d80539d63f52249ed903a991db3e71f861aa6b9f0bdad"
+  },
+  {
+    "path": "packages/platform-domain/src/invitation/invitation.test.ts",
+    "sha256": "348317431329b6cb62fb8aad4bc62a16683ab49f6830d593cf9c5e308d677ac6"
+  },
+  {
+    "path": "packages/platform-domain/src/invitation/invitation.ts",
+    "sha256": "980d6ee540d0304775543aa1c980161cf6ac7a350f823b697f422ad79ffef92a"
+  },
+  {
+    "path": "packages/platform-domain/src/membership/membership.ts",
+    "sha256": "cb0fb0bbe372ce31a9631f1bb44738693f7da14033be700514b2fb3e3504f208"
+  },
+  {
+    "path": "packages/platform-domain/src/notification/notification.test.ts",
+    "sha256": "d4e743262a4467a02bfb99bcaeca52226cec9ee2e1288c5aafb3b83ecfa391de"
+  },
+  {
+    "path": "packages/platform-domain/src/notification/notification.ts",
+    "sha256": "22a9e16134cef9b5922cb16329e76641eebd7f0a791d07a9d184b3f841a03071"
+  },
+  {
+    "path": "packages/platform-domain/src/personnel/personnel-record.test.ts",
+    "sha256": "8769f21d9bccabbe0ff7af6821feb6148553de0de3c0515d6adf15174e01c0cf"
+  },
+  {
+    "path": "packages/platform-domain/src/personnel/personnel-record.ts",
+    "sha256": "277bb20147ebbb2371299c1cfa300dd4981a8bfaa8127640af5dbcb318efa5ad"
+  },
+  {
+    "path": "packages/platform-domain/src/register/worker-register.test.ts",
+    "sha256": "9be635dd48151b4be23d435a0a621807cb342fe355c752d9d3a69e1aa92b51c3"
+  },
+  {
+    "path": "packages/platform-domain/src/register/worker-register.ts",
+    "sha256": "120f146cd41dca289a9f1a49445aee42280a1a83d728ac7b6955d3b00f79878b"
+  },
+  {
+    "path": "packages/platform-domain/src/retention/record-retention.test.ts",
+    "sha256": "1dfd03433d816b4f0ee59a618d277e5fa9153cd7df398105444ec7e81a6416d2"
+  },
+  {
+    "path": "packages/platform-domain/src/retention/record-retention.ts",
+    "sha256": "a5ca3db45a39709e654c5f27d33b2d4f61fa97c5fac2c284f71f9f42f6f4a926"
+  },
+  {
+    "path": "packages/platform-domain/src/shared/errors.ts",
+    "sha256": "3eabb6fdc98feaa94cad030916c764587e598bcea9ae212cb60883979e3db26f"
+  },
+  {
+    "path": "packages/platform-domain/src/shared/events.ts",
+    "sha256": "266917a8cc9fe1ba4a6f0016d83b4982f9ad29330e5c1fd0aa0b9a6066e0cfec"
+  },
+  {
+    "path": "packages/platform-domain/src/shared/history.test.ts",
+    "sha256": "533d3494833dc85b78b024a2aff5a7e0cb9ef5e44844b04cc20dcdcc93795c02"
+  },
+  {
+    "path": "packages/platform-domain/src/shared/history.ts",
+    "sha256": "c371afd4db5bc317860ae7df999f903b0a0c026c1e1515c3c5742a619c3fbe36"
+  },
+  {
+    "path": "packages/platform-domain/src/shared/values.test.ts",
+    "sha256": "8c225bf26cf31bf1178b9521af04cad1b68932fe71d8cd9ae19a26a84ee4ee95"
+  },
+  {
+    "path": "packages/platform-domain/src/shared/values.ts",
+    "sha256": "e0e1bfa3d6506b352d19015caa552a6b96a7198cad80899e657d56e37cd8cf2d"
+  },
+  {
+    "path": "packages/platform-domain/src/tenant/tenant.ts",
+    "sha256": "902684d429892764bb8a3e4d0cb1df27eb948a00b18351536f8852f8c097d83f"
+  },
+  {
+    "path": "packages/platform-domain/src/test-helpers.ts",
+    "sha256": "bff78db0789bc81cf31ec228d2c2274202a3827ff0443d345ca833adf6f552eb"
+  },
+  {
+    "path": "packages/platform-domain/src/workplace/workplace.test.ts",
+    "sha256": "6d98e22fd0de1b60b774b153c22e7a960b2b3666e5e8d21012d45a1dcbce6be9"
+  },
+  {
+    "path": "packages/platform-domain/src/workplace/workplace.ts",
+    "sha256": "823be70963b23628e580896e878233aed5286602f82871d08752fdbcc033e154"
+  },
+  {
+    "path": "packages/poc-auth/drizzle.pg.config.ts",
+    "sha256": "84f63831704858216929c483f13d116cb3f173407efe99e2c06855c9e099d913"
+  },
+  {
+    "path": "packages/poc-auth/drizzle.sqlite.config.ts",
+    "sha256": "0168e82ecf3323fb81833fa766377fab91e27798586a1c3c78e9f4446e7bae5b"
+  },
+  {
+    "path": "packages/poc-auth/migrations/pg/0000_init.sql",
+    "sha256": "c8766041fb908bc54f95edd93f9e7e93e640794acc1e84490b11dfee23500cb3"
+  },
+  {
+    "path": "packages/poc-auth/migrations/pg/meta/0000_snapshot.json",
+    "sha256": "22c5b2407f69eb820a86f468eb8334b3691492ee82624e6ddc44998c98ed6ac1"
+  },
+  {
+    "path": "packages/poc-auth/migrations/pg/meta/_journal.json",
+    "sha256": "0abef7e0c886a98602d5d6d4acd4214de6dce9ee9255d5e488fb9beaefd38636"
+  },
+  {
+    "path": "packages/poc-auth/migrations/sqlite/0000_init.sql",
+    "sha256": "eefd957c583c0a181be0c3d68306cf06fbba86aef74a026071d44227b5c25ef7"
+  },
+  {
+    "path": "packages/poc-auth/migrations/sqlite/meta/0000_snapshot.json",
+    "sha256": "ff337109ca7448e66d6bb752243e727cccaa16a0d7a1a2285402795dd52cbff8"
+  },
+  {
+    "path": "packages/poc-auth/migrations/sqlite/meta/_journal.json",
+    "sha256": "da9011feba61ebca93f92b4cae71c7bdbb0240c811bf53b888a6b8eaffcd960c"
+  },
+  {
+    "path": "packages/poc-auth/package.json",
+    "sha256": "a85ee7f5457a45a3bf5e0f2a895448b87846dbc130655ba9d0751b544005f560"
+  },
+  {
+    "path": "packages/poc-auth/src/app.test.ts",
+    "sha256": "d09fc5476a53c801e553a007ecf4238fd0472895f0bcb52545ca15565664bbf4"
+  },
+  {
+    "path": "packages/poc-auth/src/app.ts",
+    "sha256": "a6a33f7350286177df64fbe4694e379e12f35368e5f798ddc8ced3002eaf7186"
+  },
+  {
+    "path": "packages/poc-auth/src/auth.ts",
+    "sha256": "8722fac3146a32f97bcc448a000a05089504cb2cdc096f868bbb028fa60d7fe0"
+  },
+  {
+    "path": "packages/poc-auth/src/cli-config-pg.ts",
+    "sha256": "047e72f402278a1dd5a26c4541cc20d5ea26cf0731bbae59fb1f499128b8849d"
+  },
+  {
+    "path": "packages/poc-auth/src/cli-config-sqlite.ts",
+    "sha256": "3c4ce1e1ff417abddabb8d3382a14cce69df18256ec08d37f6ab3a7d823d6012"
+  },
+  {
+    "path": "packages/poc-auth/src/platform-pg.ts",
+    "sha256": "7e68570f87a0c9789bb24e894c7b1662a3f3cca576925d9c236e8b8dae9c6d00"
+  },
+  {
+    "path": "packages/poc-auth/src/platform-sqlite.ts",
+    "sha256": "8332e6381d81fb6314df56198cb606774baf50d73918b4f616265d7b0c67de63"
+  },
+  {
+    "path": "packages/poc-auth/src/ports.ts",
+    "sha256": "9a5a638bc693049be8b5911f95efd61217972100db04ad85082cbc79886add54"
+  },
+  {
+    "path": "packages/poc-auth/src/schema-pg.ts",
+    "sha256": "75115d0f3043b13c2bf105c069b696c12902c2d6a5c3aaec14594e0eeb4aba44"
+  },
+  {
+    "path": "packages/poc-auth/src/schema-sqlite.ts",
+    "sha256": "b63d732d9fb3e8f4f2aec215a3e3081534716fd6baf1f40ddfd74e0496ecb8be"
+  },
+  {
+    "path": "packages/poc-auth/src/store.ts",
+    "sha256": "9078dca9cf2fc2b0c0d4eba81d757c25f583e5f44ed7f42705fdf51c1ed98fe5"
+  },
+  {
+    "path": "packages/poc-auth/src/test-harness.ts",
+    "sha256": "81a817cb0f01cd35da5f31bcec652a2919e5aef9e44596ac828eadbbd3a12814"
+  },
+  {
+    "path": "packages/poc-auth/src/worker.test.ts",
+    "sha256": "54d93e1cd4c2ae4e16aff6cffc994a642b85ea3ef63e02b60cf34f1a47949495"
+  },
+  {
+    "path": "packages/poc-auth/src/worker.ts",
+    "sha256": "4c91f85d9174079bdff268c98817a5d33568c62e468dc42463ff386529f1f239"
+  },
+  {
+    "path": "packages/poc-db/package.json",
+    "sha256": "0c7b78ea12fed0997c650c1917b7ecfe344d8561f77f94ef3024e03288038807"
+  },
+  {
+    "path": "packages/poc-db/src/core.test.ts",
+    "sha256": "d31bc0895b177c0443ce1dde26ce13dd9be43d44d98d385cdbb076b3d8e6de4e"
+  },
+  {
+    "path": "packages/poc-db/src/core.ts",
+    "sha256": "e31a0d39aee58b4d65a28ae592a1cde14c0d28d434034e60d418f5626e680e32"
+  },
+  {
+    "path": "packages/poc-db/src/executors-d1.ts",
+    "sha256": "bcd907d846a75273779fc0364f88e2fb9b878bc29eea1f861a7d080aa2244a7d"
+  },
+  {
+    "path": "packages/poc-db/src/executors.test.ts",
+    "sha256": "f46fddd1d367c2baf845fe1a7b771c13171c861a8cdf5fd9ed07da55c2e625a8"
+  },
+  {
+    "path": "packages/poc-db/src/executors.ts",
+    "sha256": "d86a29ce309e6c200c4004c832990f54e092f1df13195f3c05eb999edb9077e2"
+  },
+  {
+    "path": "packages/poc-db/src/schema.test.ts",
+    "sha256": "de1e766c93fd17d3ae4f49fa37a4f72aaec66c4c57bdb90ec43e092859b82042"
+  },
+  {
+    "path": "packages/poc-db/src/schema.ts",
+    "sha256": "a7470a601d0b14388e61684e23972cc4d6da96fb53563d0a19b9a22e412bfb2f"
+  },
+  {
+    "path": "packages/poc-db/src/sql.ts",
+    "sha256": "30fa47a2c935034e2f3fdedb789453d11f8df0330dcc28a2df3d3c131def17df"
+  },
+  {
+    "path": "packages/poc-db/src/test-setup.ts",
+    "sha256": "6ee72f2b4390cbcc308ead29cce446b893c4f918b1c88872bbc3e100c2c22178"
+  },
+  {
+    "path": "tools/test/boundaries.test.ts",
+    "sha256": "80f44f3d4ba44229a26886061265969f01638459a1a6bf5a7a17678e8ec91347"
+  },
+  {
+    "path": "tools/test/conventions.test.ts",
+    "sha256": "b441cc97920785e5b120c608c29bfcd4e0dcf0b903c7aaa8b78d49d8da7377f6"
+  },
+  {
+    "path": "tools/test/domain-model-coverage.test.ts",
+    "sha256": "2741b14daee2e6a466976e8f3f24b68d2fb8c2faf47271a1c89936c1b61213cd"
+  },
+  {
+    "path": "tools/test/traceability.test.ts",
+    "sha256": "ed01b41c782ec3f56b6b6ac5dfa8dfbffe4fee3dba18b2068e9373c5993a1da6"
+  }
+]

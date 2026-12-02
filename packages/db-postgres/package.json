@@ -1,0 +1,27 @@
+{
+  "name": "@kumibase/db-postgres",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./schema": "./src/schema.ts",
+    ".": "./src/index.ts",
+    "./test-setup": "./src/test-setup.ts"
+  },
+  "dependencies": {
+    "@kumibase/db-sql": "workspace:*",
+    "@kumibase/platform-domain": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@kumibase/db-sql": "workspace:*",
+    "@kumibase/platform-application": "workspace:*",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11",
+    "vitest": "^3.2.0"
+  },
+  "kumibase": {
+    "layer": "adapter"
+  }
+}

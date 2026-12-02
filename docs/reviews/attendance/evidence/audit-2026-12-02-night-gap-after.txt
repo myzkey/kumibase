@@ -1,0 +1,28 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ↓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > [LL-7.1] 2010施行をまたぐ月度は施行日前72hを60h閾値に使わず、施行後10hは割増区分0h
+ ↓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > [LL-7.1] 2010施行後60hちょうどと1秒超を、施行前実績とは独立に比較する
+ ↓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > 非有限/小数の打刻秒 NaN を正常な0hの結果として返さない
+ ↓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > 非有限/小数の打刻秒 Infinity を正常な0hの結果として返さない
+ ↓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > 非有限/小数の打刻秒 -Infinity を正常な0hの結果として返さない
+ ↓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：施行境界と不正な数量 > 非有限/小数の打刻秒 0.5 を正常な0hの結果として返さない
+ ↓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：勤務帰属と前月週の不完全データ > [LL-11.5] 月末勤務の翌月退勤時に発見した未終了休憩を、始業月の警告から落とさない
+ ↓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：勤務帰属と前月週の不完全データ > [LL-4.3] 月初と同じ週の前月未退勤を隠さず、週40h判定の入力不備を伝える
+ ↓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 逆転した集計期間を正常な0hにしない
+ ↓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 有給みなし秒 -1 の不正な数量を拒否する
+ ↓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 有給みなし秒 NaN の不正な数量を拒否する
+ ↓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 有給みなし秒 Infinity の不正な数量を拒否する
+ ↓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 有給みなし秒 0.5 の不正な数量を拒否する
+ ↓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 不正な所定 {"start":32400,"end":64800,"breakSeconds":null} でNaNや負の分類を作らない
+ ↓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 不正な所定 {"start":32400,"end":64800,"breakSeconds":-1} でNaNや負の分類を作らない
+ ↓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 不正な所定 {"start":32400,"end":64800,"breakSeconds":32401} でNaNや負の分類を作らない
+ ↓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 非有限の法定閾値を拒否する
+ ↓ packages/attendance-engine/src/independent-audit.test.ts > 独立再監査：設定不備を正常な集計にしない > 小数のフレックス清算月数を制度として受理しない
+ ✓ packages/attendance-engine/src/independent-audit.test.ts > [LL-3.1] 全暦日の休憩で区間が途切れても、再開日の早朝深夜と法定休日の秒を落とさない 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 18 skipped (19)
+   Start at  01:25:24
+   Duration  211ms (transform 65ms, setup 0ms, collect 85ms, tests 2ms, environment 0ms, prepare 30ms)
+

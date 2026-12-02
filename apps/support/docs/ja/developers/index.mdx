@@ -1,0 +1,108 @@
+---
+title: 構成・API・検証
+description: モノレポ構成、OpenAPI、認証とtenant、秒単位・冪等・確定版の契約、検証コマンドを案内します。
+---
+
+import { withBase } from "@rspress/core/runtime";
+
+# 構成・API・検証
+
+## リポジトリの構成
+
+| 場所                    | 内容                                               |
+| ----------------------- | -------------------------------------------------- |
+| `apps/kumibase`         | React画面、Hono API、Node/Workersの入口            |
+| `apps/support`          | このRspressドキュメントサイト                      |
+| `packages/platform-*`   | 従業員・所属・認可・監査等の共通基盤               |
+| `packages/attendance-*` | 勤怠・休暇・締めのドメイン、計算、業務ユースケース |
+| `packages/jp`           | 日本のルールを規則ポートへ提供                     |
+| `packages/db-*`         | SQLite/PostgreSQL/D1の永続化・契約                 |
+| `packages/datetime`     | 日付・時刻・区間                                   |
+| `docs/`                 | 要件、設計、ADR、レビューの詳細と検証記録          |
+
+計算ロジックの存在と、公開している業務の対応範囲は分けています。初期の制度制限や完全性チェックを、API連携で迂回しないでください。
+
+## OpenAPI
+
+<a href={withBase("/openapi.json")} download>
+  このサイトに同梱したOpenAPI JSONを保存する
+</a>
+。サポートサイトのビルド時点の仕様です。実際のアプリは `GET /api/openapi.json`
+を公開するため、稼働版と照合してください。このドキュメントサイト自身には業務APIはありません。
+
+正本は `apps/kumibase/src/api/` のZodスキーマ・ルート契約です。仕様書、型、fetchクライアントを生成します。
+
+```sh
+pnpm --filter @kumibase/app api:generate
+pnpm --filter @kumibase/app api:check
+```
+
+## 認証と変更要求
+
+認証はBetter Authの `/api/auth/*`、業務APIはセッションCookieを使います。複数所属時は `X-Kumibase-Tenant` で会社を選びます。Cookie付きの変更要求には公開URLの `Origin` が必要です。tenantをヘッダに指定しただけでは権限は得られません。
+
+不正要求は `application/problem+json` で返します。本文の `code` とHTTPステータスを扱い、例外やDBの任意メッセージを画面へ露出させないでください。
+
+## 主な操作の入口
+
+| 操作                         | HTTPパス                                                     |
+| ---------------------------- | ------------------------------------------------------------ |
+| 本人打刻                     | `POST /api/attendance/punches`。`Idempotency-Key` ヘッダ必須 |
+| 月次・日次                   | `/api/attendance/employees/{id}/monthly`・`daily`            |
+| 申請・判断                   | `/api/attendance/requests`・`/{id}/decision`                 |
+| 年休の照会                   | `/api/attendance/employees/{id}/leave`                       |
+| 36協定の会社条件・版履歴     | `GET /api/attendance/agreements/{id}/conditions`             |
+| 36協定の会社条件保存         | `POST /api/attendance/agreements/{id}/conditions`            |
+| 取得済み年休の取消し         | `POST /api/attendance/leave-usages/{id}/cancel`。理由が必要  |
+| 月度確定・解除               | `/api/attendance/closing/close`・`reopen`                    |
+| 給与の確定版・差分・受領申告 | `/api/attendance/exports/payroll`・`/diff`・`/receipts`      |
+| 出勤簿CSV                    | `GET /api/attendance/employees/{id}/exports/attendance`      |
+| 年休管理簿・名簿             | 同 `exports/annual-leave`・`exports/worker-register`         |
+
+パス一覧だけで要求を組み立てず、OpenAPIで必須のquery・JSON・期待版・権限を確認してください。
+
+### 36協定の会社条件
+
+条件の取得・保存は `agreement.manage` 権限と認証済みtenantで検査します。GETは `current` と追記された `history` を返します。POSTは初回の `expectedVersion: null`、更新時は最新の版番号に加え、`conditions`、協定原本の参照 `reference`、登録・変更理由 `reason` が必要です。応答が不明な場合はGETで保存有無を確認し、古い期待版の要求を繰り返さないでください。
+
+| 条件                          | 契約                                                                                  |
+| ----------------------------- | ------------------------------------------------------------------------------------- |
+| `generalDailyOvertimeSeconds` | 通常の日別時間外上限。0〜86400の整数秒                                                |
+| `specialDailyOvertimeSeconds` | 特別日別値。未設定はnull、設定時は通常値以上。協定の特別条項との関係も検査            |
+| `employeeIds`                 | nullは事業場全員、配列は明示対象者。空配列・重複・他tenantのIDは不可                  |
+| `holidayWork`                 | nullは法定休日労働不可。設定時は `maxDaysPerMonth`、`maxSecondsPerDay`、`windows`     |
+| `windows`                     | 暦日内の0〜86400秒による半開区間。最大8、空・逆転・重複を拒否。夜跨ぎは複数区間へ分割 |
+
+休日の上限日数は36協定の1月に対応します。1日1秒でも実休日労働があれば1日とし、実区間の重複はunionにして数えます。日別時間外は報告された労働日帰属、休日実績は実勤務を暦日別に分割して照合します。月跨ぎ・実区間と集計量の不整合等は推測で補完せず未判定・確定拒否へ伝えます。
+
+1協定につき共通の1条件セットで、職種別の複数セットの自動選択には未対応です。変更は原本参照・理由・版を保持し、締め済み期間に影響する更新を拒否します。先に解除し、変更後に再点検・再締めしてください。法定の上限規制をこのAPIで変更することはできません。
+
+適用協定が見つかっても条件が欠けている照会は、`agreement_conditions_missing` の警告付き未判定になります。時間外・法定休日労働がある月は条件未設定のまま締められません。読取り専用の照会は、特別日別値が設定されていても発動を推測せず、発動未確認の一般値超過を `daily_special_clause_required` と未判定で通知します。特別値自体の超過等の違反は保持し、特別日別値がない場合の一般値超過も違反として扱います。締め時は発動証跡を別に検査します。日別発動の記録自体は、月45時間超の回数には加算しません。
+
+設定値の根拠は [厚生労働省の36協定資料](https://www.mhlw.go.jp/content/001202904.pdf) と [上限規制の説明](https://www.startup-roudou.mhlw.go.jp/36_pact.html) を確認してください。届出・労使手続の成立や原本の真実性は人が確認します。数値評価の `checked` を、協定の全事項の適法性認定として扱わないでください。
+
+## 連携時の不変条件
+
+- 時間出力の単位は秒です。深夜等の重なる属性を二重総計しません。
+- 再送は同じ内容と同じ冪等キー、新しい操作は別キーを使います。
+- 承認・設定・締めの期待版が競合したら最新状態を読み直します。
+- 締め連番と出力形式版を分け、再取込みはハッシュと受領申告も照合します。
+- 休業のJSONは勤務暦・規程・給与計算での解釈が必要です。
+- 「未判定」を適法・問題なしに読み替えません。
+
+## 開発・検証
+
+Node 24以上とリポジトリ指定のpnpmを使います。
+
+```sh
+pnpm install
+pnpm check
+pnpm test:coverage
+pnpm --filter @kumibase/app build
+pnpm --filter @kumibase/app test:e2e
+pnpm docs:check
+```
+
+PostgreSQLの試験にはローカルの実行ツールが必要で、利用できない環境では条件付きskipがあります。法令の根拠は[法令と根拠資料](../legal/index.md)、利用条件は[対応範囲](../guide/scope.md)を確認してください。
+
+新しい業務機能や規則の変更時は、[ドキュメントの更新方法](./documentation.md)に従って公開説明も更新します。

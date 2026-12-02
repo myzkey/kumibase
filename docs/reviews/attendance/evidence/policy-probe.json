@@ -1,0 +1,16 @@
+{
+  "reproduction": "POL-001/POL-003/POL-004; domain only, not HTTP/UI execution",
+  "calendarWithNoHoliday": {
+    "dec7": {
+      "legalHoliday": false,
+      "scheduledHoliday": false
+    },
+    "warningsFromWeeksWithoutHoliday": []
+  },
+  "specialMeasureAcceptedWithoutIndustryOrHeadcount": true,
+  "proportionalAcceptedWithoutWeeklyHours": {
+    "grantClass": "days4",
+    "weeklyWorkdays": 4
+  },
+  "interpretation": "The missing qualifications cannot be supplied to these domain APIs. This does not assert that an actual ineligible workplace was deployed or that a grant was posted."
+}

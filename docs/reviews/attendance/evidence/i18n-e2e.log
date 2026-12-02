@@ -1,0 +1,22 @@
+$ playwright test
+
+Running 12 tests using 2 workers
+
+(node:28118) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28119) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 e2e/attendance.test.ts:95:1 › 会社の36協定条件を保存・再表示・版管理し、不正条件と法定上限超過を拒否する @critical (4.1s)
+  ✓   3 e2e/attendance.test.ts:282:1 › 打刻保存後に応答が途切れても、再読み込みと再送で二重登録しない @critical (2.8s)
+  ✓   4 e2e/attendance.test.ts:323:1 › 会社の切り替え後に、前の会社の台帳や遅い応答を表示しない (644ms)
+  ✓   2 e2e/attendance.test.ts:189:1 › 初期登録から設定・台帳・招待・本人の打刻・日次月次を操作できる @critical (10.6s)
+  ✓   5 e2e/attendance.test.ts:388:1 › 曜日別固定勤務・未来の暦を設定でき、未対応制度は利用できない (3.5s)
+  ✓   7 e2e/attendance.test.ts:600:1 › 時間年休の2時間単位を設定し、1時間申請を拒否して2時間申請だけ受け付ける @critical (2.7s)
+  ✓   8 e2e/i18n.test.ts:36:1 › language switching preserves setup input and re-localises an existing server error (1.2s)
+  ✓   6 e2e/attendance.test.ts:459:1 › 本人の訂正申請から別担当の承認・休業記録・締め・給与出力・解除まで操作できる @critical (5.2s)
+  ✓  10 e2e/i18n.test.ts:154:1 › browser preferences, saved priority, cross-tab changes and storage failure (880ms)
+  ✓  11 e2e/support-i18n.test.ts:56:1 › all support pages preserve Japanese URLs and serve complete English HTML (1.0s)
+  ✓   9 e2e/i18n.test.ts:80:1 › English administration, live success messages and all primary screens retain business data (2.7s)
+  ✓  12 e2e/support-i18n.test.ts:70:1 › support language switch keeps the page, English navigation/search stay English and mobile fits (1.5s)
+
+  12 passed (19.9s)

@@ -1,0 +1,12 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ✓ packages/db-postgres/src/business.test.ts (135 tests | 134 skipped) 1463ms
+ ✓ packages/db-sqlite/src/business.test.ts (270 tests | 268 skipped) 3627ms
+   ✓ 業務の永続化(D1(miniflare)) > 未来設定訂正は原本を保持し、取消後の再追記とtenant境界を保つ  386ms
+
+ Test Files  2 passed (2)
+      Tests  3 passed | 402 skipped (405)
+   Start at  23:35:02
+   Duration  4.63s (transform 302ms, setup 0ms, collect 1.41s, tests 5.09s, environment 0ms, prepare 72ms)
+

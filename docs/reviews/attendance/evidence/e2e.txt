@@ -1,0 +1,143 @@
+$ playwright test
+
+Running 4 tests using 2 workers
+
+(node:8672) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8673) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 e2e/attendance.test.ts:82:1 › 初期登録から設定・台帳・招待・本人の打刻・日次月次を操作できる @critical (11.2s)
+  ✘  1 e2e/attendance.test.ts:175:1 › 打刻保存後に応答が途切れても、再読み込みと再送で二重登録しない @critical (11.2s)
+(node:9081) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9082) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 e2e/attendance.test.ts:216:1 › 会社の切り替え後に、前の会社の台帳や遅い応答を表示しない (735ms)
+  ✘  3 e2e/attendance.test.ts:281:1 › 勤務制度・未来の暦・変形制のシフトを設定して置き換えられる (10.8s)
+
+
+  1) e2e/attendance.test.ts:82:1 › 初期登録から設定・台帳・招待・本人の打刻・日次月次を操作できる @critical ───────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: '打刻', exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: '打刻', exact: true }) with timeout 10000ms
+      - waiting for getByRole('heading', { name: '打刻', exact: true })
+
+
+      13 |   await page.getByLabel("パスワード", { exact: true }).fill(PASSWORD);
+      14 |   await page.getByRole("button", { name: "アカウントを作成して参加" }).click();
+    > 15 |   await expect(page.getByRole("heading", { name: "打刻", exact: true })).toBeVisible();
+         |                                                                        ^
+      16 | }
+      17 | const firstOfMonth = () =>
+      18 |   new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" })
+        at createCompany (/Users/y_miyazaki/src/blog/kumibase/apps/kumibase/e2e/attendance.test.ts:15:72)
+        at /Users/y_miyazaki/src/blog/kumibase/apps/kumibase/e2e/attendance.test.ts:89:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/attendance-初期登録から設定・台帳・招待・本人の打刻・日次月次を操作できる-critical/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/attendance-初期登録から設定・台帳・招待・本人の打刻・日次月次を操作できる-critical/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/attendance-初期登録から設定・台帳・招待・本人の打刻・日次月次を操作できる-critical/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/attendance-初期登録から設定・台帳・招待・本人の打刻・日次月次を操作できる-critical/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) e2e/attendance.test.ts:175:1 › 打刻保存後に応答が途切れても、再読み込みと再送で二重登録しない @critical ──────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: '打刻', exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: '打刻', exact: true }) with timeout 10000ms
+      - waiting for getByRole('heading', { name: '打刻', exact: true })
+
+
+      13 |   await page.getByLabel("パスワード", { exact: true }).fill(PASSWORD);
+      14 |   await page.getByRole("button", { name: "アカウントを作成して参加" }).click();
+    > 15 |   await expect(page.getByRole("heading", { name: "打刻", exact: true })).toBeVisible();
+         |                                                                        ^
+      16 | }
+      17 | const firstOfMonth = () =>
+      18 |   new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" })
+        at createCompany (/Users/y_miyazaki/src/blog/kumibase/apps/kumibase/e2e/attendance.test.ts:15:72)
+        at /Users/y_miyazaki/src/blog/kumibase/apps/kumibase/e2e/attendance.test.ts:176:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/attendance-打刻保存後に応答が途切れても、再読み込みと再送で二重登録しない-critical/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/attendance-打刻保存後に応答が途切れても、再読み込みと再送で二重登録しない-critical/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/attendance-打刻保存後に応答が途切れても、再読み込みと再送で二重登録しない-critical/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/attendance-打刻保存後に応答が途切れても、再読み込みと再送で二重登録しない-critical/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) e2e/attendance.test.ts:281:1 › 勤務制度・未来の暦・変形制のシフトを設定して置き換えられる ──────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: '打刻', exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: '打刻', exact: true }) with timeout 10000ms
+      - waiting for getByRole('heading', { name: '打刻', exact: true })
+
+
+      13 |   await page.getByLabel("パスワード", { exact: true }).fill(PASSWORD);
+      14 |   await page.getByRole("button", { name: "アカウントを作成して参加" }).click();
+    > 15 |   await expect(page.getByRole("heading", { name: "打刻", exact: true })).toBeVisible();
+         |                                                                        ^
+      16 | }
+      17 | const firstOfMonth = () =>
+      18 |   new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" })
+        at createCompany (/Users/y_miyazaki/src/blog/kumibase/apps/kumibase/e2e/attendance.test.ts:15:72)
+        at /Users/y_miyazaki/src/blog/kumibase/apps/kumibase/e2e/attendance.test.ts:282:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/attendance-勤務制度・未来の暦・変形制のシフトを設定して置き換えられる/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/attendance-勤務制度・未来の暦・変形制のシフトを設定して置き換えられる/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/attendance-勤務制度・未来の暦・変形制のシフトを設定して置き換えられる/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/attendance-勤務制度・未来の暦・変形制のシフトを設定して置き換えられる/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    e2e/attendance.test.ts:82:1 › 初期登録から設定・台帳・招待・本人の打刻・日次月次を操作できる @critical ────────────────────────
+    e2e/attendance.test.ts:175:1 › 打刻保存後に応答が途切れても、再読み込みと再送で二重登録しない @critical ───────────────────────
+    e2e/attendance.test.ts:281:1 › 勤務制度・未来の暦・変形制のシフトを設定して置き換えられる ───────────────────────────────────
+  1 passed (23.3s)
+[ELIFECYCLE] Command failed with exit code 1.
+Error: ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
+
+  × "pnpm recursive run" failed in /Users/y_miyazaki/src/blog/kumibase/apps/
+  │ kumibase
+

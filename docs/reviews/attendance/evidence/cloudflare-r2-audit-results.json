@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-02 JST",
+  "status": "complete; owned production source and tests frozen",
+  "implementation": {
+    "binding": "optional LOGS; no binding retains original local-only audit behavior",
+    "cron": "existing scheduled monitor only; no new Cron",
+    "source": "D1 audit records remain the canonical searchable chain; existing full-chain verification retained",
+    "newPagePort": "AuditRepository.listSealedAfter(tenantId,afterSeq,limit), sealed-only, seq keyset, limit1..100",
+    "pageBudget": "one new page maximum100 per tenant per scheduled invocation, plus at most1 D1 cursor anchor row; no archive full table/object listing",
+    "batchPrefix": "audit/v1/<tenant>/<20-digit-first>-<20-digit-last>-<headHash>.jsonl",
+    "batchFormat": "metadata header + one sealed audit DTO per line; recordsSha256 + sequence/previousHash/headHash; complete per-row auditHash verification",
+    "checkpoint": "audit-checkpoints/v1/<tenant>.json; strict format/version/tenant/seq/hash/key shape; previous archive object and D1 cursor anchor revalidated",
+    "immutableWrites": "get and exact-body compare; create-only etagDoesNotMatch:*; ambiguous/locked writes re-read and compare; never overwrite existing batch content",
+    "checkpointCas": "etagMatches previous etag or etagDoesNotMatch:* for absent cursor; no progress on failure; concurrent unequal batch sizes retain complete contiguous coverage",
+    "limits": {
+      "newRecords": 100,
+      "batchBytes": 4194304,
+      "checkpointBytes": 4096
+    },
+    "health": "seal/verify exception, broken chain, stale unsealed events, and archive errors alert/dedupe then reject with audit_health_check_failed; scheduled execution is not marked ok",
+    "preserved": "notification claim dedupe and mail-failure claim release/retry; audit transaction and chain semantics unchanged"
+  },
+  "tests": {
+    "r2ArchiveAndMonitor": {
+      "passed": 14,
+      "failed": 0,
+      "log": "cloudflare-r2-audit-tests.log"
+    },
+    "sqlPageParity": {
+      "passed": 3,
+      "failed": 0,
+      "filteredOthers": 139,
+      "databases": ["SQLite", "Miniflare D1", "PostgreSQL constrained app role"],
+      "log": "cloudflare-r2-audit-keyset-tests.log"
+    },
+    "workerdIntegration": "CAL reported9 passed including tampered audit -> scheduled exception -> R2 runtime event",
+    "typecheck": "pass",
+    "ownedTypedLint": "pass",
+    "ownedFormatting": "pass"
+  },
+  "cases": [
+    "205 sealed +1 unsealed archived as100/100/5, no unsealed leak",
+    "batch failure leaves absent checkpoint",
+    "batch success/checkpoint failure reuses exact existing content",
+    "invalid checkpoint format/version/hash rejects without reset",
+    "ahead checkpoint/wrong tenant/missing referenced object reject without mutation",
+    "different existing batch content is never overwritten",
+    "BucketLock409/ambiguous successful create resolved by exact existing body match",
+    "source anchor body-only mutation rehashed and rejected",
+    "parallel batch2/batch4 CAS gives one checkpoint winner then resumes without gaps",
+    "invalid batch limits and oversized checkpoint refused",
+    "seal/verify exception or verify false/stale remain rejected even with existing notification claim",
+    "R2 failure plus mail failure releases notification claim for next run"
+  ],
+  "operationalLimits": [
+    "BucketLock must cover audit/ only, not mutable audit-checkpoints/; global lock stalls checkpoint replacement",
+    "Private bucket access and explicit retention configuration remain operator tasks",
+    "R2 archive alone does not prove original historical data was never modified; D1 verification, retention, and access control remain necessary",
+    "Existing full-chain D1 verification still reads the complete chain; the new archive path itself is bounded",
+    "Production R2 durability/retention and remote-cloud recovery were not exercised; Miniflare R2 semantics and workerd integration were tested"
+  ],
+  "sources": [
+    "https://developers.cloudflare.com/r2/api/workers/workers-api-reference/",
+    "https://developers.cloudflare.com/r2/reference/consistency/",
+    "https://developers.cloudflare.com/r2/buckets/bucket-locks/",
+    "https://developers.cloudflare.com/workers/best-practices/"
+  ],
+  "sourceSha256": {
+    "apps/kumibase/src/server/audit-archive.ts": "0b4b64decf7784c8b0644f68272311781930aec0e18e9ef3ac65a7c710290a9a",
+    "apps/kumibase/src/server/audit-monitor.ts": "6cb3db5b9636f57e8cb058aabc319e38f440ac122c5df0f36f86a838cc257d3f",
+    "apps/kumibase/src/server/compose.ts": "470f3f8effd9e3f3113122a80aa496cdc528c76298c54951bad4e5a0d521a277",
+    "apps/kumibase/src/entry-worker.ts": "9a39c041d9186b614c42a0ad9526b13d604c767eb1c0bcc5d36fa4899e87af25",
+    "packages/platform-domain/src/audit/audit.ts": "a0f60c8d3ca12274f04a68df6af9fa1c30dc2b3b8f64c8ba05cbd640989c4d3f",
+    "packages/db-sql/src/unit-of-work.ts": "376d8acd362fd26c1e153cff745e583b54e5372091a6aee78217bb8e2b97445e"
+  }
+}

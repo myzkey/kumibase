@@ -1,0 +1,5 @@
+$ oxfmt --check
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 112ms on 397 files using 14 threads.

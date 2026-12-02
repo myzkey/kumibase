@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ✓ packages/db-sqlite/src/operations.test.ts (98 tests | 87 skipped) 214ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed | 87 skipped (98)
+   Start at  02:07:26
+   Duration  1.12s (transform 295ms, setup 0ms, collect 760ms, tests 214ms, environment 0ms, prepare 33ms)
+

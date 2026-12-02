@@ -1,0 +1,443 @@
+{
+  "scope": "Vitest product-source unit/integration V8 coverage; browser E2E and child-process bundles are not merged; generated API, PoC and test fixtures excluded",
+  "tests": {
+    "passed": 1276,
+    "failed": 0,
+    "skipped": 8,
+    "files": 99
+  },
+  "skipped": [
+    {
+      "file": "packages/db-sqlite/src/business.test.ts",
+      "name": "業務の永続化(SQLite) PostgreSQL の RLS は新しいすべての表を、WHERE の指定が無くても分離する",
+      "status": "skipped"
+    },
+    {
+      "file": "packages/db-sqlite/src/business.test.ts",
+      "name": "業務の永続化(D1(miniflare)) PostgreSQL の RLS は新しいすべての表を、WHERE の指定が無くても分離する",
+      "status": "skipped"
+    },
+    {
+      "file": "packages/db-sqlite/src/sqlite.test.ts",
+      "name": "リポジトリと作業単位の契約(SQLite(better-sqlite3)) テナントの分離: 他テナントの範囲では、読めず・更新できない",
+      "status": "skipped"
+    },
+    {
+      "file": "packages/db-sqlite/src/sqlite.test.ts",
+      "name": "リポジトリと作業単位の契約(Cloudflare D1(miniflare)) テナントの分離: 他テナントの範囲では、読めず・更新できない",
+      "status": "skipped"
+    },
+    {
+      "file": "packages/poc-auth/src/app.test.ts",
+      "name": "sqlite 外部ユーザー(社労士)は複数の会社に属し、指定した会社のデータだけを見る",
+      "status": "skipped"
+    },
+    {
+      "file": "packages/poc-auth/src/app.test.ts",
+      "name": "sqlite 別のメールアドレス宛ての招待は、ログインしていても受諾できない",
+      "status": "skipped"
+    },
+    {
+      "file": "packages/poc-auth/src/app.test.ts",
+      "name": "d1 外部ユーザー(社労士)は複数の会社に属し、指定した会社のデータだけを見る",
+      "status": "skipped"
+    },
+    {
+      "file": "packages/poc-auth/src/app.test.ts",
+      "name": "d1 別のメールアドレス宛ての招待は、ログインしていても受諾できない",
+      "status": "skipped"
+    }
+  ],
+  "e2e": {
+    "suite": 6,
+    "passed": 6,
+    "failed": 0,
+    "hourlyUnitRepeatRuns": 5,
+    "hourlyUnitRepeatPassed": 5
+  },
+  "totalCoverage": {
+    "lines": {
+      "total": 30445,
+      "covered": 23508,
+      "skipped": 0,
+      "pct": 77.21
+    },
+    "statements": {
+      "total": 30445,
+      "covered": 23508,
+      "skipped": 0,
+      "pct": 77.21
+    },
+    "functions": {
+      "total": 1613,
+      "covered": 1480,
+      "skipped": 0,
+      "pct": 91.75
+    },
+    "branches": {
+      "total": 6328,
+      "covered": 5558,
+      "skipped": 0,
+      "pct": 87.83
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "coverageByArea": {
+    "apps/kumibase/src/entry-node.ts": {
+      "lines": {
+        "total": 137,
+        "covered": 0,
+        "pct": 0
+      },
+      "branches": {
+        "total": 1,
+        "covered": 0,
+        "pct": 0
+      },
+      "functions": {
+        "total": 1,
+        "covered": 0,
+        "pct": 0
+      }
+    },
+    "apps/kumibase/src/entry-worker.ts": {
+      "lines": {
+        "total": 50,
+        "covered": 0,
+        "pct": 0
+      },
+      "branches": {
+        "total": 1,
+        "covered": 0,
+        "pct": 0
+      },
+      "functions": {
+        "total": 1,
+        "covered": 0,
+        "pct": 0
+      }
+    },
+    "apps/kumibase/src/maintenance-node.ts": {
+      "lines": {
+        "total": 15,
+        "covered": 0,
+        "pct": 0
+      },
+      "branches": {
+        "total": 1,
+        "covered": 0,
+        "pct": 0
+      },
+      "functions": {
+        "total": 1,
+        "covered": 0,
+        "pct": 0
+      }
+    },
+    "apps/kumibase/src/worker-types.ts": {
+      "lines": {
+        "total": 0,
+        "covered": 0,
+        "pct": null
+      },
+      "branches": {
+        "total": 1,
+        "covered": 1,
+        "pct": 100
+      },
+      "functions": {
+        "total": 1,
+        "covered": 1,
+        "pct": 100
+      }
+    },
+    "apps/kumibase/src/api": {
+      "lines": {
+        "total": 1921,
+        "covered": 1921,
+        "pct": 100
+      },
+      "branches": {
+        "total": 17,
+        "covered": 17,
+        "pct": 100
+      },
+      "functions": {
+        "total": 14,
+        "covered": 14,
+        "pct": 100
+      }
+    },
+    "apps/kumibase/src/client": {
+      "lines": {
+        "total": 4782,
+        "covered": 191,
+        "pct": 3.99
+      },
+      "branches": {
+        "total": 114,
+        "covered": 86,
+        "pct": 75.44
+      },
+      "functions": {
+        "total": 48,
+        "covered": 20,
+        "pct": 41.67
+      }
+    },
+    "apps/kumibase/src/server": {
+      "lines": {
+        "total": 1934,
+        "covered": 1630,
+        "pct": 84.28
+      },
+      "branches": {
+        "total": 603,
+        "covered": 474,
+        "pct": 78.61
+      },
+      "functions": {
+        "total": 91,
+        "covered": 72,
+        "pct": 79.12
+      }
+    },
+    "packages/attendance-application": {
+      "lines": {
+        "total": 3852,
+        "covered": 3683,
+        "pct": 95.61
+      },
+      "branches": {
+        "total": 1602,
+        "covered": 1280,
+        "pct": 79.9
+      },
+      "functions": {
+        "total": 155,
+        "covered": 151,
+        "pct": 97.42
+      }
+    },
+    "packages/attendance-compliance": {
+      "lines": {
+        "total": 201,
+        "covered": 197,
+        "pct": 98.01
+      },
+      "branches": {
+        "total": 93,
+        "covered": 91,
+        "pct": 97.85
+      },
+      "functions": {
+        "total": 2,
+        "covered": 2,
+        "pct": 100
+      }
+    },
+    "packages/attendance-domain": {
+      "lines": {
+        "total": 2922,
+        "covered": 2873,
+        "pct": 98.32
+      },
+      "branches": {
+        "total": 1076,
+        "covered": 1009,
+        "pct": 93.77
+      },
+      "functions": {
+        "total": 467,
+        "covered": 444,
+        "pct": 95.07
+      }
+    },
+    "packages/attendance-engine": {
+      "lines": {
+        "total": 678,
+        "covered": 667,
+        "pct": 98.38
+      },
+      "branches": {
+        "total": 291,
+        "covered": 277,
+        "pct": 95.19
+      },
+      "functions": {
+        "total": 42,
+        "covered": 42,
+        "pct": 100
+      }
+    },
+    "packages/attendance-leave": {
+      "lines": {
+        "total": 304,
+        "covered": 304,
+        "pct": 100
+      },
+      "branches": {
+        "total": 195,
+        "covered": 184,
+        "pct": 94.36
+      },
+      "functions": {
+        "total": 17,
+        "covered": 17,
+        "pct": 100
+      }
+    },
+    "packages/auth-better-auth": {
+      "lines": {
+        "total": 102,
+        "covered": 87,
+        "pct": 85.29
+      },
+      "branches": {
+        "total": 22,
+        "covered": 20,
+        "pct": 90.91
+      },
+      "functions": {
+        "total": 9,
+        "covered": 8,
+        "pct": 88.89
+      }
+    },
+    "packages/datetime": {
+      "lines": {
+        "total": 175,
+        "covered": 162,
+        "pct": 92.57
+      },
+      "branches": {
+        "total": 97,
+        "covered": 93,
+        "pct": 95.88
+      },
+      "functions": {
+        "total": 30,
+        "covered": 26,
+        "pct": 86.67
+      }
+    },
+    "packages/db-postgres": {
+      "lines": {
+        "total": 1497,
+        "covered": 782,
+        "pct": 52.24
+      },
+      "branches": {
+        "total": 45,
+        "covered": 36,
+        "pct": 80
+      },
+      "functions": {
+        "total": 22,
+        "covered": 11,
+        "pct": 50
+      }
+    },
+    "packages/db-sql": {
+      "lines": {
+        "total": 6489,
+        "covered": 6476,
+        "pct": 99.8
+      },
+      "branches": {
+        "total": 1017,
+        "covered": 963,
+        "pct": 94.69
+      },
+      "functions": {
+        "total": 287,
+        "covered": 279,
+        "pct": 97.21
+      }
+    },
+    "packages/db-sqlite": {
+      "lines": {
+        "total": 1560,
+        "covered": 807,
+        "pct": 51.73
+      },
+      "branches": {
+        "total": 54,
+        "covered": 48,
+        "pct": 88.89
+      },
+      "functions": {
+        "total": 22,
+        "covered": 11,
+        "pct": 50
+      }
+    },
+    "packages/jp": {
+      "lines": {
+        "total": 1339,
+        "covered": 1337,
+        "pct": 99.85
+      },
+      "branches": {
+        "total": 74,
+        "covered": 72,
+        "pct": 97.3
+      },
+      "functions": {
+        "total": 17,
+        "covered": 17,
+        "pct": 100
+      }
+    },
+    "packages/platform-application": {
+      "lines": {
+        "total": 588,
+        "covered": 543,
+        "pct": 92.35
+      },
+      "branches": {
+        "total": 240,
+        "covered": 166,
+        "pct": 69.17
+      },
+      "functions": {
+        "total": 39,
+        "covered": 37,
+        "pct": 94.87
+      }
+    },
+    "packages/platform-domain": {
+      "lines": {
+        "total": 1899,
+        "covered": 1848,
+        "pct": 97.31
+      },
+      "branches": {
+        "total": 784,
+        "covered": 741,
+        "pct": 94.52
+      },
+      "functions": {
+        "total": 347,
+        "covered": 328,
+        "pct": 94.52
+      }
+    }
+  },
+  "notes": [
+    "A coverage percentage is not proof of legal correctness.",
+    "8 existing skips: PostgreSQL-only RLS cases on other backends and existing PoC-specific cases.",
+    "Initial scope and operator/expert review conditions remain."
+  ],
+  "filenameNormalization": {
+    "renamedFiles": 16,
+    "sourceCheck": "No uppercase TS/TSX filenames under apps and packages",
+    "postRenameTestsPassed": 1276,
+    "postRenameE2ePassed": 6
+  }
+}

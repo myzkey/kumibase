@@ -1,0 +1,11 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ✓ tools/test/domain-model-coverage.test.ts (3 tests) 6ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  02:39:23
+   Duration  157ms (transform 14ms, setup 0ms, collect 13ms, tests 6ms, environment 0ms, prepare 32ms)
+
+JSON report written to /tmp/kumibase-final-domain-mapping.json

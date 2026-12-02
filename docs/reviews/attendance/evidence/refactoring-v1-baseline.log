@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ✓ apps/kumibase/src/server/audit-archive.test.ts (9 tests | 8 skipped) 384ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 8 skipped (9)
+   Start at  08:56:17
+   Duration  1.15s (transform 196ms, setup 0ms, collect 630ms, tests 384ms, environment 0ms, prepare 33ms)
+

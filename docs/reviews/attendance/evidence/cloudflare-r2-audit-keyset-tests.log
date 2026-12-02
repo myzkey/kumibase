@@ -1,0 +1,11 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ✓ packages/db-postgres/src/index.test.ts (52 tests | 51 skipped) 1069ms
+ ✓ packages/db-sqlite/src/sqlite.test.ts (90 tests | 88 skipped) 3388ms
+
+ Test Files  2 passed (2)
+      Tests  3 passed | 139 skipped (142)
+   Start at  02:34:41
+   Duration  4.32s (transform 336ms, setup 0ms, collect 1.48s, tests 4.46s, environment 0ms, prepare 54ms)
+

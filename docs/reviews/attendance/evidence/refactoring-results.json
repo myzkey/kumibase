@@ -1,0 +1,70 @@
+{
+  "recordedAt": "2026-12-02T09:05:26.211301+09:00",
+  "scope": [
+    "Extract closing overtime/36-agreement evidence assessment without taking over commit or authorization",
+    "Separate deterministic v1 audit format/validation from bounded R2 I/O and retry/CAS",
+    "Share anchored HTTP contract matcher between response validation and safe runtime classification"
+  ],
+  "check": {
+    "command": "pnpm check",
+    "exitCode": 0,
+    "passed": 1420,
+    "failed": 0,
+    "skipped": 8,
+    "files": 105,
+    "includes": ["api:check", "typecheck", "typed lint", "format:check", "docs:check", "Vitest full suite"],
+    "log": "refactoring-check.log"
+  },
+  "targeted": {
+    "transportAndArchive": {
+      "passed": 44,
+      "log": "refactoring-transport.log"
+    },
+    "operations3DB": {
+      "passed": 150,
+      "databases": ["SQLite", "Miniflare D1", "PostgreSQL"],
+      "log": "refactoring-operations.log"
+    },
+    "v1BeforeRefactor": {
+      "passed": 1,
+      "filtered": 8,
+      "log": "refactoring-v1-baseline.log"
+    }
+  },
+  "build": {
+    "exitCode": 0,
+    "log": "refactoring-build.log"
+  },
+  "browser": {
+    "passed": 7,
+    "failed": 0,
+    "log": "refactoring-e2e.log"
+  },
+  "compatibility": {
+    "fixture": "apps/kumibase/src/server/testing/audit-v1.jsonl",
+    "method": "Independent fixed v1 bytes matched the original implementation before extraction, then the same bytes matched after extraction",
+    "api": "api:check passed; schemas/SDK unchanged",
+    "transaction": "same caller UOW, guard, revision CAS, immutable snapshots and commit ownership; helper does not commit",
+    "wireVersion": "v1 preserved; no database or log migration"
+  },
+  "coverage": "No new coverage percentages claimed; full test suite plus 3DB/workerd/real simulated R2 and browser regressions were executed",
+  "sourceBeforeSha256": {
+    "apps/kumibase/src/server/audit-archive.ts": "0b4b64decf7784c8b0644f68272311781930aec0e18e9ef3ac65a7c710290a9a",
+    "apps/kumibase/src/server/r2-runtime-log.ts": "e79cddfb22367061e28500f9b5464ce327ee8c49d5c042b230fa52cf0830c573",
+    "apps/kumibase/src/server/response-validation.ts": "5960ecdc7caea2049a77d27efaffc110e2453fe53aa691fa0af9b2710487d1b6",
+    "packages/attendance-application/src/operations.ts": "548aa7ecd82638554c6fbc073f95e1465a028a3651f0d78bffcb785a1327d5c4"
+  },
+  "sourceAfterSha256": {
+    "packages/attendance-application/src/operations.ts": "a41e14aab05d1c28d62afe44c28bbc732c1d238a3fbfd36dd152ebd054e243b2",
+    "packages/attendance-application/src/closing-overtime.ts": "60620097c07356ebfd119cc0466d0f46d881f4068d80979406f0fe3813f0a606",
+    "apps/kumibase/src/server/audit-archive.ts": "57f5830d7343967f801557313b1328d0258317289202b5cd24acf0e3094faf02",
+    "apps/kumibase/src/server/audit-archive-format.ts": "cab89c2d2a3f67c0b979e685e338601cac561713521279cd7f2dad6ac07ad66b",
+    "apps/kumibase/src/server/audit-archive.test.ts": "665b69e3d2085225182798605038ecb0ffc5c55ef12443cfcda9e0abdd713ed7",
+    "apps/kumibase/src/server/testing/audit-v1.jsonl": "80ef514e6f6db322ec405034b3d3b26c156b742f2326ebeea34011b9cd60a5cb",
+    "apps/kumibase/src/server/r2-runtime-log.ts": "d629dd05809dd59aabe835388cd9d8ee81e77b9a5be8acaf117a324e6c2cfe3e",
+    "apps/kumibase/src/server/response-validation.ts": "edc3fcad3c5908ab3c015727dcf296026991207c60ad61fec44e9525ac9d60c0",
+    "apps/kumibase/src/server/route-contract.ts": "5ab18367973715bc99e36ea364372424a312cb2d06ffd34a118263177954affc",
+    "apps/kumibase/src/server/route-contract.test.ts": "a428ff2a9d966856832e5b8f91b560324ad998bd7d876f064e06992cc29f105c"
+  },
+  "limitations": "No production deployment, bucket retention changes, free-tier CPU measurement, or legal certification performed"
+}

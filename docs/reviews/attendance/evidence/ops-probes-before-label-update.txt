@@ -1,0 +1,3 @@
+OPS-001 unexpected success
+OPS-006 sqlite [ { tenant_id: 'tenant-B' } ]
+OPS-006 D1 (mock boundary only) [ { tenant_id: 'tenant-B' } ] delegated= true

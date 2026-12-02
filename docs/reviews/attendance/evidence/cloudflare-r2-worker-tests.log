@@ -1,0 +1,39 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers の API 構築前のエラー > missing-secret でも Problem Details を返す
+[kumibase] request_failed: urn:uuid:bdbc139a-e181-4d2f-9740-cce431925023
+
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers の API 構築前のエラー > missing-secret でも Problem Details を返す
+{"event":"worker_http_failed","executionId":"7026b04c-d9e8-469f-8f6e-37aa8d129a60","correlationId":"urn:uuid:bdbc139a-e181-4d2f-9740-cce431925023","status":500,"outcome":"exception"}
+
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers の API 構築前のエラー > invalid-public-url でも Problem Details を返す
+[kumibase] request_failed: urn:uuid:b4586d92-3add-454d-b967-8e9045286053
+
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers の API 構築前のエラー > invalid-public-url でも Problem Details を返す
+{"event":"worker_http_failed","executionId":"b6e29eed-155e-431b-9510-a4040c617003","correlationId":"urn:uuid:b4586d92-3add-454d-b967-8e9045286053","status":500,"outcome":"exception"}
+
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers の API 構築前のエラー > invalid-personnel-key でも Problem Details を返す
+[kumibase] request_failed: urn:uuid:fcdbd499-5acb-4e41-85a7-b33bb68d3755
+
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers の API 構築前のエラー > invalid-personnel-key でも Problem Details を返す
+{"event":"worker_http_failed","executionId":"432b0e4f-8848-4fa6-98b5-c91fbcbb2cd8","correlationId":"urn:uuid:fcdbd499-5acb-4e41-85a7-b33bb68d3755","status":500,"outcome":"exception"}
+
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers execution events in real R2 > records failed scheduled work when audit corruption is detected, even after notification
+[kumibase] audit_attention_required tenant=36240415-b194-4f57-ac0c-23718b4f65b1; configure KUMIBASE_AUDIT_ALERT_EMAIL and mail
+
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers execution events in real R2 > records failed scheduled work when audit corruption is detected, even after notification
+{"event":"worker_scheduled_failed","executionId":"edca325a-da73-4452-8e75-af544dcb336f"}
+
+ ✓ apps/kumibase/src/entry-worker.test.ts (9 tests) 8495ms
+   ✓ Workers の API 構築前のエラー > missing-secret でも Problem Details を返す  698ms
+   ✓ Workers の API 構築前のエラー > invalid-public-url でも Problem Details を返す  655ms
+   ✓ Workers の API 構築前のエラー > invalid-personnel-key でも Problem Details を返す  667ms
+   ✓ Workers execution events in real R2 > records HTTP 200 and handled 401 without URL query, headers or response body  760ms
+   ✓ Workers execution events in real R2 > records failed scheduled work when audit corruption is detected, even after notification  559ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  02:30:03
+   Duration  9.24s (transform 160ms, setup 0ms, collect 611ms, tests 8.50s, environment 0ms, prepare 28ms)
+

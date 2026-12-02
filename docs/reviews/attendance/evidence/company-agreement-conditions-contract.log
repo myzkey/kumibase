@@ -1,0 +1,13 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ✓ packages/attendance-domain/src/overtime-agreement/agreement-conditions.test.ts (2 tests) 2ms
+ ✓ packages/db-postgres/src/business.test.ts (137 tests | 135 skipped) 1274ms
+ ✓ packages/db-sqlite/src/business.test.ts (274 tests | 270 skipped) 3935ms
+   ✓ 業務の永続化(D1(miniflare)) > 36条件: 旧協定は未設定のまま、版ごとの原本と資料・理由を追記してtenant分離する  435ms
+
+ Test Files  3 passed (3)
+      Tests  8 passed | 405 skipped (413)
+   Start at  02:10:54
+   Duration  4.93s (transform 426ms, setup 0ms, collect 1.68s, tests 5.21s, environment 0ms, prepare 108ms)
+

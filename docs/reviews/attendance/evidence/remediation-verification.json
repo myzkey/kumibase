@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-01",
+  "timezone": "Asia/Tokyo",
+  "check": {
+    "command": "pnpm check",
+    "exitCode": 0,
+    "testFilesPassed": 92,
+    "testsPassed": 1163,
+    "testsSkipped": 8,
+    "testsFailed": 0,
+    "includes": ["api:check", "typecheck", "lint", "format:check", "test"]
+  },
+  "build": {
+    "command": "pnpm --filter @kumibase/app build",
+    "exitCode": 0,
+    "targets": ["Node", "Cloudflare Workers", "SPA"]
+  },
+  "e2e": {
+    "command": "pnpm --filter @kumibase/app test:e2e",
+    "exitCode": 0,
+    "passed": 5,
+    "failed": 0,
+    "includes": [
+      "desktop/mobile layout",
+      "axe accessibility",
+      "future setting replace/cancel",
+      "correction approval closing CSV reopen",
+      "labor delivery receipt inventory hold release"
+    ]
+  },
+  "businessRegression": {
+    "passed": 94,
+    "failed": 0,
+    "skipped": 0,
+    "backends": ["SQLite", "PostgreSQL", "Miniflare D1"]
+  },
+  "externalNotVerified": [
+    "expert legal review",
+    "production mail delivery",
+    "remote D1 recovery",
+    "real payroll software import",
+    "customer workplace policy and user acceptance"
+  ],
+  "deploymentPerformed": false,
+  "gitAvailable": false
+}

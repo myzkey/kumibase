@@ -1,0 +1,46 @@
+---
+title: Maintaining documentation
+description: Bilingual Rspress pages, local builds, source updates and evidence ownership.
+---
+# Maintaining documentation
+
+Sources are in `apps/support/docs/ja` and `apps/support/docs/en`; public assets are shared in `docs/public`. The default Japanese URLs stay unprefixed; English uses `/en/`. Rspress supplies the language switch, local search and mobile navigation.
+
+`theme/index.tsx` shows the home body after feature cards; `styles.css` controls readability/colour. Normal page additions need no theme change.
+
+## Develop and build
+
+Run from the root:
+
+```sh
+pnpm docs:dev
+pnpm docs:check
+pnpm docs:build
+pnpm --filter @kumibase/support preview
+```
+
+Read the server log for local URLs. Development listens on localhost. Static output is `apps/support/dist`; these commands do not publish/deploy it. To serve a subpath, build with e.g. `SUPPORT_BASE_PATH=/support/` and verify trailing slashes, static HTML, 404s and both languages. A public host is not fixed yet.
+
+## Add or change a page
+
+1. Add matching lowercase-hyphen Markdown paths under each language's `guide`, `legal`, `operations` or `developers`. Use `.mdx` when React imports/JSX are needed.
+2. Set localized `title`/`description` and introduce audience/purpose.
+3. Register both language sidebars in `rspress.config.ts` and add related links. Relative document links preserve language; use `withBase` for shared public assets.
+4. Run `pnpm docs:check` for types, builds and internal page/anchor validation, and `pnpm check` for repository checks.
+5. Verify page content, same-page language switching, search and mobile display in both languages.
+
+Never paste real employee information, invitation links, secrets, connection credentials or audit data into public pages. Keep language page sets in sync.
+
+## Update sources and implementation
+
+Distinguish legislation, administrative interpretation, company rules and product controls. Legal changes require primary publisher, article/circular, effective date, applicability and review date; update feature guides and the source directory together. English explanations retain Japanese primary links and must not imply authoritative English legislation.
+
+Distinguish implemented UI, API-only, unsupported and unresolved interpretation. A roadmap/library type is not proof of an available workflow; an accessible link alone is not legal applicability review.
+
+User guides belong here. Check current feature descriptions against implementation, API contracts and permanent tests, and legal explanations against official primary sources. Requirement IDs and model-coverage test contracts are in `tools/test/contracts/`. `docs/public/openapi.json` is copied from root `docs/api/openapi.json` at build/dev start: regenerate the app API first, never hand-edit the ignored copy.
+
+See [Rspress getting started](https://rspress.rs/guide/start/getting-started) and [theme configuration](https://rspress.rs/api/config/config-theme).
+
+## Reproducing primary data
+
+National holidays come directly from the [Cabinet Office CSV](https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html). The repository keeps the original, acquisition date, hash and attribution in `packages/jp/data/`. Kumibase processes this into a year index; it does not determine a company's statutory holidays. Run `pnpm data:check` to verify the generated index against the pinned original. It also runs during `pnpm check`.

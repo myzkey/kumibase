@@ -1,0 +1,57 @@
+---
+title: Closing and payroll handoff
+description: Review attendance, close/reopen periods, export versioned CSV and reconcile payroll receipts.
+---
+# Closing and payroll handoff
+
+Administrators/HR select a workplace and payroll month in closing/exports. Closing fixes a version of the records; it does not make unlawful work lawful.
+
+## Before closing
+
+1. Resolve missing clock-outs, end-breaks and scheduled-day records.
+2. Complete corrections and leave approvals.
+3. Resolve work overlapping full-day annual leave/absences.
+4. Confirm the filed Article 36 agreement and historical results. In settings or closing, save daily ordinary/special limits, covered employees and statutory-holiday permission, days, daily hours and allowed windows. A month with overtime/holiday work cannot close without these conditions.
+5. Check payroll/agreement origins and recent hires' previous-employer evidence. Compare actual work against saved conditions. A special daily limit also needs activation evidence; a reference to a document alone does not replace the settings.
+6. Run review/close. An unfinished payroll period cannot close.
+
+Concurrent input changes and competing closes are detected. The result, input snapshot, rule versions and hashes are retained. The agreement-condition version, original reference and reason are included. One common condition set is supported per agreement, not multiple occupation-specific sets. Settings do not alter statutory caps or certify authenticity/filing.
+
+Daily overtime follows its working-day attribution. Holiday work follows actual intervals on each calendar day. Split overnight allowed windows, for example `00:00–05:00` and `22:00–24:00`. Unconfirmed month-crossing attribution blocks closing instead of truncating work to pass.
+
+## Record actual problems
+
+An independent reviewer can record facts, response and reasons to preserve actual results with insufficient breaks or already incurred excesses. Warnings remain in snapshots and payroll output.
+
+Reasons cannot override missing punches/history, pending approvals, unsupported systems or unconfirmed legal attribution. Special-clause evidence separately records temporary circumstances, procedure time/content/counterparty and health/welfare measures. Missing evidence or retrospective procedures are not converted into normal activation.
+
+Special daily values require activation evidence for that employee/month. Daily activation alone does not increase the count of months exceeding 45 overtime hours. Monthly limits/counts and annual limits remain separate checks.
+
+## Export payroll CSV
+
+Choose the closing sequence/version, including an older version after re-closing.
+
+| Item | Meaning |
+| --- | --- |
+| Format | New snapshots use `kumibase.seconds.v2`; legacy snapshots without a format retain v1. |
+| Unit | Integer seconds; reconcile rounding and conversion in payroll. |
+| Categories | Actual, statutory/scheduled regular, non-scheduled within statutory limits, overtime, over-60-hour overtime, night, statutory holiday and annual leave. |
+| Findings | Warnings present at closing remain. |
+| Other absences | v2 JSON includes type, period, day/hour unit, pay status and attendance-rate treatment. |
+| Reconciliation | Closing sequence and file SHA-256 hash. |
+
+Night and other attributes overlap. Do not sum every column to obtain hours or pay. Absence JSON does not itself determine payable days/amounts: reconcile calendars/rules externally. Supply absence details separately for legacy v1. The same version is regenerated from its snapshot even if names later change. A filename's `v1` can denote a closing sequence rather than the internal CSV format version.
+
+## Record payroll receipt and corrections
+
+Export the selected version, then record destination, import evidence/reference and receipt time. This is an operator declaration tied to the snapshot/hash, not an automatic acknowledgement from payroll software.
+
+For an error after closing:
+
+1. Reopen with a reason and reopen affected later periods as directed.
+2. Submit attendance corrections for independent approval. Before changing agreement conditions, reopen affected closed periods, then save a new version with original reference/reason; history remains.
+3. Recalculate, review and close again.
+4. Compare old/new time, employee name/code, findings and absence categories.
+5. Correct/reimport payroll and update the receipt declaration.
+
+Old receipts remain and require reconciliation after reopening/re-closing. The next 24 months of affected closings are conservatively guarded; this is not an automatic recalculation of every possible downstream effect. See [Registers](./records.md) and [Article 36](../legal/overtime.md).

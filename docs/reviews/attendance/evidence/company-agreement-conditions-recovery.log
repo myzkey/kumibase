@@ -1,0 +1,14 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ✓ apps/kumibase/src/server/maintenance.test.ts (2 tests) 129ms
+ ✓ apps/kumibase/src/server/maintenance-postgres.test.ts (1 test) 1361ms
+   ✓ PostgreSQLのnative backupを空DBへ復元して原本とRLSを保つ  1360ms
+ ✓ apps/kumibase/src/server/portable-archive.test.ts (2 tests) 1450ms
+   ✓ SQLite→PostgreSQL→SQLiteで暗号文、打刻、締め原本、日時と監査を保持する  1281ms
+
+ Test Files  3 passed (3)
+      Tests  5 passed (5)
+   Start at  02:09:51
+   Duration  2.20s (transform 292ms, setup 0ms, collect 1.65s, tests 2.94s, environment 0ms, prepare 102ms)
+

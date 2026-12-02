@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 120,
+  "sortImports": true,
+  "ignorePatterns": [
+    "references/**",
+    "coverage/**",
+    "**/*.md",
+    "pnpm-lock.yaml",
+    "**/migrations/**",
+    "packages/poc-auth/src/schema-*.ts",
+    "**/dist/**",
+    "**/.wrangler/**",
+    "**/.rspress/**",
+    "**/worker-configuration.d.ts",
+    "apps/kumibase/src/api/generated/**",
+    "docs/api/openapi.json",
+    "apps/support/docs/public/openapi.json"
+  ]
+}

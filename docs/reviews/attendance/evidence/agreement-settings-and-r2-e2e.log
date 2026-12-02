@@ -1,0 +1,17 @@
+$ playwright test
+
+Running 7 tests using 2 workers
+
+(node:18831) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/attendance.test.ts:95:1 › 会社の36協定条件を保存・再表示・版管理し、不正条件と法定上限超過を拒否する @critical (4.0s)
+  ✓  3 e2e/attendance.test.ts:282:1 › 打刻保存後に応答が途切れても、再読み込みと再送で二重登録しない @critical (2.5s)
+  ✓  4 e2e/attendance.test.ts:323:1 › 会社の切り替え後に、前の会社の台帳や遅い応答を表示しない (664ms)
+  ✓  2 e2e/attendance.test.ts:189:1 › 初期登録から設定・台帳・招待・本人の打刻・日次月次を操作できる @critical (10.3s)
+  ✓  5 e2e/attendance.test.ts:388:1 › 曜日別固定勤務・未来の暦を設定でき、未対応制度は利用できない (3.2s)
+  ✓  7 e2e/attendance.test.ts:600:1 › 時間年休の2時間単位を設定し、1時間申請を拒否して2時間申請だけ受け付ける @critical (2.5s)
+  ✓  6 e2e/attendance.test.ts:459:1 › 本人の訂正申請から別担当の承認・休業記録・締め・給与出力・解除まで操作できる @critical (4.5s)
+
+  7 passed (15.7s)

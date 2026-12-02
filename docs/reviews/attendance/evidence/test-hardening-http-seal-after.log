@@ -1,0 +1,13 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ✓ apps/kumibase/src/server/operations-http.test.ts (6 tests) 4410ms
+   ✓ 業務APIの独立した結合試験(PostgreSQL) > 公開契約上の全保護ルートで未認証を拒否し、すべての変更ルートで他Originを拒否する  1316ms
+   ✓ 業務APIの独立した結合試験(PostgreSQL) > 本人の設定資料閲覧を拒否しても、本人用contextと打刻は利用できる  1182ms
+   ✓ 業務APIの独立した結合試験(PostgreSQL) > 本人申請→別担当承認→締め→CSV旧版再現→解除を実APIで検証し、権限違反は変更を残さない  1240ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  01:25:52
+   Duration  5.56s (transform 342ms, setup 0ms, collect 1.02s, tests 4.41s, environment 0ms, prepare 30ms)
+

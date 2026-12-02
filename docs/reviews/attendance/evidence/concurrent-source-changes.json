@@ -1,0 +1,39 @@
+{
+  "changed": [
+    "packages/db-sql/src/business-testing.ts",
+    "packages/platform-domain/src/access/access.test.ts",
+    "packages/platform-domain/src/access/scoped-role.ts",
+    "packages/platform-domain/src/access/access.ts",
+    "packages/platform-domain/src/retention/record-retention.ts",
+    "packages/platform-domain/src/notification/notification.ts",
+    "packages/platform-domain/src/department/department.ts",
+    "packages/platform-domain/src/membership/membership.ts",
+    "packages/attendance-domain/src/index.ts",
+    "packages/attendance-domain/src/shared/values.ts",
+    "packages/attendance-domain/src/request/attendance-request.test.ts",
+    "packages/attendance-domain/src/request/attendance-request.ts",
+    "packages/attendance-domain/src/report/payroll-export.ts",
+    "packages/attendance-domain/src/report/attendance-book.ts",
+    "packages/attendance-domain/src/closing/flex-closing-summary.ts",
+    "packages/attendance-domain/src/closing/closing-period.ts",
+    "packages/attendance-domain/src/leave/leave-grant-proposal.ts",
+    "packages/attendance-domain/src/leave/leave-obligation.ts"
+  ],
+  "added": [
+    "packages/platform-domain/src/test-helpers.ts",
+    "packages/platform-domain/src/access/scoped-role.test.ts",
+    "packages/platform-domain/src/retention/record-retention.test.ts",
+    "packages/platform-domain/src/notification/notification.test.ts",
+    "packages/platform-domain/src/register/worker-register.test.ts",
+    "packages/attendance-domain/src/report/test-helpers.ts",
+    "packages/attendance-domain/src/report/payroll-export.test.ts",
+    "packages/attendance-domain/src/report/payroll-export-format.test.ts",
+    "packages/attendance-domain/src/report/attendance-book.test.ts",
+    "packages/attendance-domain/src/report/payroll-export-format.ts",
+    "packages/attendance-domain/src/closing/flex-closing-summary.test.ts",
+    "packages/attendance-domain/src/leave/leave-obligation.test.ts",
+    "packages/attendance-domain/src/leave/leave-grant-proposal.test.ts",
+    "tools/test/domain-model-coverage.test.ts"
+  ],
+  "removed": []
+}

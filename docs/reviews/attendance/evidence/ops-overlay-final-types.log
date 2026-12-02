@@ -1,0 +1,1 @@
+apps/kumibase/src/client/FutureSettingsPanel.tsx(12,64): error TS18048: 'systems.data' is possibly 'undefined'.

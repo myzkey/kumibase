@@ -1,0 +1,345 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ❯ packages/db-postgres/src/operations.test.ts (49 tests | 6 failed) 3539ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 会社別36条件の設定は履歴・資料・理由を保持し、他者/他tenant・旧版・締め後変更を拒否する 115ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 会社別36条件の同時設定は一方だけ確定し、失敗側の原本と監査を残さない 14ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 会社別36条件の日一般2時間と実績7200秒を正確に比較し、超過は例外記録を保持する 79ms
+   × 勤怠修正・締めの業務契約(PostgreSQL) > 会社別36条件の日一般2時間と実績7201秒を正確に比較し、超過は例外記録を保持する 78ms
+     → expected { schemaVersion: 1, …(23) } to match object { agreementConditions: { …(8) }, …(1) }
+(40 matching properties omitted from actual)
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 会社別36条件の対象者に含まれない実績は正常確定せず違反確認を保持する 72ms
+   × 勤怠修正・締めの業務契約(PostgreSQL) > 会社別36条件の休日実区間・日数・時間を照合する: '休日不許可' 60ms
+     → expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }
+(49 matching properties omitted from actual)
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 会社別36条件の休日実区間・日数・時間を照合する: '1日8時間/1日数/9時18時の境界ちょうど' 54ms
+   × 勤怠修正・締めの業務契約(PostgreSQL) > 会社別36条件の休日実区間・日数・時間を照合する: '1日4時間を超える' 65ms
+     → expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }
+(49 matching properties omitted from actual)
+   × 勤怠修正・締めの業務契約(PostgreSQL) > 会社別36条件の休日実区間・日数・時間を照合する: '17時許可までに18時退勤' 68ms
+     → expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }
+(49 matching properties omitted from actual)
+   × 勤怠修正・締めの業務契約(PostgreSQL) > 会社別36条件の休日実区間・日数・時間を照合する: '1日数許可に日曜2回' 88ms
+     → expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }
+(49 matching properties omitted from actual)
+   × 勤怠修正・締めの業務契約(PostgreSQL) > 有効な別人承認者の人数を超える段数や承認者不在の申請を作成しない 13ms
+     → promise resolved "{ …(14) }" instead of rejecting
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 月中の事業場異動者を転入先の締めから黙って除外しない 28ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 本人対象の代理申請も本人adminが自己承認できず他者だけが反映できる 38ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > [再監査] 全日と時間休業は両順序で重複を拒否し、取消理由を監査へ保持する 48ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > [再監査] 休業取消の理由を原子的な監査へ残す 15ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > [再監査] 利用条件の確認資料は管理者だけが読める 3ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > [再監査] 固定8時間の時間年休協定を1日1時間と設定できない 16ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > [再監査] 旧原本の全日と時間休業の重複も警告し、理由付き締めを拒否する 18ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > [再監査] 時間休業は所定1日8時間を超えて登録できず、同日の合計も超えない 17ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > [再監査] 所定内8時間の実労働と時間休業の二重計上を検出して締めない 82ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > [再監査] 2023年中小60時間率改正を跨ぐ月度は確認理由があっても締めない 19ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > [再監査] 比例法定7日へ会社が10日付与しても5日取得義務と誤認しない 15ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > [再監査] 所定枠との分類が未確認の遅出・遅退勤は確認理由でも締められない 36ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > [再監査] 半日年休だけで残り半日の勤務記録が無い日は締めない 42ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > [再監査] 2時間単位協定では1時間申請・旧不適合申請の承認を拒否する 38ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > [再監査] 旧協定の未確認単位を1時間と推測せず、日単位残高は閲覧できる 31ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > [再監査] 36条件未設定は参照や例外理由で迂回できず、構造化設定後だけ条件内の実績を締める 92ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > [再監査] 翌月を表示日とする当月打刻訂正の未決申請も当月締めを止める 65ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 終日休業と年休の追加を両順序で拒否し旧二重データも警告で締めを止める 65ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 事業場の適用条件確認は全条件・管理権限を要し撤回後は打刻と締めを停止する 79ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 労働条件の交付本人受領と保全追加解除を監査に永続化し再送で重複しない 21ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 未来・在籍期間外訂正を申請時にも旧申請の承認時にも拒否し原本を保つ 75ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 24か月先の締めに影響する過去年休申請を解除前に追加しない 45ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 非年休休業の有給無給差分と取消除外を確定CSVへ保存し旧v1/v2出力を再現する 100ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 申請の同一キー再送・同時再送は一件になり内容を変えた再送を拒否する 24ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 給与受領の同時再送は一件で保存され、再締めの版差分と旧版の要再照合を保持する 105ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 未退勤を訂正申請し、自己承認は拒否・他者承認で8時間になり原本を変更しない 40ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 古い承認版・別テナント・他者取下げを拒否し、多段承認は異なる担当者で進める 37ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 同じ版への競合承認は1件だけ確定し、訂正打刻も一度だけ作る 31ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 締めsnapshotと同版給与CSVは改姓後も一致し、解除・訂正・再締めで旧版を保持する 85ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 承認待ちがある期間を締めず、失敗した締めイベントやsnapshotを保存しない 37ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 打刻も休暇もない所定日をmissing_work_recordとして検出して締めを拒否 17ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 無給育児休業は年休残高を消化せず、年休と別に記録・取消する 30ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 従業員と他テナント管理者は締め・出力・労務更新の権限境界を越えられない 23ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 競合した締めは1件だけ確定し、同じ従業員のsnapshotを重複させない 37ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 残年休1日の異なる2申請を同時承認しても一件だけ消化し残高を負にしない 32ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 年休の法定初回10日付与から本人申請・他者承認で1日だけ消化して締められる 63ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 取れなかった休憩は架空控除せず、他者の理由付き確認で実労働8時間と警告を確定出力する 60ms
+   ✓ 勤怠修正・締めの業務契約(PostgreSQL) > 未退勤・勤務記録不足は例外確認理由があっても締めを確定しない 45ms
+ ❯ packages/db-sqlite/src/operations.test.ts (98 tests | 12 failed) 136067ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 会社別36条件の設定は履歴・資料・理由を保持し、他者/他tenant・旧版・締め後変更を拒否する 30ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 会社別36条件の同時設定は一方だけ確定し、失敗側の原本と監査を残さない 4ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 会社別36条件の日一般2時間と実績7200秒を正確に比較し、超過は例外記録を保持する 19ms
+   × 勤怠修正・締めの業務契約(SQLite) > 会社別36条件の日一般2時間と実績7201秒を正確に比較し、超過は例外記録を保持する 25ms
+     → expected { schemaVersion: 1, …(23) } to match object { agreementConditions: { …(8) }, …(1) }
+(40 matching properties omitted from actual)
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 会社別36条件の対象者に含まれない実績は正常確定せず違反確認を保持する 22ms
+   × 勤怠修正・締めの業務契約(SQLite) > 会社別36条件の休日実区間・日数・時間を照合する: '休日不許可' 15ms
+     → expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }
+(49 matching properties omitted from actual)
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 会社別36条件の休日実区間・日数・時間を照合する: '1日8時間/1日数/9時18時の境界ちょうど' 12ms
+   × 勤怠修正・締めの業務契約(SQLite) > 会社別36条件の休日実区間・日数・時間を照合する: '1日4時間を超える' 16ms
+     → expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }
+(49 matching properties omitted from actual)
+   × 勤怠修正・締めの業務契約(SQLite) > 会社別36条件の休日実区間・日数・時間を照合する: '17時許可までに18時退勤' 16ms
+     → expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }
+(49 matching properties omitted from actual)
+   × 勤怠修正・締めの業務契約(SQLite) > 会社別36条件の休日実区間・日数・時間を照合する: '1日数許可に日曜2回' 23ms
+     → expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }
+(49 matching properties omitted from actual)
+   × 勤怠修正・締めの業務契約(SQLite) > 有効な別人承認者の人数を超える段数や承認者不在の申請を作成しない 4ms
+     → promise resolved "{ …(14) }" instead of rejecting
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 月中の事業場異動者を転入先の締めから黙って除外しない 8ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 本人対象の代理申請も本人adminが自己承認できず他者だけが反映できる 9ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > [再監査] 全日と時間休業は両順序で重複を拒否し、取消理由を監査へ保持する 9ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > [再監査] 休業取消の理由を原子的な監査へ残す 3ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > [再監査] 利用条件の確認資料は管理者だけが読める 1ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > [再監査] 固定8時間の時間年休協定を1日1時間と設定できない 3ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > [再監査] 旧原本の全日と時間休業の重複も警告し、理由付き締めを拒否する 5ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > [再監査] 時間休業は所定1日8時間を超えて登録できず、同日の合計も超えない 3ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > [再監査] 所定内8時間の実労働と時間休業の二重計上を検出して締めない 18ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > [再監査] 2023年中小60時間率改正を跨ぐ月度は確認理由があっても締めない 5ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > [再監査] 比例法定7日へ会社が10日付与しても5日取得義務と誤認しない 4ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > [再監査] 所定枠との分類が未確認の遅出・遅退勤は確認理由でも締められない 17ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > [再監査] 半日年休だけで残り半日の勤務記録が無い日は締めない 9ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > [再監査] 2時間単位協定では1時間申請・旧不適合申請の承認を拒否する 9ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > [再監査] 旧協定の未確認単位を1時間と推測せず、日単位残高は閲覧できる 7ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > [再監査] 36条件未設定は参照や例外理由で迂回できず、構造化設定後だけ条件内の実績を締める 19ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > [再監査] 翌月を表示日とする当月打刻訂正の未決申請も当月締めを止める 12ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 終日休業と年休の追加を両順序で拒否し旧二重データも警告で締めを止める 14ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 事業場の適用条件確認は全条件・管理権限を要し撤回後は打刻と締めを停止する 14ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 労働条件の交付本人受領と保全追加解除を監査に永続化し再送で重複しない 9ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 未来・在籍期間外訂正を申請時にも旧申請の承認時にも拒否し原本を保つ 16ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 24か月先の締めに影響する過去年休申請を解除前に追加しない 9ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 非年休休業の有給無給差分と取消除外を確定CSVへ保存し旧v1/v2出力を再現する 28ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 申請の同一キー再送・同時再送は一件になり内容を変えた再送を拒否する 6ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 給与受領の同時再送は一件で保存され、再締めの版差分と旧版の要再照合を保持する 23ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 未退勤を訂正申請し、自己承認は拒否・他者承認で8時間になり原本を変更しない 10ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 古い承認版・別テナント・他者取下げを拒否し、多段承認は異なる担当者で進める 6ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 同じ版への競合承認は1件だけ確定し、訂正打刻も一度だけ作る 7ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 締めsnapshotと同版給与CSVは改姓後も一致し、解除・訂正・再締めで旧版を保持する 18ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 承認待ちがある期間を締めず、失敗した締めイベントやsnapshotを保存しない 9ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 打刻も休暇もない所定日をmissing_work_recordとして検出して締めを拒否 4ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 無給育児休業は年休残高を消化せず、年休と別に記録・取消する 6ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 従業員と他テナント管理者は締め・出力・労務更新の権限境界を越えられない 6ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 競合した締めは1件だけ確定し、同じ従業員のsnapshotを重複させない 11ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 残年休1日の異なる2申請を同時承認しても一件だけ消化し残高を負にしない 9ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 年休の法定初回10日付与から本人申請・他者承認で1日だけ消化して締められる 18ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 取れなかった休憩は架空控除せず、他者の理由付き確認で実労働8時間と警告を確定出力する 15ms
+   ✓ 勤怠修正・締めの業務契約(SQLite) > 未退勤・勤務記録不足は例外確認理由があっても締めを確定しない 10ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の設定は履歴・資料・理由を保持し、他者/他tenant・旧版・締め後変更を拒否する  2582ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の同時設定は一方だけ確定し、失敗側の原本と監査を残さない  862ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の日一般2時間と実績7200秒を正確に比較し、超過は例外記録を保持する  3463ms
+   × 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の日一般2時間と実績7201秒を正確に比較し、超過は例外記録を保持する 3829ms
+     → expected { schemaVersion: 1, …(23) } to match object { agreementConditions: { …(8) }, …(1) }
+(40 matching properties omitted from actual)
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の対象者に含まれない実績は正常確定せず違反確認を保持する  3530ms
+   × 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の休日実区間・日数・時間を照合する: '休日不許可' 3366ms
+     → expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }
+(49 matching properties omitted from actual)
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の休日実区間・日数・時間を照合する: '1日8時間/1日数/9時18時の境界ちょうど'  3025ms
+   × 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の休日実区間・日数・時間を照合する: '1日4時間を超える' 3360ms
+     → expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }
+(49 matching properties omitted from actual)
+   × 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の休日実区間・日数・時間を照合する: '17時許可までに18時退勤' 3382ms
+     → expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }
+(49 matching properties omitted from actual)
+   × 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の休日実区間・日数・時間を照合する: '1日数許可に日曜2回' 5009ms
+     → expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }
+(49 matching properties omitted from actual)
+   × 勤怠修正・締めの業務契約(D1(miniflare)) > 有効な別人承認者の人数を超える段数や承認者不在の申請を作成しない 617ms
+     → promise resolved "{ …(14) }" instead of rejecting
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 月中の事業場異動者を転入先の締めから黙って除外しない  1532ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 本人対象の代理申請も本人adminが自己承認できず他者だけが反映できる  2031ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 全日と時間休業は両順序で重複を拒否し、取消理由を監査へ保持する  3261ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 休業取消の理由を原子的な監査へ残す  944ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 利用条件の確認資料は管理者だけが読める 192ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 固定8時間の時間年休協定を1日1時間と設定できない  490ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 旧原本の全日と時間休業の重複も警告し、理由付き締めを拒否する  928ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 時間休業は所定1日8時間を超えて登録できず、同日の合計も超えない  965ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 所定内8時間の実労働と時間休業の二重計上を検出して締めない  4649ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 2023年中小60時間率改正を跨ぐ月度は確認理由があっても締めない  943ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 比例法定7日へ会社が10日付与しても5日取得義務と誤認しない  664ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 所定枠との分類が未確認の遅出・遅退勤は確認理由でも締められない  1466ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 半日年休だけで残り半日の勤務記録が無い日は締めない  2362ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 2時間単位協定では1時間申請・旧不適合申請の承認を拒否する  2281ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 旧協定の未確認単位を1時間と推測せず、日単位残高は閲覧できる  1633ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 36条件未設定は参照や例外理由で迂回できず、構造化設定後だけ条件内の実績を締める  5027ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > [再監査] 翌月を表示日とする当月打刻訂正の未決申請も当月締めを止める  3669ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 終日休業と年休の追加を両順序で拒否し旧二重データも警告で締めを止める  4432ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 事業場の適用条件確認は全条件・管理権限を要し撤回後は打刻と締めを停止する  3548ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 労働条件の交付本人受領と保全追加解除を監査に永続化し再送で重複しない  937ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 未来・在籍期間外訂正を申請時にも旧申請の承認時にも拒否し原本を保つ  4859ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 24か月先の締めに影響する過去年休申請を解除前に追加しない  2381ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 非年休休業の有給無給差分と取消除外を確定CSVへ保存し旧v1/v2出力を再現する  6392ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 申請の同一キー再送・同時再送は一件になり内容を変えた再送を拒否する  1863ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 給与受領の同時再送は一件で保存され、再締めの版差分と旧版の要再照合を保持する  6095ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 未退勤を訂正申請し、自己承認は拒否・他者承認で8時間になり原本を変更しない  2444ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 古い承認版・別テナント・他者取下げを拒否し、多段承認は異なる担当者で進める  2245ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 同じ版への競合承認は1件だけ確定し、訂正打刻も一度だけ作る  2568ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 締めsnapshotと同版給与CSVは改姓後も一致し、解除・訂正・再締めで旧版を保持する  5213ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 承認待ちがある期間を締めず、失敗した締めイベントやsnapshotを保存しない  2026ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 打刻も休暇もない所定日をmissing_work_recordとして検出して締めを拒否  1045ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 無給育児休業は年休残高を消化せず、年休と別に記録・取消する  1729ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 従業員と他テナント管理者は締め・出力・労務更新の権限境界を越えられない  1167ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 競合した締めは1件だけ確定し、同じ従業員のsnapshotを重複させない  3202ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 残年休1日の異なる2申請を同時承認しても一件だけ消化し残高を負にしない  2535ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 年休の法定初回10日付与から本人申請・他者承認で1日だけ消化して締められる  4217ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 取れなかった休憩は架空控除せず、他者の理由付き確認で実労働8時間と警告を確定出力する  4117ms
+   ✓ 勤怠修正・締めの業務契約(D1(miniflare)) > 未退勤・勤務記録不足は例外確認理由があっても締めを確定しない  3117ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/db-postgres/src/operations.test.ts > 勤怠修正・締めの業務契約(PostgreSQL) > 会社別36条件の日一般2時間と実績7201秒を正確に比較し、超過は例外記録を保持する
+ FAIL  packages/db-sqlite/src/operations.test.ts > 勤怠修正・締めの業務契約(SQLite) > 会社別36条件の日一般2時間と実績7201秒を正確に比較し、超過は例外記録を保持する
+ FAIL  packages/db-sqlite/src/operations.test.ts > 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の日一般2時間と実績7201秒を正確に比較し、超過は例外記録を保持する
+AssertionError: expected { schemaVersion: 1, …(23) } to match object { agreementConditions: { …(8) }, …(1) }
+(40 matching properties omitted from actual)
+
+- Expected
++ Received
+
+@@ -15,8 +15,9 @@
+      "version": 1,
+    },
+    "closingReview": {
+      "issues": [
+        "daily_over_agreement",
++       "special_clause_limit_violation",
+      ],
+    },
+  }
+
+ ❯ packages/db-sql/src/operations-testing.ts:388:65
+    386|         const [snapshot] = await factory.begin().closingPeriods.listSn…
+    387|         expect(snapshot!.report!.totals.overtimeSeconds).toBe(overtime…
+    388|         expect(JSON.parse(snapshot!.manifest!.data.inputData!)).toMatc…
+       |                                                                 ^
+    389|           agreementConditions: record,
+    390|           closingReview: { issues: overtime > 7200 ? ["daily_over_agre…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+ FAIL  packages/db-postgres/src/operations.test.ts > 勤怠修正・締めの業務契約(PostgreSQL) > 会社別36条件の休日実区間・日数・時間を照合する: '休日不許可'
+ FAIL  packages/db-postgres/src/operations.test.ts > 勤怠修正・締めの業務契約(PostgreSQL) > 会社別36条件の休日実区間・日数・時間を照合する: '1日4時間を超える'
+ FAIL  packages/db-postgres/src/operations.test.ts > 勤怠修正・締めの業務契約(PostgreSQL) > 会社別36条件の休日実区間・日数・時間を照合する: '17時許可までに18時退勤'
+ FAIL  packages/db-postgres/src/operations.test.ts > 勤怠修正・締めの業務契約(PostgreSQL) > 会社別36条件の休日実区間・日数・時間を照合する: '1日数許可に日曜2回'
+ FAIL  packages/db-sqlite/src/operations.test.ts > 勤怠修正・締めの業務契約(SQLite) > 会社別36条件の休日実区間・日数・時間を照合する: '休日不許可'
+ FAIL  packages/db-sqlite/src/operations.test.ts > 勤怠修正・締めの業務契約(SQLite) > 会社別36条件の休日実区間・日数・時間を照合する: '1日4時間を超える'
+ FAIL  packages/db-sqlite/src/operations.test.ts > 勤怠修正・締めの業務契約(SQLite) > 会社別36条件の休日実区間・日数・時間を照合する: '17時許可までに18時退勤'
+ FAIL  packages/db-sqlite/src/operations.test.ts > 勤怠修正・締めの業務契約(SQLite) > 会社別36条件の休日実区間・日数・時間を照合する: '1日数許可に日曜2回'
+ FAIL  packages/db-sqlite/src/operations.test.ts > 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の休日実区間・日数・時間を照合する: '休日不許可'
+ FAIL  packages/db-sqlite/src/operations.test.ts > 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の休日実区間・日数・時間を照合する: '1日4時間を超える'
+ FAIL  packages/db-sqlite/src/operations.test.ts > 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の休日実区間・日数・時間を照合する: '17時許可までに18時退勤'
+ FAIL  packages/db-sqlite/src/operations.test.ts > 勤怠修正・締めの業務契約(D1(miniflare)) > 会社別36条件の休日実区間・日数・時間を照合する: '1日数許可に日曜2回'
+AssertionError: expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }
+(49 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "closingReview": {
+      "issues": [
+        "holiday_work_not_permitted",
++       "special_clause_limit_violation",
+      ],
+    },
+  }
+
+ ❯ packages/db-sql/src/operations-testing.ts:508:65
+    506|         const [snapshot] = await factory.begin().closingPeriods.listSn…
+    507|         expect(snapshot!.totals.get("legalHolidaySeconds").seconds).to…
+    508|         expect(JSON.parse(snapshot!.manifest!.data.inputData!)).toMatc…
+       |                                                                 ^
+    509|           closingReview: { issues: test.code ? [test.code] : [] },
+    510|         });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+ FAIL  packages/db-postgres/src/operations.test.ts > 勤怠修正・締めの業務契約(PostgreSQL) > 有効な別人承認者の人数を超える段数や承認者不在の申請を作成しない
+ FAIL  packages/db-sqlite/src/operations.test.ts > 勤怠修正・締めの業務契約(D1(miniflare)) > 有効な別人承認者の人数を超える段数や承認者不在の申請を作成しない
+AssertionError: promise resolved "{ …(14) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "corrections": [
++     {
++       "at": 1775034000,
++       "kind": "clock_out",
++       "target": null,
++     },
++   ],
++   "createdAt": 1775088000,
++   "currentStep": 1,
++   "date": "2026-04-01",
++   "decisions": [],
++   "employeeId": "2576b9a8-a48a-42d3-add6-d72066615248",
++   "id": "73900bba-9ecf-4216-b52d-55388c5c401e",
++   "leave": null,
++   "reason": "退勤打刻忘れを本人の勤務記録に基づき補正",
++   "requestedBy": "2ff10ded-e6a8-4bd0-9e37-b8e87a05cb10",
++   "status": "pending",
++   "steps": 2,
++   "type": "punch_correction",
++   "version": 1,
+  }
+
+ ❯ packages/db-sql/src/operations-testing.ts:526:46
+    524|         tx.memberships.update(member);
+    525|       }
+    526|       const advisor = makeActor(tenant, null, ["advisor"]);
+       |                                              ^
+    527|       tx.memberships.add(advisor.membership);
+    528|       await tx.commit();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+
+ FAIL  packages/db-sqlite/src/operations.test.ts > 勤怠修正・締めの業務契約(SQLite) > 有効な別人承認者の人数を超える段数や承認者不在の申請を作成しない
+AssertionError: promise resolved "{ …(14) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "corrections": [
++     {
++       "at": 1775034000,
++       "kind": "clock_out",
++       "target": null,
++     },
++   ],
++   "createdAt": 1775088000,
++   "currentStep": 1,
++   "date": "2026-04-01",
++   "decisions": [],
++   "employeeId": "d8653c4a-65e2-4840-8057-4caa00a008d2",
++   "id": "1f3407a9-710d-4df8-933e-d35d6a29c2b6",
++   "leave": null,
++   "reason": "退勤打刻忘れを本人の勤務記録に基づき補正",
++   "requestedBy": "eda114f2-0e3c-4788-8599-f10c83255f55",
++   "status": "pending",
++   "steps": 2,
++   "type": "punch_correction",
++   "version": 1,
+  }
+
+ ❯ packages/db-sql/src/operations-testing.ts:526:46
+    524|         tx.memberships.update(member);
+    525|       }
+    526|       const advisor = makeActor(tenant, null, ["advisor"]);
+       |                                              ^
+    527|       tx.memberships.add(advisor.membership);
+    528|       await tx.commit();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  18 failed | 129 passed (147)
+   Start at  02:14:16
+   Duration  137.04s (transform 342ms, setup 0ms, collect 1.48s, tests 139.61s, environment 0ms, prepare 69ms)
+
+JSON report written to /tmp/kumibase-company-agreement-conditions-3db-results.json

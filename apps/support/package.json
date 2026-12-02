@@ -1,0 +1,20 @@
+{
+  "name": "@kumibase/support",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/sync-api.mjs && rspress dev --host 127.0.0.1",
+    "build": "node scripts/sync-api.mjs && rspress build",
+    "preview": "rspress preview --host 127.0.0.1",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "check": "pnpm typecheck && pnpm build"
+  },
+  "devDependencies": {
+    "@rspress/core": "2.1.5",
+    "@types/react": "^19.3.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.0"
+  }
+}

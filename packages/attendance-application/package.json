@@ -1,0 +1,22 @@
+{
+  "name": "@kumibase/attendance-application",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@kumibase/attendance-compliance": "workspace:*",
+    "@kumibase/attendance-domain": "workspace:*",
+    "@kumibase/attendance-engine": "workspace:*",
+    "@kumibase/attendance-leave": "workspace:*",
+    "@kumibase/datetime": "workspace:*",
+    "@kumibase/platform-application": "workspace:*",
+    "@kumibase/platform-domain": "workspace:*"
+  },
+  "kumibase": {
+    "layer": "application",
+    "module": "attendance"
+  }
+}

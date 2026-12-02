@@ -1,0 +1,1111 @@
+{
+  "numTotalTestSuites": 34,
+  "numPassedTestSuites": 34,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 107,
+  "numPassedTests": 107,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1796142737578,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["日常の36協定評価（締め/通知送信なし）"],
+          "fullName": "日常の36協定評価（締め/通知送信なし） [LL-10.7] [AT-017] 本人照会で過去5月を含み、8割予兆と月途中予測を返す",
+          "status": "passed",
+          "title": "[LL-10.7] [AT-017] 本人照会で過去5月を含み、8割予兆と月途中予測を返す",
+          "duration": 12.957875000000001,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["日常の36協定評価（締め/通知送信なし）"],
+          "fullName": "日常の36協定評価（締め/通知送信なし） [LL-10.4] [AT-017] 協定更新の3月90h+4月90hを落とさず平均違反として表示する",
+          "status": "passed",
+          "title": "[LL-10.4] [AT-017] 協定更新の3月90h+4月90hを落とさず平均違反として表示する",
+          "duration": 0.9590410000000134,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["日常の36協定評価（締め/通知送信なし）"],
+          "fullName": "日常の36協定評価（締め/通知送信なし） 協定なし・未設定の法令・給与と36起算の相違は未判定とし正常扱いしない",
+          "status": "passed",
+          "title": "協定なし・未設定の法令・給与と36起算の相違は未判定とし正常扱いしない",
+          "duration": 1.152791000000036,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["日常の36協定評価（締め/通知送信なし）"],
+          "fullName": "日常の36協定評価（締め/通知送信なし） [AT-017] 前職時間不明なら入社前を0hにせず未判定、明示参照があれば既知0の確認を使う",
+          "status": "passed",
+          "title": "[AT-017] 前職時間不明なら入社前を0hにせず未判定、明示参照があれば既知0の確認を使う",
+          "duration": 0.8400829999999928,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["日常の36協定評価（締め/通知送信なし）"],
+          "fullName": "日常の36協定評価（締め/通知送信なし） 過去打刻不備・履歴読取不能・入力世代の変更は未判定へ伝える",
+          "status": "passed",
+          "title": "過去打刻不備・履歴読取不能・入力世代の変更は未判定へ伝える",
+          "duration": 1.0888330000000224,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["日常の36協定評価（締め/通知送信なし）"],
+          "fullName": "日常の36協定評価（締め/通知送信なし） [AT-037] [AT-038] selfの他人閲覧と他テナントのIDを拒否し、認可失敗を未判定に隠さない",
+          "status": "passed",
+          "title": "[AT-037] [AT-038] selfの他人閲覧と他テナントのIDを拒否し、認可失敗を未判定に隠さない",
+          "duration": 0.7399169999999913,
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1796142737924,
+      "endTime": 1796142737941.74,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/y_miyazaki/src/blog/kumibase/packages/attendance-application/src/compliance-service.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["特別条項の手続証跡と数値上限の分離"],
+          "fullName": "特別条項の手続証跡と数値上限の分離 4月末までない28日間の概算を完全な36協定月としてdocumentedにしない",
+          "status": "passed",
+          "title": "4月末までない28日間の概算を完全な36協定月としてdocumentedにしない",
+          "duration": 1.510499999999979,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["特別条項の手続証跡と数値上限の分離"],
+          "fullName": "特別条項の手続証跡と数値上限の分離 [AT-020] 月一般値超には臨時事情・時期/内容/相手方・健康措置の資料を要求する",
+          "status": "passed",
+          "title": "[AT-020] 月一般値超には臨時事情・時期/内容/相手方・健康措置の資料を要求する",
+          "duration": 5.191584000000006,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["特別条項の手続証跡と数値上限の分離"],
+          "fullName": "特別条項の手続証跡と数値上限の分離 月45hちょうど・年360h以下なら特別条項発動を要求しない",
+          "status": "passed",
+          "title": "月45hちょうど・年360h以下なら特別条項発動を要求しない",
+          "duration": 0.14170799999999417,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["特別条項の手続証跡と数値上限の分離"],
+          "fullName": "特別条項の手続証跡と数値上限の分離 [AT-020] 月は一般値以内でも年だけ超過する場合に資料を要求し、休日労働を年時間外へ混ぜない",
+          "status": "passed",
+          "title": "[AT-020] 月は一般値以内でも年だけ超過する場合に資料を要求し、休日労働を年時間外へ混ぜない",
+          "duration": 0.14912499999999795,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["特別条項の手続証跡と数値上限の分離"],
+          "fullName": "特別条項の手続証跡と数値上限の分離 発動資料が欠けてもreview理由で正常化せず、違反の記録という別状態にする",
+          "status": "passed",
+          "title": "発動資料が欠けてもreview理由で正常化せず、違反の記録という別状態にする",
+          "duration": 0.16016700000000128,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["特別条項の手続証跡と数値上限の分離"],
+          "fullName": "特別条項の手続証跡と数値上限の分離 事後手続・初超過時刻不明・文書項目不足をdocumentedにしない",
+          "status": "passed",
+          "title": "事後手続・初超過時刻不明・文書項目不足をdocumentedにしない",
+          "duration": 0.3999589999999955,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["特別条項の手続証跡と数値上限の分離"],
+          "fullName": "特別条項の手続証跡と数値上限の分離 違う社員/期間や未来の手続時刻はreview理由でも関連付けを許さない",
+          "status": "passed",
+          "title": "違う社員/期間や未来の手続時刻はreview理由でも関連付けを許さない",
+          "duration": 0.12512499999999704,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["特別条項の手続証跡と数値上限の分離"],
+          "fullName": "特別条項の手続証跡と数値上限の分離 上限違反・特別条項なしを発動書類で合法化しない",
+          "status": "passed",
+          "title": "上限違反・特別条項なしを発動書類で合法化しない",
+          "duration": 0.16258300000001213,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["特別条項の手続証跡と数値上限の分離"],
+          "fullName": "特別条項の手続証跡と数値上限の分離 年初からの履歴欠落・上限適用不明はreview理由で補完しない",
+          "status": "passed",
+          "title": "年初からの履歴欠落・上限適用不明はreview理由で補完しない",
+          "duration": 0.12537499999999113,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["特別条項の手続証跡と数値上限の分離"],
+          "fullName": "特別条項の手続証跡と数値上限の分離 入力を変更せず、同じ入力から同じ判断と記録を返す",
+          "status": "passed",
+          "title": "入力を変更せず、同じ入力から同じ判断と記録を返す",
+          "duration": 0.13995899999997619,
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1796142737827,
+      "endTime": 1796142737835.1626,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/y_miyazaki/src/blog/kumibase/packages/attendance-application/src/special-clause-activation.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["独立算術による36協定の境界監査"],
+          "fullName": "独立算術による36協定の境界監査 28日あるだけの4月途中の実績を完全な1月として受け入れない",
+          "status": "passed",
+          "title": "28日あるだけの4月途中の実績を完全な1月として受け入れない",
+          "duration": 1.179124999999999,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["独立算術による36協定の境界監査"],
+          "fullName": "独立算術による36協定の境界監査 2か月平均は休日を含み80h丁度を許容し、総和1秒超をその窓で検知する",
+          "status": "passed",
+          "title": "2か月平均は休日を含み80h丁度を許容し、総和1秒超をその窓で検知する",
+          "duration": 1.154207999999997,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["独立算術による36協定の境界監査"],
+          "fullName": "独立算術による36協定の境界監査 3か月平均は休日を含み80h丁度を許容し、総和1秒超をその窓で検知する",
+          "status": "passed",
+          "title": "3か月平均は休日を含み80h丁度を許容し、総和1秒超をその窓で検知する",
+          "duration": 0.35970899999999517,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["独立算術による36協定の境界監査"],
+          "fullName": "独立算術による36協定の境界監査 4か月平均は休日を含み80h丁度を許容し、総和1秒超をその窓で検知する",
+          "status": "passed",
+          "title": "4か月平均は休日を含み80h丁度を許容し、総和1秒超をその窓で検知する",
+          "duration": 0.2776660000000106,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["独立算術による36協定の境界監査"],
+          "fullName": "独立算術による36協定の境界監査 5か月平均は休日を含み80h丁度を許容し、総和1秒超をその窓で検知する",
+          "status": "passed",
+          "title": "5か月平均は休日を含み80h丁度を許容し、総和1秒超をその窓で検知する",
+          "duration": 0.26145800000000463,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["独立算術による36協定の境界監査"],
+          "fullName": "独立算術による36協定の境界監査 6か月平均は休日を含み80h丁度を許容し、総和1秒超をその窓で検知する",
+          "status": "passed",
+          "title": "6か月平均は休日を含み80h丁度を許容し、総和1秒超をその窓で検知する",
+          "duration": 0.8628330000000091,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["独立算術による36協定の境界監査"],
+          "fullName": "独立算術による36協定の境界監査 月100hは休日合算で未満、年720hは時間外だけで以下を独立に区別する",
+          "status": "passed",
+          "title": "月100hは休日合算で未満、年720hは時間外だけで以下を独立に区別する",
+          "duration": 0.6100419999999929,
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1796142737947,
+      "endTime": 1796142737951.61,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/y_miyazaki/src/blog/kumibase/packages/attendance-compliance/src/agreement36-independent.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["36協定の境界"],
+          "fullName": "36協定の境界 [LL-10.3] [AT-018] 月100時間ちょうどは違反、1秒少なければ違反でない",
+          "status": "passed",
+          "title": "[LL-10.3] [AT-018] 月100時間ちょうどは違反、1秒少なければ違反でない",
+          "duration": 1.6445420000000013,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["36協定の境界"],
+          "fullName": "36協定の境界 [LL-10.4] 2か月平均80時間ちょうどは違反でなく、1秒でも超えれば違反",
+          "status": "passed",
+          "title": "[LL-10.4] 2か月平均80時間ちょうどは違反でなく、1秒でも超えれば違反",
+          "duration": 0.343915999999993,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["36協定の境界"],
+          "fullName": "36協定の境界 [LL-10.5] [LL-10.7] 年720時間ちょうどは違反でなく、年の上限の8割で予兆を出す",
+          "status": "passed",
+          "title": "[LL-10.5] [LL-10.7] 年720時間ちょうどは違反でなく、年の上限の8割で予兆を出す",
+          "duration": 0.32679200000001174,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["36協定の境界"],
+          "fullName": "36協定の境界 [LL-10.7] 経過日数が7日未満なら見込みを出さない",
+          "status": "passed",
+          "title": "[LL-10.7] 経過日数が7日未満なら見込みを出さない",
+          "duration": 0.18579100000000892,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["36協定"],
+          "fullName": "36協定 [LL-10.2] 特別条項が無ければ、協定の月の上限超えは違反",
+          "status": "passed",
+          "title": "[LL-10.2] 特別条項が無ければ、協定の月の上限超えは違反",
+          "duration": 0.3026660000000021,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["36協定"],
+          "fullName": "36協定 [LL-10.7] 上限の8割から予兆を出す",
+          "status": "passed",
+          "title": "[LL-10.7] 上限の8割から予兆を出す",
+          "duration": 0.29504199999999514,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["36協定"],
+          "fullName": "36協定 [LL-10.2] 特別条項では、限度時間を超えた月が上限回数を超えたら違反",
+          "status": "passed",
+          "title": "[LL-10.2] 特別条項では、限度時間を超えた月が上限回数を超えたら違反",
+          "duration": 0.3467500000000001,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["36協定"],
+          "fullName": "36協定 [LL-10.3] 時間外と休日労働の合計が月100時間以上は、協定にかかわらず法違反",
+          "status": "passed",
+          "title": "[LL-10.3] 時間外と休日労働の合計が月100時間以上は、協定にかかわらず法違反",
+          "duration": 0.25312499999999716,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["36協定"],
+          "fullName": "36協定 [LL-10.4] 2〜6か月平均80時間超は違反。前の協定も上限の対象なら、その期間の月も含めて判定する",
+          "status": "passed",
+          "title": "[LL-10.4] 2〜6か月平均80時間超は違反。前の協定も上限の対象なら、その期間の月も含めて判定する",
+          "duration": 0.3014169999999865,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["36協定"],
+          "fullName": "36協定 [LL-10.4] 上限が適用されないと確認された期間の月は、複数月平均に含めない",
+          "status": "passed",
+          "title": "[LL-10.4] 上限が適用されないと確認された期間の月は、複数月平均に含めない",
+          "duration": 0.09279199999998866,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["36協定"],
+          "fullName": "36協定 [LL-10.6] 施行日をまたぐ期間の協定は、起算日から1年間は法律上の上限を適用しない(経過措置)",
+          "status": "passed",
+          "title": "[LL-10.6] 施行日をまたぐ期間の協定は、起算日から1年間は法律上の上限を適用しない(経過措置)",
+          "duration": 0.2824580000000054,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["36協定"],
+          "fullName": "36協定 [LL-10.8] 月度が連続していなければ例外",
+          "status": "passed",
+          "title": "[LL-10.8] 月度が連続していなければ例外",
+          "duration": 0.11283400000000654,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["36協定"],
+          "fullName": "36協定 [LL-10.5] 年の上限は特別条項の年の値で判定し、720時間超は法違反",
+          "status": "passed",
+          "title": "[LL-10.5] 年の上限は特別条項の年の値で判定し、720時間超は法違反",
+          "duration": 0.29333400000000154,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["36協定"],
+          "fullName": "36協定 [LL-10.1] 協定の内容が法定の上限を超えていれば指摘する",
+          "status": "passed",
+          "title": "[LL-10.1] 協定の内容が法定の上限を超えていれば指摘する",
+          "duration": 0.08424999999999727,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["36協定"],
+          "fullName": "36協定 [LL-10.1] 1年単位の変形労働時間制の対象者は42時間・320時間",
+          "status": "passed",
+          "title": "[LL-10.1] 1年単位の変形労働時間制の対象者は42時間・320時間",
+          "duration": 0.04349999999999454,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["36協定"],
+          "fullName": "36協定 [LL-10.6] 中小企業は2020年3月まで法律上の上限が適用されない",
+          "status": "passed",
+          "title": "[LL-10.6] 中小企業は2020年3月まで法律上の上限が適用されない",
+          "duration": 0.16949999999999932,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["36協定"],
+          "fullName": "36協定 [LL-10.7] 進行中の月は日割りで見込みを出す",
+          "status": "passed",
+          "title": "[LL-10.7] 進行中の月は日割りで見込みを出す",
+          "duration": 0.08083399999999585,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["協定更新と履歴の完全性"],
+          "fullName": "協定更新と履歴の完全性 [LL-10.4] [AT-017] [CAL-002] 通常呼出でも前年協定の3月90hと更新後4月90hを平均し違反を検出する",
+          "status": "passed",
+          "title": "[LL-10.4] [AT-017] [CAL-002] 通常呼出でも前年協定の3月90hと更新後4月90hを平均し違反を検出する",
+          "duration": 0.32850000000000534,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["協定更新と履歴の完全性"],
+          "fullName": "協定更新と履歴の完全性 [LL-10.4] [CAL-002] 前5月がなければ0時間とみなさず、履歴不足を返す",
+          "status": "passed",
+          "title": "[LL-10.4] [CAL-002] 前5月がなければ0時間とみなさず、履歴不足を返す",
+          "duration": 0.07116700000000264,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["協定更新と履歴の完全性"],
+          "fullName": "協定更新と履歴の完全性 [CAL-002] 前5月と当年開始からの実績が揃っていれば履歴不足を返さない",
+          "status": "passed",
+          "title": "[CAL-002] 前5月と当年開始からの実績が揃っていれば履歴不足を返さない",
+          "duration": 0.2186669999999964,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["協定更新と履歴の完全性"],
+          "fullName": "協定更新と履歴の完全性 [LL-10.6] [CAL-002] 施行直後の前協定の適用が不明なら違反なしと断定しない",
+          "status": "passed",
+          "title": "[LL-10.6] [CAL-002] 施行直後の前協定の適用が不明なら違反なしと断定しない",
+          "duration": 0.29179199999998673,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["協定更新と履歴の完全性"],
+          "fullName": "協定更新と履歴の完全性 [LL-10.6] [CAL-002] 確認済みの初適用日より前の月がなくても判定できる",
+          "status": "passed",
+          "title": "[LL-10.6] [CAL-002] 確認済みの初適用日より前の月がなくても判定できる",
+          "duration": 0.06658299999999429,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["協定更新と履歴の完全性"],
+          "fullName": "協定更新と履歴の完全性 [CAL-002] 1日だけの実績を1月として平均する入力は拒否する",
+          "status": "passed",
+          "title": "[CAL-002] 1日だけの実績を1月として平均する入力は拒否する",
+          "duration": 0.05520800000000747,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["2〜6月の平均の独立境界値"],
+          "fullName": "2〜6月の平均の独立境界値 [LL-10.4] [AT-018] 2〜6月いずれも平均80hちょうどは可、実績1秒増で超過を検出する",
+          "status": "passed",
+          "title": "[LL-10.4] [AT-018] 2〜6月いずれも平均80hちょうどは可、実績1秒増で超過を検出する",
+          "duration": 0.6127499999999912,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "36協定は年だけ特別条項・月45h超0回を数値判定できる（厚労省Q&A2-29）",
+          "status": "passed",
+          "title": "36協定は年だけ特別条項・月45h超0回を数値判定できる（厚労省Q&A2-29）",
+          "duration": 0.31033400000001166,
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1796142737927,
+      "endTime": 1796142737935.3103,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/y_miyazaki/src/blog/kumibase/packages/attendance-compliance/src/agreement36.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["年次有給休暇の境界"],
+          "fullName": "年次有給休暇の境界 [LL-9.2] 比例付与の各区分の日数",
+          "status": "passed",
+          "title": "[LL-9.2] 比例付与の各区分の日数",
+          "duration": 1.4410000000000025,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["年次有給休暇の境界"],
+          "fullName": "年次有給休暇の境界 [LL-9.4] 6か月経過日と基準日が同じ日でも二重に付与しない",
+          "status": "passed",
+          "title": "[LL-9.4] 6か月経過日と基準日が同じ日でも二重に付与しない",
+          "duration": 0.2012500000000017,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["付与の予定"],
+          "fullName": "付与の予定 [LL-9.1] 雇入れから6か月、以降1年ごとに法定の日数",
+          "status": "passed",
+          "title": "[LL-9.1] 雇入れから6か月、以降1年ごとに法定の日数",
+          "duration": 0.3964160000000021,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["付与の予定"],
+          "fullName": "付与の予定 [LL-9.3] 応当日が無いときは翌月1日に付与する",
+          "status": "passed",
+          "title": "[LL-9.3] 応当日が無いときは翌月1日に付与する",
+          "duration": 0.10154200000000912,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["付与の予定"],
+          "fullName": "付与の予定 [LL-9.2] 比例付与(週3日)",
+          "status": "passed",
+          "title": "[LL-9.2] 比例付与(週3日)",
+          "duration": 0.13100000000000023,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["付与の予定"],
+          "fullName": "付与の予定 [LL-9.4] 基準日方式は2回目から基準日に前倒しで付与する",
+          "status": "passed",
+          "title": "[LL-9.4] 基準日方式は2回目から基準日に前倒しで付与する",
+          "duration": 0.18949999999999534,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["付与の予定"],
+          "fullName": "付与の予定 [LL-9.4] 2月29日は基準日にできない",
+          "status": "passed",
+          "title": "[LL-9.4] 2月29日は基準日にできない",
+          "duration": 0.11199999999999477,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["出勤率"],
+          "fullName": "出勤率 同じ出勤日を重複入力して8割へ水増しする全労働日を拒否する",
+          "status": "passed",
+          "title": "同じ出勤日を重複入力して8割へ水増しする全労働日を拒否する",
+          "duration": 0.306666000000007,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["出勤率"],
+          "fullName": "出勤率 [LL-9.5] 年休などは出勤とみなし、使用者の責めによる休業日は分母から除く",
+          "status": "passed",
+          "title": "[LL-9.5] 年休などは出勤とみなし、使用者の責めによる休業日は分母から除く",
+          "duration": 5.2485420000000005,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "付与日時点の雇用区分で日数を決め、条件変更を過去へ遡及しない",
+          "status": "passed",
+          "title": "付与日時点の雇用区分で日数を決め、条件変更を過去へ遡及しない",
+          "duration": 0.3488749999999925,
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1796142738064,
+      "endTime": 1796142738072.3489,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/y_miyazaki/src/blog/kumibase/packages/attendance-leave/src/grant.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["時間数量による独立した年休台帳監査"],
+          "fullName": "時間数量による独立した年休台帳監査 1日1時間で繰越・失効・年上限・将来予約を時間量oracleと照合する",
+          "status": "passed",
+          "title": "1日1時間で繰越・失効・年上限・将来予約を時間量oracleと照合する",
+          "duration": 11.558790999999985,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["時間数量による独立した年休台帳監査"],
+          "fullName": "時間数量による独立した年休台帳監査 1日4時間で繰越・失効・年上限・将来予約を時間量oracleと照合する",
+          "status": "passed",
+          "title": "1日4時間で繰越・失効・年上限・将来予約を時間量oracleと照合する",
+          "duration": 2.039041999999995,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["時間数量による独立した年休台帳監査"],
+          "fullName": "時間数量による独立した年休台帳監査 1日7時間で繰越・失効・年上限・将来予約を時間量oracleと照合する",
+          "status": "passed",
+          "title": "1日7時間で繰越・失効・年上限・将来予約を時間量oracleと照合する",
+          "duration": 2.1795829999999796,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["時間数量による独立した年休台帳監査"],
+          "fullName": "時間数量による独立した年休台帳監査 1日8時間で繰越・失効・年上限・将来予約を時間量oracleと照合する",
+          "status": "passed",
+          "title": "1日8時間で繰越・失効・年上限・将来予約を時間量oracleと照合する",
+          "duration": 2.3452080000000137,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["時間数量による独立した年休台帳監査"],
+          "fullName": "時間数量による独立した年休台帳監査 1日24時間で繰越・失効・年上限・将来予約を時間量oracleと照合する",
+          "status": "passed",
+          "title": "1日24時間で繰越・失効・年上限・将来予約を時間量oracleと照合する",
+          "duration": 1.933166,
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1796142737788,
+      "endTime": 1796142737808.933,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/y_miyazaki/src/blog/kumibase/packages/attendance-leave/src/ledger-independent.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["年次有給休暇の境界"],
+          "fullName": "年次有給休暇の境界 協定2時間単位は1時間取得を拒否し、未確認旧協定を1時間と推測しない",
+          "status": "passed",
+          "title": "協定2時間単位は1時間取得を拒否し、未確認旧協定を1時間と推測しない",
+          "duration": 6.388417000000004,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["年次有給休暇の境界"],
+          "fullName": "年次有給休暇の境界 [LL-9.6] 時効の前日は使え、当日は使えない",
+          "status": "passed",
+          "title": "[LL-9.6] 時効の前日は使え、当日は使えない",
+          "duration": 0.13645800000000463,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["年次有給休暇の境界"],
+          "fullName": "年次有給休暇の境界 [LL-9.8] 時間単位の時間数の検証と、制度の施行前の取得",
+          "status": "passed",
+          "title": "[LL-9.8] 時間単位の時間数の検証と、制度の施行前の取得",
+          "duration": 0.31554200000002197,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["年次有給休暇の境界"],
+          "fullName": "年次有給休暇の境界 [LL-9.8] 時間に崩した残りから半日は取れない",
+          "status": "passed",
+          "title": "[LL-9.8] 時間に崩した残りから半日は取れない",
+          "duration": 0.06674999999998477,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["年次有給休暇の境界"],
+          "fullName": "年次有給休暇の境界 [LL-9.8] 1日分の時間数は1〜24の整数でなければ例外",
+          "status": "passed",
+          "title": "[LL-9.8] 1日分の時間数は1〜24の整数でなければ例外",
+          "duration": 0.26037500000001046,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["台帳"],
+          "fullName": "台帳 [LL-9.7] 古い付与から充て、足りなければ次の付与にまたがる",
+          "status": "passed",
+          "title": "[LL-9.7] 古い付与から充て、足りなければ次の付与にまたがる",
+          "duration": 0.21250000000000568,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["台帳"],
+          "fullName": "台帳 [LL-9.6] 時効を迎えた付与からは充てない",
+          "status": "passed",
+          "title": "[LL-9.6] 時効を迎えた付与からは充てない",
+          "duration": 0.0877089999999896,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["台帳"],
+          "fullName": "台帳 [LL-9.8] 時間単位は1日を崩して充て、1年5日分を上限とする",
+          "status": "passed",
+          "title": "[LL-9.8] 時間単位は1日を崩して充て、1年5日分を上限とする",
+          "duration": 0.2698329999999771,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["台帳"],
+          "fullName": "台帳 [LL-9.7] 残りが足りない取得はエラー",
+          "status": "passed",
+          "title": "[LL-9.7] 残りが足りない取得はエラー",
+          "duration": 0.08691699999999969,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["台帳"],
+          "fullName": "台帳 [LL-9.8] 1日分の時間数は所定労働時間を時間単位に切り上げる",
+          "status": "passed",
+          "title": "[LL-9.8] 1日分の時間数は所定労働時間を時間単位に切り上げる",
+          "duration": 0.10149999999998727,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["年5日の時季指定義務"],
+          "fullName": "年5日の時季指定義務 法定7日に会社が3日上乗せして10日付与しても法定の時季指定義務対象にしない",
+          "status": "passed",
+          "title": "法定7日に会社が3日上乗せして10日付与しても法定の時季指定義務対象にしない",
+          "duration": 0.6236670000000117,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["年5日の時季指定義務"],
+          "fullName": "年5日の時季指定義務 [LL-9.9] 10日以上の付与から1年以内に5日。半日は0.5日、時間単位は数えない",
+          "status": "passed",
+          "title": "[LL-9.9] 10日以上の付与から1年以内に5日。半日は0.5日、時間単位は数えない",
+          "duration": 0.36283399999999233,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["年5日の時季指定義務"],
+          "fullName": "年5日の時季指定義務 [LL-9.9] 10日未満の付与や2019年4月より前の付与は対象外",
+          "status": "passed",
+          "title": "[LL-9.9] 10日未満の付与や2019年4月より前の付与は対象外",
+          "duration": 0.11750000000000682,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["年休の基準日と雇用条件の履歴"],
+          "fullName": "年休の基準日と雇用条件の履歴 [AT-022] [CAL-001] 将来の予約1日は過去の実績残高を減らさず、予約結果を別に返す",
+          "status": "passed",
+          "title": "[AT-022] [CAL-001] 将来の予約1日は過去の実績残高を減らさず、予約結果を別に返す",
+          "duration": 0.16450000000000387,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["年休の基準日と雇用条件の履歴"],
+          "fullName": "年休の基準日と雇用条件の履歴 [CAL-001] asOf省略の従来呼出でも日付指定残高には後日の消費を混ぜない",
+          "status": "passed",
+          "title": "[CAL-001] asOf省略の従来呼出でも日付指定残高には後日の消費を混ぜない",
+          "duration": 0.06004200000000992,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["年休の基準日と雇用条件の履歴"],
+          "fullName": "年休の基準日と雇用条件の履歴 [CAL-001] 年5日の実績と将来予約を区別する",
+          "status": "passed",
+          "title": "[CAL-001] 年5日の実績と将来予約を区別する",
+          "duration": 0.07050000000000978,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["年休の基準日と雇用条件の履歴"],
+          "fullName": "年休の基準日と雇用条件の履歴 [LL-9.8] [CAL-006] 8→4h変更後も過去7hの取得を有効に保持し、残1hを比例・切上で1hへ換算する",
+          "status": "passed",
+          "title": "[LL-9.8] [CAL-006] 8→4h変更後も過去7hの取得を有効に保持し、残1hを比例・切上で1hへ換算する",
+          "duration": 0.2173750000000041,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["年休の基準日と雇用条件の履歴"],
+          "fullName": "年休の基準日と雇用条件の履歴 [LL-9.8] [AT-026] [CAL-006] H21基発1005第1号の例: 3日3hを8→4h変更で3日2hへ換算する",
+          "status": "passed",
+          "title": "[LL-9.8] [AT-026] [CAL-006] H21基発1005第1号の例: 3日3hを8→4h変更で3日2hへ換算する",
+          "duration": 0.07445799999999281,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["年休の基準日と雇用条件の履歴"],
+          "fullName": "年休の基準日と雇用条件の履歴 [CAL-006] 1日時間の変更で時間年休の年上限をリセットしない",
+          "status": "passed",
+          "title": "[CAL-006] 1日時間の変更で時間年休の年上限をリセットしない",
+          "duration": 0.5847909999999956,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["年休の基準日と雇用条件の履歴"],
+          "fullName": "年休の基準日と雇用条件の履歴 [CAL-006] 変更前を含まない換算履歴は、過去取得の推測換算をせず拒否する",
+          "status": "passed",
+          "title": "[CAL-006] 変更前を含まない換算履歴は、過去取得の推測換算をせず拒否する",
+          "duration": 0.12066700000002584,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["年休の基準日と雇用条件の履歴"],
+          "fullName": "年休の基準日と雇用条件の履歴 [LL-9.8] 時間年休の年の起点が欠落・重複していれば黙って上限をリセットしない",
+          "status": "passed",
+          "title": "[LL-9.8] 時間年休の年の起点が欠落・重複していれば黙って上限をリセットしない",
+          "duration": 0.151457999999991,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["年休の基準日と雇用条件の履歴"],
+          "fullName": "年休の基準日と雇用条件の履歴 [CAL-001] 入力を変更せず、同日取得の入力順を変えても同じ充当・残高になる",
+          "status": "passed",
+          "title": "[CAL-001] 入力を変更せず、同日取得の入力順を変えても同じ充当・残高になる",
+          "duration": 0.2430840000000103,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": [],
+          "fullName": "[LL-9.8] 時間年休の取得日の所定が平均換算より長くても、1日換算値で取得時間を制限しない",
+          "status": "passed",
+          "title": "[LL-9.8] 時間年休の取得日の所定が平均換算より長くても、1日換算値で取得時間を制限しない",
+          "duration": 0.17312499999999886,
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1796142737794,
+      "endTime": 1796142737805.2432,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/y_miyazaki/src/blog/kumibase/packages/attendance-leave/src/ledger.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["時間単位年休の協定"],
+          "fullName": "時間単位年休の協定 新規協定の取得単位を必須にし、旧JSONの単位未確認はnullとして復元する",
+          "status": "passed",
+          "title": "新規協定の取得単位を必須にし、旧JSONの単位未確認はnullとして復元する",
+          "duration": 1.3743750000000006,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["時間単位年休の協定"],
+          "fullName": "時間単位年休の協定 協定参照・年起算日・換算時間を明示し、復元後も保持する",
+          "status": "passed",
+          "title": "協定参照・年起算日・換算時間を明示し、復元後も保持する",
+          "duration": 0.3097920000000016,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["時間単位年休の協定"],
+          "fullName": "時間単位年休の協定 存在しない毎年の月日・端数やゼロの換算・根拠欠落を拒否する",
+          "status": "passed",
+          "title": "存在しない毎年の月日・端数やゼロの換算・根拠欠落を拒否する",
+          "duration": 0.22962500000001285,
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1796142738235,
+      "endTime": 1796142738236.3743,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/y_miyazaki/src/blog/kumibase/packages/attendance-domain/src/assignment/hourly-leave-agreement.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["年休比例付与の資格"],
+          "fullName": "年休比例付与の資格 通常/比例の全段階で1秒・1日の境界をまたいだ不足付与を許さない",
+          "status": "passed",
+          "title": "通常/比例の全段階で1秒・1日の境界をまたいだ不足付与を許さない",
+          "duration": 0.7292920000000009,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["年休比例付与の資格"],
+          "fullName": "年休比例付与の資格 週4日でも30時間以上は通常付与、30時間未満だけ比例とする",
+          "status": "passed",
+          "title": "週4日でも30時間以上は通常付与、30時間未満だけ比例とする",
+          "duration": 0.501583999999994,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["年休比例付与の資格"],
+          "fullName": "年休比例付与の資格 年所定日数の境界は独立した法定表に沿って判定する",
+          "status": "passed",
+          "title": "年所定日数の境界は独立した法定表に沿って判定する",
+          "duration": 0.1145829999999961,
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1796142738217,
+      "endTime": 1796142738218.5015,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/y_miyazaki/src/blog/kumibase/packages/attendance-domain/src/assignment/leave-qualification.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["非年休の休暇休業台帳"],
+          "fullName": "非年休の休暇休業台帳 無給とみなし出勤を独立させ、年休残高を消費しない記録とする",
+          "status": "passed",
+          "title": "無給とみなし出勤を独立させ、年休残高を消費しない記録とする",
+          "duration": 1.692417000000006,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["非年休の休暇休業台帳"],
+          "fullName": "非年休の休暇休業台帳 時間単位を全日欠勤へ丸めず、適用期間・単位・取消順を検証",
+          "status": "passed",
+          "title": "時間単位を全日欠勤へ丸めず、適用期間・単位・取消順を検証",
+          "duration": 0.3951250000000073,
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1796142738090,
+      "endTime": 1796142738092.395,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/y_miyazaki/src/blog/kumibase/packages/attendance-domain/src/leave/absence.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["有給の付与予定と承認"],
+          "fullName": "有給の付与予定と承認 入社日・基準日方式・比例区分の予定を法域の計算から作る",
+          "status": "passed",
+          "title": "入社日・基準日方式・比例区分の予定を法域の計算から作る",
+          "duration": 1.628832999999986,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["有給の付与予定と承認"],
+          "fullName": "有給の付与予定と承認 承認前・付与日前・期限切れは付与せず、承認した予定から一度だけ発行する",
+          "status": "passed",
+          "title": "承認前・付与日前・期限切れは付与せず、承認した予定から一度だけ発行する",
+          "duration": 1.4346669999999904,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["有給の付与予定と承認"],
+          "fullName": "有給の付与予定と承認 自己承認と二重判断を禁止し、却下した予定は発行しない",
+          "status": "passed",
+          "title": "自己承認と二重判断を禁止し、却下した予定は発行しない",
+          "duration": 0.5344589999999982,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["有給の付与予定と承認"],
+          "fullName": "有給の付与予定と承認 算定不能・基準未満を適格とする人の判断には理由を必要とする",
+          "status": "passed",
+          "title": "算定不能・基準未満を適格とする人の判断には理由を必要とする",
+          "duration": 0.29195799999999394,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["有給の付与予定と承認"],
+          "fullName": "有給の付与予定と承認 復元でも自己承認・状態不整合・不正な時系列を拒否する",
+          "status": "passed",
+          "title": "復元でも自己承認・状態不整合・不正な時系列を拒否する",
+          "duration": 0.3891669999999863,
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1796142738096,
+      "endTime": 1796142738100.3892,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/y_miyazaki/src/blog/kumibase/packages/attendance-domain/src/leave/leave-grant-proposal.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["有給の取得確保義務"],
+          "fullName": "有給の取得確保義務 会社上乗せ後の付与日数でなく法定付与日数を使って対象を判定する",
+          "status": "passed",
+          "title": "会社上乗せ後の付与日数でなく法定付与日数を使って対象を判定する",
+          "duration": 1.5752500000000111,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["有給の取得確保義務"],
+          "fullName": "有給の取得確保義務 半日を数え、未来・取消済みを除外し、期限の翌日から未達とする",
+          "status": "passed",
+          "title": "半日を数え、未来・取消済みを除外し、期限の翌日から未達とする",
+          "duration": 5.235624999999999,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["有給の取得確保義務"],
+          "fullName": "有給の取得確保義務 取得済みなら達成、付与が下限未満なら対象外",
+          "status": "passed",
+          "title": "取得済みなら達成、付与が下限未満なら対象外",
+          "duration": 0.34908300000000736,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["有給の取得確保義務"],
+          "fullName": "有給の取得確保義務 他社の同一従業員IDや、評価対象の付与が欠けている台帳を拒否する",
+          "status": "passed",
+          "title": "他社の同一従業員IDや、評価対象の付与が欠けている台帳を拒否する",
+          "duration": 0.44883400000000506,
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1796142737943,
+      "endTime": 1796142737950.4487,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/y_miyazaki/src/blog/kumibase/packages/attendance-domain/src/leave/leave-obligation.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["有給休暇"],
+          "fullName": "有給休暇 付与: 時効の日は付与日より後",
+          "status": "passed",
+          "title": "付与: 時効の日は付与日より後",
+          "duration": 1.0920409999999947,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["有給休暇"],
+          "fullName": "有給休暇 取得: 時間単位だけが時間数を持ち、本人の申請による取得は申請を持つ",
+          "status": "passed",
+          "title": "取得: 時間単位だけが時間数を持ち、本人の申請による取得は申請を持つ",
+          "duration": 0.7787500000000023,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["有給休暇"],
+          "fullName": "有給休暇 取り消した取得は台帳に数えず、取消しは一度だけ",
+          "status": "passed",
+          "title": "取り消した取得は台帳に数えず、取消しは一度だけ",
+          "duration": 0.560167000000007,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["有給休暇"],
+          "fullName": "有給休暇 他の人の付与・取得が混じっていれば台帳を作らない",
+          "status": "passed",
+          "title": "他の人の付与・取得が混じっていれば台帳を作らない",
+          "duration": 0.09125000000000227,
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1796142738108,
+      "endTime": 1796142738111.0913,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/y_miyazaki/src/blog/kumibase/packages/attendance-domain/src/leave/leave.test.ts"
+    }
+  ]
+}

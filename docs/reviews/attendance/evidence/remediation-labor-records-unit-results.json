@@ -1,0 +1,202 @@
+{
+  "numTotalTestSuites": 4,
+  "numPassedTestSuites": 4,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 17,
+  "numPassedTests": 17,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1796135196727,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["労働条件明示と保存台帳の業務"],
+          "fullName": "労働条件明示と保存台帳の業務 共通監査の最初のページに対象記録がなくても後続ページの保全を見失わない",
+          "status": "passed",
+          "title": "共通監査の最初のページに対象記録がなくても後続ページの保全を見失わない",
+          "duration": 4.938208999999972,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["労働条件明示と保存台帳の業務"],
+          "fullName": "労働条件明示と保存台帳の業務 記入用ひな形に2024改正・有期短時間の項目を示し、完成や交付と誤認させない",
+          "status": "passed",
+          "title": "記入用ひな形に2024改正・有期短時間の項目を示し、完成や交付と誤認させない",
+          "duration": 0.6359170000000063,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["労働条件明示と保存台帳の業務"],
+          "fullName": "労働条件明示と保存台帳の業務 本人の受領と担当者の書面受領申告を区別し本人を偽装できない",
+          "status": "passed",
+          "title": "本人の受領と担当者の書面受領申告を区別し本人を偽装できない",
+          "duration": 2.169708000000014,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["労働条件明示と保存台帳の業務"],
+          "fullName": "労働条件明示と保存台帳の業務 電子交付は外部で確認した希望資料と印刷可能性を要求する",
+          "status": "passed",
+          "title": "電子交付は外部で確認した希望資料と印刷可能性を要求する",
+          "duration": 0.5162500000000136,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["労働条件明示と保存台帳の業務"],
+          "fullName": "労働条件明示と保存台帳の業務 同一交付の同時再送は一件で、別内容と保存失敗では追加しない",
+          "status": "passed",
+          "title": "同一交付の同時再送は一件で、別内容と保存失敗では追加しない",
+          "duration": 0.960125000000005,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["労働条件明示と保存台帳の業務"],
+          "fullName": "労働条件明示と保存台帳の業務 保存起算と5年期限を算定し、hold追加解除の履歴を残して自動消去を許可しない",
+          "status": "passed",
+          "title": "保存起算と5年期限を算定し、hold追加解除の履歴を残して自動消去を許可しない",
+          "duration": 1.27883300000002,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["労働条件明示と保存台帳の業務"],
+          "fullName": "労働条件明示と保存台帳の業務 不完全棚卸し・別従業員の保全解除・未来交付・交付前受領を拒否する",
+          "status": "passed",
+          "title": "不完全棚卸し・別従業員の保全解除・未来交付・交付前受領を拒否する",
+          "duration": 0.5260000000000105,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["労働条件明示と保存台帳の業務"],
+          "fullName": "労働条件明示と保存台帳の業務 他テナントや従業員が棚卸し・保全・交付を操作できない",
+          "status": "passed",
+          "title": "他テナントや従業員が棚卸し・保全・交付を操作できない",
+          "duration": 0.263417000000004,
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1796135197069,
+      "endTime": 1796135197080.2634,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/y_miyazaki/src/blog/kumibase/packages/attendance-application/src/labor-records.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["給与向け時間出力の差分と受領申告"],
+          "fullName": "給与向け時間出力の差分と受領申告 時間と氏名が同じでもCSV確認事項が変われば給与再確認を要求する",
+          "status": "passed",
+          "title": "時間と氏名が同じでもCSV確認事項が変われば給与再確認を要求する",
+          "duration": 3.788458999999989,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["給与向け時間出力の差分と受領申告"],
+          "fullName": "給与向け時間出力の差分と受領申告 旧版8時間から新版7時間への負差分と名前変更をimmutableな写しから算出する",
+          "status": "passed",
+          "title": "旧版8時間から新版7時間への負差分と名前変更をimmutableな写しから算出する",
+          "duration": 0.8224580000000401,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["給与向け時間出力の差分と受領申告"],
+          "fullName": "給与向け時間出力の差分と受領申告 追加と削除の従業員を失わず、区分ごとの総差分を求める",
+          "status": "passed",
+          "title": "追加と削除の従業員を失わず、区分ごとの総差分を求める",
+          "duration": 0.5828329999999937,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["給与向け時間出力の差分と受領申告"],
+          "fullName": "給与向け時間出力の差分と受領申告 受領は指定版とcanonical CSV hashに結び付き、監査と冪等記録を一緒に保持する",
+          "status": "passed",
+          "title": "受領は指定版とcanonical CSV hashに結び付き、監査と冪等記録を一緒に保持する",
+          "duration": 1.1146249999999895,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["給与向け時間出力の差分と受領申告"],
+          "fullName": "給与向け時間出力の差分と受領申告 同じキーの別内容・異なる出力hash・不正な受領時刻では記録を作らない",
+          "status": "passed",
+          "title": "同じキーの別内容・異なる出力hash・不正な受領時刻では記録を作らない",
+          "duration": 0.8570409999999811,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["給与向け時間出力の差分と受領申告"],
+          "fullName": "給与向け時間出力の差分と受領申告 同じ受領の同時再送は一度だけ追記する",
+          "status": "passed",
+          "title": "同じ受領の同時再送は一度だけ追記する",
+          "duration": 0.3278750000000059,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["給与向け時間出力の差分と受領申告"],
+          "fullName": "給与向け時間出力の差分と受領申告 保存失敗では監査も受領再送記録も残さない",
+          "status": "passed",
+          "title": "保存失敗では監査も受領再送記録も残さない",
+          "duration": 0.5286660000000438,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["給与向け時間出力の差分と受領申告"],
+          "fullName": "給与向け時間出力の差分と受領申告 旧版受領は削除せず要再照合を返し、監査ページの空振りでもcursorを進める",
+          "status": "passed",
+          "title": "旧版受領は削除せず要再照合を返し、監査ページの空振りでもcursorを進める",
+          "duration": 0.4688340000000153,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["給与向け時間出力の差分と受領申告"],
+          "fullName": "給与向け時間出力の差分と受領申告 他テナント・権限不足・存在しない締め版を拒否する",
+          "status": "passed",
+          "title": "他テナント・権限不足・存在しない締め版を拒否する",
+          "duration": 0.45833300000003874,
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1796135197149,
+      "endTime": 1796135197158.4688,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/y_miyazaki/src/blog/kumibase/packages/attendance-application/src/payroll-handoff.test.ts"
+    }
+  ]
+}

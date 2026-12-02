@@ -1,0 +1,5118 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "ebcc3348-b5a2-491c-b1f3-2147352a5982",
+  "prevId": "bc0673b4-e66d-4a37-bed9-4d158105a072",
+  "tables": {
+    "account": {
+      "name": "account",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "provider_id": {
+          "name": "provider_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "access_token": {
+          "name": "access_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "refresh_token": {
+          "name": "refresh_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "id_token": {
+          "name": "id_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "access_token_expires_at": {
+          "name": "access_token_expires_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "refresh_token_expires_at": {
+          "name": "refresh_token_expires_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "scope": {
+          "name": "scope",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "password": {
+          "name": "password",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsecond') * 1000 as integer))"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "account_userId_idx": {
+          "name": "account_userId_idx",
+          "columns": [
+            "user_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "account_user_id_user_id_fk": {
+          "name": "account_user_id_user_id_fk",
+          "tableFrom": "account",
+          "tableTo": "user",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "rate_limit": {
+      "name": "rate_limit",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "key": {
+          "name": "key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "count": {
+          "name": "count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "last_request": {
+          "name": "last_request",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "rate_limit_key_unique": {
+          "name": "rate_limit_key_unique",
+          "columns": [
+            "key"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "session": {
+      "name": "session",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "token": {
+          "name": "token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsecond') * 1000 as integer))"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "ip_address": {
+          "name": "ip_address",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "user_agent": {
+          "name": "user_agent",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "session_token_unique": {
+          "name": "session_token_unique",
+          "columns": [
+            "token"
+          ],
+          "isUnique": true
+        },
+        "session_userId_idx": {
+          "name": "session_userId_idx",
+          "columns": [
+            "user_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "session_user_id_user_id_fk": {
+          "name": "session_user_id_user_id_fk",
+          "tableFrom": "session",
+          "tableTo": "user",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "two_factor": {
+      "name": "two_factor",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "secret": {
+          "name": "secret",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "backup_codes": {
+          "name": "backup_codes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "verified": {
+          "name": "verified",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false,
+          "default": true
+        },
+        "failed_verification_count": {
+          "name": "failed_verification_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false,
+          "default": 0
+        },
+        "locked_until": {
+          "name": "locked_until",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "twoFactor_secret_idx": {
+          "name": "twoFactor_secret_idx",
+          "columns": [
+            "secret"
+          ],
+          "isUnique": false
+        },
+        "twoFactor_userId_idx": {
+          "name": "twoFactor_userId_idx",
+          "columns": [
+            "user_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "two_factor_user_id_user_id_fk": {
+          "name": "two_factor_user_id_user_id_fk",
+          "tableFrom": "two_factor",
+          "tableTo": "user",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "user": {
+      "name": "user",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "email_verified": {
+          "name": "email_verified",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": false
+        },
+        "image": {
+          "name": "image",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsecond') * 1000 as integer))"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsecond') * 1000 as integer))"
+        },
+        "two_factor_enabled": {
+          "name": "two_factor_enabled",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false,
+          "default": false
+        }
+      },
+      "indexes": {
+        "user_email_unique": {
+          "name": "user_email_unique",
+          "columns": [
+            "email"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "verification": {
+      "name": "verification",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "identifier": {
+          "name": "identifier",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "value": {
+          "name": "value",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsecond') * 1000 as integer))"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(cast(unixepoch('subsecond') * 1000 as integer))"
+        }
+      },
+      "indexes": {
+        "verification_identifier_idx": {
+          "name": "verification_identifier_idx",
+          "columns": [
+            "identifier"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "audit_events": {
+      "name": "audit_events",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "occurred_at": {
+          "name": "occurred_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "actor_user_id": {
+          "name": "actor_user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "action": {
+          "name": "action",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "subject": {
+          "name": "subject",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "data": {
+          "name": "data",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "seq": {
+          "name": "seq",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "prev_hash": {
+          "name": "prev_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "hash": {
+          "name": "hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "audit_events_tenant_seq": {
+          "name": "audit_events_tenant_seq",
+          "columns": [
+            "tenant_id",
+            "seq"
+          ],
+          "isUnique": true
+        },
+        "audit_events_unsealed": {
+          "name": "audit_events_unsealed",
+          "columns": [
+            "tenant_id",
+            "hash"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "audit_events_tenant_id_tenants_id_fk": {
+          "name": "audit_events_tenant_id_tenants_id_fk",
+          "tableFrom": "audit_events",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "audit_events_occurred_at": {
+          "name": "audit_events_occurred_at",
+          "value": "\"audit_events\".\"occurred_at\" BETWEEN 0 AND 253402300799"
+        },
+        "audit_events_actor": {
+          "name": "audit_events_actor",
+          "value": "\"audit_events\".\"actor_user_id\" IS NULL OR (length(\"audit_events\".\"actor_user_id\") = 36 AND \"audit_events\".\"actor_user_id\" NOT GLOB '*[^0-9a-f-]*')"
+        },
+        "audit_events_action": {
+          "name": "audit_events_action",
+          "value": "length(\"audit_events\".\"action\") BETWEEN 3 AND 64 AND \"audit_events\".\"action\" GLOB '[a-z]*.[a-z]*' AND \"audit_events\".\"action\" NOT GLOB '*[^a-z._]*'"
+        },
+        "audit_events_subject": {
+          "name": "audit_events_subject",
+          "value": "length(\"audit_events\".\"subject\") BETWEEN 3 AND 100 AND \"audit_events\".\"subject\" GLOB '[a-z]*:*'"
+        },
+        "audit_events_data": {
+          "name": "audit_events_data",
+          "value": "json_valid(\"audit_events\".\"data\") AND json_type(\"audit_events\".\"data\") = 'object' AND length(\"audit_events\".\"data\") <= 2048"
+        },
+        "audit_events_seal": {
+          "name": "audit_events_seal",
+          "value": "(\"audit_events\".\"seq\" IS NULL AND \"audit_events\".\"prev_hash\" IS NULL AND \"audit_events\".\"hash\" IS NULL) OR (\"audit_events\".\"seq\" IS NOT NULL AND \"audit_events\".\"prev_hash\" IS NOT NULL AND \"audit_events\".\"hash\" IS NOT NULL AND \"audit_events\".\"seq\" >= 1 AND length(\"audit_events\".\"prev_hash\") = 64 AND \"audit_events\".\"prev_hash\" NOT GLOB '*[^0-9a-f]*' AND length(\"audit_events\".\"hash\") = 64 AND \"audit_events\".\"hash\" NOT GLOB '*[^0-9a-f]*')"
+        }
+      }
+    },
+    "audit_heads": {
+      "name": "audit_heads",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "seq": {
+          "name": "seq",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "hash": {
+          "name": "hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "audit_heads_tenant_id_tenants_id_fk": {
+          "name": "audit_heads_tenant_id_tenants_id_fk",
+          "tableFrom": "audit_heads",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "audit_heads_seq": {
+          "name": "audit_heads_seq",
+          "value": "\"audit_heads\".\"seq\" >= 0"
+        },
+        "audit_heads_hash": {
+          "name": "audit_heads_hash",
+          "value": "length(\"audit_heads\".\"hash\") = 64 AND \"audit_heads\".\"hash\" NOT GLOB '*[^0-9a-f]*'"
+        }
+      }
+    },
+    "employees": {
+      "name": "employees",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "employee_code": {
+          "name": "employee_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name_kana": {
+          "name": "name_kana",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "hire_date": {
+          "name": "hire_date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "retire_date": {
+          "name": "retire_date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "employees_tenant_id": {
+          "name": "employees_tenant_id",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "isUnique": true
+        },
+        "employees_tenant_code": {
+          "name": "employees_tenant_code",
+          "columns": [
+            "tenant_id",
+            "employee_code"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "employees_tenant_id_tenants_id_fk": {
+          "name": "employees_tenant_id_tenants_id_fk",
+          "tableFrom": "employees",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "employees_id": {
+          "name": "employees_id",
+          "value": "length(\"employees\".\"id\") = 36 AND \"employees\".\"id\" NOT GLOB '*[^0-9a-f-]*'"
+        },
+        "employees_code": {
+          "name": "employees_code",
+          "value": "length(\"employees\".\"employee_code\") BETWEEN 1 AND 32 AND \"employees\".\"employee_code\" NOT GLOB '*[^0-9A-Za-z._-]*'"
+        },
+        "employees_name": {
+          "name": "employees_name",
+          "value": "length(\"employees\".\"name\") BETWEEN 1 AND 100"
+        },
+        "employees_name_kana": {
+          "name": "employees_name_kana",
+          "value": "\"employees\".\"name_kana\" IS NULL OR (length(\"employees\".\"name_kana\") BETWEEN 1 AND 100)"
+        },
+        "employees_hire_date": {
+          "name": "employees_hire_date",
+          "value": "\"employees\".\"hire_date\" GLOB '[0-9][0-9][0-9][0-9]-[0-1][0-9]-[0-3][0-9]'"
+        },
+        "employees_retire_date": {
+          "name": "employees_retire_date",
+          "value": "\"employees\".\"retire_date\" IS NULL OR (\"employees\".\"retire_date\" GLOB '[0-9][0-9][0-9][0-9]-[0-1][0-9]-[0-3][0-9]' AND \"employees\".\"retire_date\" >= \"employees\".\"hire_date\")"
+        },
+        "employees_version": {
+          "name": "employees_version",
+          "value": "\"employees\".\"version\" >= 1"
+        },
+        "employees_timestamps": {
+          "name": "employees_timestamps",
+          "value": "\"employees\".\"created_at\" BETWEEN 0 AND 253402300799 AND \"employees\".\"updated_at\" BETWEEN 0 AND 253402300799 AND \"employees\".\"updated_at\" >= \"employees\".\"created_at\""
+        }
+      }
+    },
+    "invitations": {
+      "name": "invitations",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "roles": {
+          "name": "roles",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "token_hash": {
+          "name": "token_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "accepted_at": {
+          "name": "accepted_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "invitations_token_hash_unique": {
+          "name": "invitations_token_hash_unique",
+          "columns": [
+            "token_hash"
+          ],
+          "isUnique": true
+        },
+        "invitations_email": {
+          "name": "invitations_email",
+          "columns": [
+            "email"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "invitations_tenant_id_tenants_id_fk": {
+          "name": "invitations_tenant_id_tenants_id_fk",
+          "tableFrom": "invitations",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "invitations_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "invitations_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "invitations",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "invitations_id": {
+          "name": "invitations_id",
+          "value": "length(\"invitations\".\"id\") = 36 AND \"invitations\".\"id\" NOT GLOB '*[^0-9a-f-]*'"
+        },
+        "invitations_email": {
+          "name": "invitations_email",
+          "value": "length(\"invitations\".\"email\") BETWEEN 3 AND 254 AND instr(\"invitations\".\"email\", '@') BETWEEN 2 AND 65 AND \"invitations\".\"email\" = lower(\"invitations\".\"email\")"
+        },
+        "invitations_kind": {
+          "name": "invitations_kind",
+          "value": "\"invitations\".\"kind\" IN ('employee', 'external', 'bootstrap_admin')"
+        },
+        "invitations_roles": {
+          "name": "invitations_roles",
+          "value": "json_valid(\"invitations\".\"roles\") AND json_type(\"invitations\".\"roles\") = 'array' AND length(\"invitations\".\"roles\") <= 200"
+        },
+        "invitations_token_hash": {
+          "name": "invitations_token_hash",
+          "value": "length(\"invitations\".\"token_hash\") = 64 AND \"invitations\".\"token_hash\" NOT GLOB '*[^0-9a-f]*'"
+        },
+        "invitations_times": {
+          "name": "invitations_times",
+          "value": "\"invitations\".\"created_at\" BETWEEN 0 AND 253402300799 AND \"invitations\".\"expires_at\" BETWEEN 0 AND 253402300799 AND \"invitations\".\"expires_at\" > \"invitations\".\"created_at\""
+        },
+        "invitations_accepted_at": {
+          "name": "invitations_accepted_at",
+          "value": "\"invitations\".\"accepted_at\" IS NULL OR (\"invitations\".\"accepted_at\" BETWEEN 0 AND 253402300799 AND \"invitations\".\"accepted_at\" >= \"invitations\".\"created_at\")"
+        }
+      }
+    },
+    "memberships": {
+      "name": "memberships",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "roles": {
+          "name": "roles",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 1
+        },
+        "suspended_at": {
+          "name": "suspended_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "memberships_tenant_user": {
+          "name": "memberships_tenant_user",
+          "columns": [
+            "tenant_id",
+            "user_id"
+          ],
+          "isUnique": true
+        },
+        "memberships_tenant_employee": {
+          "name": "memberships_tenant_employee",
+          "columns": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "isUnique": true
+        },
+        "memberships_user": {
+          "name": "memberships_user",
+          "columns": [
+            "user_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "memberships_tenant_id_tenants_id_fk": {
+          "name": "memberships_tenant_id_tenants_id_fk",
+          "tableFrom": "memberships",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "memberships_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "memberships_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "memberships",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "memberships_id": {
+          "name": "memberships_id",
+          "value": "length(\"memberships\".\"id\") = 36 AND \"memberships\".\"id\" NOT GLOB '*[^0-9a-f-]*'"
+        },
+        "memberships_user_id": {
+          "name": "memberships_user_id",
+          "value": "length(\"memberships\".\"user_id\") = 36 AND \"memberships\".\"user_id\" NOT GLOB '*[^0-9a-f-]*'"
+        },
+        "memberships_kind": {
+          "name": "memberships_kind",
+          "value": "\"memberships\".\"kind\" IN ('employee', 'external')"
+        },
+        "memberships_roles": {
+          "name": "memberships_roles",
+          "value": "json_valid(\"memberships\".\"roles\") AND json_type(\"memberships\".\"roles\") = 'array' AND length(\"memberships\".\"roles\") <= 200"
+        },
+        "memberships_created_at": {
+          "name": "memberships_created_at",
+          "value": "\"memberships\".\"created_at\" BETWEEN 0 AND 253402300799"
+        }
+      }
+    },
+    "setup_lock": {
+      "name": "setup_lock",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "setup_lock_tenant_id_tenants_id_fk": {
+          "name": "setup_lock_tenant_id_tenants_id_fk",
+          "tableFrom": "setup_lock",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "setup_lock_single_row": {
+          "name": "setup_lock_single_row",
+          "value": "\"setup_lock\".\"id\" = 1"
+        }
+      }
+    },
+    "tenants": {
+      "name": "tenants",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "enterprise_size": {
+          "name": "enterprise_size",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "tenants_id": {
+          "name": "tenants_id",
+          "value": "length(\"tenants\".\"id\") = 36 AND \"tenants\".\"id\" NOT GLOB '*[^0-9a-f-]*'"
+        },
+        "tenants_name": {
+          "name": "tenants_name",
+          "value": "length(\"tenants\".\"name\") BETWEEN 1 AND 100"
+        },
+        "tenants_enterprise_size": {
+          "name": "tenants_enterprise_size",
+          "value": "\"tenants\".\"enterprise_size\" IN ('sme', 'large')"
+        },
+        "tenants_created_at": {
+          "name": "tenants_created_at",
+          "value": "\"tenants\".\"created_at\" BETWEEN 0 AND 253402300799"
+        }
+      }
+    },
+    "tx_guard": {
+      "name": "tx_guard",
+      "columns": {
+        "ok": {
+          "name": "ok",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "tx_guard_ok": {
+          "name": "tx_guard_ok",
+          "value": "\"tx_guard\".\"ok\" = 1"
+        }
+      }
+    },
+    "agreement36_findings": {
+      "name": "agreement36_findings",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "agreement_id": {
+          "name": "agreement_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "period_start": {
+          "name": "period_start",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "severity": {
+          "name": "severity",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "detected_at": {
+          "name": "detected_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "notified_at": {
+          "name": "notified_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "agreement36_findings_dedupe": {
+          "name": "agreement36_findings_dedupe",
+          "columns": [
+            "tenant_id",
+            "agreement_id",
+            "employee_id",
+            "period_start",
+            "code"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "agreement36_findings_tenant_id_tenants_id_fk": {
+          "name": "agreement36_findings_tenant_id_tenants_id_fk",
+          "tableFrom": "agreement36_findings",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "agreement36_findings_tenant_id_agreement_id_agreements36_tenant_id_id_fk": {
+          "name": "agreement36_findings_tenant_id_agreement_id_agreements36_tenant_id_id_fk",
+          "tableFrom": "agreement36_findings",
+          "tableTo": "agreements36",
+          "columnsFrom": [
+            "tenant_id",
+            "agreement_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "agreement36_findings_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "agreement36_findings_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "agreement36_findings",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "agreement36_findings_id": {
+          "name": "agreement36_findings_id",
+          "value": "(length(id) = 36 AND substr(id,9,1) = '-' AND substr(id,14,1) = '-' AND substr(id,19,1) = '-' AND substr(id,24,1) = '-' AND length(replace(id,'-','')) = 32 AND replace(id,'-','') NOT GLOB '*[^0-9a-f]*') IS TRUE"
+        },
+        "agreement36_findings_period_start": {
+          "name": "agreement36_findings_period_start",
+          "value": "(period_start GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND CAST(substr(period_start,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(period_start,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(period_start,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(period_start,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(period_start,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(period_start,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(period_start,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(period_start,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "agreement36_findings_code": {
+          "name": "agreement36_findings_code",
+          "value": "(code IN ('agreement_general_exceeds_law', 'agreement_special_exceeds_law', 'monthly_over_agreement', 'annual_over_agreement', 'months_over_general_exceeded', 'monthly_with_holiday_over_agreement', 'law_monthly_100h', 'law_multi_month_average_80h', 'law_annual_720h', 'approaching_monthly', 'approaching_annual', 'projected_monthly_over', 'history_incomplete')) IS TRUE"
+        },
+        "agreement36_findings_severity": {
+          "name": "agreement36_findings_severity",
+          "value": "(severity IN ('violation', 'warning')) IS TRUE"
+        },
+        "agreement36_findings_detected_at": {
+          "name": "agreement36_findings_detected_at",
+          "value": "(detected_at BETWEEN 0 AND 253402300799 AND detected_at = CAST(detected_at AS BIGINT)) IS TRUE"
+        },
+        "agreement36_findings_notified_at": {
+          "name": "agreement36_findings_notified_at",
+          "value": "(notified_at IS NULL OR (notified_at BETWEEN 0 AND 253402300799 AND notified_at = CAST(notified_at AS BIGINT) AND notified_at >= detected_at)) IS TRUE"
+        }
+      }
+    },
+    "agreements36": {
+      "name": "agreements36",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "workplace_id": {
+          "name": "workplace_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "period_start": {
+          "name": "period_start",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "general_monthly": {
+          "name": "general_monthly",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "general_annual": {
+          "name": "general_annual",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "special_monthly": {
+          "name": "special_monthly",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "special_annual": {
+          "name": "special_annual",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "special_max_months": {
+          "name": "special_max_months",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "yearly_variable": {
+          "name": "yearly_variable",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "filed_on": {
+          "name": "filed_on",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "agreements36_tenant_id_id": {
+          "name": "agreements36_tenant_id_id",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "isUnique": true
+        },
+        "agreements36_tenant_id_workplace_id_period_start": {
+          "name": "agreements36_tenant_id_workplace_id_period_start",
+          "columns": [
+            "tenant_id",
+            "workplace_id",
+            "period_start"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "agreements36_tenant_id_tenants_id_fk": {
+          "name": "agreements36_tenant_id_tenants_id_fk",
+          "tableFrom": "agreements36",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "agreements36_tenant_id_workplace_id_workplaces_tenant_id_id_fk": {
+          "name": "agreements36_tenant_id_workplace_id_workplaces_tenant_id_id_fk",
+          "tableFrom": "agreements36",
+          "tableTo": "workplaces",
+          "columnsFrom": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "agreements36_id": {
+          "name": "agreements36_id",
+          "value": "(length(id) = 36 AND substr(id,9,1) = '-' AND substr(id,14,1) = '-' AND substr(id,19,1) = '-' AND substr(id,24,1) = '-' AND length(replace(id,'-','')) = 32 AND replace(id,'-','') NOT GLOB '*[^0-9a-f]*') IS TRUE"
+        },
+        "agreements36_period_start": {
+          "name": "agreements36_period_start",
+          "value": "(period_start GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND CAST(substr(period_start,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(period_start,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(period_start,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(period_start,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(period_start,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(period_start,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(period_start,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(period_start,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "agreements36_general": {
+          "name": "agreements36_general",
+          "value": "(general_monthly BETWEEN 1 AND 2678400 AND general_monthly = CAST(general_monthly AS BIGINT) AND general_annual BETWEEN 1 AND 31622400 AND general_annual = CAST(general_annual AS BIGINT) AND general_monthly <= general_annual) IS TRUE"
+        },
+        "agreements36_special": {
+          "name": "agreements36_special",
+          "value": "((special_monthly IS NULL AND special_annual IS NULL AND special_max_months IS NULL) OR (special_monthly IS NOT NULL AND special_annual IS NOT NULL AND special_max_months IS NOT NULL AND special_monthly BETWEEN 1 AND 2678400 AND special_monthly = CAST(special_monthly AS BIGINT) AND special_monthly > general_monthly AND special_annual BETWEEN 1 AND 31622400 AND special_annual = CAST(special_annual AS BIGINT) AND special_annual >= general_annual AND special_max_months BETWEEN 0 AND 12 AND special_max_months = CAST(special_max_months AS BIGINT))) IS TRUE"
+        },
+        "agreements36_yearly_variable": {
+          "name": "agreements36_yearly_variable",
+          "value": "(yearly_variable IN (0,1)) IS TRUE"
+        },
+        "agreements36_filed_on": {
+          "name": "agreements36_filed_on",
+          "value": "(filed_on IS NULL OR (filed_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND CAST(substr(filed_on,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(filed_on,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(filed_on,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(filed_on,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(filed_on,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(filed_on,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(filed_on,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(filed_on,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END AND filed_on < (CAST(CAST(substr(period_start,1,4) AS INTEGER) + 1 AS TEXT) || '-' || CASE WHEN substr(period_start,6) = '02-29' THEN '02-28' ELSE substr(period_start,6) END))) IS TRUE"
+        },
+        "agreements36_version": {
+          "name": "agreements36_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        },
+        "agreements36_timestamps": {
+          "name": "agreements36_timestamps",
+          "value": "(created_at BETWEEN 0 AND 253402300799 AND created_at = CAST(created_at AS BIGINT) AND updated_at BETWEEN 0 AND 253402300799 AND updated_at = CAST(updated_at AS BIGINT) AND updated_at >= created_at) IS TRUE"
+        }
+      }
+    },
+    "attendance_assignment_histories": {
+      "name": "attendance_assignment_histories",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "attendance_assignment_histories_tenant_id_tenants_id_fk": {
+          "name": "attendance_assignment_histories_tenant_id_tenants_id_fk",
+          "tableFrom": "attendance_assignment_histories",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "attendance_assignment_histories_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "attendance_assignment_histories_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "attendance_assignment_histories",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "attendance_assignment_histories_tenant_id_employee_id": {
+          "columns": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "name": "attendance_assignment_histories_tenant_id_employee_id"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "attendance_assignment_histories_version": {
+          "name": "attendance_assignment_histories_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        },
+        "attendance_assignment_histories_updated_at": {
+          "name": "attendance_assignment_histories_updated_at",
+          "value": "(updated_at BETWEEN 0 AND 253402300799 AND updated_at = CAST(updated_at AS BIGINT)) IS TRUE"
+        }
+      }
+    },
+    "attendance_assignments": {
+      "name": "attendance_assignments",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "effective_from": {
+          "name": "effective_from",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "work_system_id": {
+          "name": "work_system_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "leave_grant_class": {
+          "name": "leave_grant_class",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "leave_grant_method": {
+          "name": "leave_grant_method",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "grant_month_day": {
+          "name": "grant_month_day",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "weekly_workdays": {
+          "name": "weekly_workdays",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "annual_workdays": {
+          "name": "annual_workdays",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "hourly_leave_agreement": {
+          "name": "hourly_leave_agreement",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "weekly_contract_seconds": {
+          "name": "weekly_contract_seconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "attendance_assignments_tenant_id_employee_id_attendance_assignment_histories_tenant_id_employee_id_fk": {
+          "name": "attendance_assignments_tenant_id_employee_id_attendance_assignment_histories_tenant_id_employee_id_fk",
+          "tableFrom": "attendance_assignments",
+          "tableTo": "attendance_assignment_histories",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "attendance_assignments_tenant_id_work_system_id_work_systems_tenant_id_id_fk": {
+          "name": "attendance_assignments_tenant_id_work_system_id_work_systems_tenant_id_id_fk",
+          "tableFrom": "attendance_assignments",
+          "tableTo": "work_systems",
+          "columnsFrom": [
+            "tenant_id",
+            "work_system_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "attendance_assignments_tenant_id_employee_id_effective_from": {
+          "columns": [
+            "tenant_id",
+            "employee_id",
+            "effective_from"
+          ],
+          "name": "attendance_assignments_tenant_id_employee_id_effective_from"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "attendance_assignments_effective_from": {
+          "name": "attendance_assignments_effective_from",
+          "value": "(effective_from GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND CAST(substr(effective_from,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(effective_from,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(effective_from,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(effective_from,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(effective_from,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(effective_from,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(effective_from,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(effective_from,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "attendance_assignments_class": {
+          "name": "attendance_assignments_class",
+          "value": "(leave_grant_class IN ('full', 'days1', 'days2', 'days3', 'days4')) IS TRUE"
+        },
+        "attendance_assignments_weekly_workdays": {
+          "name": "attendance_assignments_weekly_workdays",
+          "value": "(weekly_workdays IS NULL OR (weekly_workdays BETWEEN 1 AND 7 AND weekly_workdays = CAST(weekly_workdays AS BIGINT))) IS TRUE"
+        },
+        "attendance_assignments_proportional": {
+          "name": "attendance_assignments_proportional",
+          "value": "(leave_grant_class = 'full' OR (weekly_workdays IS NOT NULL AND weekly_workdays = CAST(substr(leave_grant_class,5,1) AS INTEGER)) OR (weekly_workdays IS NULL AND annual_workdays IS NOT NULL)) IS TRUE"
+        },
+        "attendance_assignments_annual_days": {
+          "name": "attendance_assignments_annual_days",
+          "value": "(annual_workdays IS NULL OR (annual_workdays BETWEEN 1 AND 366 AND annual_workdays = CAST(annual_workdays AS BIGINT))) IS TRUE"
+        },
+        "attendance_assignments_weekly_seconds": {
+          "name": "attendance_assignments_weekly_seconds",
+          "value": "(weekly_contract_seconds IS NULL OR (weekly_contract_seconds BETWEEN 0 AND 604800 AND weekly_contract_seconds = CAST(weekly_contract_seconds AS BIGINT))) IS TRUE"
+        },
+        "attendance_assignments_hourly_agreement": {
+          "name": "attendance_assignments_hourly_agreement",
+          "value": "(hourly_leave_agreement IS NULL OR (json_valid(hourly_leave_agreement) AND json_type(hourly_leave_agreement) = 'object' AND json_type(hourly_leave_agreement, '$.reference') = 'text' AND length(json_extract(hourly_leave_agreement, '$.reference')) BETWEEN 1 AND 1000 AND json_type(hourly_leave_agreement, '$.yearStartMonthDay') = 'text' AND json_type(hourly_leave_agreement, '$.hoursPerDay') = 'integer' AND json_extract(hourly_leave_agreement, '$.hoursPerDay') BETWEEN 1 AND 24)) IS TRUE"
+        },
+        "attendance_assignments_method": {
+          "name": "attendance_assignments_method",
+          "value": "((leave_grant_method = 'hire_date' AND grant_month_day IS NULL) OR (leave_grant_method = 'fixed_date' AND grant_month_day IS NOT NULL AND length(grant_month_day) = 5 AND '2001-' || grant_month_day GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND CAST(substr('2001-' || grant_month_day,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr('2001-' || grant_month_day,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr('2001-' || grant_month_day,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr('2001-' || grant_month_day,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr('2001-' || grant_month_day,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr('2001-' || grant_month_day,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr('2001-' || grant_month_day,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END)) IS TRUE"
+        }
+      }
+    },
+    "calendar_overrides": {
+      "name": "calendar_overrides",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "workplace_id": {
+          "name": "workplace_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "date": {
+          "name": "date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "calendar_overrides_tenant_id_workplace_id_date": {
+          "name": "calendar_overrides_tenant_id_workplace_id_date",
+          "columns": [
+            "tenant_id",
+            "workplace_id",
+            "date"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "calendar_overrides_tenant_id_tenants_id_fk": {
+          "name": "calendar_overrides_tenant_id_tenants_id_fk",
+          "tableFrom": "calendar_overrides",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "calendar_overrides_tenant_id_workplace_id_workplaces_tenant_id_id_fk": {
+          "name": "calendar_overrides_tenant_id_workplace_id_workplaces_tenant_id_id_fk",
+          "tableFrom": "calendar_overrides",
+          "tableTo": "workplaces",
+          "columnsFrom": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "calendar_overrides_id": {
+          "name": "calendar_overrides_id",
+          "value": "(length(id) = 36 AND substr(id,9,1) = '-' AND substr(id,14,1) = '-' AND substr(id,19,1) = '-' AND substr(id,24,1) = '-' AND length(replace(id,'-','')) = 32 AND replace(id,'-','') NOT GLOB '*[^0-9a-f]*') IS TRUE"
+        },
+        "calendar_overrides_date": {
+          "name": "calendar_overrides_date",
+          "value": "(date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND CAST(substr(date,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(date,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(date,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(date,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(date,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(date,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(date,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(date,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "calendar_overrides_kind": {
+          "name": "calendar_overrides_kind",
+          "value": "(kind IN ('holiday', 'workday', 'legal_holiday')) IS TRUE"
+        },
+        "calendar_overrides_created_at": {
+          "name": "calendar_overrides_created_at",
+          "value": "(created_at BETWEEN 0 AND 253402300799 AND created_at = CAST(created_at AS BIGINT)) IS TRUE"
+        }
+      }
+    },
+    "closing_events": {
+      "name": "closing_events",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "closing_period_id": {
+          "name": "closing_period_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "seq": {
+          "name": "seq",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "event": {
+          "name": "event",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "actor": {
+          "name": "actor",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "reason": {
+          "name": "reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "occurred_at": {
+          "name": "occurred_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "closing_events_tenant_id_closing_period_id_closing_periods_tenant_id_id_fk": {
+          "name": "closing_events_tenant_id_closing_period_id_closing_periods_tenant_id_id_fk",
+          "tableFrom": "closing_events",
+          "tableTo": "closing_periods",
+          "columnsFrom": [
+            "tenant_id",
+            "closing_period_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "closing_events_tenant_id_closing_period_id_seq": {
+          "columns": [
+            "tenant_id",
+            "closing_period_id",
+            "seq"
+          ],
+          "name": "closing_events_tenant_id_closing_period_id_seq"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "closing_events_seq": {
+          "name": "closing_events_seq",
+          "value": "(seq BETWEEN 1 AND 200 AND seq = CAST(seq AS BIGINT)) IS TRUE"
+        },
+        "closing_events_event": {
+          "name": "closing_events_event",
+          "value": "((event = 'close' AND seq % 2 = 1 AND reason IS NULL) OR (event = 'reopen' AND seq % 2 = 0 AND reason IS NOT NULL)) IS TRUE"
+        },
+        "closing_events_actor": {
+          "name": "closing_events_actor",
+          "value": "(length(actor) = 36 AND substr(actor,9,1) = '-' AND substr(actor,14,1) = '-' AND substr(actor,19,1) = '-' AND substr(actor,24,1) = '-' AND length(replace(actor,'-','')) = 32 AND replace(actor,'-','') NOT GLOB '*[^0-9a-f]*') IS TRUE"
+        },
+        "closing_events_reason": {
+          "name": "closing_events_reason",
+          "value": "(reason IS NULL OR (length(reason) BETWEEN 1 AND 500)) IS TRUE"
+        },
+        "closing_events_occurred_at": {
+          "name": "closing_events_occurred_at",
+          "value": "(occurred_at BETWEEN 0 AND 253402300799 AND occurred_at = CAST(occurred_at AS BIGINT)) IS TRUE"
+        }
+      }
+    },
+    "closing_periods": {
+      "name": "closing_periods",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "workplace_id": {
+          "name": "workplace_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "period": {
+          "name": "period",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "closing_periods_tenant_id_id": {
+          "name": "closing_periods_tenant_id_id",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "isUnique": true
+        },
+        "closing_periods_tenant_id_workplace_id_period": {
+          "name": "closing_periods_tenant_id_workplace_id_period",
+          "columns": [
+            "tenant_id",
+            "workplace_id",
+            "period"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "closing_periods_tenant_id_tenants_id_fk": {
+          "name": "closing_periods_tenant_id_tenants_id_fk",
+          "tableFrom": "closing_periods",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "closing_periods_tenant_id_workplace_id_workplaces_tenant_id_id_fk": {
+          "name": "closing_periods_tenant_id_workplace_id_workplaces_tenant_id_id_fk",
+          "tableFrom": "closing_periods",
+          "tableTo": "workplaces",
+          "columnsFrom": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "closing_periods_id": {
+          "name": "closing_periods_id",
+          "value": "(length(id) = 36 AND substr(id,9,1) = '-' AND substr(id,14,1) = '-' AND substr(id,19,1) = '-' AND substr(id,24,1) = '-' AND length(replace(id,'-','')) = 32 AND replace(id,'-','') NOT GLOB '*[^0-9a-f]*') IS TRUE"
+        },
+        "closing_periods_period": {
+          "name": "closing_periods_period",
+          "value": "(period GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]' AND CAST(substr(period,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(period,6,2) AS INTEGER) BETWEEN 1 AND 12) IS TRUE"
+        },
+        "closing_periods_version": {
+          "name": "closing_periods_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        }
+      }
+    },
+    "closing_results": {
+      "name": "closing_results",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "closing_period_id": {
+          "name": "closing_period_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "closing_seq": {
+          "name": "closing_seq",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "totals": {
+          "name": "totals",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "engine_version": {
+          "name": "engine_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "closing_results_tenant_id_closing_period_id_closing_seq_closing_events_tenant_id_closing_period_id_seq_fk": {
+          "name": "closing_results_tenant_id_closing_period_id_closing_seq_closing_events_tenant_id_closing_period_id_seq_fk",
+          "tableFrom": "closing_results",
+          "tableTo": "closing_events",
+          "columnsFrom": [
+            "tenant_id",
+            "closing_period_id",
+            "closing_seq"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "closing_period_id",
+            "seq"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "closing_results_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "closing_results_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "closing_results",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "closing_results_tenant_id_closing_period_id_closing_seq_employee_id": {
+          "columns": [
+            "tenant_id",
+            "closing_period_id",
+            "closing_seq",
+            "employee_id"
+          ],
+          "name": "closing_results_tenant_id_closing_period_id_closing_seq_employee_id"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "closing_results_closing_seq": {
+          "name": "closing_results_closing_seq",
+          "value": "(closing_seq BETWEEN 1 AND 200 AND closing_seq = CAST(closing_seq AS BIGINT) AND closing_seq % 2 = 1) IS TRUE"
+        },
+        "closing_results_totals": {
+          "name": "closing_results_totals",
+          "value": "(json_valid(totals) AND json_type(totals) = 'object' AND json_type(totals, '$.workedSeconds') = 'integer' AND json_extract(totals, '$.workedSeconds') BETWEEN 0 AND 31622400 AND json_type(totals, '$.statutorySeconds') = 'integer' AND json_extract(totals, '$.statutorySeconds') BETWEEN 0 AND 31622400 AND json_type(totals, '$.withinScheduledSeconds') = 'integer' AND json_extract(totals, '$.withinScheduledSeconds') BETWEEN 0 AND 31622400 AND json_type(totals, '$.extraWithinStatutorySeconds') = 'integer' AND json_extract(totals, '$.extraWithinStatutorySeconds') BETWEEN 0 AND 31622400 AND json_type(totals, '$.overtimeSeconds') = 'integer' AND json_extract(totals, '$.overtimeSeconds') BETWEEN 0 AND 31622400 AND json_type(totals, '$.overtimeOver60hSeconds') = 'integer' AND json_extract(totals, '$.overtimeOver60hSeconds') BETWEEN 0 AND 31622400 AND json_type(totals, '$.lateNightSeconds') = 'integer' AND json_extract(totals, '$.lateNightSeconds') BETWEEN 0 AND 31622400 AND json_type(totals, '$.legalHolidaySeconds') = 'integer' AND json_extract(totals, '$.legalHolidaySeconds') BETWEEN 0 AND 31622400 AND json_type(totals, '$.paidLeaveSeconds') = 'integer' AND json_extract(totals, '$.paidLeaveSeconds') BETWEEN 0 AND 31622400 AND json_extract(totals, '$.overtimeOver60hSeconds') <= json_extract(totals, '$.overtimeSeconds') AND json_extract(totals, '$.legalHolidaySeconds') <= json_extract(totals, '$.workedSeconds')) IS TRUE"
+        },
+        "closing_results_engine_version": {
+          "name": "closing_results_engine_version",
+          "value": "(length(engine_version) BETWEEN 1 AND 32 AND engine_version NOT GLOB '*[^0-9A-Za-z.+-]*') IS TRUE"
+        }
+      }
+    },
+    "departments": {
+      "name": "departments",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "closed_at": {
+          "name": "closed_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "departments_tenant_id_id": {
+          "name": "departments_tenant_id_id",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "departments_tenant_id_tenants_id_fk": {
+          "name": "departments_tenant_id_tenants_id_fk",
+          "tableFrom": "departments",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "departments_tenant_id_parent_id_departments_tenant_id_id_fk": {
+          "name": "departments_tenant_id_parent_id_departments_tenant_id_id_fk",
+          "tableFrom": "departments",
+          "tableTo": "departments",
+          "columnsFrom": [
+            "tenant_id",
+            "parent_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "departments_id": {
+          "name": "departments_id",
+          "value": "(length(id) = 36 AND substr(id,9,1) = '-' AND substr(id,14,1) = '-' AND substr(id,19,1) = '-' AND substr(id,24,1) = '-' AND length(replace(id,'-','')) = 32 AND replace(id,'-','') NOT GLOB '*[^0-9a-f]*') IS TRUE"
+        },
+        "departments_name": {
+          "name": "departments_name",
+          "value": "(length(name) BETWEEN 1 AND 100) IS TRUE"
+        },
+        "departments_parent": {
+          "name": "departments_parent",
+          "value": "(parent_id IS NULL OR parent_id <> id) IS TRUE"
+        },
+        "departments_closed_at": {
+          "name": "departments_closed_at",
+          "value": "(closed_at IS NULL OR (closed_at BETWEEN 0 AND 253402300799 AND closed_at = CAST(closed_at AS BIGINT) AND closed_at >= created_at AND closed_at <= updated_at)) IS TRUE"
+        },
+        "departments_version": {
+          "name": "departments_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        },
+        "departments_timestamps": {
+          "name": "departments_timestamps",
+          "value": "(created_at BETWEEN 0 AND 253402300799 AND created_at = CAST(created_at AS BIGINT) AND updated_at BETWEEN 0 AND 253402300799 AND updated_at = CAST(updated_at AS BIGINT) AND updated_at >= created_at) IS TRUE"
+        }
+      }
+    },
+    "employee_personnel": {
+      "name": "employee_personnel",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "birth_date": {
+          "name": "birth_date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "gender": {
+          "name": "gender",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "address": {
+          "name": "address",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "retire_reason": {
+          "name": "retire_reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "statutory_details": {
+          "name": "statutory_details",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "anonymized_at": {
+          "name": "anonymized_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "employee_personnel_tenant_id_tenants_id_fk": {
+          "name": "employee_personnel_tenant_id_tenants_id_fk",
+          "tableFrom": "employee_personnel",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "employee_personnel_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "employee_personnel_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "employee_personnel",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "employee_personnel_tenant_id_employee_id": {
+          "columns": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "name": "employee_personnel_tenant_id_employee_id"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "employee_personnel_birth_date": {
+          "name": "employee_personnel_birth_date",
+          "value": "(birth_date IS NULL OR (length(birth_date) BETWEEN 45 AND 100 AND substr(birth_date,1,3) = 'v1.' AND substr(birth_date,4) NOT GLOB '*[^A-Za-z0-9_-]*')) IS TRUE"
+        },
+        "employee_personnel_address": {
+          "name": "employee_personnel_address",
+          "value": "(address IS NULL OR (length(address) BETWEEN 45 AND 1700 AND substr(address,1,3) = 'v1.' AND substr(address,4) NOT GLOB '*[^A-Za-z0-9_-]*')) IS TRUE"
+        },
+        "employee_personnel_statutory_details": {
+          "name": "employee_personnel_statutory_details",
+          "value": "(statutory_details IS NULL OR (length(statutory_details) BETWEEN 45 AND 40000 AND substr(statutory_details,1,3) = 'v1.' AND substr(statutory_details,4) NOT GLOB '*[^A-Za-z0-9_-]*')) IS TRUE"
+        },
+        "employee_personnel_gender": {
+          "name": "employee_personnel_gender",
+          "value": "(gender IS NULL OR (gender IN ('female', 'male', 'unspecified'))) IS TRUE"
+        },
+        "employee_personnel_retire_reason": {
+          "name": "employee_personnel_retire_reason",
+          "value": "(retire_reason IS NULL OR (length(retire_reason) BETWEEN 1 AND 200)) IS TRUE"
+        },
+        "employee_personnel_anonymized": {
+          "name": "employee_personnel_anonymized",
+          "value": "(anonymized_at IS NULL OR (anonymized_at BETWEEN 0 AND 253402300799 AND anonymized_at = CAST(anonymized_at AS BIGINT) AND anonymized_at <= updated_at AND birth_date IS NULL AND gender IS NULL AND address IS NULL AND retire_reason IS NULL AND statutory_details IS NULL)) IS TRUE"
+        },
+        "employee_personnel_version": {
+          "name": "employee_personnel_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        },
+        "employee_personnel_updated_at": {
+          "name": "employee_personnel_updated_at",
+          "value": "(updated_at BETWEEN 0 AND 253402300799 AND updated_at = CAST(updated_at AS BIGINT)) IS TRUE"
+        }
+      }
+    },
+    "employment_histories": {
+      "name": "employment_histories",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "employment_histories_tenant_id_tenants_id_fk": {
+          "name": "employment_histories_tenant_id_tenants_id_fk",
+          "tableFrom": "employment_histories",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "employment_histories_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "employment_histories_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "employment_histories",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "employment_histories_tenant_id_employee_id": {
+          "columns": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "name": "employment_histories_tenant_id_employee_id"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "employment_histories_version": {
+          "name": "employment_histories_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        },
+        "employment_histories_updated_at": {
+          "name": "employment_histories_updated_at",
+          "value": "(updated_at BETWEEN 0 AND 253402300799 AND updated_at = CAST(updated_at AS BIGINT)) IS TRUE"
+        }
+      }
+    },
+    "employment_terms": {
+      "name": "employment_terms",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "effective_from": {
+          "name": "effective_from",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "workplace_id": {
+          "name": "workplace_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "department_id": {
+          "name": "department_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "job_title": {
+          "name": "job_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "employment_type": {
+          "name": "employment_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "employment_terms_tenant_id_employee_id_employment_histories_tenant_id_employee_id_fk": {
+          "name": "employment_terms_tenant_id_employee_id_employment_histories_tenant_id_employee_id_fk",
+          "tableFrom": "employment_terms",
+          "tableTo": "employment_histories",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "employment_terms_tenant_id_workplace_id_workplaces_tenant_id_id_fk": {
+          "name": "employment_terms_tenant_id_workplace_id_workplaces_tenant_id_id_fk",
+          "tableFrom": "employment_terms",
+          "tableTo": "workplaces",
+          "columnsFrom": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "employment_terms_tenant_id_department_id_departments_tenant_id_id_fk": {
+          "name": "employment_terms_tenant_id_department_id_departments_tenant_id_id_fk",
+          "tableFrom": "employment_terms",
+          "tableTo": "departments",
+          "columnsFrom": [
+            "tenant_id",
+            "department_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "employment_terms_tenant_id_employee_id_effective_from": {
+          "columns": [
+            "tenant_id",
+            "employee_id",
+            "effective_from"
+          ],
+          "name": "employment_terms_tenant_id_employee_id_effective_from"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "employment_terms_effective_from": {
+          "name": "employment_terms_effective_from",
+          "value": "(effective_from GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND CAST(substr(effective_from,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(effective_from,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(effective_from,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(effective_from,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(effective_from,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(effective_from,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(effective_from,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(effective_from,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "employment_terms_job_title": {
+          "name": "employment_terms_job_title",
+          "value": "(job_title IS NULL OR (length(job_title) BETWEEN 1 AND 100)) IS TRUE"
+        },
+        "employment_terms_employment_type": {
+          "name": "employment_terms_employment_type",
+          "value": "(employment_type IN ('regular', 'fixed_term', 'part_time', 'other')) IS TRUE"
+        }
+      }
+    },
+    "holiday_calendar_histories": {
+      "name": "holiday_calendar_histories",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "workplace_id": {
+          "name": "workplace_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "holiday_calendar_histories_tenant_id_tenants_id_fk": {
+          "name": "holiday_calendar_histories_tenant_id_tenants_id_fk",
+          "tableFrom": "holiday_calendar_histories",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "holiday_calendar_histories_tenant_id_workplace_id_workplaces_tenant_id_id_fk": {
+          "name": "holiday_calendar_histories_tenant_id_workplace_id_workplaces_tenant_id_id_fk",
+          "tableFrom": "holiday_calendar_histories",
+          "tableTo": "workplaces",
+          "columnsFrom": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "holiday_calendar_histories_tenant_id_workplace_id": {
+          "columns": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "name": "holiday_calendar_histories_tenant_id_workplace_id"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "holiday_calendar_histories_version": {
+          "name": "holiday_calendar_histories_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        },
+        "holiday_calendar_histories_updated_at": {
+          "name": "holiday_calendar_histories_updated_at",
+          "value": "(updated_at BETWEEN 0 AND 253402300799 AND updated_at = CAST(updated_at AS BIGINT)) IS TRUE"
+        }
+      }
+    },
+    "holiday_calendars": {
+      "name": "holiday_calendars",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "workplace_id": {
+          "name": "workplace_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "effective_from": {
+          "name": "effective_from",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "weekdays": {
+          "name": "weekdays",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "include_national_holidays": {
+          "name": "include_national_holidays",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "holiday_calendars_tenant_id_workplace_id_holiday_calendar_histories_tenant_id_workplace_id_fk": {
+          "name": "holiday_calendars_tenant_id_workplace_id_holiday_calendar_histories_tenant_id_workplace_id_fk",
+          "tableFrom": "holiday_calendars",
+          "tableTo": "holiday_calendar_histories",
+          "columnsFrom": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "holiday_calendars_tenant_id_workplace_id_effective_from": {
+          "columns": [
+            "tenant_id",
+            "workplace_id",
+            "effective_from"
+          ],
+          "name": "holiday_calendars_tenant_id_workplace_id_effective_from"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "holiday_calendars_effective_from": {
+          "name": "holiday_calendars_effective_from",
+          "value": "(effective_from GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND CAST(substr(effective_from,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(effective_from,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(effective_from,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(effective_from,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(effective_from,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(effective_from,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(effective_from,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(effective_from,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "holiday_calendars_weekdays": {
+          "name": "holiday_calendars_weekdays",
+          "value": "(weekdays BETWEEN 0 AND 126 AND weekdays = CAST(weekdays AS BIGINT)) IS TRUE"
+        },
+        "holiday_calendars_include_national_holidays": {
+          "name": "holiday_calendars_include_national_holidays",
+          "value": "(include_national_holidays IN (0,1)) IS TRUE"
+        }
+      }
+    },
+    "leave_grants": {
+      "name": "leave_grants",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "date": {
+          "name": "date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "days": {
+          "name": "days",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "expires_on": {
+          "name": "expires_on",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "attended": {
+          "name": "attended",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "workdays": {
+          "name": "workdays",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "leave_grants_tenant_id_employee_id_date": {
+          "name": "leave_grants_tenant_id_employee_id_date",
+          "columns": [
+            "tenant_id",
+            "employee_id",
+            "date"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "leave_grants_tenant_id_tenants_id_fk": {
+          "name": "leave_grants_tenant_id_tenants_id_fk",
+          "tableFrom": "leave_grants",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "leave_grants_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "leave_grants_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "leave_grants",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "leave_grants_id": {
+          "name": "leave_grants_id",
+          "value": "(length(id) = 36 AND substr(id,9,1) = '-' AND substr(id,14,1) = '-' AND substr(id,19,1) = '-' AND substr(id,24,1) = '-' AND length(replace(id,'-','')) = 32 AND replace(id,'-','') NOT GLOB '*[^0-9a-f]*') IS TRUE"
+        },
+        "leave_grants_date": {
+          "name": "leave_grants_date",
+          "value": "(date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND CAST(substr(date,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(date,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(date,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(date,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(date,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(date,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(date,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(date,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "leave_grants_expires_on": {
+          "name": "leave_grants_expires_on",
+          "value": "(expires_on GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND CAST(substr(expires_on,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(expires_on,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(expires_on,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(expires_on,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(expires_on,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(expires_on,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(expires_on,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(expires_on,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END AND expires_on > date) IS TRUE"
+        },
+        "leave_grants_days": {
+          "name": "leave_grants_days",
+          "value": "(days BETWEEN 0.5 AND 40 AND days * 2 = CAST(days * 2 AS INTEGER)) IS TRUE"
+        },
+        "leave_grants_source": {
+          "name": "leave_grants_source",
+          "value": "(source IN ('statutory', 'manual', 'proposal')) IS TRUE"
+        },
+        "leave_grants_attendance": {
+          "name": "leave_grants_attendance",
+          "value": "((attended IS NULL AND workdays IS NULL) OR (attended IS NOT NULL AND workdays IS NOT NULL AND workdays BETWEEN 0 AND 400 AND workdays = CAST(workdays AS BIGINT) AND attended BETWEEN 0 AND 400 AND attended = CAST(attended AS BIGINT) AND attended <= workdays)) IS TRUE"
+        },
+        "leave_grants_created_at": {
+          "name": "leave_grants_created_at",
+          "value": "(created_at BETWEEN 0 AND 253402300799 AND created_at = CAST(created_at AS BIGINT)) IS TRUE"
+        }
+      }
+    },
+    "leave_usages": {
+      "name": "leave_usages",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "date": {
+          "name": "date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "unit": {
+          "name": "unit",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "hours": {
+          "name": "hours",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "origin": {
+          "name": "origin",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "request_id": {
+          "name": "request_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "cancelled_at": {
+          "name": "cancelled_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "leave_usages_tenant_id_id": {
+          "name": "leave_usages_tenant_id_id",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "isUnique": true
+        },
+        "leave_usages_request": {
+          "name": "leave_usages_request",
+          "columns": [
+            "tenant_id",
+            "request_id"
+          ],
+          "isUnique": true,
+          "where": "request_id IS NOT NULL"
+        }
+      },
+      "foreignKeys": {
+        "leave_usages_tenant_id_tenants_id_fk": {
+          "name": "leave_usages_tenant_id_tenants_id_fk",
+          "tableFrom": "leave_usages",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "leave_usages_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "leave_usages_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "leave_usages",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "leave_usages_tenant_id_employee_id_request_id_requests_tenant_id_employee_id_id_fk": {
+          "name": "leave_usages_tenant_id_employee_id_request_id_requests_tenant_id_employee_id_id_fk",
+          "tableFrom": "leave_usages",
+          "tableTo": "requests",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id",
+            "request_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "employee_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "leave_usages_id": {
+          "name": "leave_usages_id",
+          "value": "(length(id) = 36 AND substr(id,9,1) = '-' AND substr(id,14,1) = '-' AND substr(id,19,1) = '-' AND substr(id,24,1) = '-' AND length(replace(id,'-','')) = 32 AND replace(id,'-','') NOT GLOB '*[^0-9a-f]*') IS TRUE"
+        },
+        "leave_usages_date": {
+          "name": "leave_usages_date",
+          "value": "(date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND CAST(substr(date,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(date,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(date,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(date,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(date,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(date,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(date,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(date,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "leave_usages_hours": {
+          "name": "leave_usages_hours",
+          "value": "((unit IN ('day','half') AND hours IS NULL) OR (unit = 'hours' AND hours IS NOT NULL AND hours BETWEEN 1 AND 23 AND hours = CAST(hours AS BIGINT))) IS TRUE"
+        },
+        "leave_usages_origin": {
+          "name": "leave_usages_origin",
+          "value": "((origin = 'request' AND request_id IS NOT NULL) OR (origin IN ('planned','designated') AND request_id IS NULL)) IS TRUE"
+        },
+        "leave_usages_cancelled_at": {
+          "name": "leave_usages_cancelled_at",
+          "value": "(cancelled_at IS NULL OR (cancelled_at BETWEEN 0 AND 253402300799 AND cancelled_at = CAST(cancelled_at AS BIGINT) AND cancelled_at >= created_at)) IS TRUE"
+        },
+        "leave_usages_created_at": {
+          "name": "leave_usages_created_at",
+          "value": "(created_at BETWEEN 0 AND 253402300799 AND created_at = CAST(created_at AS BIGINT)) IS TRUE"
+        }
+      }
+    },
+    "punch_events": {
+      "name": "punch_events",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "occurred_at": {
+          "name": "occurred_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "recorded_at": {
+          "name": "recorded_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "supersedes_id": {
+          "name": "supersedes_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "voided": {
+          "name": "voided",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "request_id": {
+          "name": "request_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "ip": {
+          "name": "ip",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "user_agent": {
+          "name": "user_agent",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "lat": {
+          "name": "lat",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "lng": {
+          "name": "lng",
+          "type": "real",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "punch_events_tenant_id_id": {
+          "name": "punch_events_tenant_id_id",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "isUnique": true
+        },
+        "punch_events_tenant_id_employee_id_id": {
+          "name": "punch_events_tenant_id_employee_id_id",
+          "columns": [
+            "tenant_id",
+            "employee_id",
+            "id"
+          ],
+          "isUnique": true
+        },
+        "punch_events_tenant_id_supersedes_id": {
+          "name": "punch_events_tenant_id_supersedes_id",
+          "columns": [
+            "tenant_id",
+            "supersedes_id"
+          ],
+          "isUnique": true
+        },
+        "punch_events_employee_time": {
+          "name": "punch_events_employee_time",
+          "columns": [
+            "tenant_id",
+            "employee_id",
+            "occurred_at"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "punch_events_tenant_id_tenants_id_fk": {
+          "name": "punch_events_tenant_id_tenants_id_fk",
+          "tableFrom": "punch_events",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "punch_events_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "punch_events_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "punch_events",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "punch_events_tenant_id_employee_id_supersedes_id_punch_events_tenant_id_employee_id_id_fk": {
+          "name": "punch_events_tenant_id_employee_id_supersedes_id_punch_events_tenant_id_employee_id_id_fk",
+          "tableFrom": "punch_events",
+          "tableTo": "punch_events",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id",
+            "supersedes_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "employee_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "punch_events_tenant_id_employee_id_request_id_requests_tenant_id_employee_id_id_fk": {
+          "name": "punch_events_tenant_id_employee_id_request_id_requests_tenant_id_employee_id_id_fk",
+          "tableFrom": "punch_events",
+          "tableTo": "requests",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id",
+            "request_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "employee_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "punch_events_id": {
+          "name": "punch_events_id",
+          "value": "(length(id) = 36 AND substr(id,9,1) = '-' AND substr(id,14,1) = '-' AND substr(id,19,1) = '-' AND substr(id,24,1) = '-' AND length(replace(id,'-','')) = 32 AND replace(id,'-','') NOT GLOB '*[^0-9a-f]*') IS TRUE"
+        },
+        "punch_events_kind": {
+          "name": "punch_events_kind",
+          "value": "(kind IN ('clock_in', 'clock_out', 'break_start', 'break_end')) IS TRUE"
+        },
+        "punch_events_source": {
+          "name": "punch_events_source",
+          "value": "(source IN ('web', 'mobile', 'api', 'correction')) IS TRUE"
+        },
+        "punch_events_occurred_at": {
+          "name": "punch_events_occurred_at",
+          "value": "(occurred_at BETWEEN 0 AND 253402300799 AND occurred_at = CAST(occurred_at AS BIGINT)) IS TRUE"
+        },
+        "punch_events_recorded_at": {
+          "name": "punch_events_recorded_at",
+          "value": "(recorded_at BETWEEN 0 AND 253402300799 AND recorded_at = CAST(recorded_at AS BIGINT)) IS TRUE"
+        },
+        "punch_events_future": {
+          "name": "punch_events_future",
+          "value": "(occurred_at <= recorded_at + 300) IS TRUE"
+        },
+        "punch_events_voided": {
+          "name": "punch_events_voided",
+          "value": "(voided IN (0,1)) IS TRUE"
+        },
+        "punch_events_correction": {
+          "name": "punch_events_correction",
+          "value": "((source = 'correction' AND request_id IS NOT NULL) OR (source <> 'correction' AND request_id IS NULL AND supersedes_id IS NULL AND voided = 0)) IS TRUE"
+        },
+        "punch_events_void_target": {
+          "name": "punch_events_void_target",
+          "value": "(voided = 0 OR supersedes_id IS NOT NULL) IS TRUE"
+        },
+        "punch_events_supersedes": {
+          "name": "punch_events_supersedes",
+          "value": "(supersedes_id IS NULL OR (supersedes_id <> id)) IS TRUE"
+        },
+        "punch_events_ip": {
+          "name": "punch_events_ip",
+          "value": "(ip IS NULL OR (length(ip) BETWEEN 2 AND 45 AND ip NOT GLOB '*[^0-9a-f:.]*')) IS TRUE"
+        },
+        "punch_events_user_agent": {
+          "name": "punch_events_user_agent",
+          "value": "(user_agent IS NULL OR (length(user_agent) BETWEEN 1 AND 512)) IS TRUE"
+        },
+        "punch_events_location": {
+          "name": "punch_events_location",
+          "value": "((lat IS NULL AND lng IS NULL) OR (lat IS NOT NULL AND lng IS NOT NULL AND lat BETWEEN -90 AND 90 AND lng BETWEEN -180 AND 180)) IS TRUE"
+        }
+      }
+    },
+    "request_corrections": {
+      "name": "request_corrections",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "request_id": {
+          "name": "request_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "seq": {
+          "name": "seq",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "target_id": {
+          "name": "target_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "at": {
+          "name": "at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "request_corrections_tenant_id_request_id_target_id": {
+          "name": "request_corrections_tenant_id_request_id_target_id",
+          "columns": [
+            "tenant_id",
+            "request_id",
+            "target_id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "request_corrections_tenant_id_request_id_requests_tenant_id_id_fk": {
+          "name": "request_corrections_tenant_id_request_id_requests_tenant_id_id_fk",
+          "tableFrom": "request_corrections",
+          "tableTo": "requests",
+          "columnsFrom": [
+            "tenant_id",
+            "request_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "request_corrections_tenant_id_request_id_seq": {
+          "columns": [
+            "tenant_id",
+            "request_id",
+            "seq"
+          ],
+          "name": "request_corrections_tenant_id_request_id_seq"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "request_corrections_seq": {
+          "name": "request_corrections_seq",
+          "value": "(seq BETWEEN 1 AND 20 AND seq = CAST(seq AS BIGINT)) IS TRUE"
+        },
+        "request_corrections_target": {
+          "name": "request_corrections_target",
+          "value": "(target_id IS NULL OR (length(target_id) = 36 AND substr(target_id,9,1) = '-' AND substr(target_id,14,1) = '-' AND substr(target_id,19,1) = '-' AND substr(target_id,24,1) = '-' AND length(replace(target_id,'-','')) = 32 AND replace(target_id,'-','') NOT GLOB '*[^0-9a-f]*')) IS TRUE"
+        },
+        "request_corrections_kind": {
+          "name": "request_corrections_kind",
+          "value": "(kind IN ('clock_in', 'clock_out', 'break_start', 'break_end')) IS TRUE"
+        },
+        "request_corrections_at": {
+          "name": "request_corrections_at",
+          "value": "(at IS NULL OR (at BETWEEN 0 AND 253402300799 AND at = CAST(at AS BIGINT))) IS TRUE"
+        },
+        "request_corrections_item": {
+          "name": "request_corrections_item",
+          "value": "(target_id IS NOT NULL OR at IS NOT NULL) IS TRUE"
+        }
+      }
+    },
+    "request_decisions": {
+      "name": "request_decisions",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "request_id": {
+          "name": "request_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "step": {
+          "name": "step",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "decided_by": {
+          "name": "decided_by",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "decision": {
+          "name": "decision",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "comment": {
+          "name": "comment",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "decided_at": {
+          "name": "decided_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "request_decisions_tenant_id_request_id_decided_by": {
+          "name": "request_decisions_tenant_id_request_id_decided_by",
+          "columns": [
+            "tenant_id",
+            "request_id",
+            "decided_by"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "request_decisions_tenant_id_request_id_requests_tenant_id_id_fk": {
+          "name": "request_decisions_tenant_id_request_id_requests_tenant_id_id_fk",
+          "tableFrom": "request_decisions",
+          "tableTo": "requests",
+          "columnsFrom": [
+            "tenant_id",
+            "request_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "request_decisions_tenant_id_request_id_step": {
+          "columns": [
+            "tenant_id",
+            "request_id",
+            "step"
+          ],
+          "name": "request_decisions_tenant_id_request_id_step"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "request_decisions_step": {
+          "name": "request_decisions_step",
+          "value": "(step BETWEEN 1 AND 5 AND step = CAST(step AS BIGINT)) IS TRUE"
+        },
+        "request_decisions_decided_by": {
+          "name": "request_decisions_decided_by",
+          "value": "(length(decided_by) = 36 AND substr(decided_by,9,1) = '-' AND substr(decided_by,14,1) = '-' AND substr(decided_by,19,1) = '-' AND substr(decided_by,24,1) = '-' AND length(replace(decided_by,'-','')) = 32 AND replace(decided_by,'-','') NOT GLOB '*[^0-9a-f]*') IS TRUE"
+        },
+        "request_decisions_decision": {
+          "name": "request_decisions_decision",
+          "value": "(decision IN ('approve', 'reject')) IS TRUE"
+        },
+        "request_decisions_comment": {
+          "name": "request_decisions_comment",
+          "value": "(comment IS NULL OR (length(comment) BETWEEN 1 AND 500)) IS TRUE"
+        },
+        "request_decisions_decided_at": {
+          "name": "request_decisions_decided_at",
+          "value": "(decided_at BETWEEN 0 AND 253402300799 AND decided_at = CAST(decided_at AS BIGINT)) IS TRUE"
+        }
+      }
+    },
+    "requests": {
+      "name": "requests",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "requested_by": {
+          "name": "requested_by",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "type": {
+          "name": "type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "date": {
+          "name": "date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "leave_unit": {
+          "name": "leave_unit",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "leave_hours": {
+          "name": "leave_hours",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "reason": {
+          "name": "reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "required_steps": {
+          "name": "required_steps",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "requests_tenant_id_id": {
+          "name": "requests_tenant_id_id",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "isUnique": true
+        },
+        "requests_tenant_id_employee_id_id": {
+          "name": "requests_tenant_id_employee_id_id",
+          "columns": [
+            "tenant_id",
+            "employee_id",
+            "id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "requests_tenant_id_tenants_id_fk": {
+          "name": "requests_tenant_id_tenants_id_fk",
+          "tableFrom": "requests",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "requests_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "requests_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "requests",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "requests_id": {
+          "name": "requests_id",
+          "value": "(length(id) = 36 AND substr(id,9,1) = '-' AND substr(id,14,1) = '-' AND substr(id,19,1) = '-' AND substr(id,24,1) = '-' AND length(replace(id,'-','')) = 32 AND replace(id,'-','') NOT GLOB '*[^0-9a-f]*') IS TRUE"
+        },
+        "requests_requested_by": {
+          "name": "requests_requested_by",
+          "value": "(length(requested_by) = 36 AND substr(requested_by,9,1) = '-' AND substr(requested_by,14,1) = '-' AND substr(requested_by,19,1) = '-' AND substr(requested_by,24,1) = '-' AND length(replace(requested_by,'-','')) = 32 AND replace(requested_by,'-','') NOT GLOB '*[^0-9a-f]*') IS TRUE"
+        },
+        "requests_date": {
+          "name": "requests_date",
+          "value": "(date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND CAST(substr(date,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(date,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(date,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(date,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(date,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(date,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(date,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(date,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "requests_type": {
+          "name": "requests_type",
+          "value": "(type IN ('punch_correction', 'leave', 'break_waiver')) IS TRUE"
+        },
+        "requests_reason": {
+          "name": "requests_reason",
+          "value": "(reason IS NULL OR (length(reason) BETWEEN 1 AND 500)) IS TRUE"
+        },
+        "requests_status": {
+          "name": "requests_status",
+          "value": "(status IN ('pending', 'approved', 'rejected', 'withdrawn')) IS TRUE"
+        },
+        "requests_required_steps": {
+          "name": "requests_required_steps",
+          "value": "(required_steps BETWEEN 1 AND 5 AND required_steps = CAST(required_steps AS BIGINT)) IS TRUE"
+        },
+        "requests_payload": {
+          "name": "requests_payload",
+          "value": "((type <> 'leave' AND leave_unit IS NULL AND leave_hours IS NULL) OR (type = 'leave' AND leave_unit IS NOT NULL AND ((leave_unit IN ('day','half') AND leave_hours IS NULL) OR (leave_unit = 'hours' AND leave_hours IS NOT NULL AND leave_hours BETWEEN 1 AND 23 AND leave_hours = CAST(leave_hours AS BIGINT))))) IS TRUE"
+        },
+        "requests_version": {
+          "name": "requests_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        },
+        "requests_timestamps": {
+          "name": "requests_timestamps",
+          "value": "(created_at BETWEEN 0 AND 253402300799 AND created_at = CAST(created_at AS BIGINT) AND updated_at BETWEEN 0 AND 253402300799 AND updated_at = CAST(updated_at AS BIGINT) AND updated_at >= created_at) IS TRUE"
+        }
+      }
+    },
+    "shift_assignments": {
+      "name": "shift_assignments",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "date": {
+          "name": "date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "start": {
+          "name": "start",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "end": {
+          "name": "end",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "break_seconds": {
+          "name": "break_seconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "superseded_by": {
+          "name": "superseded_by",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "shift_assignments_tenant_id_id": {
+          "name": "shift_assignments_tenant_id_id",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "isUnique": true
+        },
+        "shift_assignments_link_key": {
+          "name": "shift_assignments_link_key",
+          "columns": [
+            "tenant_id",
+            "employee_id",
+            "date",
+            "id"
+          ],
+          "isUnique": true
+        },
+        "shift_assignments_current": {
+          "name": "shift_assignments_current",
+          "columns": [
+            "tenant_id",
+            "employee_id",
+            "date"
+          ],
+          "isUnique": true,
+          "where": "superseded_by IS NULL"
+        }
+      },
+      "foreignKeys": {
+        "shift_assignments_replacement": {
+          "name": "shift_assignments_replacement",
+          "tableFrom": "shift_assignments",
+          "tableTo": "shift_assignments",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id",
+            "date",
+            "superseded_by"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "employee_id",
+            "date",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "shift_assignments_tenant_id_tenants_id_fk": {
+          "name": "shift_assignments_tenant_id_tenants_id_fk",
+          "tableFrom": "shift_assignments",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "shift_assignments_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "shift_assignments_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "shift_assignments",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "shift_assignments_id": {
+          "name": "shift_assignments_id",
+          "value": "(length(id) = 36 AND substr(id,9,1) = '-' AND substr(id,14,1) = '-' AND substr(id,19,1) = '-' AND substr(id,24,1) = '-' AND length(replace(id,'-','')) = 32 AND replace(id,'-','') NOT GLOB '*[^0-9a-f]*') IS TRUE"
+        },
+        "shift_assignments_date": {
+          "name": "shift_assignments_date",
+          "value": "(date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND CAST(substr(date,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(date,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(date,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(date,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(date,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(date,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(date,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(date,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "shift_assignments_schedule": {
+          "name": "shift_assignments_schedule",
+          "value": "((start IS NULL AND \"end\" IS NULL AND break_seconds IS NULL) OR (start IS NOT NULL AND \"end\" IS NOT NULL AND break_seconds IS NOT NULL AND start BETWEEN 0 AND 86399 AND start = CAST(start AS BIGINT) AND \"end\" BETWEEN 1 AND 172799 AND \"end\" = CAST(\"end\" AS BIGINT) AND \"end\" > start AND \"end\" <= start + 86400 AND break_seconds BETWEEN 0 AND 86399 AND break_seconds = CAST(break_seconds AS BIGINT) AND break_seconds < \"end\" - start)) IS TRUE"
+        },
+        "shift_assignments_superseded_by": {
+          "name": "shift_assignments_superseded_by",
+          "value": "(superseded_by IS NULL OR (length(superseded_by) = 36 AND substr(superseded_by,9,1) = '-' AND substr(superseded_by,14,1) = '-' AND substr(superseded_by,19,1) = '-' AND substr(superseded_by,24,1) = '-' AND length(replace(superseded_by,'-','')) = 32 AND replace(superseded_by,'-','') NOT GLOB '*[^0-9a-f]*' AND superseded_by <> id)) IS TRUE"
+        },
+        "shift_assignments_created_at": {
+          "name": "shift_assignments_created_at",
+          "value": "(created_at BETWEEN 0 AND 253402300799 AND created_at = CAST(created_at AS BIGINT)) IS TRUE"
+        }
+      }
+    },
+    "work_rule_histories": {
+      "name": "work_rule_histories",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "workplace_id": {
+          "name": "workplace_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "work_rule_histories_tenant_id_tenants_id_fk": {
+          "name": "work_rule_histories_tenant_id_tenants_id_fk",
+          "tableFrom": "work_rule_histories",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "work_rule_histories_tenant_id_workplace_id_workplaces_tenant_id_id_fk": {
+          "name": "work_rule_histories_tenant_id_workplace_id_workplaces_tenant_id_id_fk",
+          "tableFrom": "work_rule_histories",
+          "tableTo": "workplaces",
+          "columnsFrom": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "work_rule_histories_tenant_id_workplace_id": {
+          "columns": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "name": "work_rule_histories_tenant_id_workplace_id"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "work_rule_histories_version": {
+          "name": "work_rule_histories_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        },
+        "work_rule_histories_updated_at": {
+          "name": "work_rule_histories_updated_at",
+          "value": "(updated_at BETWEEN 0 AND 253402300799 AND updated_at = CAST(updated_at AS BIGINT)) IS TRUE"
+        }
+      }
+    },
+    "work_rules": {
+      "name": "work_rules",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "workplace_id": {
+          "name": "workplace_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "effective_from": {
+          "name": "effective_from",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "week_start": {
+          "name": "week_start",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "closing_day": {
+          "name": "closing_day",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "auto_deduct_break": {
+          "name": "auto_deduct_break",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "legal_holiday_kind": {
+          "name": "legal_holiday_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "legal_holiday_day": {
+          "name": "legal_holiday_day",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "work_rules_tenant_id_workplace_id_work_rule_histories_tenant_id_workplace_id_fk": {
+          "name": "work_rules_tenant_id_workplace_id_work_rule_histories_tenant_id_workplace_id_fk",
+          "tableFrom": "work_rules",
+          "tableTo": "work_rule_histories",
+          "columnsFrom": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "work_rules_tenant_id_workplace_id_effective_from": {
+          "columns": [
+            "tenant_id",
+            "workplace_id",
+            "effective_from"
+          ],
+          "name": "work_rules_tenant_id_workplace_id_effective_from"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "work_rules_effective_from": {
+          "name": "work_rules_effective_from",
+          "value": "(effective_from GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND CAST(substr(effective_from,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(effective_from,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(effective_from,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(effective_from,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(effective_from,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(effective_from,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(effective_from,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(effective_from,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "work_rules_week_start": {
+          "name": "work_rules_week_start",
+          "value": "(week_start BETWEEN 0 AND 6 AND week_start = CAST(week_start AS BIGINT)) IS TRUE"
+        },
+        "work_rules_closing_day": {
+          "name": "work_rules_closing_day",
+          "value": "(closing_day BETWEEN 0 AND 28 AND closing_day = CAST(closing_day AS BIGINT)) IS TRUE"
+        },
+        "work_rules_auto_deduct_break": {
+          "name": "work_rules_auto_deduct_break",
+          "value": "(auto_deduct_break IN (0,1)) IS TRUE"
+        },
+        "work_rules_legal_holiday": {
+          "name": "work_rules_legal_holiday",
+          "value": "((legal_holiday_kind = 'calendar' AND legal_holiday_day IS NULL) OR (legal_holiday_kind = 'weekday' AND legal_holiday_day IS NOT NULL AND legal_holiday_day BETWEEN 0 AND 6 AND legal_holiday_day = CAST(legal_holiday_day AS BIGINT))) IS TRUE"
+        }
+      }
+    },
+    "work_system_versions": {
+      "name": "work_system_versions",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "work_system_id": {
+          "name": "work_system_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "effective_from": {
+          "name": "effective_from",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "start": {
+          "name": "start",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "end": {
+          "name": "end",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "break_seconds": {
+          "name": "break_seconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "settlement_months": {
+          "name": "settlement_months",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "frame_basis": {
+          "name": "frame_basis",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "contract_seconds": {
+          "name": "contract_seconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "fixed_weekdays": {
+          "name": "fixed_weekdays",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "flex_standard_day_seconds": {
+          "name": "flex_standard_day_seconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "work_system_versions_tenant_id_work_system_id_work_systems_tenant_id_id_fk": {
+          "name": "work_system_versions_tenant_id_work_system_id_work_systems_tenant_id_id_fk",
+          "tableFrom": "work_system_versions",
+          "tableTo": "work_systems",
+          "columnsFrom": [
+            "tenant_id",
+            "work_system_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "work_system_versions_tenant_id_work_system_id_effective_from": {
+          "columns": [
+            "tenant_id",
+            "work_system_id",
+            "effective_from"
+          ],
+          "name": "work_system_versions_tenant_id_work_system_id_effective_from"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "work_system_versions_effective_from": {
+          "name": "work_system_versions_effective_from",
+          "value": "(effective_from GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND CAST(substr(effective_from,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(effective_from,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(effective_from,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(effective_from,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(effective_from,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(effective_from,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(effective_from,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(effective_from,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "work_system_versions_fixed_weekdays": {
+          "name": "work_system_versions_fixed_weekdays",
+          "value": "(fixed_weekdays IS NULL OR (kind = 'fixed' AND json_valid(fixed_weekdays) AND json_type(fixed_weekdays) = 'array' AND json_array_length(fixed_weekdays) = 7)) IS TRUE"
+        },
+        "work_system_versions_flex_standard_day": {
+          "name": "work_system_versions_flex_standard_day",
+          "value": "(flex_standard_day_seconds IS NULL OR (kind = 'flex' AND flex_standard_day_seconds BETWEEN 1 AND 86400 AND flex_standard_day_seconds = CAST(flex_standard_day_seconds AS BIGINT))) IS TRUE"
+        },
+        "work_system_versions_definition": {
+          "name": "work_system_versions_definition",
+          "value": "((kind = 'fixed' AND start IS NOT NULL AND \"end\" IS NOT NULL AND break_seconds IS NOT NULL AND start BETWEEN 0 AND 86399 AND start = CAST(start AS BIGINT) AND \"end\" BETWEEN 1 AND 172799 AND \"end\" = CAST(\"end\" AS BIGINT) AND \"end\" > start AND \"end\" <= start + 86400 AND break_seconds BETWEEN 0 AND 86399 AND break_seconds = CAST(break_seconds AS BIGINT) AND break_seconds < \"end\" - start AND settlement_months IS NULL AND frame_basis IS NULL AND contract_seconds IS NULL) OR (kind = 'monthly_variable' AND start IS NULL AND \"end\" IS NULL AND break_seconds IS NULL AND settlement_months IS NULL AND frame_basis IS NULL AND contract_seconds IS NULL) OR (kind = 'flex' AND start IS NULL AND \"end\" IS NULL AND break_seconds IS NULL AND settlement_months IS NOT NULL AND settlement_months BETWEEN 1 AND 3 AND settlement_months = CAST(settlement_months AS BIGINT) AND frame_basis IS NOT NULL AND frame_basis IN ('statutory', 'scheduled_days') AND (contract_seconds IS NULL OR (contract_seconds BETWEEN 1 AND 31622400 AND contract_seconds = CAST(contract_seconds AS BIGINT))))) IS TRUE"
+        }
+      }
+    },
+    "work_systems": {
+      "name": "work_systems",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "work_systems_tenant_id_id": {
+          "name": "work_systems_tenant_id_id",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "work_systems_tenant_id_tenants_id_fk": {
+          "name": "work_systems_tenant_id_tenants_id_fk",
+          "tableFrom": "work_systems",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "work_systems_id": {
+          "name": "work_systems_id",
+          "value": "(length(id) = 36 AND substr(id,9,1) = '-' AND substr(id,14,1) = '-' AND substr(id,19,1) = '-' AND substr(id,24,1) = '-' AND length(replace(id,'-','')) = 32 AND replace(id,'-','') NOT GLOB '*[^0-9a-f]*') IS TRUE"
+        },
+        "work_systems_name": {
+          "name": "work_systems_name",
+          "value": "(length(name) BETWEEN 1 AND 100) IS TRUE"
+        },
+        "work_systems_version": {
+          "name": "work_systems_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        },
+        "work_systems_timestamps": {
+          "name": "work_systems_timestamps",
+          "value": "(created_at BETWEEN 0 AND 253402300799 AND created_at = CAST(created_at AS BIGINT) AND updated_at BETWEEN 0 AND 253402300799 AND updated_at = CAST(updated_at AS BIGINT) AND updated_at >= created_at) IS TRUE"
+        }
+      }
+    },
+    "workplaces": {
+      "name": "workplaces",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "special_measure": {
+          "name": "special_measure",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "timezone": {
+          "name": "timezone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "workplaces_tenant_id_id": {
+          "name": "workplaces_tenant_id_id",
+          "columns": [
+            "tenant_id",
+            "id"
+          ],
+          "isUnique": true
+        }
+      },
+      "foreignKeys": {
+        "workplaces_tenant_id_tenants_id_fk": {
+          "name": "workplaces_tenant_id_tenants_id_fk",
+          "tableFrom": "workplaces",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "workplaces_id": {
+          "name": "workplaces_id",
+          "value": "(length(id) = 36 AND substr(id,9,1) = '-' AND substr(id,14,1) = '-' AND substr(id,19,1) = '-' AND substr(id,24,1) = '-' AND length(replace(id,'-','')) = 32 AND replace(id,'-','') NOT GLOB '*[^0-9a-f]*') IS TRUE"
+        },
+        "workplaces_name": {
+          "name": "workplaces_name",
+          "value": "(length(name) BETWEEN 1 AND 100) IS TRUE"
+        },
+        "workplaces_special_measure": {
+          "name": "workplaces_special_measure",
+          "value": "(special_measure IN (0,1)) IS TRUE"
+        },
+        "workplaces_timezone": {
+          "name": "workplaces_timezone",
+          "value": "(length(timezone) BETWEEN 1 AND 64 AND timezone GLOB '[A-Za-z]*' AND timezone NOT GLOB '*[^A-Za-z0-9_+/-]*') IS TRUE"
+        },
+        "workplaces_version": {
+          "name": "workplaces_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        },
+        "workplaces_timestamps": {
+          "name": "workplaces_timestamps",
+          "value": "(created_at BETWEEN 0 AND 253402300799 AND created_at = CAST(created_at AS BIGINT) AND updated_at BETWEEN 0 AND 253402300799 AND updated_at = CAST(updated_at AS BIGINT) AND updated_at >= created_at) IS TRUE"
+        }
+      }
+    },
+    "absence_records": {
+      "name": "absence_records",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "start_date": {
+          "name": "start_date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "end_date": {
+          "name": "end_date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "unit": {
+          "name": "unit",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "seconds_per_day": {
+          "name": "seconds_per_day",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "policy": {
+          "name": "policy",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "reviewed_by": {
+          "name": "reviewed_by",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "reviewed_at": {
+          "name": "reviewed_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "cancelled_at": {
+          "name": "cancelled_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "absence_records_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "absence_records_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "absence_records",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "absence_records_period": {
+          "name": "absence_records_period",
+          "value": "start_date <= end_date"
+        },
+        "absence_records_unit": {
+          "name": "absence_records_unit",
+          "value": "(unit = 'day' AND seconds_per_day IS NULL) OR (unit = 'hours' AND seconds_per_day BETWEEN 3600 AND 86400 AND seconds_per_day % 3600 = 0)"
+        },
+        "absence_records_times": {
+          "name": "absence_records_times",
+          "value": "reviewed_at BETWEEN 0 AND 253402300799 AND (cancelled_at IS NULL OR cancelled_at >= reviewed_at)"
+        }
+      }
+    },
+    "data_revisions": {
+      "name": "data_revisions",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "data_revisions_tenant_id_tenants_id_fk": {
+          "name": "data_revisions_tenant_id_tenants_id_fk",
+          "tableFrom": "data_revisions",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "data_revisions_version": {
+          "name": "data_revisions_version",
+          "value": "\"data_revisions\".\"version\" >= 1"
+        }
+      }
+    },
+    "future_setting_revisions": {
+      "name": "future_setting_revisions",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "aggregate_id": {
+          "name": "aggregate_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "effective_from": {
+          "name": "effective_from",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "revision_no": {
+          "name": "revision_no",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "operation": {
+          "name": "operation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "payload": {
+          "name": "payload",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "reason": {
+          "name": "reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "actor_user_id": {
+          "name": "actor_user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "recorded_at": {
+          "name": "recorded_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "future_setting_revisions_tenant_id_tenants_id_fk": {
+          "name": "future_setting_revisions_tenant_id_tenants_id_fk",
+          "tableFrom": "future_setting_revisions",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "future_setting_revisions_tenant_id_kind_aggregate_id_effective_from_revision_no_pk": {
+          "columns": [
+            "tenant_id",
+            "kind",
+            "aggregate_id",
+            "effective_from",
+            "revision_no"
+          ],
+          "name": "future_setting_revisions_tenant_id_kind_aggregate_id_effective_from_revision_no_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "future_setting_identity": {
+          "name": "future_setting_identity",
+          "value": "(length(aggregate_id)=36 AND substr(aggregate_id,9,1)='-' AND substr(aggregate_id,14,1)='-' AND substr(aggregate_id,19,1)='-' AND substr(aggregate_id,24,1)='-' AND length(replace(aggregate_id,'-',''))=32 AND replace(aggregate_id,'-','') NOT GLOB '*[^0-9a-f]*') IS TRUE AND (actor_user_id IS NULL OR (length(actor_user_id)=36 AND substr(actor_user_id,9,1)='-' AND substr(actor_user_id,14,1)='-' AND substr(actor_user_id,19,1)='-' AND substr(actor_user_id,24,1)='-' AND length(replace(actor_user_id,'-',''))=32 AND replace(actor_user_id,'-','') NOT GLOB '*[^0-9a-f]*') IS TRUE)"
+        },
+        "future_setting_date": {
+          "name": "future_setting_date",
+          "value": "(effective_from GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' AND substr(effective_from,1,4) BETWEEN '0001' AND '9999' AND date(effective_from,'+0 days')=effective_from) IS TRUE"
+        },
+        "future_setting_integers": {
+          "name": "future_setting_integers",
+          "value": "revision_no BETWEEN 1 AND 9007199254740991 AND revision_no=CAST(revision_no AS BIGINT) AND recorded_at=CAST(recorded_at AS BIGINT)"
+        },
+        "future_setting_kind": {
+          "name": "future_setting_kind",
+          "value": "kind IN ('system','assignment','rule','calendar')"
+        },
+        "future_setting_revision": {
+          "name": "future_setting_revision",
+          "value": "revision_no >= 1 AND recorded_at BETWEEN 0 AND 253402300799"
+        },
+        "future_setting_operation": {
+          "name": "future_setting_operation",
+          "value": "(operation = 'append' AND payload IS NOT NULL AND reason IS NULL AND actor_user_id IS NULL) OR (operation = 'replace' AND payload IS NOT NULL AND reason IS NOT NULL AND actor_user_id IS NOT NULL) OR (operation = 'cancel' AND payload IS NULL AND reason IS NOT NULL AND actor_user_id IS NOT NULL)"
+        },
+        "future_setting_reason": {
+          "name": "future_setting_reason",
+          "value": "reason IS NULL OR length(trim(reason)) BETWEEN 1 AND 1000"
+        },
+        "future_setting_payload": {
+          "name": "future_setting_payload",
+          "value": "payload IS NULL OR (length(payload) <= 65536 AND json_valid(payload) AND json_type(payload) = 'object')"
+        }
+      }
+    },
+    "idempotency_keys": {
+      "name": "idempotency_keys",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "key": {
+          "name": "key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "request_hash": {
+          "name": "request_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "response": {
+          "name": "response",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "idempotency_keys_tenant_id_tenants_id_fk": {
+          "name": "idempotency_keys_tenant_id_tenants_id_fk",
+          "tableFrom": "idempotency_keys",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "idempotency_keys_tenant_id_user_id_key_pk": {
+          "columns": [
+            "tenant_id",
+            "user_id",
+            "key"
+          ],
+          "name": "idempotency_keys_tenant_id_user_id_key_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "idempotency_keys_key": {
+          "name": "idempotency_keys_key",
+          "value": "length(key) BETWEEN 1 AND 128 AND key NOT GLOB '*[^A-Za-z0-9._:-]*'"
+        },
+        "idempotency_keys_user": {
+          "name": "idempotency_keys_user",
+          "value": "length(user_id) = 36 AND substr(user_id,9,1) = '-' AND substr(user_id,14,1) = '-' AND substr(user_id,19,1) = '-' AND substr(user_id,24,1) = '-' AND length(replace(user_id,'-','')) = 32 AND replace(user_id,'-','') NOT GLOB '*[^0-9a-f]*'"
+        },
+        "idempotency_keys_hash": {
+          "name": "idempotency_keys_hash",
+          "value": "length(request_hash) = 64 AND request_hash NOT GLOB '*[^0-9a-f]*'"
+        },
+        "idempotency_keys_response": {
+          "name": "idempotency_keys_response",
+          "value": "length(response) BETWEEN 2 AND 8192 AND json_type(response) = 'object'"
+        },
+        "idempotency_keys_created_at": {
+          "name": "idempotency_keys_created_at",
+          "value": "created_at BETWEEN 0 AND 253402300799 AND created_at = CAST(created_at AS BIGINT)"
+        }
+      }
+    },
+    "operational_alerts": {
+      "name": "operational_alerts",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "alert_key": {
+          "name": "alert_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "operational_alerts_tenant_id_tenants_id_fk": {
+          "name": "operational_alerts_tenant_id_tenants_id_fk",
+          "tableFrom": "operational_alerts",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "operational_alerts_tenant_id_alert_key_pk": {
+          "columns": [
+            "tenant_id",
+            "alert_key"
+          ],
+          "name": "operational_alerts_tenant_id_alert_key_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "schema_version": {
+      "name": "schema_version",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {
+        "schema_version_one": {
+          "name": "schema_version_one",
+          "value": "\"schema_version\".\"id\" = 1 AND \"schema_version\".\"version\" >= 1"
+        }
+      }
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}

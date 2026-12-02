@@ -1,0 +1,7 @@
+{
+  "seed": 20261201,
+  "intervalCases": 1000,
+  "fixedWeekCases": 300,
+  "passed": true,
+  "scope": "Integer intervals; fixed 8h/40h, one shift per day, Sunday holiday, no automatic deduction; no flex/variable/leave/legal certification"
+}

@@ -1,0 +1,427 @@
+{
+  "requiredTables": [
+    "tenants",
+    "workplaces",
+    "departments",
+    "employees",
+    "employee_personnel",
+    "employment_terms",
+    "attendance_assignments",
+    "memberships",
+    "invitations",
+    "user",
+    "session",
+    "account",
+    "verification",
+    "two_factor",
+    "rate_limit",
+    "work_systems",
+    "work_system_versions",
+    "work_rules",
+    "holiday_calendars",
+    "calendar_overrides",
+    "shift_assignments",
+    "punch_events",
+    "requests",
+    "request_corrections",
+    "request_decisions",
+    "leave_grants",
+    "leave_grant_proposals",
+    "leave_usages",
+    "closing_periods",
+    "closing_events",
+    "closing_results",
+    "agreements36",
+    "agreement_conditions",
+    "agreement36_findings",
+    "audit_events",
+    "audit_heads",
+    "notifications",
+    "idempotency_keys"
+  ],
+  "requiredBusinessAreas": [
+    "打刻",
+    "労働時間制",
+    "集計",
+    "休憩",
+    "申請・承認",
+    "締め",
+    "有給休暇",
+    "36協定",
+    "労務台帳",
+    "出力"
+  ],
+  "mappings": [
+    {
+      "name": "打刻",
+      "kind": "business",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/punch/punch-event.ts"],
+      "tests": ["packages/attendance-domain/src/punch/punch-event.test.ts"]
+    },
+    {
+      "name": "労働時間制",
+      "kind": "business",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/work-system/work-system.ts"],
+      "tests": ["packages/attendance-domain/src/work-system/work-system.test.ts"]
+    },
+    {
+      "name": "集計",
+      "kind": "business",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-engine/src/index.ts"],
+      "tests": ["packages/attendance-engine/src/index.test.ts"]
+    },
+    {
+      "name": "休憩",
+      "kind": "business",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-engine/src/spans.ts"],
+      "tests": ["packages/attendance-engine/src/spans.test.ts"]
+    },
+    {
+      "name": "申請・承認",
+      "kind": "business",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/request/attendance-request.ts"],
+      "tests": ["packages/attendance-domain/src/request/attendance-request.test.ts"]
+    },
+    {
+      "name": "締め",
+      "kind": "business",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/closing/closing-period.ts"],
+      "tests": ["packages/attendance-domain/src/closing/flex-closing-summary.test.ts"]
+    },
+    {
+      "name": "有給休暇",
+      "kind": "business",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/leave/leave-grant-proposal.ts"],
+      "tests": ["packages/attendance-domain/src/leave/leave-grant-proposal.test.ts"]
+    },
+    {
+      "name": "36協定",
+      "kind": "business",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/overtime-agreement/overtime-agreement.ts"],
+      "tests": ["packages/attendance-compliance/src/agreement36.test.ts"]
+    },
+    {
+      "name": "労務台帳",
+      "kind": "business",
+      "owner": "ドメイン",
+      "implementation": ["packages/platform-domain/src/register/worker-register.ts"],
+      "tests": ["packages/platform-domain/src/register/worker-register.test.ts"]
+    },
+    {
+      "name": "出力",
+      "kind": "business",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/report/payroll-export-format.ts"],
+      "tests": ["packages/attendance-domain/src/report/payroll-export-format.test.ts"]
+    },
+    {
+      "name": "権限と範囲",
+      "kind": "business",
+      "owner": "ドメイン",
+      "implementation": ["packages/platform-domain/src/access/scoped-role.ts"],
+      "tests": ["packages/platform-domain/src/access/scoped-role.test.ts"]
+    },
+    {
+      "name": "保存と消去",
+      "kind": "business",
+      "owner": "ドメイン",
+      "implementation": ["packages/platform-domain/src/retention/record-retention.ts"],
+      "tests": ["packages/platform-domain/src/retention/record-retention.test.ts"]
+    },
+    {
+      "name": "監査と通知",
+      "kind": "business",
+      "owner": "ドメイン",
+      "implementation": ["packages/platform-domain/src/notification/notification.ts"],
+      "tests": ["packages/platform-domain/src/notification/notification.test.ts"]
+    },
+    {
+      "name": "取得確保義務",
+      "kind": "business",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/leave/leave-obligation.ts"],
+      "tests": ["packages/attendance-domain/src/leave/leave-obligation.test.ts"]
+    },
+    {
+      "name": "純粋な計算と法域の注入",
+      "kind": "business",
+      "owner": "ドメイン",
+      "implementation": ["packages/jp/src/providers.ts"],
+      "tests": ["tools/test/boundaries.test.ts"]
+    },
+    {
+      "name": "tenants",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/platform-domain/src/tenant/tenant.ts"],
+      "tests": ["packages/db-sqlite/src/sqlite.test.ts"]
+    },
+    {
+      "name": "workplaces",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/platform-domain/src/workplace/workplace.ts"],
+      "tests": ["packages/platform-domain/src/workplace/workplace.test.ts"]
+    },
+    {
+      "name": "departments",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/platform-domain/src/department/department.ts"],
+      "tests": ["packages/platform-domain/src/department/department.test.ts"]
+    },
+    {
+      "name": "employees",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/platform-domain/src/employee/employee.ts"],
+      "tests": ["packages/platform-domain/src/employee/employee.test.ts"]
+    },
+    {
+      "name": "employee_personnel",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/platform-domain/src/personnel/personnel-record.ts"],
+      "tests": ["packages/platform-domain/src/personnel/personnel-record.test.ts"]
+    },
+    {
+      "name": "employment_terms",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/platform-domain/src/employment/employment.ts"],
+      "tests": ["packages/platform-domain/src/employment/employment.test.ts"]
+    },
+    {
+      "name": "attendance_assignments",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/assignment/attendance-assignment.ts"],
+      "tests": ["packages/db-sqlite/src/business.test.ts"]
+    },
+    {
+      "name": "memberships",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/platform-domain/src/membership/membership.ts"],
+      "tests": ["packages/platform-domain/src/access/scoped-role.test.ts"]
+    },
+    {
+      "name": "invitations",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/platform-domain/src/invitation/invitation.ts"],
+      "tests": ["packages/platform-domain/src/invitation/invitation.test.ts"]
+    },
+    {
+      "name": "user",
+      "kind": "table",
+      "owner": "外部管理",
+      "implementation": ["packages/auth-better-auth/src/index.ts"],
+      "tests": ["packages/poc-auth/src/app.test.ts"]
+    },
+    {
+      "name": "session",
+      "kind": "table",
+      "owner": "外部管理",
+      "implementation": ["packages/auth-better-auth/src/index.ts"],
+      "tests": ["packages/poc-auth/src/app.test.ts"]
+    },
+    {
+      "name": "account",
+      "kind": "table",
+      "owner": "外部管理",
+      "implementation": ["packages/auth-better-auth/src/index.ts"],
+      "tests": ["packages/poc-auth/src/app.test.ts"]
+    },
+    {
+      "name": "verification",
+      "kind": "table",
+      "owner": "外部管理",
+      "implementation": ["packages/auth-better-auth/src/index.ts"],
+      "tests": ["packages/poc-auth/src/app.test.ts"]
+    },
+    {
+      "name": "two_factor",
+      "kind": "table",
+      "owner": "外部管理",
+      "implementation": ["packages/auth-better-auth/src/index.ts"],
+      "tests": ["packages/poc-auth/src/app.test.ts"]
+    },
+    {
+      "name": "rate_limit",
+      "kind": "table",
+      "owner": "外部管理",
+      "implementation": ["packages/auth-better-auth/src/index.ts"],
+      "tests": ["packages/poc-auth/src/app.test.ts"]
+    },
+    {
+      "name": "work_systems",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/work-system/work-system.ts"],
+      "tests": ["packages/attendance-domain/src/work-system/work-system.test.ts"]
+    },
+    {
+      "name": "work_system_versions",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/work-system/work-system.ts"],
+      "tests": ["packages/attendance-domain/src/work-system/work-system.test.ts"]
+    },
+    {
+      "name": "work_rules",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/work-rule/work-rule.ts"],
+      "tests": ["packages/db-sqlite/src/business.test.ts"]
+    },
+    {
+      "name": "holiday_calendars",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/calendar/holiday-calendar.ts"],
+      "tests": ["packages/attendance-domain/src/calendar/holiday-calendar.test.ts"]
+    },
+    {
+      "name": "calendar_overrides",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/calendar/holiday-calendar.ts"],
+      "tests": ["packages/attendance-domain/src/calendar/holiday-calendar.test.ts"]
+    },
+    {
+      "name": "shift_assignments",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/shift/shift-assignment.ts"],
+      "tests": ["packages/attendance-domain/src/shift/shift-assignment.test.ts"]
+    },
+    {
+      "name": "punch_events",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/punch/punch-event.ts"],
+      "tests": ["packages/attendance-domain/src/punch/punch-event.test.ts"]
+    },
+    {
+      "name": "requests",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/request/attendance-request.ts"],
+      "tests": ["packages/attendance-domain/src/request/attendance-request.test.ts"]
+    },
+    {
+      "name": "request_corrections",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/request/attendance-request.ts"],
+      "tests": ["packages/attendance-domain/src/request/attendance-request.test.ts"]
+    },
+    {
+      "name": "request_decisions",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/request/attendance-request.ts"],
+      "tests": ["packages/attendance-domain/src/request/attendance-request.test.ts"]
+    },
+    {
+      "name": "leave_grants",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/leave/leave.ts"],
+      "tests": ["packages/attendance-domain/src/leave/leave.test.ts"]
+    },
+    {
+      "name": "leave_usages",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/leave/leave.ts"],
+      "tests": ["packages/attendance-domain/src/leave/leave.test.ts"]
+    },
+    {
+      "name": "leave_grant_proposals",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/leave/leave-grant-proposal.ts"],
+      "tests": ["packages/attendance-domain/src/leave/leave-grant-proposal.test.ts"]
+    },
+    {
+      "name": "closing_periods",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/closing/closing-period.ts"],
+      "tests": ["packages/attendance-domain/src/closing/closing-period.test.ts"]
+    },
+    {
+      "name": "closing_events",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/closing/closing-period.ts"],
+      "tests": ["packages/attendance-domain/src/closing/closing-period.test.ts"]
+    },
+    {
+      "name": "closing_results",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/closing/closing-period.ts"],
+      "tests": ["packages/attendance-domain/src/closing/closing-period.test.ts"]
+    },
+    {
+      "name": "agreements36",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/overtime-agreement/overtime-agreement.ts"],
+      "tests": ["packages/attendance-domain/src/overtime-agreement/overtime-agreement.test.ts"]
+    },
+    {
+      "name": "agreement_conditions",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/overtime-agreement/agreement-conditions.ts"],
+      "tests": ["packages/attendance-domain/src/overtime-agreement/agreement-conditions.test.ts"]
+    },
+    {
+      "name": "agreement36_findings",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/attendance-domain/src/overtime-agreement/overtime-agreement.ts"],
+      "tests": ["packages/attendance-domain/src/overtime-agreement/overtime-agreement.test.ts"]
+    },
+    {
+      "name": "audit_events",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/platform-domain/src/audit/audit.ts"],
+      "tests": ["packages/db-sqlite/src/sqlite.test.ts"]
+    },
+    {
+      "name": "audit_heads",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/platform-domain/src/audit/audit.ts"],
+      "tests": ["packages/db-sqlite/src/sqlite.test.ts"]
+    },
+    {
+      "name": "notifications",
+      "kind": "table",
+      "owner": "ドメイン",
+      "implementation": ["packages/platform-domain/src/notification/notification.ts"],
+      "tests": ["packages/platform-domain/src/notification/notification.test.ts"]
+    },
+    {
+      "name": "idempotency_keys",
+      "kind": "table",
+      "owner": "技術記録",
+      "implementation": ["packages/platform-application/src/ports.ts"],
+      "tests": ["apps/kumibase/src/server/http.test.ts"]
+    }
+  ]
+}

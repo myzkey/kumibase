@@ -1,0 +1,21 @@
+{
+  "name": "@kumibase/platform-application",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./src/testing/index.ts"
+  },
+  "dependencies": {
+    "@kumibase/datetime": "workspace:*",
+    "@kumibase/platform-domain": "workspace:*"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.0"
+  },
+  "kumibase": {
+    "layer": "application",
+    "module": "platform"
+  }
+}

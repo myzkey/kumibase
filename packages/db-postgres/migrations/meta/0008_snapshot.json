@@ -1,0 +1,5231 @@
+{
+  "id": "91e4f859-4d3e-4528-941e-1b86d4cda5d8",
+  "prevId": "869b87b7-ea15-47da-b92e-fd2c16131bad",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.account": {
+      "name": "account",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "provider_id": {
+          "name": "provider_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "access_token": {
+          "name": "access_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "refresh_token": {
+          "name": "refresh_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "id_token": {
+          "name": "id_token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "access_token_expires_at": {
+          "name": "access_token_expires_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "refresh_token_expires_at": {
+          "name": "refresh_token_expires_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "scope": {
+          "name": "scope",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "password": {
+          "name": "password",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "account_userId_idx": {
+          "name": "account_userId_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "account_user_id_user_id_fk": {
+          "name": "account_user_id_user_id_fk",
+          "tableFrom": "account",
+          "tableTo": "user",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.rate_limit": {
+      "name": "rate_limit",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "key": {
+          "name": "key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "count": {
+          "name": "count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "last_request": {
+          "name": "last_request",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "rate_limit_key_unique": {
+          "name": "rate_limit_key_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "key"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.session": {
+      "name": "session",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "token": {
+          "name": "token",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ip_address": {
+          "name": "ip_address",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "user_agent": {
+          "name": "user_agent",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "session_userId_idx": {
+          "name": "session_userId_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "session_user_id_user_id_fk": {
+          "name": "session_user_id_user_id_fk",
+          "tableFrom": "session",
+          "tableTo": "user",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "session_token_unique": {
+          "name": "session_token_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "token"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.two_factor": {
+      "name": "two_factor",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "secret": {
+          "name": "secret",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "backup_codes": {
+          "name": "backup_codes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "verified": {
+          "name": "verified",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": true
+        },
+        "failed_verification_count": {
+          "name": "failed_verification_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 0
+        },
+        "locked_until": {
+          "name": "locked_until",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "twoFactor_secret_idx": {
+          "name": "twoFactor_secret_idx",
+          "columns": [
+            {
+              "expression": "secret",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "twoFactor_userId_idx": {
+          "name": "twoFactor_userId_idx",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "two_factor_user_id_user_id_fk": {
+          "name": "two_factor_user_id_user_id_fk",
+          "tableFrom": "two_factor",
+          "tableTo": "user",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.user": {
+      "name": "user",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email_verified": {
+          "name": "email_verified",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "image": {
+          "name": "image",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "two_factor_enabled": {
+          "name": "two_factor_enabled",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "user_email_unique": {
+          "name": "user_email_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "email"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.verification": {
+      "name": "verification",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "identifier": {
+          "name": "identifier",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "value": {
+          "name": "value",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "verification_identifier_idx": {
+          "name": "verification_identifier_idx",
+          "columns": [
+            {
+              "expression": "identifier",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.audit_events": {
+      "name": "audit_events",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "always",
+            "name": "audit_events_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "occurred_at": {
+          "name": "occurred_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor_user_id": {
+          "name": "actor_user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "action": {
+          "name": "action",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject": {
+          "name": "subject",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "data": {
+          "name": "data",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "seq": {
+          "name": "seq",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "prev_hash": {
+          "name": "prev_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "hash": {
+          "name": "hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "audit_events_tenant_seq": {
+          "name": "audit_events_tenant_seq",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "seq",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "audit_events_unsealed": {
+          "name": "audit_events_unsealed",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "hash",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "audit_events_tenant_id_tenants_id_fk": {
+          "name": "audit_events_tenant_id_tenants_id_fk",
+          "tableFrom": "audit_events",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "audit_events_occurred_at": {
+          "name": "audit_events_occurred_at",
+          "value": "\"audit_events\".\"occurred_at\" BETWEEN 0 AND 253402300799"
+        },
+        "audit_events_actor": {
+          "name": "audit_events_actor",
+          "value": "\"audit_events\".\"actor_user_id\" IS NULL OR (\"audit_events\".\"actor_user_id\" ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')"
+        },
+        "audit_events_action": {
+          "name": "audit_events_action",
+          "value": "char_length(\"audit_events\".\"action\") <= 64 AND \"audit_events\".\"action\" ~ '^[a-z][a-z_]*(\\.[a-z][a-z_]*)+$'"
+        },
+        "audit_events_subject": {
+          "name": "audit_events_subject",
+          "value": "char_length(\"audit_events\".\"subject\") <= 100 AND \"audit_events\".\"subject\" ~ '^[a-z][a-z_]*:[0-9a-f-]{36}$'"
+        },
+        "audit_events_data": {
+          "name": "audit_events_data",
+          "value": "\"audit_events\".\"data\" IS JSON OBJECT AND octet_length(\"audit_events\".\"data\") <= 2048"
+        },
+        "audit_events_seal": {
+          "name": "audit_events_seal",
+          "value": "(\"audit_events\".\"seq\" IS NULL AND \"audit_events\".\"prev_hash\" IS NULL AND \"audit_events\".\"hash\" IS NULL) OR (\"audit_events\".\"seq\" IS NOT NULL AND \"audit_events\".\"prev_hash\" IS NOT NULL AND \"audit_events\".\"hash\" IS NOT NULL AND \"audit_events\".\"seq\" >= 1 AND \"audit_events\".\"prev_hash\" ~ '^[0-9a-f]{64}$' AND \"audit_events\".\"hash\" ~ '^[0-9a-f]{64}$')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.audit_heads": {
+      "name": "audit_heads",
+      "schema": "",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "seq": {
+          "name": "seq",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hash": {
+          "name": "hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "audit_heads_tenant_id_tenants_id_fk": {
+          "name": "audit_heads_tenant_id_tenants_id_fk",
+          "tableFrom": "audit_heads",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "audit_heads_seq": {
+          "name": "audit_heads_seq",
+          "value": "\"audit_heads\".\"seq\" >= 0"
+        },
+        "audit_heads_hash": {
+          "name": "audit_heads_hash",
+          "value": "\"audit_heads\".\"hash\" ~ '^[0-9a-f]{64}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.employees": {
+      "name": "employees",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "employee_code": {
+          "name": "employee_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name_kana": {
+          "name": "name_kana",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "hire_date": {
+          "name": "hire_date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "retire_date": {
+          "name": "retire_date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "employees_tenant_id": {
+          "name": "employees_tenant_id",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "employees_tenant_code": {
+          "name": "employees_tenant_code",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "employee_code",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "employees_tenant_id_tenants_id_fk": {
+          "name": "employees_tenant_id_tenants_id_fk",
+          "tableFrom": "employees",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "employees_id": {
+          "name": "employees_id",
+          "value": "\"employees\".\"id\" ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'"
+        },
+        "employees_code": {
+          "name": "employees_code",
+          "value": "\"employees\".\"employee_code\" ~ '^[0-9A-Za-z._-]{1,32}$'"
+        },
+        "employees_name": {
+          "name": "employees_name",
+          "value": "char_length(\"employees\".\"name\") BETWEEN 1 AND 100"
+        },
+        "employees_name_kana": {
+          "name": "employees_name_kana",
+          "value": "\"employees\".\"name_kana\" IS NULL OR (char_length(\"employees\".\"name_kana\") BETWEEN 1 AND 100)"
+        },
+        "employees_hire_date": {
+          "name": "employees_hire_date",
+          "value": "\"employees\".\"hire_date\" ~ '^[0-9]{4}-[0-1][0-9]-[0-3][0-9]$'"
+        },
+        "employees_retire_date": {
+          "name": "employees_retire_date",
+          "value": "\"employees\".\"retire_date\" IS NULL OR (\"employees\".\"retire_date\" ~ '^[0-9]{4}-[0-1][0-9]-[0-3][0-9]$' AND \"employees\".\"retire_date\" >= \"employees\".\"hire_date\")"
+        },
+        "employees_version": {
+          "name": "employees_version",
+          "value": "\"employees\".\"version\" >= 1"
+        },
+        "employees_timestamps": {
+          "name": "employees_timestamps",
+          "value": "\"employees\".\"created_at\" BETWEEN 0 AND 253402300799 AND \"employees\".\"updated_at\" BETWEEN 0 AND 253402300799 AND \"employees\".\"updated_at\" >= \"employees\".\"created_at\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.invitations": {
+      "name": "invitations",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "roles": {
+          "name": "roles",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "token_hash": {
+          "name": "token_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "accepted_at": {
+          "name": "accepted_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "invitations_email": {
+          "name": "invitations_email",
+          "columns": [
+            {
+              "expression": "email",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "invitations_tenant_id_tenants_id_fk": {
+          "name": "invitations_tenant_id_tenants_id_fk",
+          "tableFrom": "invitations",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "invitations_employee_id_employees_id_fk": {
+          "name": "invitations_employee_id_employees_id_fk",
+          "tableFrom": "invitations",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "employee_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "invitations_token_hash_unique": {
+          "name": "invitations_token_hash_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "token_hash"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "invitations_id": {
+          "name": "invitations_id",
+          "value": "\"invitations\".\"id\" ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'"
+        },
+        "invitations_email": {
+          "name": "invitations_email",
+          "value": "char_length(\"invitations\".\"email\") BETWEEN 3 AND 254 AND strpos(\"invitations\".\"email\", '@') BETWEEN 2 AND 65 AND \"invitations\".\"email\" = lower(\"invitations\".\"email\")"
+        },
+        "invitations_kind": {
+          "name": "invitations_kind",
+          "value": "\"invitations\".\"kind\" IN ('employee', 'external', 'bootstrap_admin')"
+        },
+        "invitations_roles": {
+          "name": "invitations_roles",
+          "value": "\"invitations\".\"roles\" IS JSON ARRAY AND char_length(\"invitations\".\"roles\") <= 200"
+        },
+        "invitations_token_hash": {
+          "name": "invitations_token_hash",
+          "value": "\"invitations\".\"token_hash\" ~ '^[0-9a-f]{64}$'"
+        },
+        "invitations_times": {
+          "name": "invitations_times",
+          "value": "\"invitations\".\"created_at\" BETWEEN 0 AND 253402300799 AND \"invitations\".\"expires_at\" BETWEEN 0 AND 253402300799 AND \"invitations\".\"expires_at\" > \"invitations\".\"created_at\""
+        },
+        "invitations_accepted_at": {
+          "name": "invitations_accepted_at",
+          "value": "\"invitations\".\"accepted_at\" IS NULL OR (\"invitations\".\"accepted_at\" BETWEEN 0 AND 253402300799 AND \"invitations\".\"accepted_at\" >= \"invitations\".\"created_at\")"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.memberships": {
+      "name": "memberships",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "roles": {
+          "name": "roles",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "suspended_at": {
+          "name": "suspended_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "memberships_tenant_user": {
+          "name": "memberships_tenant_user",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "memberships_user": {
+          "name": "memberships_user",
+          "columns": [
+            {
+              "expression": "user_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "memberships_tenant_id_tenants_id_fk": {
+          "name": "memberships_tenant_id_tenants_id_fk",
+          "tableFrom": "memberships",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "memberships_employee_id_employees_id_fk": {
+          "name": "memberships_employee_id_employees_id_fk",
+          "tableFrom": "memberships",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "employee_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "memberships_id": {
+          "name": "memberships_id",
+          "value": "\"memberships\".\"id\" ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'"
+        },
+        "memberships_user_id": {
+          "name": "memberships_user_id",
+          "value": "\"memberships\".\"user_id\" ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'"
+        },
+        "memberships_kind": {
+          "name": "memberships_kind",
+          "value": "\"memberships\".\"kind\" IN ('employee', 'external')"
+        },
+        "memberships_roles": {
+          "name": "memberships_roles",
+          "value": "\"memberships\".\"roles\" IS JSON ARRAY AND char_length(\"memberships\".\"roles\") <= 200"
+        },
+        "memberships_created_at": {
+          "name": "memberships_created_at",
+          "value": "\"memberships\".\"created_at\" BETWEEN 0 AND 253402300799"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.setup_lock": {
+      "name": "setup_lock",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "setup_lock_tenant_id_tenants_id_fk": {
+          "name": "setup_lock_tenant_id_tenants_id_fk",
+          "tableFrom": "setup_lock",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "setup_lock_single_row": {
+          "name": "setup_lock_single_row",
+          "value": "\"setup_lock\".\"id\" = 1"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.tenants": {
+      "name": "tenants",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "enterprise_size": {
+          "name": "enterprise_size",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "tenants_id": {
+          "name": "tenants_id",
+          "value": "\"tenants\".\"id\" ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'"
+        },
+        "tenants_name": {
+          "name": "tenants_name",
+          "value": "char_length(\"tenants\".\"name\") BETWEEN 1 AND 100"
+        },
+        "tenants_enterprise_size": {
+          "name": "tenants_enterprise_size",
+          "value": "\"tenants\".\"enterprise_size\" IN ('sme', 'large')"
+        },
+        "tenants_created_at": {
+          "name": "tenants_created_at",
+          "value": "\"tenants\".\"created_at\" BETWEEN 0 AND 253402300799"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.agreement36_findings": {
+      "name": "agreement36_findings",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "agreement_id": {
+          "name": "agreement_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "period_start": {
+          "name": "period_start",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "severity": {
+          "name": "severity",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "detected_at": {
+          "name": "detected_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "notified_at": {
+          "name": "notified_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "agreement36_findings_dedupe": {
+          "name": "agreement36_findings_dedupe",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "agreement_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "employee_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "period_start",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "code",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "agreement36_findings_tenant_id_tenants_id_fk": {
+          "name": "agreement36_findings_tenant_id_tenants_id_fk",
+          "tableFrom": "agreement36_findings",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "agreement36_findings_tenant_id_agreement_id_agreements36_tenant_id_id_fk": {
+          "name": "agreement36_findings_tenant_id_agreement_id_agreements36_tenant_id_id_fk",
+          "tableFrom": "agreement36_findings",
+          "tableTo": "agreements36",
+          "columnsFrom": [
+            "tenant_id",
+            "agreement_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "agreement36_findings_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "agreement36_findings_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "agreement36_findings",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "agreement36_findings_id": {
+          "name": "agreement36_findings_id",
+          "value": "(id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') IS TRUE"
+        },
+        "agreement36_findings_period_start": {
+          "name": "agreement36_findings_period_start",
+          "value": "(period_start ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' AND CAST(substr(period_start,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(period_start,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(period_start,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(period_start,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(period_start,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(period_start,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(period_start,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(period_start,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "agreement36_findings_code": {
+          "name": "agreement36_findings_code",
+          "value": "(code IN ('agreement_general_exceeds_law', 'agreement_special_exceeds_law', 'monthly_over_agreement', 'annual_over_agreement', 'months_over_general_exceeded', 'monthly_with_holiday_over_agreement', 'law_monthly_100h', 'law_multi_month_average_80h', 'law_annual_720h', 'approaching_monthly', 'approaching_annual', 'projected_monthly_over', 'history_incomplete')) IS TRUE"
+        },
+        "agreement36_findings_severity": {
+          "name": "agreement36_findings_severity",
+          "value": "(severity IN ('violation', 'warning')) IS TRUE"
+        },
+        "agreement36_findings_detected_at": {
+          "name": "agreement36_findings_detected_at",
+          "value": "(detected_at BETWEEN 0 AND 253402300799 AND detected_at = CAST(detected_at AS BIGINT)) IS TRUE"
+        },
+        "agreement36_findings_notified_at": {
+          "name": "agreement36_findings_notified_at",
+          "value": "(notified_at IS NULL OR (notified_at BETWEEN 0 AND 253402300799 AND notified_at = CAST(notified_at AS BIGINT) AND notified_at >= detected_at)) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.agreements36": {
+      "name": "agreements36",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "workplace_id": {
+          "name": "workplace_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "period_start": {
+          "name": "period_start",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "general_monthly": {
+          "name": "general_monthly",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "general_annual": {
+          "name": "general_annual",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "special_monthly": {
+          "name": "special_monthly",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "special_annual": {
+          "name": "special_annual",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "special_max_months": {
+          "name": "special_max_months",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "yearly_variable": {
+          "name": "yearly_variable",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "filed_on": {
+          "name": "filed_on",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "agreements36_tenant_id_id": {
+          "name": "agreements36_tenant_id_id",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "agreements36_tenant_id_workplace_id_period_start": {
+          "name": "agreements36_tenant_id_workplace_id_period_start",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "workplace_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "period_start",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "agreements36_tenant_id_tenants_id_fk": {
+          "name": "agreements36_tenant_id_tenants_id_fk",
+          "tableFrom": "agreements36",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "agreements36_tenant_id_workplace_id_workplaces_tenant_id_id_fk": {
+          "name": "agreements36_tenant_id_workplace_id_workplaces_tenant_id_id_fk",
+          "tableFrom": "agreements36",
+          "tableTo": "workplaces",
+          "columnsFrom": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "agreements36_id": {
+          "name": "agreements36_id",
+          "value": "(id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') IS TRUE"
+        },
+        "agreements36_period_start": {
+          "name": "agreements36_period_start",
+          "value": "(period_start ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' AND CAST(substr(period_start,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(period_start,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(period_start,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(period_start,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(period_start,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(period_start,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(period_start,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(period_start,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "agreements36_general": {
+          "name": "agreements36_general",
+          "value": "(general_monthly BETWEEN 1 AND 2678400 AND general_monthly = CAST(general_monthly AS BIGINT) AND general_annual BETWEEN 1 AND 31622400 AND general_annual = CAST(general_annual AS BIGINT) AND general_monthly <= general_annual) IS TRUE"
+        },
+        "agreements36_special": {
+          "name": "agreements36_special",
+          "value": "((special_monthly IS NULL AND special_annual IS NULL AND special_max_months IS NULL) OR (special_monthly IS NOT NULL AND special_annual IS NOT NULL AND special_max_months IS NOT NULL AND special_monthly BETWEEN 1 AND 2678400 AND special_monthly = CAST(special_monthly AS BIGINT) AND special_monthly > general_monthly AND special_annual BETWEEN 1 AND 31622400 AND special_annual = CAST(special_annual AS BIGINT) AND special_annual >= general_annual AND special_max_months BETWEEN 1 AND 12 AND special_max_months = CAST(special_max_months AS BIGINT))) IS TRUE"
+        },
+        "agreements36_yearly_variable": {
+          "name": "agreements36_yearly_variable",
+          "value": "(yearly_variable IN (0,1)) IS TRUE"
+        },
+        "agreements36_filed_on": {
+          "name": "agreements36_filed_on",
+          "value": "(filed_on IS NULL OR (filed_on ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' AND CAST(substr(filed_on,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(filed_on,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(filed_on,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(filed_on,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(filed_on,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(filed_on,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(filed_on,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(filed_on,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END AND filed_on < (CAST(CAST(substr(period_start,1,4) AS INTEGER) + 1 AS TEXT) || '-' || CASE WHEN substr(period_start,6) = '02-29' THEN '02-28' ELSE substr(period_start,6) END))) IS TRUE"
+        },
+        "agreements36_version": {
+          "name": "agreements36_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        },
+        "agreements36_timestamps": {
+          "name": "agreements36_timestamps",
+          "value": "(created_at BETWEEN 0 AND 253402300799 AND created_at = CAST(created_at AS BIGINT) AND updated_at BETWEEN 0 AND 253402300799 AND updated_at = CAST(updated_at AS BIGINT) AND updated_at >= created_at) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.attendance_assignment_histories": {
+      "name": "attendance_assignment_histories",
+      "schema": "",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "attendance_assignment_histories_tenant_id_tenants_id_fk": {
+          "name": "attendance_assignment_histories_tenant_id_tenants_id_fk",
+          "tableFrom": "attendance_assignment_histories",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "attendance_assignment_histories_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "attendance_assignment_histories_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "attendance_assignment_histories",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "attendance_assignment_histories_tenant_id_employee_id": {
+          "name": "attendance_assignment_histories_tenant_id_employee_id",
+          "columns": [
+            "tenant_id",
+            "employee_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "attendance_assignment_histories_version": {
+          "name": "attendance_assignment_histories_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        },
+        "attendance_assignment_histories_updated_at": {
+          "name": "attendance_assignment_histories_updated_at",
+          "value": "(updated_at BETWEEN 0 AND 253402300799 AND updated_at = CAST(updated_at AS BIGINT)) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.attendance_assignments": {
+      "name": "attendance_assignments",
+      "schema": "",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "effective_from": {
+          "name": "effective_from",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "work_system_id": {
+          "name": "work_system_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "leave_grant_class": {
+          "name": "leave_grant_class",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "leave_grant_method": {
+          "name": "leave_grant_method",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "grant_month_day": {
+          "name": "grant_month_day",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "weekly_workdays": {
+          "name": "weekly_workdays",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "annual_workdays": {
+          "name": "annual_workdays",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "hourly_leave_agreement": {
+          "name": "hourly_leave_agreement",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "weekly_contract_seconds": {
+          "name": "weekly_contract_seconds",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "attendance_assignments_tenant_id_employee_id_attendance_assignment_histories_tenant_id_employee_id_fk": {
+          "name": "attendance_assignments_tenant_id_employee_id_attendance_assignment_histories_tenant_id_employee_id_fk",
+          "tableFrom": "attendance_assignments",
+          "tableTo": "attendance_assignment_histories",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "attendance_assignments_tenant_id_work_system_id_work_systems_tenant_id_id_fk": {
+          "name": "attendance_assignments_tenant_id_work_system_id_work_systems_tenant_id_id_fk",
+          "tableFrom": "attendance_assignments",
+          "tableTo": "work_systems",
+          "columnsFrom": [
+            "tenant_id",
+            "work_system_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "attendance_assignments_tenant_id_employee_id_effective_from": {
+          "name": "attendance_assignments_tenant_id_employee_id_effective_from",
+          "columns": [
+            "tenant_id",
+            "employee_id",
+            "effective_from"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "attendance_assignments_effective_from": {
+          "name": "attendance_assignments_effective_from",
+          "value": "(effective_from ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' AND CAST(substr(effective_from,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(effective_from,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(effective_from,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(effective_from,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(effective_from,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(effective_from,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(effective_from,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(effective_from,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "attendance_assignments_class": {
+          "name": "attendance_assignments_class",
+          "value": "(leave_grant_class IN ('full', 'days1', 'days2', 'days3', 'days4')) IS TRUE"
+        },
+        "attendance_assignments_weekly_workdays": {
+          "name": "attendance_assignments_weekly_workdays",
+          "value": "(weekly_workdays IS NULL OR (weekly_workdays BETWEEN 1 AND 7 AND weekly_workdays = CAST(weekly_workdays AS BIGINT))) IS TRUE"
+        },
+        "attendance_assignments_proportional": {
+          "name": "attendance_assignments_proportional",
+          "value": "(leave_grant_class = 'full' OR (weekly_workdays IS NOT NULL AND weekly_workdays = CAST(substr(leave_grant_class,5,1) AS INTEGER)) OR (weekly_workdays IS NULL AND annual_workdays IS NOT NULL)) IS TRUE"
+        },
+        "attendance_assignments_annual_days": {
+          "name": "attendance_assignments_annual_days",
+          "value": "(annual_workdays IS NULL OR (annual_workdays BETWEEN 1 AND 366 AND annual_workdays = CAST(annual_workdays AS BIGINT))) IS TRUE"
+        },
+        "attendance_assignments_weekly_seconds": {
+          "name": "attendance_assignments_weekly_seconds",
+          "value": "(weekly_contract_seconds IS NULL OR (weekly_contract_seconds BETWEEN 0 AND 604800 AND weekly_contract_seconds = CAST(weekly_contract_seconds AS BIGINT))) IS TRUE"
+        },
+        "attendance_assignments_hourly_agreement": {
+          "name": "attendance_assignments_hourly_agreement",
+          "value": "(hourly_leave_agreement IS NULL OR (jsonb_typeof(hourly_leave_agreement::jsonb) = 'object' AND jsonb_typeof(hourly_leave_agreement::jsonb->'reference') = 'string' AND char_length(hourly_leave_agreement::jsonb->>'reference') BETWEEN 1 AND 1000 AND jsonb_typeof(hourly_leave_agreement::jsonb->'yearStartMonthDay') = 'string' AND jsonb_typeof(hourly_leave_agreement::jsonb->'hoursPerDay') = 'number' AND (hourly_leave_agreement::jsonb->>'hoursPerDay')::numeric BETWEEN 1 AND 24 AND (hourly_leave_agreement::jsonb->>'hoursPerDay')::numeric = trunc((hourly_leave_agreement::jsonb->>'hoursPerDay')::numeric))) IS TRUE"
+        },
+        "attendance_assignments_method": {
+          "name": "attendance_assignments_method",
+          "value": "((leave_grant_method = 'hire_date' AND grant_month_day IS NULL) OR (leave_grant_method = 'fixed_date' AND grant_month_day IS NOT NULL AND char_length(grant_month_day) = 5 AND '2001-' || grant_month_day ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' AND CAST(substr('2001-' || grant_month_day,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr('2001-' || grant_month_day,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr('2001-' || grant_month_day,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr('2001-' || grant_month_day,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr('2001-' || grant_month_day,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr('2001-' || grant_month_day,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr('2001-' || grant_month_day,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END)) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.calendar_overrides": {
+      "name": "calendar_overrides",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "workplace_id": {
+          "name": "workplace_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "date": {
+          "name": "date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "calendar_overrides_tenant_id_workplace_id_date": {
+          "name": "calendar_overrides_tenant_id_workplace_id_date",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "workplace_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "date",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "calendar_overrides_tenant_id_tenants_id_fk": {
+          "name": "calendar_overrides_tenant_id_tenants_id_fk",
+          "tableFrom": "calendar_overrides",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "calendar_overrides_tenant_id_workplace_id_workplaces_tenant_id_id_fk": {
+          "name": "calendar_overrides_tenant_id_workplace_id_workplaces_tenant_id_id_fk",
+          "tableFrom": "calendar_overrides",
+          "tableTo": "workplaces",
+          "columnsFrom": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "calendar_overrides_id": {
+          "name": "calendar_overrides_id",
+          "value": "(id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') IS TRUE"
+        },
+        "calendar_overrides_date": {
+          "name": "calendar_overrides_date",
+          "value": "(date ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' AND CAST(substr(date,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(date,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(date,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(date,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(date,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(date,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(date,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(date,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "calendar_overrides_kind": {
+          "name": "calendar_overrides_kind",
+          "value": "(kind IN ('holiday', 'workday', 'legal_holiday')) IS TRUE"
+        },
+        "calendar_overrides_created_at": {
+          "name": "calendar_overrides_created_at",
+          "value": "(created_at BETWEEN 0 AND 253402300799 AND created_at = CAST(created_at AS BIGINT)) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.closing_events": {
+      "name": "closing_events",
+      "schema": "",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "closing_period_id": {
+          "name": "closing_period_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "seq": {
+          "name": "seq",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "event": {
+          "name": "event",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor": {
+          "name": "actor",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reason": {
+          "name": "reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "occurred_at": {
+          "name": "occurred_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "closing_events_tenant_id_closing_period_id_closing_periods_tenant_id_id_fk": {
+          "name": "closing_events_tenant_id_closing_period_id_closing_periods_tenant_id_id_fk",
+          "tableFrom": "closing_events",
+          "tableTo": "closing_periods",
+          "columnsFrom": [
+            "tenant_id",
+            "closing_period_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "closing_events_tenant_id_closing_period_id_seq": {
+          "name": "closing_events_tenant_id_closing_period_id_seq",
+          "columns": [
+            "tenant_id",
+            "closing_period_id",
+            "seq"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "closing_events_seq": {
+          "name": "closing_events_seq",
+          "value": "(seq BETWEEN 1 AND 200 AND seq = CAST(seq AS BIGINT)) IS TRUE"
+        },
+        "closing_events_event": {
+          "name": "closing_events_event",
+          "value": "((event = 'close' AND seq % 2 = 1 AND reason IS NULL) OR (event = 'reopen' AND seq % 2 = 0 AND reason IS NOT NULL)) IS TRUE"
+        },
+        "closing_events_actor": {
+          "name": "closing_events_actor",
+          "value": "(actor ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') IS TRUE"
+        },
+        "closing_events_reason": {
+          "name": "closing_events_reason",
+          "value": "(reason IS NULL OR (char_length(reason) BETWEEN 1 AND 500)) IS TRUE"
+        },
+        "closing_events_occurred_at": {
+          "name": "closing_events_occurred_at",
+          "value": "(occurred_at BETWEEN 0 AND 253402300799 AND occurred_at = CAST(occurred_at AS BIGINT)) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.closing_periods": {
+      "name": "closing_periods",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "workplace_id": {
+          "name": "workplace_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "period": {
+          "name": "period",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "closing_periods_tenant_id_id": {
+          "name": "closing_periods_tenant_id_id",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "closing_periods_tenant_id_workplace_id_period": {
+          "name": "closing_periods_tenant_id_workplace_id_period",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "workplace_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "period",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "closing_periods_tenant_id_tenants_id_fk": {
+          "name": "closing_periods_tenant_id_tenants_id_fk",
+          "tableFrom": "closing_periods",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "closing_periods_tenant_id_workplace_id_workplaces_tenant_id_id_fk": {
+          "name": "closing_periods_tenant_id_workplace_id_workplaces_tenant_id_id_fk",
+          "tableFrom": "closing_periods",
+          "tableTo": "workplaces",
+          "columnsFrom": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "closing_periods_id": {
+          "name": "closing_periods_id",
+          "value": "(id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') IS TRUE"
+        },
+        "closing_periods_period": {
+          "name": "closing_periods_period",
+          "value": "(period ~ '^[0-9]{4}-[0-9]{2}$' AND CAST(substr(period,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(period,6,2) AS INTEGER) BETWEEN 1 AND 12) IS TRUE"
+        },
+        "closing_periods_version": {
+          "name": "closing_periods_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.closing_results": {
+      "name": "closing_results",
+      "schema": "",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "closing_period_id": {
+          "name": "closing_period_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "closing_seq": {
+          "name": "closing_seq",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "totals": {
+          "name": "totals",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "engine_version": {
+          "name": "engine_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "closing_results_tenant_id_closing_period_id_closing_seq_closing_events_tenant_id_closing_period_id_seq_fk": {
+          "name": "closing_results_tenant_id_closing_period_id_closing_seq_closing_events_tenant_id_closing_period_id_seq_fk",
+          "tableFrom": "closing_results",
+          "tableTo": "closing_events",
+          "columnsFrom": [
+            "tenant_id",
+            "closing_period_id",
+            "closing_seq"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "closing_period_id",
+            "seq"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "closing_results_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "closing_results_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "closing_results",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "closing_results_tenant_id_closing_period_id_closing_seq_employee_id": {
+          "name": "closing_results_tenant_id_closing_period_id_closing_seq_employee_id",
+          "columns": [
+            "tenant_id",
+            "closing_period_id",
+            "closing_seq",
+            "employee_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "closing_results_closing_seq": {
+          "name": "closing_results_closing_seq",
+          "value": "(closing_seq BETWEEN 1 AND 200 AND closing_seq = CAST(closing_seq AS BIGINT) AND closing_seq % 2 = 1) IS TRUE"
+        },
+        "closing_results_totals": {
+          "name": "closing_results_totals",
+          "value": "(jsonb_typeof(totals::jsonb) = 'object' AND jsonb_typeof(totals::jsonb->'workedSeconds') = 'number' AND (totals::jsonb->>'workedSeconds')::numeric BETWEEN 0 AND 31622400 AND trunc((totals::jsonb->>'workedSeconds')::numeric) = (totals::jsonb->>'workedSeconds')::numeric AND jsonb_typeof(totals::jsonb->'statutorySeconds') = 'number' AND (totals::jsonb->>'statutorySeconds')::numeric BETWEEN 0 AND 31622400 AND trunc((totals::jsonb->>'statutorySeconds')::numeric) = (totals::jsonb->>'statutorySeconds')::numeric AND jsonb_typeof(totals::jsonb->'withinScheduledSeconds') = 'number' AND (totals::jsonb->>'withinScheduledSeconds')::numeric BETWEEN 0 AND 31622400 AND trunc((totals::jsonb->>'withinScheduledSeconds')::numeric) = (totals::jsonb->>'withinScheduledSeconds')::numeric AND jsonb_typeof(totals::jsonb->'extraWithinStatutorySeconds') = 'number' AND (totals::jsonb->>'extraWithinStatutorySeconds')::numeric BETWEEN 0 AND 31622400 AND trunc((totals::jsonb->>'extraWithinStatutorySeconds')::numeric) = (totals::jsonb->>'extraWithinStatutorySeconds')::numeric AND jsonb_typeof(totals::jsonb->'overtimeSeconds') = 'number' AND (totals::jsonb->>'overtimeSeconds')::numeric BETWEEN 0 AND 31622400 AND trunc((totals::jsonb->>'overtimeSeconds')::numeric) = (totals::jsonb->>'overtimeSeconds')::numeric AND jsonb_typeof(totals::jsonb->'overtimeOver60hSeconds') = 'number' AND (totals::jsonb->>'overtimeOver60hSeconds')::numeric BETWEEN 0 AND 31622400 AND trunc((totals::jsonb->>'overtimeOver60hSeconds')::numeric) = (totals::jsonb->>'overtimeOver60hSeconds')::numeric AND jsonb_typeof(totals::jsonb->'lateNightSeconds') = 'number' AND (totals::jsonb->>'lateNightSeconds')::numeric BETWEEN 0 AND 31622400 AND trunc((totals::jsonb->>'lateNightSeconds')::numeric) = (totals::jsonb->>'lateNightSeconds')::numeric AND jsonb_typeof(totals::jsonb->'legalHolidaySeconds') = 'number' AND (totals::jsonb->>'legalHolidaySeconds')::numeric BETWEEN 0 AND 31622400 AND trunc((totals::jsonb->>'legalHolidaySeconds')::numeric) = (totals::jsonb->>'legalHolidaySeconds')::numeric AND jsonb_typeof(totals::jsonb->'paidLeaveSeconds') = 'number' AND (totals::jsonb->>'paidLeaveSeconds')::numeric BETWEEN 0 AND 31622400 AND trunc((totals::jsonb->>'paidLeaveSeconds')::numeric) = (totals::jsonb->>'paidLeaveSeconds')::numeric AND (totals::jsonb->>'overtimeOver60hSeconds')::numeric <= (totals::jsonb->>'overtimeSeconds')::numeric AND (totals::jsonb->>'legalHolidaySeconds')::numeric <= (totals::jsonb->>'workedSeconds')::numeric) IS TRUE"
+        },
+        "closing_results_engine_version": {
+          "name": "closing_results_engine_version",
+          "value": "(char_length(engine_version) BETWEEN 1 AND 32 AND engine_version ~ '^[0-9A-Za-z.+-]+$') IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.departments": {
+      "name": "departments",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "closed_at": {
+          "name": "closed_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "departments_tenant_id_id": {
+          "name": "departments_tenant_id_id",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "departments_tenant_id_tenants_id_fk": {
+          "name": "departments_tenant_id_tenants_id_fk",
+          "tableFrom": "departments",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "departments_tenant_id_parent_id_departments_tenant_id_id_fk": {
+          "name": "departments_tenant_id_parent_id_departments_tenant_id_id_fk",
+          "tableFrom": "departments",
+          "tableTo": "departments",
+          "columnsFrom": [
+            "tenant_id",
+            "parent_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "departments_id": {
+          "name": "departments_id",
+          "value": "(id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') IS TRUE"
+        },
+        "departments_name": {
+          "name": "departments_name",
+          "value": "(char_length(name) BETWEEN 1 AND 100) IS TRUE"
+        },
+        "departments_parent": {
+          "name": "departments_parent",
+          "value": "(parent_id IS NULL OR parent_id <> id) IS TRUE"
+        },
+        "departments_closed_at": {
+          "name": "departments_closed_at",
+          "value": "(closed_at IS NULL OR (closed_at BETWEEN 0 AND 253402300799 AND closed_at = CAST(closed_at AS BIGINT) AND closed_at >= created_at AND closed_at <= updated_at)) IS TRUE"
+        },
+        "departments_version": {
+          "name": "departments_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        },
+        "departments_timestamps": {
+          "name": "departments_timestamps",
+          "value": "(created_at BETWEEN 0 AND 253402300799 AND created_at = CAST(created_at AS BIGINT) AND updated_at BETWEEN 0 AND 253402300799 AND updated_at = CAST(updated_at AS BIGINT) AND updated_at >= created_at) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.employee_personnel": {
+      "name": "employee_personnel",
+      "schema": "",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "birth_date": {
+          "name": "birth_date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "gender": {
+          "name": "gender",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "address": {
+          "name": "address",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "retire_reason": {
+          "name": "retire_reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "statutory_details": {
+          "name": "statutory_details",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "anonymized_at": {
+          "name": "anonymized_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "employee_personnel_tenant_id_tenants_id_fk": {
+          "name": "employee_personnel_tenant_id_tenants_id_fk",
+          "tableFrom": "employee_personnel",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "employee_personnel_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "employee_personnel_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "employee_personnel",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "employee_personnel_tenant_id_employee_id": {
+          "name": "employee_personnel_tenant_id_employee_id",
+          "columns": [
+            "tenant_id",
+            "employee_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "employee_personnel_birth_date": {
+          "name": "employee_personnel_birth_date",
+          "value": "(birth_date IS NULL OR (char_length(birth_date) BETWEEN 45 AND 100 AND substr(birth_date,1,3) = 'v1.' AND substr(birth_date,4) ~ '^[A-Za-z0-9_-]+$')) IS TRUE"
+        },
+        "employee_personnel_address": {
+          "name": "employee_personnel_address",
+          "value": "(address IS NULL OR (char_length(address) BETWEEN 45 AND 1700 AND substr(address,1,3) = 'v1.' AND substr(address,4) ~ '^[A-Za-z0-9_-]+$')) IS TRUE"
+        },
+        "employee_personnel_statutory_details": {
+          "name": "employee_personnel_statutory_details",
+          "value": "(statutory_details IS NULL OR (char_length(statutory_details) BETWEEN 45 AND 40000 AND substr(statutory_details,1,3) = 'v1.' AND substr(statutory_details,4) ~ '^[A-Za-z0-9_-]+$')) IS TRUE"
+        },
+        "employee_personnel_gender": {
+          "name": "employee_personnel_gender",
+          "value": "(gender IS NULL OR (gender IN ('female', 'male', 'unspecified'))) IS TRUE"
+        },
+        "employee_personnel_retire_reason": {
+          "name": "employee_personnel_retire_reason",
+          "value": "(retire_reason IS NULL OR (char_length(retire_reason) BETWEEN 1 AND 200)) IS TRUE"
+        },
+        "employee_personnel_anonymized": {
+          "name": "employee_personnel_anonymized",
+          "value": "(anonymized_at IS NULL OR (anonymized_at BETWEEN 0 AND 253402300799 AND anonymized_at = CAST(anonymized_at AS BIGINT) AND anonymized_at <= updated_at AND birth_date IS NULL AND gender IS NULL AND address IS NULL AND retire_reason IS NULL AND statutory_details IS NULL)) IS TRUE"
+        },
+        "employee_personnel_version": {
+          "name": "employee_personnel_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        },
+        "employee_personnel_updated_at": {
+          "name": "employee_personnel_updated_at",
+          "value": "(updated_at BETWEEN 0 AND 253402300799 AND updated_at = CAST(updated_at AS BIGINT)) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.employment_histories": {
+      "name": "employment_histories",
+      "schema": "",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "employment_histories_tenant_id_tenants_id_fk": {
+          "name": "employment_histories_tenant_id_tenants_id_fk",
+          "tableFrom": "employment_histories",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "employment_histories_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "employment_histories_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "employment_histories",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "employment_histories_tenant_id_employee_id": {
+          "name": "employment_histories_tenant_id_employee_id",
+          "columns": [
+            "tenant_id",
+            "employee_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "employment_histories_version": {
+          "name": "employment_histories_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        },
+        "employment_histories_updated_at": {
+          "name": "employment_histories_updated_at",
+          "value": "(updated_at BETWEEN 0 AND 253402300799 AND updated_at = CAST(updated_at AS BIGINT)) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.employment_terms": {
+      "name": "employment_terms",
+      "schema": "",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "effective_from": {
+          "name": "effective_from",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "workplace_id": {
+          "name": "workplace_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "department_id": {
+          "name": "department_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "job_title": {
+          "name": "job_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "employment_type": {
+          "name": "employment_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "employment_terms_tenant_id_employee_id_employment_histories_tenant_id_employee_id_fk": {
+          "name": "employment_terms_tenant_id_employee_id_employment_histories_tenant_id_employee_id_fk",
+          "tableFrom": "employment_terms",
+          "tableTo": "employment_histories",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "employment_terms_tenant_id_workplace_id_workplaces_tenant_id_id_fk": {
+          "name": "employment_terms_tenant_id_workplace_id_workplaces_tenant_id_id_fk",
+          "tableFrom": "employment_terms",
+          "tableTo": "workplaces",
+          "columnsFrom": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "employment_terms_tenant_id_department_id_departments_tenant_id_id_fk": {
+          "name": "employment_terms_tenant_id_department_id_departments_tenant_id_id_fk",
+          "tableFrom": "employment_terms",
+          "tableTo": "departments",
+          "columnsFrom": [
+            "tenant_id",
+            "department_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "employment_terms_tenant_id_employee_id_effective_from": {
+          "name": "employment_terms_tenant_id_employee_id_effective_from",
+          "columns": [
+            "tenant_id",
+            "employee_id",
+            "effective_from"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "employment_terms_effective_from": {
+          "name": "employment_terms_effective_from",
+          "value": "(effective_from ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' AND CAST(substr(effective_from,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(effective_from,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(effective_from,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(effective_from,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(effective_from,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(effective_from,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(effective_from,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(effective_from,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "employment_terms_job_title": {
+          "name": "employment_terms_job_title",
+          "value": "(job_title IS NULL OR (char_length(job_title) BETWEEN 1 AND 100)) IS TRUE"
+        },
+        "employment_terms_employment_type": {
+          "name": "employment_terms_employment_type",
+          "value": "(employment_type IN ('regular', 'fixed_term', 'part_time', 'other')) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.holiday_calendar_histories": {
+      "name": "holiday_calendar_histories",
+      "schema": "",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "workplace_id": {
+          "name": "workplace_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "holiday_calendar_histories_tenant_id_tenants_id_fk": {
+          "name": "holiday_calendar_histories_tenant_id_tenants_id_fk",
+          "tableFrom": "holiday_calendar_histories",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "holiday_calendar_histories_tenant_id_workplace_id_workplaces_tenant_id_id_fk": {
+          "name": "holiday_calendar_histories_tenant_id_workplace_id_workplaces_tenant_id_id_fk",
+          "tableFrom": "holiday_calendar_histories",
+          "tableTo": "workplaces",
+          "columnsFrom": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "holiday_calendar_histories_tenant_id_workplace_id": {
+          "name": "holiday_calendar_histories_tenant_id_workplace_id",
+          "columns": [
+            "tenant_id",
+            "workplace_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "holiday_calendar_histories_version": {
+          "name": "holiday_calendar_histories_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        },
+        "holiday_calendar_histories_updated_at": {
+          "name": "holiday_calendar_histories_updated_at",
+          "value": "(updated_at BETWEEN 0 AND 253402300799 AND updated_at = CAST(updated_at AS BIGINT)) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.holiday_calendars": {
+      "name": "holiday_calendars",
+      "schema": "",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "workplace_id": {
+          "name": "workplace_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "effective_from": {
+          "name": "effective_from",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "weekdays": {
+          "name": "weekdays",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "include_national_holidays": {
+          "name": "include_national_holidays",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "holiday_calendars_tenant_id_workplace_id_holiday_calendar_histories_tenant_id_workplace_id_fk": {
+          "name": "holiday_calendars_tenant_id_workplace_id_holiday_calendar_histories_tenant_id_workplace_id_fk",
+          "tableFrom": "holiday_calendars",
+          "tableTo": "holiday_calendar_histories",
+          "columnsFrom": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "holiday_calendars_tenant_id_workplace_id_effective_from": {
+          "name": "holiday_calendars_tenant_id_workplace_id_effective_from",
+          "columns": [
+            "tenant_id",
+            "workplace_id",
+            "effective_from"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "holiday_calendars_effective_from": {
+          "name": "holiday_calendars_effective_from",
+          "value": "(effective_from ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' AND CAST(substr(effective_from,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(effective_from,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(effective_from,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(effective_from,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(effective_from,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(effective_from,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(effective_from,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(effective_from,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "holiday_calendars_weekdays": {
+          "name": "holiday_calendars_weekdays",
+          "value": "(weekdays BETWEEN 0 AND 126 AND weekdays = CAST(weekdays AS BIGINT)) IS TRUE"
+        },
+        "holiday_calendars_include_national_holidays": {
+          "name": "holiday_calendars_include_national_holidays",
+          "value": "(include_national_holidays IN (0,1)) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.leave_grants": {
+      "name": "leave_grants",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "date": {
+          "name": "date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "days": {
+          "name": "days",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expires_on": {
+          "name": "expires_on",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attended": {
+          "name": "attended",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "workdays": {
+          "name": "workdays",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "leave_grants_tenant_id_employee_id_date": {
+          "name": "leave_grants_tenant_id_employee_id_date",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "employee_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "date",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "leave_grants_tenant_id_tenants_id_fk": {
+          "name": "leave_grants_tenant_id_tenants_id_fk",
+          "tableFrom": "leave_grants",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "leave_grants_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "leave_grants_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "leave_grants",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "leave_grants_id": {
+          "name": "leave_grants_id",
+          "value": "(id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') IS TRUE"
+        },
+        "leave_grants_date": {
+          "name": "leave_grants_date",
+          "value": "(date ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' AND CAST(substr(date,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(date,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(date,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(date,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(date,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(date,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(date,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(date,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "leave_grants_expires_on": {
+          "name": "leave_grants_expires_on",
+          "value": "(expires_on ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' AND CAST(substr(expires_on,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(expires_on,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(expires_on,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(expires_on,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(expires_on,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(expires_on,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(expires_on,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(expires_on,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END AND expires_on > date) IS TRUE"
+        },
+        "leave_grants_days": {
+          "name": "leave_grants_days",
+          "value": "(days BETWEEN 0.5 AND 40 AND days * 2 = CAST(days * 2 AS INTEGER)) IS TRUE"
+        },
+        "leave_grants_source": {
+          "name": "leave_grants_source",
+          "value": "(source IN ('statutory', 'manual', 'proposal')) IS TRUE"
+        },
+        "leave_grants_attendance": {
+          "name": "leave_grants_attendance",
+          "value": "((attended IS NULL AND workdays IS NULL) OR (attended IS NOT NULL AND workdays IS NOT NULL AND workdays BETWEEN 0 AND 400 AND workdays = CAST(workdays AS BIGINT) AND attended BETWEEN 0 AND 400 AND attended = CAST(attended AS BIGINT) AND attended <= workdays)) IS TRUE"
+        },
+        "leave_grants_created_at": {
+          "name": "leave_grants_created_at",
+          "value": "(created_at BETWEEN 0 AND 253402300799 AND created_at = CAST(created_at AS BIGINT)) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.leave_usages": {
+      "name": "leave_usages",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "date": {
+          "name": "date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "unit": {
+          "name": "unit",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hours": {
+          "name": "hours",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "origin": {
+          "name": "origin",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "request_id": {
+          "name": "request_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cancelled_at": {
+          "name": "cancelled_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "leave_usages_tenant_id_id": {
+          "name": "leave_usages_tenant_id_id",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "leave_usages_request": {
+          "name": "leave_usages_request",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "request_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "request_id IS NOT NULL",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "leave_usages_tenant_id_tenants_id_fk": {
+          "name": "leave_usages_tenant_id_tenants_id_fk",
+          "tableFrom": "leave_usages",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "leave_usages_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "leave_usages_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "leave_usages",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "leave_usages_tenant_id_employee_id_request_id_requests_tenant_id_employee_id_id_fk": {
+          "name": "leave_usages_tenant_id_employee_id_request_id_requests_tenant_id_employee_id_id_fk",
+          "tableFrom": "leave_usages",
+          "tableTo": "requests",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id",
+            "request_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "employee_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "leave_usages_id": {
+          "name": "leave_usages_id",
+          "value": "(id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') IS TRUE"
+        },
+        "leave_usages_date": {
+          "name": "leave_usages_date",
+          "value": "(date ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' AND CAST(substr(date,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(date,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(date,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(date,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(date,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(date,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(date,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(date,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "leave_usages_hours": {
+          "name": "leave_usages_hours",
+          "value": "((unit IN ('day','half') AND hours IS NULL) OR (unit = 'hours' AND hours IS NOT NULL AND hours BETWEEN 1 AND 23 AND hours = CAST(hours AS BIGINT))) IS TRUE"
+        },
+        "leave_usages_origin": {
+          "name": "leave_usages_origin",
+          "value": "((origin = 'request' AND request_id IS NOT NULL) OR (origin IN ('planned','designated') AND request_id IS NULL)) IS TRUE"
+        },
+        "leave_usages_cancelled_at": {
+          "name": "leave_usages_cancelled_at",
+          "value": "(cancelled_at IS NULL OR (cancelled_at BETWEEN 0 AND 253402300799 AND cancelled_at = CAST(cancelled_at AS BIGINT) AND cancelled_at >= created_at)) IS TRUE"
+        },
+        "leave_usages_created_at": {
+          "name": "leave_usages_created_at",
+          "value": "(created_at BETWEEN 0 AND 253402300799 AND created_at = CAST(created_at AS BIGINT)) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.punch_events": {
+      "name": "punch_events",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "occurred_at": {
+          "name": "occurred_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "recorded_at": {
+          "name": "recorded_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "supersedes_id": {
+          "name": "supersedes_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "voided": {
+          "name": "voided",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "request_id": {
+          "name": "request_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ip": {
+          "name": "ip",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "user_agent": {
+          "name": "user_agent",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lat": {
+          "name": "lat",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lng": {
+          "name": "lng",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "punch_events_tenant_id_id": {
+          "name": "punch_events_tenant_id_id",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "punch_events_tenant_id_employee_id_id": {
+          "name": "punch_events_tenant_id_employee_id_id",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "employee_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "punch_events_tenant_id_supersedes_id": {
+          "name": "punch_events_tenant_id_supersedes_id",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "supersedes_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "punch_events_employee_time": {
+          "name": "punch_events_employee_time",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "employee_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "occurred_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "punch_events_tenant_id_tenants_id_fk": {
+          "name": "punch_events_tenant_id_tenants_id_fk",
+          "tableFrom": "punch_events",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "punch_events_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "punch_events_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "punch_events",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "punch_events_tenant_id_employee_id_supersedes_id_punch_events_tenant_id_employee_id_id_fk": {
+          "name": "punch_events_tenant_id_employee_id_supersedes_id_punch_events_tenant_id_employee_id_id_fk",
+          "tableFrom": "punch_events",
+          "tableTo": "punch_events",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id",
+            "supersedes_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "employee_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "punch_events_tenant_id_employee_id_request_id_requests_tenant_id_employee_id_id_fk": {
+          "name": "punch_events_tenant_id_employee_id_request_id_requests_tenant_id_employee_id_id_fk",
+          "tableFrom": "punch_events",
+          "tableTo": "requests",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id",
+            "request_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "employee_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "punch_events_id": {
+          "name": "punch_events_id",
+          "value": "(id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') IS TRUE"
+        },
+        "punch_events_kind": {
+          "name": "punch_events_kind",
+          "value": "(kind IN ('clock_in', 'clock_out', 'break_start', 'break_end')) IS TRUE"
+        },
+        "punch_events_source": {
+          "name": "punch_events_source",
+          "value": "(source IN ('web', 'mobile', 'api', 'correction')) IS TRUE"
+        },
+        "punch_events_occurred_at": {
+          "name": "punch_events_occurred_at",
+          "value": "(occurred_at BETWEEN 0 AND 253402300799 AND occurred_at = CAST(occurred_at AS BIGINT)) IS TRUE"
+        },
+        "punch_events_recorded_at": {
+          "name": "punch_events_recorded_at",
+          "value": "(recorded_at BETWEEN 0 AND 253402300799 AND recorded_at = CAST(recorded_at AS BIGINT)) IS TRUE"
+        },
+        "punch_events_future": {
+          "name": "punch_events_future",
+          "value": "(occurred_at <= recorded_at + 300) IS TRUE"
+        },
+        "punch_events_voided": {
+          "name": "punch_events_voided",
+          "value": "(voided IN (0,1)) IS TRUE"
+        },
+        "punch_events_correction": {
+          "name": "punch_events_correction",
+          "value": "((source = 'correction' AND request_id IS NOT NULL) OR (source <> 'correction' AND request_id IS NULL AND supersedes_id IS NULL AND voided = 0)) IS TRUE"
+        },
+        "punch_events_void_target": {
+          "name": "punch_events_void_target",
+          "value": "(voided = 0 OR supersedes_id IS NOT NULL) IS TRUE"
+        },
+        "punch_events_supersedes": {
+          "name": "punch_events_supersedes",
+          "value": "(supersedes_id IS NULL OR (supersedes_id <> id)) IS TRUE"
+        },
+        "punch_events_ip": {
+          "name": "punch_events_ip",
+          "value": "(ip IS NULL OR (char_length(ip) BETWEEN 2 AND 45 AND ip ~ '^[0-9a-f:.]+$')) IS TRUE"
+        },
+        "punch_events_user_agent": {
+          "name": "punch_events_user_agent",
+          "value": "(user_agent IS NULL OR (char_length(user_agent) BETWEEN 1 AND 512)) IS TRUE"
+        },
+        "punch_events_location": {
+          "name": "punch_events_location",
+          "value": "((lat IS NULL AND lng IS NULL) OR (lat IS NOT NULL AND lng IS NOT NULL AND lat BETWEEN -90 AND 90 AND lng BETWEEN -180 AND 180)) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.request_corrections": {
+      "name": "request_corrections",
+      "schema": "",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "request_id": {
+          "name": "request_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "seq": {
+          "name": "seq",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "target_id": {
+          "name": "target_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "at": {
+          "name": "at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "request_corrections_tenant_id_request_id_target_id": {
+          "name": "request_corrections_tenant_id_request_id_target_id",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "request_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "target_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "request_corrections_tenant_id_request_id_requests_tenant_id_id_fk": {
+          "name": "request_corrections_tenant_id_request_id_requests_tenant_id_id_fk",
+          "tableFrom": "request_corrections",
+          "tableTo": "requests",
+          "columnsFrom": [
+            "tenant_id",
+            "request_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "request_corrections_tenant_id_request_id_seq": {
+          "name": "request_corrections_tenant_id_request_id_seq",
+          "columns": [
+            "tenant_id",
+            "request_id",
+            "seq"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "request_corrections_seq": {
+          "name": "request_corrections_seq",
+          "value": "(seq BETWEEN 1 AND 20 AND seq = CAST(seq AS BIGINT)) IS TRUE"
+        },
+        "request_corrections_target": {
+          "name": "request_corrections_target",
+          "value": "(target_id IS NULL OR (target_id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$')) IS TRUE"
+        },
+        "request_corrections_kind": {
+          "name": "request_corrections_kind",
+          "value": "(kind IN ('clock_in', 'clock_out', 'break_start', 'break_end')) IS TRUE"
+        },
+        "request_corrections_at": {
+          "name": "request_corrections_at",
+          "value": "(at IS NULL OR (at BETWEEN 0 AND 253402300799 AND at = CAST(at AS BIGINT))) IS TRUE"
+        },
+        "request_corrections_item": {
+          "name": "request_corrections_item",
+          "value": "(target_id IS NOT NULL OR at IS NOT NULL) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.request_decisions": {
+      "name": "request_decisions",
+      "schema": "",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "request_id": {
+          "name": "request_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "step": {
+          "name": "step",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "decided_by": {
+          "name": "decided_by",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "decision": {
+          "name": "decision",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "comment": {
+          "name": "comment",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "decided_at": {
+          "name": "decided_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "request_decisions_tenant_id_request_id_decided_by": {
+          "name": "request_decisions_tenant_id_request_id_decided_by",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "request_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "decided_by",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "request_decisions_tenant_id_request_id_requests_tenant_id_id_fk": {
+          "name": "request_decisions_tenant_id_request_id_requests_tenant_id_id_fk",
+          "tableFrom": "request_decisions",
+          "tableTo": "requests",
+          "columnsFrom": [
+            "tenant_id",
+            "request_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "request_decisions_tenant_id_request_id_step": {
+          "name": "request_decisions_tenant_id_request_id_step",
+          "columns": [
+            "tenant_id",
+            "request_id",
+            "step"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "request_decisions_step": {
+          "name": "request_decisions_step",
+          "value": "(step BETWEEN 1 AND 5 AND step = CAST(step AS BIGINT)) IS TRUE"
+        },
+        "request_decisions_decided_by": {
+          "name": "request_decisions_decided_by",
+          "value": "(decided_by ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') IS TRUE"
+        },
+        "request_decisions_decision": {
+          "name": "request_decisions_decision",
+          "value": "(decision IN ('approve', 'reject')) IS TRUE"
+        },
+        "request_decisions_comment": {
+          "name": "request_decisions_comment",
+          "value": "(comment IS NULL OR (char_length(comment) BETWEEN 1 AND 500)) IS TRUE"
+        },
+        "request_decisions_decided_at": {
+          "name": "request_decisions_decided_at",
+          "value": "(decided_at BETWEEN 0 AND 253402300799 AND decided_at = CAST(decided_at AS BIGINT)) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.requests": {
+      "name": "requests",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "requested_by": {
+          "name": "requested_by",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "type": {
+          "name": "type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "date": {
+          "name": "date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "leave_unit": {
+          "name": "leave_unit",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "leave_hours": {
+          "name": "leave_hours",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reason": {
+          "name": "reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "required_steps": {
+          "name": "required_steps",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "requests_tenant_id_id": {
+          "name": "requests_tenant_id_id",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "requests_tenant_id_employee_id_id": {
+          "name": "requests_tenant_id_employee_id_id",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "employee_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "requests_tenant_id_tenants_id_fk": {
+          "name": "requests_tenant_id_tenants_id_fk",
+          "tableFrom": "requests",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "requests_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "requests_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "requests",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "requests_id": {
+          "name": "requests_id",
+          "value": "(id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') IS TRUE"
+        },
+        "requests_requested_by": {
+          "name": "requests_requested_by",
+          "value": "(requested_by ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') IS TRUE"
+        },
+        "requests_date": {
+          "name": "requests_date",
+          "value": "(date ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' AND CAST(substr(date,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(date,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(date,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(date,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(date,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(date,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(date,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(date,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "requests_type": {
+          "name": "requests_type",
+          "value": "(type IN ('punch_correction', 'leave', 'break_waiver')) IS TRUE"
+        },
+        "requests_reason": {
+          "name": "requests_reason",
+          "value": "(reason IS NULL OR (char_length(reason) BETWEEN 1 AND 500)) IS TRUE"
+        },
+        "requests_status": {
+          "name": "requests_status",
+          "value": "(status IN ('pending', 'approved', 'rejected', 'withdrawn')) IS TRUE"
+        },
+        "requests_required_steps": {
+          "name": "requests_required_steps",
+          "value": "(required_steps BETWEEN 1 AND 5 AND required_steps = CAST(required_steps AS BIGINT)) IS TRUE"
+        },
+        "requests_payload": {
+          "name": "requests_payload",
+          "value": "((type <> 'leave' AND leave_unit IS NULL AND leave_hours IS NULL) OR (type = 'leave' AND leave_unit IS NOT NULL AND ((leave_unit IN ('day','half') AND leave_hours IS NULL) OR (leave_unit = 'hours' AND leave_hours IS NOT NULL AND leave_hours BETWEEN 1 AND 23 AND leave_hours = CAST(leave_hours AS BIGINT))))) IS TRUE"
+        },
+        "requests_version": {
+          "name": "requests_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        },
+        "requests_timestamps": {
+          "name": "requests_timestamps",
+          "value": "(created_at BETWEEN 0 AND 253402300799 AND created_at = CAST(created_at AS BIGINT) AND updated_at BETWEEN 0 AND 253402300799 AND updated_at = CAST(updated_at AS BIGINT) AND updated_at >= created_at) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.shift_assignments": {
+      "name": "shift_assignments",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "date": {
+          "name": "date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "start": {
+          "name": "start",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "end": {
+          "name": "end",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "break_seconds": {
+          "name": "break_seconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "superseded_by": {
+          "name": "superseded_by",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "shift_assignments_tenant_id_id": {
+          "name": "shift_assignments_tenant_id_id",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "shift_assignments_link_key": {
+          "name": "shift_assignments_link_key",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "employee_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "date",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "shift_assignments_current": {
+          "name": "shift_assignments_current",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "employee_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "date",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "superseded_by IS NULL",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "shift_assignments_replacement": {
+          "name": "shift_assignments_replacement",
+          "tableFrom": "shift_assignments",
+          "tableTo": "shift_assignments",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id",
+            "date",
+            "superseded_by"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "employee_id",
+            "date",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "shift_assignments_tenant_id_tenants_id_fk": {
+          "name": "shift_assignments_tenant_id_tenants_id_fk",
+          "tableFrom": "shift_assignments",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "shift_assignments_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "shift_assignments_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "shift_assignments",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "shift_assignments_id": {
+          "name": "shift_assignments_id",
+          "value": "(id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') IS TRUE"
+        },
+        "shift_assignments_date": {
+          "name": "shift_assignments_date",
+          "value": "(date ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' AND CAST(substr(date,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(date,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(date,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(date,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(date,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(date,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(date,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(date,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "shift_assignments_schedule": {
+          "name": "shift_assignments_schedule",
+          "value": "((start IS NULL AND \"end\" IS NULL AND break_seconds IS NULL) OR (start IS NOT NULL AND \"end\" IS NOT NULL AND break_seconds IS NOT NULL AND start BETWEEN 0 AND 86399 AND start = CAST(start AS BIGINT) AND \"end\" BETWEEN 1 AND 172799 AND \"end\" = CAST(\"end\" AS BIGINT) AND \"end\" > start AND \"end\" <= start + 86400 AND break_seconds BETWEEN 0 AND 86399 AND break_seconds = CAST(break_seconds AS BIGINT) AND break_seconds < \"end\" - start)) IS TRUE"
+        },
+        "shift_assignments_superseded_by": {
+          "name": "shift_assignments_superseded_by",
+          "value": "(superseded_by IS NULL OR (superseded_by ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' AND superseded_by <> id)) IS TRUE"
+        },
+        "shift_assignments_created_at": {
+          "name": "shift_assignments_created_at",
+          "value": "(created_at BETWEEN 0 AND 253402300799 AND created_at = CAST(created_at AS BIGINT)) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.work_rule_histories": {
+      "name": "work_rule_histories",
+      "schema": "",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "workplace_id": {
+          "name": "workplace_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "work_rule_histories_tenant_id_tenants_id_fk": {
+          "name": "work_rule_histories_tenant_id_tenants_id_fk",
+          "tableFrom": "work_rule_histories",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "work_rule_histories_tenant_id_workplace_id_workplaces_tenant_id_id_fk": {
+          "name": "work_rule_histories_tenant_id_workplace_id_workplaces_tenant_id_id_fk",
+          "tableFrom": "work_rule_histories",
+          "tableTo": "workplaces",
+          "columnsFrom": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "work_rule_histories_tenant_id_workplace_id": {
+          "name": "work_rule_histories_tenant_id_workplace_id",
+          "columns": [
+            "tenant_id",
+            "workplace_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "work_rule_histories_version": {
+          "name": "work_rule_histories_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        },
+        "work_rule_histories_updated_at": {
+          "name": "work_rule_histories_updated_at",
+          "value": "(updated_at BETWEEN 0 AND 253402300799 AND updated_at = CAST(updated_at AS BIGINT)) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.work_rules": {
+      "name": "work_rules",
+      "schema": "",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "workplace_id": {
+          "name": "workplace_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "effective_from": {
+          "name": "effective_from",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "week_start": {
+          "name": "week_start",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "closing_day": {
+          "name": "closing_day",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auto_deduct_break": {
+          "name": "auto_deduct_break",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "legal_holiday_kind": {
+          "name": "legal_holiday_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "legal_holiday_day": {
+          "name": "legal_holiday_day",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "work_rules_tenant_id_workplace_id_work_rule_histories_tenant_id_workplace_id_fk": {
+          "name": "work_rules_tenant_id_workplace_id_work_rule_histories_tenant_id_workplace_id_fk",
+          "tableFrom": "work_rules",
+          "tableTo": "work_rule_histories",
+          "columnsFrom": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "workplace_id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "work_rules_tenant_id_workplace_id_effective_from": {
+          "name": "work_rules_tenant_id_workplace_id_effective_from",
+          "columns": [
+            "tenant_id",
+            "workplace_id",
+            "effective_from"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "work_rules_effective_from": {
+          "name": "work_rules_effective_from",
+          "value": "(effective_from ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' AND CAST(substr(effective_from,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(effective_from,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(effective_from,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(effective_from,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(effective_from,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(effective_from,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(effective_from,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(effective_from,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "work_rules_week_start": {
+          "name": "work_rules_week_start",
+          "value": "(week_start BETWEEN 0 AND 6 AND week_start = CAST(week_start AS BIGINT)) IS TRUE"
+        },
+        "work_rules_closing_day": {
+          "name": "work_rules_closing_day",
+          "value": "(closing_day BETWEEN 0 AND 28 AND closing_day = CAST(closing_day AS BIGINT)) IS TRUE"
+        },
+        "work_rules_auto_deduct_break": {
+          "name": "work_rules_auto_deduct_break",
+          "value": "(auto_deduct_break IN (0,1)) IS TRUE"
+        },
+        "work_rules_legal_holiday": {
+          "name": "work_rules_legal_holiday",
+          "value": "((legal_holiday_kind = 'calendar' AND legal_holiday_day IS NULL) OR (legal_holiday_kind = 'weekday' AND legal_holiday_day IS NOT NULL AND legal_holiday_day BETWEEN 0 AND 6 AND legal_holiday_day = CAST(legal_holiday_day AS BIGINT))) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.work_system_versions": {
+      "name": "work_system_versions",
+      "schema": "",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "work_system_id": {
+          "name": "work_system_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "effective_from": {
+          "name": "effective_from",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "start": {
+          "name": "start",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "end": {
+          "name": "end",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "break_seconds": {
+          "name": "break_seconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "settlement_months": {
+          "name": "settlement_months",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "frame_basis": {
+          "name": "frame_basis",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "contract_seconds": {
+          "name": "contract_seconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fixed_weekdays": {
+          "name": "fixed_weekdays",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "flex_standard_day_seconds": {
+          "name": "flex_standard_day_seconds",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "work_system_versions_tenant_id_work_system_id_work_systems_tenant_id_id_fk": {
+          "name": "work_system_versions_tenant_id_work_system_id_work_systems_tenant_id_id_fk",
+          "tableFrom": "work_system_versions",
+          "tableTo": "work_systems",
+          "columnsFrom": [
+            "tenant_id",
+            "work_system_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "work_system_versions_tenant_id_work_system_id_effective_from": {
+          "name": "work_system_versions_tenant_id_work_system_id_effective_from",
+          "columns": [
+            "tenant_id",
+            "work_system_id",
+            "effective_from"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "work_system_versions_effective_from": {
+          "name": "work_system_versions_effective_from",
+          "value": "(effective_from ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' AND CAST(substr(effective_from,1,4) AS INTEGER) BETWEEN 1000 AND 9999 AND CAST(substr(effective_from,6,2) AS INTEGER) BETWEEN 1 AND 12 AND CAST(substr(effective_from,9,2) AS INTEGER) BETWEEN 1 AND CASE WHEN CAST(substr(effective_from,6,2) AS INTEGER) = 2 THEN CASE WHEN CAST(substr(effective_from,1,4) AS INTEGER) % 4 = 0 AND (CAST(substr(effective_from,1,4) AS INTEGER) % 100 <> 0 OR CAST(substr(effective_from,1,4) AS INTEGER) % 400 = 0) THEN 29 ELSE 28 END WHEN CAST(substr(effective_from,6,2) AS INTEGER) IN (4,6,9,11) THEN 30 ELSE 31 END) IS TRUE"
+        },
+        "work_system_versions_fixed_weekdays": {
+          "name": "work_system_versions_fixed_weekdays",
+          "value": "(fixed_weekdays IS NULL OR (kind = 'fixed' AND jsonb_typeof(fixed_weekdays::jsonb) = 'array' AND jsonb_array_length(fixed_weekdays::jsonb) = 7)) IS TRUE"
+        },
+        "work_system_versions_flex_standard_day": {
+          "name": "work_system_versions_flex_standard_day",
+          "value": "(flex_standard_day_seconds IS NULL OR (kind = 'flex' AND flex_standard_day_seconds BETWEEN 1 AND 86400 AND flex_standard_day_seconds = CAST(flex_standard_day_seconds AS BIGINT))) IS TRUE"
+        },
+        "work_system_versions_definition": {
+          "name": "work_system_versions_definition",
+          "value": "((kind = 'fixed' AND start IS NOT NULL AND \"end\" IS NOT NULL AND break_seconds IS NOT NULL AND start BETWEEN 0 AND 86399 AND start = CAST(start AS BIGINT) AND \"end\" BETWEEN 1 AND 172799 AND \"end\" = CAST(\"end\" AS BIGINT) AND \"end\" > start AND \"end\" <= start + 86400 AND break_seconds BETWEEN 0 AND 86399 AND break_seconds = CAST(break_seconds AS BIGINT) AND break_seconds < \"end\" - start AND settlement_months IS NULL AND frame_basis IS NULL AND contract_seconds IS NULL) OR (kind = 'monthly_variable' AND start IS NULL AND \"end\" IS NULL AND break_seconds IS NULL AND settlement_months IS NULL AND frame_basis IS NULL AND contract_seconds IS NULL) OR (kind = 'flex' AND start IS NULL AND \"end\" IS NULL AND break_seconds IS NULL AND settlement_months IS NOT NULL AND settlement_months BETWEEN 1 AND 3 AND settlement_months = CAST(settlement_months AS BIGINT) AND frame_basis IS NOT NULL AND frame_basis IN ('statutory', 'scheduled_days') AND (contract_seconds IS NULL OR (contract_seconds BETWEEN 1 AND 31622400 AND contract_seconds = CAST(contract_seconds AS BIGINT))))) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.work_systems": {
+      "name": "work_systems",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "work_systems_tenant_id_id": {
+          "name": "work_systems_tenant_id_id",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "work_systems_tenant_id_tenants_id_fk": {
+          "name": "work_systems_tenant_id_tenants_id_fk",
+          "tableFrom": "work_systems",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "work_systems_id": {
+          "name": "work_systems_id",
+          "value": "(id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') IS TRUE"
+        },
+        "work_systems_name": {
+          "name": "work_systems_name",
+          "value": "(char_length(name) BETWEEN 1 AND 100) IS TRUE"
+        },
+        "work_systems_version": {
+          "name": "work_systems_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        },
+        "work_systems_timestamps": {
+          "name": "work_systems_timestamps",
+          "value": "(created_at BETWEEN 0 AND 253402300799 AND created_at = CAST(created_at AS BIGINT) AND updated_at BETWEEN 0 AND 253402300799 AND updated_at = CAST(updated_at AS BIGINT) AND updated_at >= created_at) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.workplaces": {
+      "name": "workplaces",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "special_measure": {
+          "name": "special_measure",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "timezone": {
+          "name": "timezone",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "workplaces_tenant_id_id": {
+          "name": "workplaces_tenant_id_id",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "workplaces_tenant_id_tenants_id_fk": {
+          "name": "workplaces_tenant_id_tenants_id_fk",
+          "tableFrom": "workplaces",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "workplaces_id": {
+          "name": "workplaces_id",
+          "value": "(id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') IS TRUE"
+        },
+        "workplaces_name": {
+          "name": "workplaces_name",
+          "value": "(char_length(name) BETWEEN 1 AND 100) IS TRUE"
+        },
+        "workplaces_special_measure": {
+          "name": "workplaces_special_measure",
+          "value": "(special_measure IN (0,1)) IS TRUE"
+        },
+        "workplaces_timezone": {
+          "name": "workplaces_timezone",
+          "value": "(char_length(timezone) BETWEEN 1 AND 64 AND timezone ~ '^[A-Za-z][A-Za-z0-9_+/-]*$') IS TRUE"
+        },
+        "workplaces_version": {
+          "name": "workplaces_version",
+          "value": "(version BETWEEN 1 AND 9007199254740991 AND version = CAST(version AS BIGINT)) IS TRUE"
+        },
+        "workplaces_timestamps": {
+          "name": "workplaces_timestamps",
+          "value": "(created_at BETWEEN 0 AND 253402300799 AND created_at = CAST(created_at AS BIGINT) AND updated_at BETWEEN 0 AND 253402300799 AND updated_at = CAST(updated_at AS BIGINT) AND updated_at >= created_at) IS TRUE"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.absence_records": {
+      "name": "absence_records",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "employee_id": {
+          "name": "employee_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "start_date": {
+          "name": "start_date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "end_date": {
+          "name": "end_date",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "unit": {
+          "name": "unit",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "seconds_per_day": {
+          "name": "seconds_per_day",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "policy": {
+          "name": "policy",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reviewed_by": {
+          "name": "reviewed_by",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reviewed_at": {
+          "name": "reviewed_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cancelled_at": {
+          "name": "cancelled_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "absence_records_tenant_id_employee_id_employees_tenant_id_id_fk": {
+          "name": "absence_records_tenant_id_employee_id_employees_tenant_id_id_fk",
+          "tableFrom": "absence_records",
+          "tableTo": "employees",
+          "columnsFrom": [
+            "tenant_id",
+            "employee_id"
+          ],
+          "columnsTo": [
+            "tenant_id",
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "absence_records_period": {
+          "name": "absence_records_period",
+          "value": "start_date <= end_date"
+        },
+        "absence_records_unit": {
+          "name": "absence_records_unit",
+          "value": "(unit = 'day' AND seconds_per_day IS NULL) OR (unit = 'hours' AND seconds_per_day BETWEEN 3600 AND 86400 AND seconds_per_day % 3600 = 0)"
+        },
+        "absence_records_times": {
+          "name": "absence_records_times",
+          "value": "reviewed_at BETWEEN 0 AND 253402300799 AND (cancelled_at IS NULL OR cancelled_at >= reviewed_at)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.data_revisions": {
+      "name": "data_revisions",
+      "schema": "",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "data_revisions_tenant_id_tenants_id_fk": {
+          "name": "data_revisions_tenant_id_tenants_id_fk",
+          "tableFrom": "data_revisions",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "data_revisions_version": {
+          "name": "data_revisions_version",
+          "value": "\"data_revisions\".\"version\" >= 1"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.idempotency_keys": {
+      "name": "idempotency_keys",
+      "schema": "",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "key": {
+          "name": "key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "request_hash": {
+          "name": "request_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "response": {
+          "name": "response",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "idempotency_keys_tenant_id_tenants_id_fk": {
+          "name": "idempotency_keys_tenant_id_tenants_id_fk",
+          "tableFrom": "idempotency_keys",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "idempotency_keys_tenant_id_user_id_key_pk": {
+          "name": "idempotency_keys_tenant_id_user_id_key_pk",
+          "columns": [
+            "tenant_id",
+            "user_id",
+            "key"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "idempotency_keys_key": {
+          "name": "idempotency_keys_key",
+          "value": "char_length(key) BETWEEN 1 AND 128 AND key ~ '^[A-Za-z0-9._:-]+$'"
+        },
+        "idempotency_keys_user": {
+          "name": "idempotency_keys_user",
+          "value": "user_id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'"
+        },
+        "idempotency_keys_hash": {
+          "name": "idempotency_keys_hash",
+          "value": "char_length(request_hash) = 64 AND request_hash ~ '^[0-9a-f]+$'"
+        },
+        "idempotency_keys_response": {
+          "name": "idempotency_keys_response",
+          "value": "char_length(response) BETWEEN 2 AND 8192 AND jsonb_typeof(response::jsonb) = 'object'"
+        },
+        "idempotency_keys_created_at": {
+          "name": "idempotency_keys_created_at",
+          "value": "created_at BETWEEN 0 AND 253402300799 AND created_at = CAST(created_at AS BIGINT)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.operational_alerts": {
+      "name": "operational_alerts",
+      "schema": "",
+      "columns": {
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "alert_key": {
+          "name": "alert_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "operational_alerts_tenant_id_tenants_id_fk": {
+          "name": "operational_alerts_tenant_id_tenants_id_fk",
+          "tableFrom": "operational_alerts",
+          "tableTo": "tenants",
+          "columnsFrom": [
+            "tenant_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "operational_alerts_tenant_id_alert_key_pk": {
+          "name": "operational_alerts_tenant_id_alert_key_pk",
+          "columns": [
+            "tenant_id",
+            "alert_key"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

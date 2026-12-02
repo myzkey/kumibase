@@ -1,0 +1,40 @@
+# PostgreSQL で動かす構成(ADR-0007)。初回は `docker compose logs app` に表示されるセットアップトークンで初期登録する。
+# 必要な環境変数: KUMIBASE_DB_ADMIN_PASSWORD・KUMIBASE_DB_OWNER_PASSWORD・KUMIBASE_DB_APP_PASSWORD・BETTER_AUTH_SECRET
+services:
+  db:
+    image: postgres:18
+    environment:
+      # 公式イメージの POSTGRES_USER はスーパーユーザーになる。初期化にだけ使う(init-roles.sh)
+      POSTGRES_USER: kumibase_admin
+      POSTGRES_PASSWORD: ${KUMIBASE_DB_ADMIN_PASSWORD:?set KUMIBASE_DB_ADMIN_PASSWORD}
+      POSTGRES_DB: kumibase
+      KUMIBASE_DB_OWNER_PASSWORD: ${KUMIBASE_DB_OWNER_PASSWORD:?set KUMIBASE_DB_OWNER_PASSWORD}
+      KUMIBASE_DB_APP_PASSWORD: ${KUMIBASE_DB_APP_PASSWORD:?set KUMIBASE_DB_APP_PASSWORD}
+    volumes:
+      # PostgreSQL 18 以降の公式イメージは /var/lib/postgresql をマウントする
+      - db:/var/lib/postgresql
+      # テーブルの所有者とアプリのロール(どちらもスーパーユーザーでない)を作る。ADR-0004
+      - ./compose/init-roles.sh:/docker-entrypoint-initdb.d/init-roles.sh:ro
+    healthcheck:
+      # 初期化中の一時サーバーは TCP で待ち受けないので、TCP で確かめる(初期化が終わってから healthy になる)
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U kumibase_admin -d kumibase"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  app:
+    image: ghcr.io/kumibase/kumibase:${KUMIBASE_TAG:-latest}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    ports: ["${KUMIBASE_PORT:-8080}:8080"]
+    environment:
+      DATABASE_URL: postgres://kumibase_app:${KUMIBASE_DB_APP_PASSWORD:?set KUMIBASE_DB_APP_PASSWORD}@db:5432/kumibase
+      KUMIBASE_MIGRATION_DATABASE_URL: postgres://kumibase_owner:${KUMIBASE_DB_OWNER_PASSWORD}@db:5432/kumibase
+      KUMIBASE_BASE_URL: ${KUMIBASE_BASE_URL:-http://localhost:8080}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET}
+      # 個人情報APIを使う場合だけ設定する。未設定では台帳の個人情報を保存・閲覧できない
+      KUMIBASE_PERSONNEL_KEY: ${KUMIBASE_PERSONNEL_KEY:-}
+      KUMIBASE_TENANCY: single
+volumes:
+  db:

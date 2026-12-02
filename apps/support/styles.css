@@ -1,0 +1,52 @@
+:root {
+  --rp-c-brand: #08786d;
+  --rp-c-brand-light: #149587;
+  --rp-c-brand-lighter: #35b3a3;
+  --rp-c-brand-dark: #05635a;
+  --rp-c-brand-darker: #064f49;
+  --rp-home-hero-title-bg: linear-gradient(115deg, #153246, #08786d);
+  --rp-home-hero-secondary-color: #08786d;
+  --rp-home-background-bg: radial-gradient(ellipse at top, #e3f3ef, #fff 70%);
+  --rp-font-family-base:
+    -apple-system, BlinkMacSystemFont, "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+
+html.rp-dark {
+  --rp-c-brand: #6cd5c6;
+  --rp-c-brand-light: #8ee4d7;
+  --rp-c-brand-lighter: #b0f0e6;
+  --rp-c-brand-dark: #42b9a9;
+  --rp-c-brand-darker: #259888;
+  --rp-home-hero-title-bg: linear-gradient(115deg, #e1f1f6, #6cd5c6);
+  --rp-home-hero-secondary-color: #42b9a9;
+  --rp-home-background-bg: radial-gradient(ellipse at top, #19332f, #121212 70%);
+}
+
+html .rp-home-footer__message,
+html .rp-prev-next-page__item__desc {
+  color: var(--rp-c-text-2);
+}
+
+html:not(.rp-dark) {
+  --rp-container-info-text: #05635a;
+  --rp-container-info-bg: #edf7f4;
+}
+
+.support-home-content {
+  max-width: 72rem;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+}
+
+.support-home-content table {
+  width: 100%;
+}
+
+.rspress-doc {
+  line-height: 1.85;
+}
+
+.rspress-doc a,
+.rspress-doc td {
+  overflow-wrap: anywhere;
+}

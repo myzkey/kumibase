@@ -1,0 +1,23 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+stderr | apps/kumibase/src/server/audit-monitor.test.ts > R2失敗を健康異常とし、メール失敗claimを解除して次回に再送する
+[kumibase] audit_archive_failed
+
+stderr | apps/kumibase/src/server/audit-monitor.test.ts > R2失敗を健康異常とし、メール失敗claimを解除して次回に再送する
+[kumibase] audit_alert_delivery_failed
+
+stderr | apps/kumibase/src/server/audit-monitor.test.ts > R2失敗を健康異常とし、メール失敗claimを解除して次回に再送する
+[kumibase] audit_archive_failed
+
+stderr | apps/kumibase/src/server/audit-monitor.test.ts > R2失敗を健康異常とし、メール失敗claimを解除して次回に再送する
+[kumibase] audit_archive_failed
+
+ ✓ apps/kumibase/src/server/audit-monitor.test.ts (6 tests) 206ms
+ ✓ apps/kumibase/src/server/audit-archive.test.ts (8 tests) 1037ms
+
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+   Start at  02:34:40
+   Duration  1.80s (transform 203ms, setup 0ms, collect 1.07s, tests 1.24s, environment 0ms, prepare 67ms)
+

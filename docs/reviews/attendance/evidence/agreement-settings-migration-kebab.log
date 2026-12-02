@@ -1,0 +1,16 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ✓ packages/db-postgres/src/migrations.test.ts (2 tests) 2381ms
+   ✓ PostgreSQL: 既存のデータ・監査保護・RLS を残して移行し、権限を更新できる  1274ms
+   ✓ PostgreSQL: schema12→13でも旧36条件はnullを保ち追記権限だけを与える  1107ms
+ ✓ packages/db-sqlite/src/migrations.test.ts (6 tests) 9379ms
+   ✓ D1: 既存の従業員・監査記録を残して同じ追加マイグレーションを適用する  2935ms
+   ✓ D1: 子行を同一migration batchで退避して36協定の判定履歴を保持する  3066ms
+   ✓ D1: schema12から13のmigration batchでも36協定原本と未設定を保持する  3257ms
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  02:26:32
+   Duration  9.98s (transform 210ms, setup 0ms, collect 945ms, tests 11.76s, environment 0ms, prepare 67ms)
+

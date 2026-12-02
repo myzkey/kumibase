@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "kumibase",
+  "main": "./src/entry-worker.ts",
+  // 互換日付は、配備に使う workerd(wrangler)と、テストの miniflare が対応している日付にする。
+  // 新しくするときは、wrangler と miniflare を更新してから(テストはこの値をビルドの成果物から読む)
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // 画面(SPA)は静的アセット。/api/* と /.well-known/* だけ Worker が先に受ける
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/.well-known/*"],
+  },
+  // database_id は Deploy ボタン・wrangler が配備のときに作成して書き戻す
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kumibase",
+      "migrations_dir": "../../packages/db-sqlite/migrations",
+    },
+  ],
+  // 非公開の監査アーカイブ・実行ログ。配備時に既存bucket_nameを指定するか自動作成する。
+  "r2_buckets": [{ "binding": "LOGS" }],
+  // 監査ログの封印の取りこぼしを拾う(ADR-0006)
+  "triggers": { "crons": ["* * * * *"] },
+  "observability": { "enabled": true },
+}

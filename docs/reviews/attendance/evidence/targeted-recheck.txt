@@ -1,0 +1,39 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ❯ packages/attendance-domain/src/report/attendance-book.test.ts (4 tests | 1 failed) 19ms
+   ✓ 出勤簿 > 全日の日付・秒単位の区分を残し、計算入力の後続変更に影響されない 12ms
+   ✓ 出勤簿 > 退勤のない勤務を推測せず、警告とゼロの実績を保持する 1ms
+   × 出勤簿 > 期間の日付の欠落・集計との不整合・重複区間を拒否する 4ms
+     → expected [Function] to throw error matching /attendance_book_totals_mismatch/ but got 'invalid_attendance_totals'
+   ✓ 出勤簿 > 締めた同じ会社・事業場・月度にだけ写しを作り、フレックス情報を保持する 1ms
+ ✓ packages/db-sqlite/src/migrations.test.ts (2 tests) 1666ms
+   ✓ D1: 既存の従業員・監査記録を残して同じ追加マイグレーションを適用する  1637ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/attendance-domain/src/report/attendance-book.test.ts > 出勤簿 > 期間の日付の欠落・集計との不整合・重複区間を拒否する
+AssertionError: expected [Function] to throw error matching /attendance_book_totals_mismatch/ but got 'invalid_attendance_totals'
+
+- Expected: 
+/attendance_book_totals_mismatch/
+
++ Received: 
+"invalid_attendance_totals"
+
+ ❯ packages/attendance-domain/src/report/attendance-book.test.ts:32:7
+     30|         calculation: { ...f.calculation, totals: { ...f.calculation.to…
+     31|       }),
+     32|     ).toThrow(/attendance_book_totals_mismatch/);
+       |       ^
+     33|     const day = f.calculation.days[0]!,
+     34|       interval = day.workIntervals[0]!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 5 passed (6)
+   Start at  22:21:00
+   Duration  2.69s (transform 253ms, setup 0ms, collect 930ms, tests 1.68s, environment 0ms, prepare 93ms)
+

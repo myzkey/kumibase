@@ -1,0 +1,79 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > stores HTTP success using canonical route only, without either body, query, headers or person data
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > records 403 with safe known problem identity
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > records 500 with safe known problem identity
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > distinguishes an outer exception from a handled 500
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > does not trust unknown or inherited code constructor
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > does not trust unknown or inherited code toString
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > does not trust unknown or inherited code unknown-secret@example.test
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > bounds and rejects untrusted Problem Details: oversize
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > bounds and rejects untrusted Problem Details: invalid-json
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > bounds and rejects untrusted Problem Details: wrong-status
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > bounds and rejects untrusted Problem Details: wrong-content-type
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > does not wait indefinitely for a never-ending problem stream
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > bounds a slow 400 identity read while leaving the eventual response body intact
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > classifies unmatched/auth paths and methods without persisting their variable contents
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > records scheduled execution, failed=false
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > records scheduled execution, failed=true
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > does not require an R2 binding
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > concurrent executions have unique immutable keys; duplicate execution cannot overwrite
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > rejects failed persistence with only a safe operational error
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > persistence throw preserves the original HTTP status and body
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > persistence conflict preserves the original HTTP status and body
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > records a safe fallback when an error body has already been consumed
+
+
+stderr | apps/kumibase/src/server/r2-runtime-log.test.ts > bounded private R2 execution events > enforces the final serialized byte limit before calling R2
+
+
+ ✓ apps/kumibase/src/server/r2-runtime-log.test.ts (23 tests) 1078ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  02:31:27
+   Duration  1.63s (transform 145ms, setup 0ms, collect 432ms, tests 1.08s, environment 0ms, prepare 28ms)
+

@@ -1,0 +1,12 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ✓ packages/attendance-compliance/src/agreement36.test.ts (26 tests) 7ms
+ ✓ packages/attendance-application/src/special-clause-activation.test.ts (14 tests) 9ms
+ ✓ packages/attendance-domain/src/overtime-agreement/overtime-agreement.test.ts (5 tests) 4ms
+
+ Test Files  3 passed (3)
+      Tests  45 passed (45)
+   Start at  02:15:22
+   Duration  253ms (transform 158ms, setup 0ms, collect 303ms, tests 21ms, environment 0ms, prepare 102ms)
+

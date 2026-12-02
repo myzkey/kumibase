@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-02 JST",
+  "status": "complete; production source and owned shared contracts frozen; ready for root integrated check",
+  "schemaVersion": 13,
+  "contract": {
+    "record": "AgreementConditionsRecord",
+    "repository": "AgreementConditionsRepository.latest/history/add",
+    "uow": "AttendanceUnitOfWork.agreementConditions",
+    "historyOrder": "ascending version",
+    "legacy": "latest=null; no derived or default conditions",
+    "dto": "independent mutable JSON copy; domain conditions are detached deep-frozen values"
+  },
+  "dbGuarantees": [
+    "composite tenant/agreement/version primary key and tenant+agreement FK",
+    "sequential versions and nonreversed record time enforced by append trigger",
+    "UPDATE/DELETE forbidden even to owner; PG app role receives SELECT/INSERT only",
+    "employeeIds must exist in same tenant when explicitly listed; null remains all employees",
+    "INSERT SELECT with expected prior MAX(version), expectChanges=1; same-version race and stale tenant revision rollback complete transaction/audit",
+    "PG ENABLE/FORCE RLS",
+    "new migration only; original migrations 0..12 left intact"
+  ],
+  "recovery": [
+    "SQLite/PostgreSQL native backup+empty restore retains both condition revisions and append-only triggers",
+    "SQLite -> PostgreSQL -> SQLite portable archive retains all condition revisions and scoped employeeIds",
+    "portable schema-derived table set includes agreement_conditions; conditions JSON encoding and implicit employee dependency added",
+    "archive verification reconstitutes every saved condition record using shared pure validation",
+    "schema12 ->13 preserves agreement/finding originals and leaves conditions unconfigured in SQLite/D1/PostgreSQL",
+    "Wrangler migrations_dir already points at shared db-sqlite/migrations; schema guard constant now13"
+  ],
+  "tests": {
+    "domainAndRepository": {
+      "passed": 8,
+      "failed": 0,
+      "filteredOtherTests": 405,
+      "log": "company-agreement-conditions-contract.log"
+    },
+    "migrationsAndD1Schema": {
+      "passed": 9,
+      "failed": 0,
+      "log": "company-agreement-conditions-migrations.log"
+    },
+    "pgRlsAndRole": {
+      "passed": 51,
+      "failed": 0,
+      "log": "company-agreement-conditions-portable-and-pg.log"
+    },
+    "nativeAndPortableRecovery": {
+      "passed": 5,
+      "failed": 0,
+      "log": "company-agreement-conditions-recovery.log"
+    },
+    "serviceAndNumericSqlite": {
+      "passed": 11,
+      "failed": 0,
+      "log": "company-agreement-conditions-numeric-sqlite.log"
+    },
+    "sharedApplication3DB": {
+      "passed": 147,
+      "failed": 0,
+      "skipped": 0,
+      "casesPerDatabase": 49,
+      "files": 2,
+      "durationSeconds": 136.41,
+      "log": "company-agreement-conditions-3db-final.log",
+      "json": "company-agreement-conditions-3db-final.json"
+    },
+    "types": "pass",
+    "ownedLint": "pass",
+    "ownedFormat": "pass",
+    "initialApplicationRun": {
+      "passed": 129,
+      "failed": 18,
+      "causes": "Five manifest expectations omitted the intentionally retained special_clause_limit_violation; one approval-capacity fixture assumed no earlier same-tenant approvers. Each repeated across 3 DBs. Production logic was unchanged; exact two-code expectations and explicit fixture isolation were corrected.",
+      "evidence": "company-agreement-conditions-3db-initial.json"
+    }
+  },
+  "limitations": [
+    "Remote production D1 export/restore and real production email delivery remain untested",
+    "Conditions are operator transcription of company agreement; the software cannot verify external document authenticity or all unmodeled legal facts",
+    "Existing closed snapshots and prior condition versions are never rewritten"
+  ],
+  "sourceSha256": {
+    "packages/attendance-domain/src/overtime-agreement/agreement-conditions.ts": "04a2e443f2785168e6e1880f90bdb96639f1603b28287f7bc95b51194303d071",
+    "packages/db-sql/src/agreement-conditions-repository.ts": "d3aac28ee106c6674ae2b2682711c5cfc246caddbf1a7abead153f1eed2b854b",
+    "packages/db-sqlite/migrations/0013_agreement_conditions.sql": "046150e4f47dce67bfe4dbb84d5cfb0ab231f6464e476b98ae1f9b6846b2e3ff",
+    "packages/db-postgres/migrations/0013_agreement_conditions.sql": "ca3c6b25ad03df6ad5644087756a3e6fe01253862425dc56c786bd43ac815069",
+    "packages/db-sql/src/schema-version.ts": "04453a4477ce1a5ccfe9ef9549a50db957ff5d27cf8159e20cde227e02497f9f"
+  },
+  "sharedFeatureCoverage": [
+    "config save/reload/ascending history/immutable old versions",
+    "maximum1000-character reference/reason",
+    "stale expectedVersion/member/foreign tenant rejection",
+    "closed affected period rejects change; explicit reopen permits next revision; old payroll bytes preserved",
+    "concurrent save one winner and one audit only",
+    "no manual-reference or reviewed-reason bypass of unconfigured conditions",
+    "daily 2h equality versus 2h1s excess",
+    "employee coverage list exclusion",
+    "holiday prohibition/equal8h limit/4h limit/time window/one-day versus two holiday dates",
+    "violations preserved in manifest/payroll and special-clause assessment with actual work totals retained"
+  ]
+}

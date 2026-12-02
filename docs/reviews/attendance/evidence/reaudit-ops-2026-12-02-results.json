@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-02 JST",
+  "status": "complete; production source frozen; ready for root integrated coverage/check",
+  "findings": [
+    {
+      "id": "RA-OPS-01",
+      "priority": "P1",
+      "file": "packages/attendance-application/src/operations.ts",
+      "line": 838,
+      "reproduction": "day休業の後に同日hours休業、逆順も登録できた",
+      "expected": "全日を含む重複を拒否し、取消後だけ再登録可能",
+      "fix": "新規拒否と旧原本overlapping_absence警告→理由付きでも締め不可",
+      "redLog": "reaudit-ops-2026-12-02-before.log"
+    },
+    {
+      "id": "RA-OPS-02",
+      "priority": "P1",
+      "file": "packages/attendance-application/src/operations.ts",
+      "line": 865,
+      "reproduction": "8h所定日に9h時間休業を登録、又は5h+4hを重複登録できた",
+      "expected": "同日の所定と既存休業/年休を合わせた容量を超えない",
+      "fix": "固定所定を照合。平均/変形/flex部分休業は推測せず保留",
+      "redLog": "reaudit-ops-2026-12-02-partial-before.log"
+    },
+    {
+      "id": "RA-OPS-03",
+      "priority": "P1",
+      "file": "packages/attendance-application/src/attendance.ts",
+      "line": 343,
+      "reproduction": "所定内8hの原本勤務と1h休業の二重計上に警告が無かった",
+      "expected": "所定内実績+休業+年休の二重計上を確定しない",
+      "fix": "absence_work_overlapで締め拒否。4h休業+4h勤務を正常対照にした",
+      "redLog": "reaudit-ops-2026-12-02-partial-before.log"
+    },
+    {
+      "id": "RA-OPS-04",
+      "priority": "P1",
+      "file": "packages/attendance-application/src/attendance.ts",
+      "line": 348,
+      "reproduction": "半日年休4hだけで残り半日の勤務記録がなくても警告が無かった",
+      "expected": "半日/時間の年休だけで全日記録済みにしない",
+      "fix": "所定秒を休暇/休業が埋めず実労働ゼロならmissing_work_record",
+      "redLog": "reaudit-ops-2026-12-02-half-before.log"
+    },
+    {
+      "id": "RA-OPS-05",
+      "priority": "P1",
+      "file": "packages/attendance-application/src/operations.ts",
+      "line": 1078,
+      "reproduction": "表示日May1・訂正対象/提案打刻Apr1のpending申請を残してAprilをcloseできた",
+      "expected": "未決の実際の影響期間を締めない",
+      "fix": "提出時の実日付/target在籍/締めを検査、closeでtarget/proposal日付も検査",
+      "redLog": "reaudit-ops-2026-12-02-before.log"
+    },
+    {
+      "id": "RA-OPS-06",
+      "priority": "P1",
+      "file": "packages/attendance-domain/src/closing/closing-period.ts",
+      "line": 256,
+      "reproduction": "給与用totalsと月次report.totalsの異なるsnapshotをtake/reconstituteできた",
+      "expected": "同じ締めの月次表示と給与を一致させる",
+      "fix": "双方で全時間区分の一致を検査",
+      "redLog": "reaudit-ops-2026-12-02-before.log"
+    },
+    {
+      "id": "RA-OPS-07",
+      "priority": "P1",
+      "file": "packages/attendance-application/src/hourly-leave-conversion.ts",
+      "line": 8,
+      "reproduction": "固定8hの協定換算値を1hとして設定できた",
+      "expected": "時間年休1日時間を所定を基に切上げ、取得単位は実所定を超えない",
+      "fix": "均一固定のみ照合、不同/平均/flexは保留。7.5h→8h換算、unit8hは拒否",
+      "redLog": "reaudit-ops-2026-12-02-before-2.log"
+    },
+    {
+      "id": "RA-OPS-08",
+      "priority": "P1",
+      "file": "packages/attendance-application/src/supported-scope.ts",
+      "line": 46,
+      "reproduction": "memberが同tenant任意事業場の確認reference/操作者を閲覧できた",
+      "expected": "設定資料はattendance.manageのみ",
+      "fix": "公開stateを認可、内部require/checkを分離。本人contextはboolのみ",
+      "redLog": "reaudit-ops-2026-12-02-before-2.log"
+    },
+    {
+      "id": "RA-OPS-09",
+      "priority": "P2",
+      "file": "packages/attendance-application/src/operations.ts",
+      "line": 931,
+      "reproduction": "cancelAbsence入力reasonは検証後に捨てられ監査になかった",
+      "expected": "取消根拠を残す",
+      "fix": "absence.cancel_reasonを同transactionに保存",
+      "redLog": "reaudit-ops-2026-12-02-before-2.log"
+    },
+    {
+      "id": "RA-OPS-10",
+      "priority": "P1",
+      "file": "packages/attendance-application/src/operations.ts",
+      "line": 1105,
+      "reproduction": "月年36枠内のOT1hで日別延長/休日条件の照合資料なしにcloseできた",
+      "expected": "未モデル協定条件の照合なしに完全適合扱いしない",
+      "fix": "agreementDetailReferenceを必須化しmanifestと監査へ保存。自動合法認定ではない",
+      "redLog": "reaudit-ops-2026-12-02-detail-before.log"
+    }
+  ],
+  "additionalIntegratedGuards": [
+    "HourlyLeaveAgreement.unitHours required for new inputs; legacy null never guessed as 1h; submit/approve/monthly enforce historical multiples",
+    "statutory minimum class is derived independently of company favorable full; proportional statutory7 + actual10 does not create mandatory5",
+    "2023 SME premium transition warning cannot be bypassed by reviewedViolationReason",
+    "schedule classification warning cannot be bypassed by reviewedViolationReason",
+    "new closing only ruleVersion jp-2026-12-01-audit.1 and engineVersion kumibase-0.5.1; old snapshots are not rewritten"
+  ],
+  "sources": [
+    "https://www.mhlw.go.jp/content/11200000/091214-1_04.pdf",
+    "https://www.startup-roudou.mhlw.go.jp/36_pact.html"
+  ],
+  "tests": {
+    "redLogs": "all reproduction failures retained under reaudit-ops-2026-12-02-*.log",
+    "newSharedCases": 15,
+    "databases": ["SQLite", "PostgreSQL constrained app role", "Miniflare D1"],
+    "newPureCases": 4,
+    "finalOperations": {
+      "passed": 125,
+      "failed": 0,
+      "files": 4,
+      "durationSeconds": 91.2,
+      "log": "reaudit-ops-2026-12-02-three-db-final-pass.log"
+    },
+    "finalBusiness": {
+      "passed": 403,
+      "failed": 0,
+      "skipped": 2,
+      "total": 405,
+      "files": 2,
+      "durationSeconds": 74.63,
+      "log": "reaudit-ops-2026-12-02-business-final-pass.log"
+    },
+    "typecheck": "pass",
+    "ownedTypedLint": "pass",
+    "ownedFormatCheck": "pass"
+  },
+  "notCoveredOrRestricted": [
+    "Exact wall-clock placement of partial absences is not modeled; daily aggregate capacity and recorded scheduled work are checked",
+    "Different-day-length hourly annual-leave average and flex/variable hourly leave are restricted until confirmed period-average model exists",
+    "Flex/variable partial absence schedule is not inferred",
+    "36 daily/holiday/worker-scope conditions require responsible operator comparison to real agreement; reference is a declaration, not proof of external compliance",
+    "Production email delivery and remote D1 recovery remain unverified",
+    "This is finite regression evidence, not proof that every legal fact or employment condition is covered",
+    "Legacy hourly agreements lacking an explicit unit stay unconfirmed; this audit does not silently repair historical agreement evidence or rewrite closed snapshots."
+  ]
+}

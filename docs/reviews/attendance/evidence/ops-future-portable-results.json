@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-01 JST",
+  "scope": "current local integration; source continues to change concurrently",
+  "databaseSchemaVersion": 12,
+  "futureSettings": {
+    "dbInvariantCases": 3,
+    "databases": ["SQLite", "Miniflare D1", "PostgreSQL app role"],
+    "checks": [
+      "base rows unchanged",
+      "overlay update/delete refused",
+      "cancellation then reappend before original future maximum",
+      "reason/actor/time checks",
+      "wrong tenant header refused"
+    ],
+    "applicationCases": 18,
+    "applicationEvidence": "CAL agent execution; /tmp/kumibase-future-settings-regression.log initially had only 3 incorrect regex expectations, subsequently corrected and db cases rerun"
+  },
+  "portable": {
+    "cases": 2,
+    "roundtrip": "SQLite -> PostgreSQL -> SQLite",
+    "preserved": [
+      "encrypted PII and decryptability",
+      "punches",
+      "closing report/manifest/input hash",
+      "audit and unsealed events",
+      "auth user timestamps",
+      "original future settings plus correction overlay"
+    ],
+    "refused": [
+      "incorrect or missing personnel key before target creation",
+      "tampered table hash",
+      "nonempty destination"
+    ],
+    "transactionRollback": "all business rows rollback on target CHECK error",
+    "credentials": "passwords/sessions/MFA secrets excluded; reset and reenroll required",
+    "limits": {
+      "archiveBytes": 268435456,
+      "rowBytes": 4194304,
+      "manifestBytes": 1048576
+    },
+    "notVerified": ["production email delivery", "remote D1 production recovery"],
+    "unsupported": [
+      "remote D1 direct portable connection",
+      "include-credentials portable option",
+      "old schema portable conversion"
+    ]
+  },
+  "schemaTests": {
+    "cases": 5,
+    "result": "pass"
+  },
+  "typecheck": "previous run passed; final run reports one concurrently added client FutureSettingsPanel.tsx:12:64 systems.data possibly undefined (parent notified; no errors in owned files)",
+  "typedLint": "pass"
+}

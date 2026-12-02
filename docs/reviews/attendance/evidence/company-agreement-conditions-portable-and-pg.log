@@ -1,0 +1,14 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ✓ apps/kumibase/src/server/portable-archive.test.ts (2 tests) 1496ms
+   ✓ SQLite→PostgreSQL→SQLiteで暗号文、打刻、締め原本、日時と監査を保持する  1310ms
+ ✓ packages/db-postgres/src/index.test.ts (51 tests) 5145ms
+   ✓ リポジトリと作業単位の契約(PostgreSQL) > [AT-001] 初期登録は、正しいトークンでだけ、1回だけできる(同時に走っても1件)  1007ms
+   ✓ リポジトリと作業単位の契約(PostgreSQL) > [AT-002] 認証作成後の所属commit失敗でも、再ログインした同じ利用者が既存招待を受諾して回復できる  1011ms
+
+ Test Files  2 passed (2)
+      Tests  53 passed (53)
+   Start at  02:02:44
+   Duration  5.87s (transform 351ms, setup 0ms, collect 1.13s, tests 6.64s, environment 0ms, prepare 64ms)
+

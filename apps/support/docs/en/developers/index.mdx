@@ -1,0 +1,104 @@
+---
+title: Architecture, API and verification
+description: Monorepo boundaries, OpenAPI, tenant/auth contracts and integration invariants.
+---
+
+import { withBase } from "@rspress/core/runtime";
+
+# Architecture, API and verification
+
+| Location                | Purpose                                                      |
+| ----------------------- | ------------------------------------------------------------ |
+| `apps/kumibase`         | React UI, Hono API, Node/Workers entry points.               |
+| `apps/support`          | This bilingual Rspress site.                                 |
+| `packages/platform-*`   | Employees, membership, authorisation and audit.              |
+| `packages/attendance-*` | Attendance/leave/closing domain, calculations and use cases. |
+| `packages/jp`           | Japanese rules supplied through rule ports.                  |
+| `packages/db-*`         | SQLite/PostgreSQL/D1 persistence/contracts.                  |
+| `packages/datetime`     | Dates, times and intervals.                                  |
+| `docs/`                 | Requirements, architecture, ADRs, reviews and evidence.      |
+
+Calculation components and exposed operational scope differ. API integrations must not bypass initial scope/completeness checks.
+
+## OpenAPI
+
+<a href={withBase("/openapi.json")} download>
+  Download the bundled OpenAPI JSON
+</a>
+. It reflects the support-site build. Compare the running app's `GET /api/openapi.json`. This static site itself has no
+business API. Zod schemas/route contracts in `apps/kumibase/src/api/` generate the specification, types and fetch
+client.
+
+```sh
+pnpm --filter @kumibase/app api:generate
+pnpm --filter @kumibase/app api:check
+```
+
+## Authentication and errors
+
+Better Auth owns `/api/auth/*`; business APIs use session cookies. Select company membership with `X-Kumibase-Tenant`; that header alone grants no authority. Cookie-authenticated mutations require the public URL's `Origin`.
+
+Failures use `application/problem+json`. Branch on `code` and HTTP status, not translated prose. `Accept-Language: ja`/`en` selects safe titles/details; responses include `Content-Language` and vary by `Accept-Language`. Unknown languages fall back to Japanese. Codes, type URIs, statuses and wire schemas stay language-independent. Never expose arbitrary provider/DB exception messages.
+
+## Main endpoints
+
+| Operation                    | Path                                                               |
+| ---------------------------- | ------------------------------------------------------------------ |
+| Self punch                   | `POST /api/attendance/punches`, required `Idempotency-Key`.        |
+| Monthly/daily                | `/api/attendance/employees/{id}/monthly` and `daily`.              |
+| Requests/decisions           | `/api/attendance/requests` and `/{id}/decision`.                   |
+| Leave                        | `/api/attendance/employees/{id}/leave`.                            |
+| Agreement conditions/history | `GET /api/attendance/agreements/{id}/conditions`.                  |
+| Save conditions              | `POST /api/attendance/agreements/{id}/conditions`.                 |
+| Cancel used leave            | `POST /api/attendance/leave-usages/{id}/cancel`, with reason.      |
+| Close/reopen                 | `/api/attendance/closing/close` and `reopen`.                      |
+| Payroll/differences/receipts | `/api/attendance/exports/payroll`, `/diff`, `/receipts`.           |
+| Attendance CSV               | `GET /api/attendance/employees/{id}/exports/attendance`.           |
+| Leave/employee registers     | Same prefix, `exports/annual-leave` and `exports/worker-register`. |
+
+Consult OpenAPI for queries, bodies, expected versions and permissions rather than building requests from this table alone.
+
+### Agreement conditions
+
+GET/POST require `agreement.manage` and an authenticated tenant. GET returns `current` and append-only `history`. POST requires `expectedVersion: null` initially, otherwise the latest integer version, plus `conditions`, original `reference` and change `reason`. After an uncertain response, GET to check persistence instead of repeating a stale expected version.
+
+| Field                         | Contract                                                                                                                           |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `generalDailyOvertimeSeconds` | Integer 0–86400.                                                                                                                   |
+| `specialDailyOvertimeSeconds` | Null or at least the ordinary value; relationship to the special clause is checked.                                                |
+| `employeeIds`                 | Null for all workplace employees, or a non-empty unique same-tenant selection.                                                     |
+| `holidayWork`                 | Null forbids statutory-holiday work; otherwise `maxDaysPerMonth`, `maxSecondsPerDay`, `windows`.                                   |
+| `windows`                     | Up to eight non-empty, non-reversed, non-overlapping half-open intervals in calendar-day seconds 0–86400. Split overnight windows. |
+
+Holiday days use the agreement month; one actual second counts as a day, with overlapping intervals unioned. Daily overtime uses working-day attribution, holiday work actual calendar-day splitting. Unknown month attribution or inconsistencies propagate incomplete/rejected closing rather than guessed values.
+
+One shared condition set per agreement is supported. Changes retain references/reasons/versions and reject impacts on closed periods until reopened. Statutory limits cannot be changed through this API.
+
+Missing conditions return incomplete with `agreement_conditions_missing`; months with overtime/holiday work cannot close without them. Read-only queries never assume activation merely because a special daily value exists: an unconfirmed ordinary excess produces `daily_special_clause_required` and incomplete. Special-limit excess findings remain; ordinary excess without a special value is a violation. Closing separately verifies activation evidence. A daily activation alone does not increment months exceeding 45 hours.
+
+See [MHLW agreement guidance](https://www.mhlw.go.jp/content/001202904.pdf) and [limit explanation](https://www.startup-roudou.mhlw.go.jp/36_pact.html). Humans verify filing, procedures and authenticity. Numerical `checked` is not certification of every legal agreement condition.
+
+## Integration invariants
+
+- Time outputs are seconds; overlapping night/overtime attributes are not double-totalled.
+- Retry identical content with the same idempotency key; use a new key for a new operation.
+- Reload state after approval/settings/closing version conflicts.
+- Distinguish closing sequence from format version; reconcile hashes and receipts on reimport.
+- Absence JSON requires interpretation against calendars, rules and payroll.
+- Incomplete never means lawful/no issues.
+- Display language does not change JST, legal calculations, identifiers or user-entered data. Versioned CSV and legal templates retain their existing Japanese contract.
+
+## Development
+
+Use Node 24+ and the repository's pnpm version.
+
+```sh
+pnpm install
+pnpm check
+pnpm test:coverage
+pnpm --filter @kumibase/app build
+pnpm --filter @kumibase/app test:e2e
+pnpm docs:check
+```
+
+PostgreSQL tests need local tools and conditionally skip when unavailable. See [Law and primary sources](../legal/index.md) for legal references and [Scope](../guide/scope.md) for supported use. Update public explanations using [Documentation maintenance](./documentation.md) when rules/features change.

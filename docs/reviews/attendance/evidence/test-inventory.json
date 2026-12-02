@@ -1,0 +1,2067 @@
+{
+  "files": [
+    "packages/platform-domain/src/access/access.test.ts",
+    "packages/platform-domain/src/access/scoped-role.test.ts",
+    "packages/platform-domain/src/retention/record-retention.test.ts",
+    "packages/platform-domain/src/notification/notification.test.ts",
+    "packages/platform-domain/src/workplace/workplace.test.ts",
+    "packages/platform-domain/src/shared/history.test.ts",
+    "packages/platform-domain/src/shared/values.test.ts",
+    "packages/platform-domain/src/department/department.test.ts",
+    "packages/platform-domain/src/employment/employment.test.ts",
+    "packages/platform-domain/src/register/worker-register.test.ts",
+    "packages/platform-domain/src/employee/employee.test.ts",
+    "packages/platform-domain/src/invitation/invitation.test.ts",
+    "packages/platform-domain/src/personnel/personnel-record.test.ts",
+    "packages/jp/src/holidays.test.ts",
+    "packages/jp/src/resolve.test.ts",
+    "packages/attendance-engine/src/flex.test.ts",
+    "packages/attendance-engine/src/index.test.ts",
+    "packages/attendance-engine/src/daily.test.ts",
+    "packages/attendance-engine/src/spans.test.ts",
+    "packages/attendance-engine/src/fixed.test.ts",
+    "packages/attendance-engine/src/variable.test.ts",
+    "packages/attendance-domain/src/calendar/holiday-calendar.test.ts",
+    "packages/attendance-domain/src/shift/shift-assignment.test.ts",
+    "packages/attendance-domain/src/work-system/work-system.test.ts",
+    "packages/attendance-domain/src/shared/values.test.ts",
+    "packages/attendance-domain/src/punch/punch-event.test.ts",
+    "packages/attendance-domain/src/request/attendance-request.test.ts",
+    "packages/attendance-domain/src/report/payroll-export.test.ts",
+    "packages/attendance-domain/src/report/payroll-export-format.test.ts",
+    "packages/attendance-domain/src/report/attendance-book.test.ts",
+    "packages/attendance-domain/src/overtime-agreement/overtime-agreement.test.ts",
+    "packages/attendance-domain/src/closing/closing-period.test.ts",
+    "packages/attendance-domain/src/closing/flex-closing-summary.test.ts",
+    "packages/attendance-domain/src/leave/leave-obligation.test.ts",
+    "packages/attendance-domain/src/leave/leave.test.ts",
+    "packages/attendance-domain/src/leave/leave-grant-proposal.test.ts",
+    "packages/attendance-compliance/src/agreement36.test.ts",
+    "packages/poc-db/src/executors.test.ts",
+    "packages/poc-db/src/schema.test.ts",
+    "packages/poc-db/src/core.test.ts",
+    "packages/db-sqlite/src/business.test.ts",
+    "packages/db-sqlite/src/migrations.test.ts",
+    "packages/db-sqlite/src/sqlite.test.ts",
+    "packages/poc-auth/src/app.test.ts",
+    "packages/poc-auth/src/worker.test.ts",
+    "packages/db-postgres/src/index.test.ts",
+    "packages/db-postgres/src/business.test.ts",
+    "packages/db-postgres/src/migrations.test.ts",
+    "packages/datetime/src/index.test.ts",
+    "packages/attendance-leave/src/ledger.test.ts",
+    "packages/attendance-leave/src/grant.test.ts",
+    "apps/kumibase/e2e/attendance.test.ts",
+    "apps/kumibase/src/entry-worker.test.ts",
+    "apps/kumibase/src/server/http.test.ts",
+    "apps/kumibase/src/server/personnel-key.test.ts",
+    "apps/kumibase/src/server/response-validation.test.ts",
+    "apps/kumibase/src/server/timezone.test.ts",
+    "apps/kumibase/src/server/problem.test.ts",
+    "apps/kumibase/src/api/openapi.test.ts",
+    "apps/kumibase/src/client/punch-state.test.ts",
+    "apps/kumibase/src/client/format.test.ts",
+    "apps/kumibase/src/client/api.test.ts",
+    "apps/kumibase/src/client/problem.test.ts",
+    "tools/test/traceability.test.ts",
+    "tools/test/conventions.test.ts",
+    "tools/test/domain-model-coverage.test.ts",
+    "tools/test/boundaries.test.ts"
+  ],
+  "literalTestTitles": [
+    {
+      "file": "packages/platform-domain/src/access/access.test.ts",
+      "line": 11,
+      "title": "ロールの集合は同梱のロールに限り、重複を除いて並べる",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/access/access.test.ts",
+      "line": 17,
+      "title": "複数のロールの権限は和をとり、広い範囲が勝つ",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/access/access.test.ts",
+      "line": 24,
+      "title": "self の範囲は本人の従業員だけ。従業員と結び付いていなければ誰も対象にならない",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/access/access.test.ts",
+      "line": 34,
+      "title": "tenant の範囲はテナントの誰でも対象にできる",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/access/access.test.ts",
+      "line": 39,
+      "title": "従業員本人の打刻は業務ロールで取り上げられず、本人以外の打刻には広がらない",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/access/scoped-role.test.ts",
+      "line": 27,
+      "title": "部署だけと部署配下を区別し、別の部署・未指定部署を許可しない",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/access/scoped-role.test.ts",
+      "line": 64,
+      "title": "ロールを足すと複数部署の和になり、全社権限でもテナント境界を越えない",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/access/scoped-role.test.ts",
+      "line": 88,
+      "title": "本人の閲覧・申請・打刻を保持し、他人の打刻や自身の権限変更は許さない",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/access/scoped-role.test.ts",
+      "line": 110,
+      "title": "部署の木は複数テナント・同じIDの重複・存在しない親を拒否する",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/access/scoped-role.test.ts",
+      "line": 139,
+      "title": "自身の変更を拒否し、他の管理者による変更を監査イベントにする",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/access/scoped-role.test.ts",
+      "line": 146,
+      "title": "外部所属と従業員IDの組み合わせを検証する",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/retention/record-retention.test.ts",
+      "line": 18,
+      "title": "法域の最低年数未満を拒否し、延長と閏日の応当日を扱う",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/retention/record-retention.test.ts",
+      "line": 27,
+      "title": "退職日だけで判定せず、最後の記入日より遅い支払期日を優先する",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/retention/record-retention.test.ts",
+      "line": 42,
+      "title": "在職者、未来の退職、欠けた棚卸し、重複区分、違う退職日を拒否する",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/notification/notification.test.ts",
+      "line": 25,
+      "title": "本人だけが既読にでき、再実行は最初の既読日時を保持する",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/notification/notification.test.ts",
+      "line": 33,
+      "title": "作成前の既読を拒否し、復元時にも日時を検査する",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/notification/notification.test.ts",
+      "line": 49,
+      "title": "分類と重複防止キーの文字種とコードポイント上限を守る",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/notification/notification.test.ts",
+      "line": 59,
+      "title": "表示文・個人情報を複製せず参照と出来事だけを保持する",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/workplace/workplace.test.ts",
+      "line": 18,
+      "title": "作成・変更のたびにイベントを出し、値が変わらない変更はイベントを出さない",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/workplace/workplace.test.ts",
+      "line": 32,
+      "title": "タイムゾーンは実行環境が知っている IANA の名前だけ",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/shared/history.test.ts",
+      "line": 12,
+      "title": "ある日の値は、その日以前で最新の版。最初の版より前は null",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/shared/history.test.ts",
+      "line": 20,
+      "title": "追加できるのは最後の版より後の日だけ(過去の日の値を変えない)",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/shared/history.test.ts",
+      "line": 28,
+      "title": "永続化された版から作り直すときは並べ直し、空・同じ日の重複・件数の超過を拒否する",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/shared/values.test.ts",
+      "line": 36,
+      "title": "文字数はコードポイントで数える(絵文字・サロゲートペアの漢字も1文字)",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/shared/values.test.ts",
+      "line": 42,
+      "title": "ID は UUID に限り、小文字に正規化する。種類の違う ID は等しくない",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/shared/values.test.ts",
+      "line": 50,
+      "title": "メールアドレス: 全体 254 文字・@ の前 64 文字まで、小文字に正規化",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/shared/values.test.ts",
+      "line": 71,
+      "title": "会社名・氏名・カナは 1〜100 文字。空白だけ・制御文字は拒否し、NFC に正規化する",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/shared/values.test.ts",
+      "line": 86,
+      "title": "社員番号は英数字と . _ - の 1〜32 文字",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/shared/values.test.ts",
+      "line": 93,
+      "title": "暦日は実在する日付に限る",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/shared/values.test.ts",
+      "line": 99,
+      "title": "パスワードは 12〜128 文字。正規化せず、文字列にしても中身を出さない",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/shared/values.test.ts",
+      "line": 110,
+      "title": "招待のトークンは 32 バイトの base64url。形式が違えば null",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/shared/values.test.ts",
+      "line": 119,
+      "title": "初期登録のトークンは 16〜256 文字で空白を含まない",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/shared/values.test.ts",
+      "line": 126,
+      "title": "トークンのハッシュは SHA-256 の16進で、照合は値で行う",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/shared/values.test.ts",
+      "line": 136,
+      "title": "版は 1 から、瞬間は 0〜9999年末、期間は正の整数",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/shared/values.test.ts",
+      "line": 148,
+      "title": "区分は決められた値だけ",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/shared/values.test.ts",
+      "line": 158,
+      "title": "監査ログの値: 操作・対象・付帯情報・連番・ハッシュ",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/department/department.test.ts",
+      "line": 44,
+      "title": "配下の判定と、部署と配下の範囲",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/department/department.test.ts",
+      "line": 54,
+      "title": "自分自身・自分の配下の下には動かせない(循環しない)",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/department/department.test.ts",
+      "line": 66,
+      "title": "DB から読んだ木が循環していれば、木を作る時点で拒否する",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/department/department.test.ts",
+      "line": 71,
+      "title": "深さは上限まで。上限を超える位置には作れない",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/department/department.test.ts",
+      "line": 89,
+      "title": "配下に廃止していない部署があれば廃止できず、廃止した部署は変更できない",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/employment/employment.test.ts",
+      "line": 25,
+      "title": "入社日から始まり、変更は後の日付の版として積む。過去の日の条件は変わらない",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/employment/employment.test.ts",
+      "line": 41,
+      "title": "退職日より後に始まる版があれば、退職の手続きで気づける",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/employment/employment.test.ts",
+      "line": 54,
+      "title": "雇用形態・職名の値",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/register/worker-register.test.ts",
+      "line": 35,
+      "title": "記載不足を推測せず検出し、揃った値で名簿を作る",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/register/worker-register.test.ts",
+      "line": 46,
+      "title": "作成時点までの履歴だけを含め、その後の集約の変更に影響されない",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/register/worker-register.test.ts",
+      "line": 57,
+      "title": "別の従業員・匿名化済み・入社前を拒否し、退職理由の不足を検出する",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/employee/employee.test.ts",
+      "line": 27,
+      "title": "登録すると版1で、登録のイベントを発行する(イベントに氏名を入れない)",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/employee/employee.test.ts",
+      "line": 36,
+      "title": "同じ氏名への変更はイベントを発行しない",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/employee/employee.test.ts",
+      "line": 47,
+      "title": "退職日は入社日より前にできない(同じ日は可)",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/invitation/invitation.test.ts",
+      "line": 44,
+      "title": "期限内・未受諾・宛先が一致するときだけ受諾でき、招待どおりの所属が生まれる",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/invitation/invitation.test.ts",
+      "line": 54,
+      "title": "期限ちょうど・受諾済み・宛先違いは受諾できない(理由を区別せず NotFoundError)",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/invitation/invitation.test.ts",
+      "line": 64,
+      "title": "外部の利用者への招待は external の所属に、初期管理者の招待は従業員の所属になる",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/invitation/invitation.test.ts",
+      "line": 69,
+      "title": "イベントに氏名・メールアドレスを入れない",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/personnel/personnel-record.test.ts",
+      "line": 24,
+      "title": "渡した項目だけを変え、イベントには項目の名前だけを入れる(値は入れない)",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/personnel/personnel-record.test.ts",
+      "line": 38,
+      "title": "同じ値への変更はイベントを出さず、null で項目を消せる",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/personnel/personnel-record.test.ts",
+      "line": 48,
+      "title": "匿名化するとすべての項目が消え、その後は変えられない。匿名化は一度だけ",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/personnel/personnel-record.test.ts",
+      "line": 57,
+      "title": "匿名化済みなのに項目が残っている行は、読み込みの時点で拒否する",
+      "ids": []
+    },
+    {
+      "file": "packages/platform-domain/src/personnel/personnel-record.test.ts",
+      "line": 73,
+      "title": "住所は 300 文字、退職の事由は 200 文字まで",
+      "ids": []
+    },
+    {
+      "file": "packages/jp/src/holidays.test.ts",
+      "line": 4,
+      "title": "内閣府の祝日・振替休日・国民の休日を読み、範囲外は拒否する",
+      "ids": []
+    },
+    {
+      "file": "packages/jp/src/resolve.test.ts",
+      "line": 11,
+      "title": "改正は施行日の古い順に並んでいる",
+      "ids": []
+    },
+    {
+      "file": "packages/jp/src/resolve.test.ts",
+      "line": 17,
+      "title": "[LL-7.2] 60時間超の割増は大企業 2010-04、中小企業 2023-04 から",
+      "ids": ["LL-7.2"]
+    },
+    {
+      "file": "packages/jp/src/resolve.test.ts",
+      "line": 24,
+      "title": "[LL-10.6] 上限規制は大企業 2019-04、中小企業 2020-04 から",
+      "ids": ["LL-10.6"]
+    },
+    {
+      "file": "packages/jp/src/resolve.test.ts",
+      "line": 30,
+      "title": "改正で変わらない値は基準のまま",
+      "ids": []
+    },
+    {
+      "file": "packages/jp/src/resolve.test.ts",
+      "line": 39,
+      "title": "[LL-4.5] 特例措置対象事業場は週44時間",
+      "ids": ["LL-4.5"]
+    },
+    {
+      "file": "packages/jp/src/resolve.test.ts",
+      "line": 45,
+      "title": "[LL-8.1] 休憩は6時間・8時間を「超える」ときに必要",
+      "ids": ["LL-8.1"]
+    },
+    {
+      "file": "packages/jp/src/resolve.test.ts",
+      "line": 53,
+      "title": "扱える最古の日付より前は例外",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-engine/src/flex.test.ts",
+      "line": 21,
+      "title": "[LL-6.3] 法定の総枠を超えた実労働が時間外",
+      "ids": ["LL-6.3"]
+    },
+    {
+      "file": "packages/attendance-engine/src/flex.test.ts",
+      "line": 36,
+      "title": "[LL-6.1] [LL-6.2] 有給休暇は過不足の清算に含めるが、時間外の判定には含めない",
+      "ids": ["LL-6.1", "LL-6.2"]
+    },
+    {
+      "file": "packages/attendance-engine/src/flex.test.ts",
+      "line": 56,
+      "title": "[LL-6.2] 所定の総労働時間に足りない分は不足",
+      "ids": ["LL-6.2"]
+    },
+    {
+      "file": "packages/attendance-engine/src/flex.test.ts",
+      "line": 67,
+      "title": "[LL-6.7] 前月の不足の繰越は、法定の総枠を超えない範囲まで",
+      "ids": ["LL-6.7"]
+    },
+    {
+      "file": "packages/attendance-engine/src/flex.test.ts",
+      "line": 78,
+      "title": "[LL-6.4] 完全週休2日制の特例では、所定労働日数 × 8時間を総枠にできる",
+      "ids": ["LL-6.4"]
+    },
+    {
+      "file": "packages/attendance-engine/src/flex.test.ts",
+      "line": 108,
+      "title": "[LL-6.6] 各月は週平均50時間超、最終月は清算期間全体の総枠超の残りを時間外とする",
+      "ids": ["LL-6.6"]
+    },
+    {
+      "file": "packages/attendance-engine/src/flex.test.ts",
+      "line": 134,
+      "title": "[LL-6.6] 2019年3月以前は清算期間1か月を超えられない",
+      "ids": ["LL-6.6"]
+    },
+    {
+      "file": "packages/attendance-engine/src/flex.test.ts",
+      "line": 170,
+      "title": "[LL-6.3] 28・29・30・31日の月の総枠(秒、端数切り捨て)",
+      "ids": ["LL-6.3"]
+    },
+    {
+      "file": "packages/attendance-engine/src/flex.test.ts",
+      "line": 177,
+      "title": "[LL-6.5] 特例措置対象事業場の週44時間は清算期間1か月のときだけ",
+      "ids": ["LL-6.5"]
+    },
+    {
+      "file": "packages/attendance-engine/src/flex.test.ts",
+      "line": 185,
+      "title": "[LL-6.6] [LL-6.2] 3か月清算の最終月で、不足と法定内の超過を清算期間全体で確定する",
+      "ids": ["LL-6.6", "LL-6.2"]
+    },
+    {
+      "file": "packages/attendance-engine/src/flex.test.ts",
+      "line": 218,
+      "title": "[LL-6.6] 清算期間の月数と何か月目かが合わなければ例外",
+      "ids": ["LL-6.6"]
+    },
+    {
+      "file": "packages/attendance-engine/src/flex.test.ts",
+      "line": 224,
+      "title": "[LL-6.8] 清算期間1か月で所定が総枠を超えれば警告して頭打ちにする",
+      "ids": ["LL-6.8"]
+    },
+    {
+      "file": "packages/attendance-engine/src/flex.test.ts",
+      "line": 230,
+      "title": "[LL-6.8] 3か月清算の所定は清算期間全体で判定する(月ごとには頭打ちにしない)",
+      "ids": ["LL-6.8"]
+    },
+    {
+      "file": "packages/attendance-engine/src/flex.test.ts",
+      "line": 244,
+      "title": "[LL-6.7] 不足の繰越は、総枠の範囲内ならそのまま上乗せする",
+      "ids": ["LL-6.7"]
+    },
+    {
+      "file": "packages/attendance-engine/src/flex.test.ts",
+      "line": 251,
+      "title": "[LL-6.8] 清算期間全体の所定が与えられた場合は、月ごとの所定の合計と重複しない",
+      "ids": ["LL-6.8"]
+    },
+    {
+      "file": "packages/attendance-engine/src/index.test.ts",
+      "line": 21,
+      "title": "[LL-7.1] 月60時間超は、超えた日以降の時間外を数える",
+      "ids": ["LL-7.1"]
+    },
+    {
+      "file": "packages/attendance-engine/src/index.test.ts",
+      "line": 31,
+      "title": "[LL-7.2] 中小企業は2023年3月まで60時間超の区分がない",
+      "ids": ["LL-7.2"]
+    },
+    {
+      "file": "packages/attendance-engine/src/index.test.ts",
+      "line": 67,
+      "title": "[LL-7.1] 60時間ちょうどは60時間超に入らず、1秒超えると1秒",
+      "ids": ["LL-7.1"]
+    },
+    {
+      "file": "packages/attendance-engine/src/index.test.ts",
+      "line": 76,
+      "title": "[LL-7.2] 施行日をまたぐ月度では、施行日より前の日の分を60時間超に数えない",
+      "ids": ["LL-7.2"]
+    },
+    {
+      "file": "packages/attendance-engine/src/index.test.ts",
+      "line": 120,
+      "title": "注入した1日の上限・休憩・タイムゾーンで集計する",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-engine/src/index.test.ts",
+      "line": 139,
+      "title": "日付ごとに規則を切り替えられる",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-engine/src/index.test.ts",
+      "line": 157,
+      "title": "0時をまたがない深夜帯も扱える",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-engine/src/daily.test.ts",
+      "line": 23,
+      "title": "[LL-3.1] [LL-3.2] 法定休日の労働は暦日の0時〜24時で判定し、法定労働時間の判定から外す",
+      "ids": ["LL-3.1", "LL-3.2"]
+    },
+    {
+      "file": "packages/attendance-engine/src/daily.test.ts",
+      "line": 34,
+      "title": "[LL-3.1] 法定休日に始まった勤務が翌日に及んでも、0時以降は休日労働ではない",
+      "ids": ["LL-3.1"]
+    },
+    {
+      "file": "packages/attendance-engine/src/daily.test.ts",
+      "line": 43,
+      "title": "[LL-8.1] 休憩が足りないときは既定では警告だけ",
+      "ids": ["LL-8.1"]
+    },
+    {
+      "file": "packages/attendance-engine/src/daily.test.ts",
+      "line": 49,
+      "title": "[LL-8.3] 自動控除は必要最小限だけ控除する",
+      "ids": ["LL-8.3"]
+    },
+    {
+      "file": "packages/attendance-engine/src/daily.test.ts",
+      "line": 59,
+      "title": "[LL-8.5] 自動控除は本人の申立てで取り消せる",
+      "ids": ["LL-8.5"]
+    },
+    {
+      "file": "packages/attendance-engine/src/daily.test.ts",
+      "line": 68,
+      "title": "[LL-8.2] 中抜けの時間は休憩として数える",
+      "ids": ["LL-8.2"]
+    },
+    {
+      "file": "packages/attendance-engine/src/daily.test.ts",
+      "line": 84,
+      "title": "[LL-1.1] 深夜帯は22:00を含み5:00を含まない(秒単位)",
+      "ids": ["LL-1.1"]
+    },
+    {
+      "file": "packages/attendance-engine/src/daily.test.ts",
+      "line": 90,
+      "title": "[LL-3.1] 法定休日の0:00ちょうどが境界",
+      "ids": ["LL-3.1"]
+    },
+    {
+      "file": "packages/attendance-engine/src/daily.test.ts",
+      "line": 97,
+      "title": "[LL-3.2] 法定休日労働は週40時間の判定に数えない",
+      "ids": ["LL-3.2"]
+    },
+    {
+      "file": "packages/attendance-engine/src/daily.test.ts",
+      "line": 105,
+      "title": "[LL-3.2] フレックスの実労働にも法定休日労働を数えない",
+      "ids": ["LL-3.2"]
+    },
+    {
+      "file": "packages/attendance-engine/src/daily.test.ts",
+      "line": 128,
+      "title": "[LL-8.3] 6時間を1秒超えた勤務の自動控除は1秒",
+      "ids": ["LL-8.3"]
+    },
+    {
+      "file": "packages/attendance-engine/src/daily.test.ts",
+      "line": 136,
+      "title": "[LL-8.4] 自動控除は実労働の中ほどに置くため、深夜帯にかかれば深夜時間が減る(制約)",
+      "ids": ["LL-8.4"]
+    },
+    {
+      "file": "packages/attendance-engine/src/spans.test.ts",
+      "line": 23,
+      "title": "[LL-2.1] 日をまたぐ勤務は始業日の1勤務として1日8時間を判定する",
+      "ids": ["LL-2.1"]
+    },
+    {
+      "file": "packages/attendance-engine/src/spans.test.ts",
+      "line": 32,
+      "title": "[LL-2.2] 翌日の所定始業時刻を過ぎて続いた勤務は、全体を始業日に帰属させて警告する(翌日への切り分けは未対応)",
+      "ids": ["LL-2.2"]
+    },
+    {
+      "file": "packages/attendance-engine/src/spans.test.ts",
+      "line": 45,
+      "title": "[LL-11.1] 退勤の無い勤務は集計せず警告する",
+      "ids": ["LL-11.1"]
+    },
+    {
+      "file": "packages/attendance-engine/src/spans.test.ts",
+      "line": 62,
+      "title": "[LL-11.2] 退勤を忘れたまま翌日に出勤しても、前日から続く勤務を作らない",
+      "ids": ["LL-11.2"]
+    },
+    {
+      "file": "packages/attendance-engine/src/spans.test.ts",
+      "line": 73,
+      "title": "[LL-11.3] 同じ時刻の退勤と出勤は、入力の並びに左右されない",
+      "ids": ["LL-11.3"]
+    },
+    {
+      "file": "packages/attendance-engine/src/spans.test.ts",
+      "line": 91,
+      "title": "[LL-11.4] 同じ時刻の出勤と退勤だけの打刻は勤務にならず、それぞれ警告する",
+      "ids": ["LL-11.4"]
+    },
+    {
+      "file": "packages/attendance-engine/src/spans.test.ts",
+      "line": 97,
+      "title": "[LL-11.5] 不正な並びの打刻はそれぞれ警告する",
+      "ids": ["LL-11.5"]
+    },
+    {
+      "file": "packages/attendance-engine/src/spans.test.ts",
+      "line": 129,
+      "title": "[LL-11.1] 期間の外の打刻は期間内の集計に影響しない",
+      "ids": ["LL-11.1"]
+    },
+    {
+      "file": "packages/attendance-engine/src/spans.test.ts",
+      "line": 135,
+      "title": "[LL-2.3] 0時以降に出勤した勤務は、その暦日の勤務になる(日の区切りは持たない)",
+      "ids": ["LL-2.3"]
+    },
+    {
+      "file": "packages/attendance-engine/src/spans.test.ts",
+      "line": 141,
+      "title": "[LL-2.1] 翌日の所定始業時刻ちょうどに終わる勤務は警告しない",
+      "ids": ["LL-2.1"]
+    },
+    {
+      "file": "packages/attendance-engine/src/fixed.test.ts",
+      "line": 22,
+      "title": "[LL-4.1] 所定どおりの勤務は所定内だけになる",
+      "ids": ["LL-4.1"]
+    },
+    {
+      "file": "packages/attendance-engine/src/fixed.test.ts",
+      "line": 33,
+      "title": "[LL-4.1] 1日8時間を超えた分は時間外",
+      "ids": ["LL-4.1"]
+    },
+    {
+      "file": "packages/attendance-engine/src/fixed.test.ts",
+      "line": 42,
+      "title": "[LL-4.4] 所定7時間の人の所定外・8時間以内は法定内残業",
+      "ids": ["LL-4.4"]
+    },
+    {
+      "file": "packages/attendance-engine/src/fixed.test.ts",
+      "line": 54,
+      "title": "[LL-4.2] 週40時間を超えた分は、超えた日の時間外(日の時間外は二重に数えない)",
+      "ids": ["LL-4.2"]
+    },
+    {
+      "file": "packages/attendance-engine/src/fixed.test.ts",
+      "line": 66,
+      "title": "[LL-4.3] 月をまたぐ週は、前月の日も含めて週40時間を判定する",
+      "ids": ["LL-4.3"]
+    },
+    {
+      "file": "packages/attendance-engine/src/fixed.test.ts",
+      "line": 76,
+      "title": "[LL-4.5] 特例措置対象事業場は週44時間で判定する",
+      "ids": ["LL-4.5"]
+    },
+    {
+      "file": "packages/attendance-engine/src/fixed.test.ts",
+      "line": 87,
+      "title": "[LL-4.2] 区分の合計は実労働時間と一致する",
+      "ids": ["LL-4.2"]
+    },
+    {
+      "file": "packages/attendance-engine/src/fixed.test.ts",
+      "line": 109,
+      "title": "[LL-4.1] [LL-1.1] 1日8時間ちょうどは時間外にならず、1秒超えると1秒が時間外",
+      "ids": ["LL-4.1", "LL-1.1"]
+    },
+    {
+      "file": "packages/attendance-engine/src/fixed.test.ts",
+      "line": 121,
+      "title": "[LL-4.2] 週40時間ちょうどは時間外にならず、1秒超えると1秒が時間外",
+      "ids": ["LL-4.2"]
+    },
+    {
+      "file": "packages/attendance-engine/src/fixed.test.ts",
+      "line": 130,
+      "title": "[LL-4.2] 週の超過は、法定内残業が無ければ所定内から振り替える",
+      "ids": ["LL-4.2"]
+    },
+    {
+      "file": "packages/attendance-engine/src/fixed.test.ts",
+      "line": 144,
+      "title": "[LL-4.3] 週の起算曜日を変えると判定する週が変わる",
+      "ids": ["LL-4.3"]
+    },
+    {
+      "file": "packages/attendance-engine/src/fixed.test.ts",
+      "line": 156,
+      "title": "[LL-4.6] 所定内は時間帯ではなく時間数で判定する(制約)",
+      "ids": ["LL-4.6"]
+    },
+    {
+      "file": "packages/attendance-engine/src/variable.test.ts",
+      "line": 21,
+      "title": "[LL-5.1] 所定が8時間を超える日は、その所定を超えた分だけが時間外",
+      "ids": ["LL-5.1"]
+    },
+    {
+      "file": "packages/attendance-engine/src/variable.test.ts",
+      "line": 30,
+      "title": "[LL-5.1] 所定6時間の日の8時間までは法定内残業",
+      "ids": ["LL-5.1"]
+    },
+    {
+      "file": "packages/attendance-engine/src/variable.test.ts",
+      "line": 39,
+      "title": "[LL-5.2] 週の所定が40時間以下なら、週40時間を超えた分が時間外",
+      "ids": ["LL-5.2"]
+    },
+    {
+      "file": "packages/attendance-engine/src/variable.test.ts",
+      "line": 53,
+      "title": "[LL-5.3] 変形期間の総枠を超えた分は、期間の終わりに時間外とする",
+      "ids": ["LL-5.3"]
+    },
+    {
+      "file": "packages/attendance-engine/src/variable.test.ts",
+      "line": 71,
+      "title": "[LL-5.5] 所定の無い勤務日は警告する",
+      "ids": ["LL-5.5"]
+    },
+    {
+      "file": "packages/attendance-engine/src/variable.test.ts",
+      "line": 97,
+      "title": "[LL-5.4] 期間の境で週を切る(前月の日は週の累計に入らない。制約)",
+      "ids": ["LL-5.4"]
+    },
+    {
+      "file": "packages/attendance-engine/src/variable.test.ts",
+      "line": 113,
+      "title": "[LL-5.2] 週の所定が40時間を超える週は、その所定がしきい値",
+      "ids": ["LL-5.2"]
+    },
+    {
+      "file": "packages/attendance-engine/src/variable.test.ts",
+      "line": 134,
+      "title": "[LL-5.3] [LL-5.6] 変形期間の総枠は、渡された期間の暦日数で計算する",
+      "ids": ["LL-5.3", "LL-5.6"]
+    },
+    {
+      "file": "packages/attendance-domain/src/calendar/holiday-calendar.test.ts",
+      "line": 40,
+      "title": "法定休日の曜日 > 所定休日の曜日・祝日。個別の指定はそれより優先する",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/calendar/holiday-calendar.test.ts",
+      "line": 61,
+      "title": "休日が1日も無い週を見つける(労基法35条)",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/calendar/holiday-calendar.test.ts",
+      "line": 72,
+      "title": "法定休日を暦で指定する場合は、指定した日だけが法定休日",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/calendar/holiday-calendar.test.ts",
+      "line": 83,
+      "title": "事業場の違う規則・カレンダー・指定は組み合わせられない",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/calendar/holiday-calendar.test.ts",
+      "line": 94,
+      "title": "7曜日すべてを所定休日にはできない",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/calendar/holiday-calendar.test.ts",
+      "line": 100,
+      "title": "版の切り替えは、それまでの締め日での月度の初日に限る",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/shift/shift-assignment.test.ts",
+      "line": 9,
+      "title": "変更は新しいシフトの追加で表し、古いシフトは置き換え済みになる。置き換え済みは置き換えられない",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/work-system/work-system.test.ts",
+      "line": 28,
+      "title": "定めは版で持ち、過去の日は当時の定めのまま",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/work-system/work-system.test.ts",
+      "line": 45,
+      "title": "種類と中身の組み合わせが合わない定めは、読み込みの時点で拒否する",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/work-system/work-system.test.ts",
+      "line": 72,
+      "title": "比例付与の区分は、週の所定労働日数と一致しなければならない",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/shared/values.test.ts",
+      "line": 30,
+      "title": "ID は種類ごとに別のクラスで、種類が違えば等しくない",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/shared/values.test.ts",
+      "line": 46,
+      "title": "所定の勤務: 始業は 0〜24 時未満、終業は始業より後で 24 時間以内、休憩は拘束時間より短い",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/shared/values.test.ts",
+      "line": 62,
+      "title": "締め日は月末(0)か 1〜28 日",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/shared/values.test.ts",
+      "line": 68,
+      "title": "月度: 締め日の翌日から次の締め日まで。月度の名前は終わりの年月",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/shared/values.test.ts",
+      "line": 81,
+      "title": "有給の日数は 0.5 日刻みで上限まで、時間は整数",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/shared/values.test.ts",
+      "line": 89,
+      "title": "付与日の決め方: 基準日は実在する月日で、2月29日は選べない",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/shared/values.test.ts",
+      "line": 96,
+      "title": "出勤率: 出勤日は全労働日以下。全労働日が 0 なら率は無い",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/shared/values.test.ts",
+      "line": 102,
+      "title": "理由・コメントは複数行を許し、上限は 500 文字。改行とタブ以外の制御文字は拒否",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/shared/values.test.ts",
+      "line": 110,
+      "title": "打刻の証跡: IP アドレス・User-Agent・位置",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/shared/values.test.ts",
+      "line": 126,
+      "title": "その他の数・区分",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/punch/punch-event.test.ts",
+      "line": 33,
+      "title": "未来の時刻は打てない(端末の時計のずれだけ許す)。本人の打刻で correction は使えない",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/punch/punch-event.test.ts",
+      "line": 53,
+      "title": "修正・取消しは行を追加して表し、有効な打刻は置き換え・取消しを反映した時刻の順になる",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/punch/punch-event.test.ts",
+      "line": 97,
+      "title": "他の人の打刻は修正できず、取消しの行は取り消せない",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/punch/punch-event.test.ts",
+      "line": 117,
+      "title": "1つの打刻を2つの行が置き換えている・他人の行が混じっている記録は、データの誤りとして拒否する",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/punch/punch-event.test.ts",
+      "line": 135,
+      "title": "読み込んだ行の組み合わせ(経路と申請・取消しと対象)を確かめる",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/request/attendance-request.test.ts",
+      "line": 34,
+      "title": "段を1つずつ進み、最後の段の承認で承認済みになる",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/request/attendance-request.test.ts",
+      "line": 51,
+      "title": "どの段でも却下すれば却下。承認待ちでなければ判断も取下げもできない",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/request/attendance-request.test.ts",
+      "line": 60,
+      "title": "申請した人は承認できず、同じ人が2つの段を承認できない",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/request/attendance-request.test.ts",
+      "line": 68,
+      "title": "取り下げられるのは申請した人だけ",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/request/attendance-request.test.ts",
+      "line": 75,
+      "title": "申請の内容: 打刻の修正は 1〜上限件で同じ打刻を2回指せない。時間単位の有給だけが時間数を持つ",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/request/attendance-request.test.ts",
+      "line": 105,
+      "title": "状態と承認の記録が合わない行は、読み込みの時点で拒否する",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/report/payroll-export.test.ts",
+      "line": 20,
+      "title": "[LL-1.2] 出力だけ分に切り上げ、原本と締めの写しの61秒を維持する",
+      "ids": ["LL-1.2"]
+    },
+    {
+      "file": "packages/attendance-domain/src/report/payroll-export.test.ts",
+      "line": 28,
+      "title": "締め解除中・古い締め連番・別の締めの写しを拒否する",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/report/payroll-export.test.ts",
+      "line": 38,
+      "title": "対象従業員の欠落・重複と他社のデータの混入を拒否する",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/report/payroll-export-format.test.ts",
+      "line": 19,
+      "title": "指定した列名・順序で出力し、分へ切り上げ、フレックス以外の不足は0にする",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/report/payroll-export-format.test.ts",
+      "line": 40,
+      "title": "社員番号・時間列のない形式、列や見出しの重複、未知の区分を拒否する",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/report/attendance-book.test.ts",
+      "line": 9,
+      "title": "全日の日付・秒単位の区分を残し、計算入力の後続変更に影響されない",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/report/attendance-book.test.ts",
+      "line": 17,
+      "title": "退勤のない勤務を推測せず、警告とゼロの実績を保持する",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/report/attendance-book.test.ts",
+      "line": 22,
+      "title": "期間の日付の欠落・集計との不整合・重複区間を拒否する",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/report/attendance-book.test.ts",
+      "line": 40,
+      "title": "締めた同じ会社・事業場・月度にだけ写しを作り、フレックス情報を保持する",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/overtime-agreement/overtime-agreement.test.ts",
+      "line": 25,
+      "title": "協定の内容の整合: 月の上限は年の上限以下、特別条項は限度時間より大きく、回数は年12回まで",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/overtime-agreement/overtime-agreement.test.ts",
+      "line": 40,
+      "title": "届け出るまでは直せ、届け出た後は変えられない。届出日は対象期間の終わりより前",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/overtime-agreement/overtime-agreement.test.ts",
+      "line": 54,
+      "title": "対象期間は起算日から1年。判定(attendance-compliance)にそのまま渡せる",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/closing/closing-period.test.ts",
+      "line": 31,
+      "title": "締めると勤怠を変えられず、理由を付けて解除してから締め直せる。経緯はすべて残る",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/closing/closing-period.test.ts",
+      "line": 45,
+      "title": "締めていない月度は解除できず、集計の写しも作れない",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/closing/closing-period.test.ts",
+      "line": 67,
+      "title": "区分別の時間数は 0 以上の整数で、内訳は合計を超えない",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/closing/closing-period.test.ts",
+      "line": 74,
+      "title": "出来事の列が崩れている(連番の飛び・締めの連続・理由の無い解除)行は、読み込みの時点で拒否する",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/closing/flex-closing-summary.test.ts",
+      "line": 18,
+      "title": "法定枠・所定・休暇・清算期間の枠と月の集計を損失なく固定する",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/closing/flex-closing-summary.test.ts",
+      "line": 27,
+      "title": "期間途中の過不足確定・不足と超過の同時存在・月集計との食い違いを拒否する",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/leave/leave-obligation.test.ts",
+      "line": 38,
+      "title": "半日を数え、未来・取消済みを除外し、期限の翌日から未達とする",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/leave/leave-obligation.test.ts",
+      "line": 50,
+      "title": "取得済みなら達成、付与が下限未満なら対象外",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/leave/leave-obligation.test.ts",
+      "line": 59,
+      "title": "他社の同一従業員IDや、評価対象の付与が欠けている台帳を拒否する",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/leave/leave.test.ts",
+      "line": 49,
+      "title": "付与: 時効の日は付与日より後",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/leave/leave.test.ts",
+      "line": 66,
+      "title": "取得: 時間単位だけが時間数を持ち、本人の申請による取得は申請を持つ",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/leave/leave.test.ts",
+      "line": 86,
+      "title": "取り消した取得は台帳に数えず、取消しは一度だけ",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/leave/leave.test.ts",
+      "line": 104,
+      "title": "他の人の付与・取得が混じっていれば台帳を作らない",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/leave/leave-grant-proposal.test.ts",
+      "line": 47,
+      "title": "入社日・基準日方式・比例区分の予定を法域の計算から作る",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/leave/leave-grant-proposal.test.ts",
+      "line": 64,
+      "title": "承認前・付与日前・期限切れは付与せず、承認した予定から一度だけ発行する",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/leave/leave-grant-proposal.test.ts",
+      "line": 82,
+      "title": "自己承認と二重判断を禁止し、却下した予定は発行しない",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/leave/leave-grant-proposal.test.ts",
+      "line": 99,
+      "title": "算定不能・基準未満を適格とする人の判断には理由を必要とする",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-domain/src/leave/leave-grant-proposal.test.ts",
+      "line": 115,
+      "title": "復元でも自己承認・状態不整合・不正な時系列を拒否する",
+      "ids": []
+    },
+    {
+      "file": "packages/attendance-compliance/src/agreement36.test.ts",
+      "line": 30,
+      "title": "[LL-10.3] 月100時間ちょうどは違反、1秒少なければ違反でない",
+      "ids": ["LL-10.3"]
+    },
+    {
+      "file": "packages/attendance-compliance/src/agreement36.test.ts",
+      "line": 35,
+      "title": "[LL-10.4] 2か月平均80時間ちょうどは違反でなく、1秒でも超えれば違反",
+      "ids": ["LL-10.4"]
+    },
+    {
+      "file": "packages/attendance-compliance/src/agreement36.test.ts",
+      "line": 40,
+      "title": "[LL-10.5] [LL-10.7] 年720時間ちょうどは違反でなく、年の上限の8割で予兆を出す",
+      "ids": ["LL-10.5", "LL-10.7"]
+    },
+    {
+      "file": "packages/attendance-compliance/src/agreement36.test.ts",
+      "line": 46,
+      "title": "[LL-10.7] 経過日数が7日未満なら見込みを出さない",
+      "ids": ["LL-10.7"]
+    },
+    {
+      "file": "packages/attendance-compliance/src/agreement36.test.ts",
+      "line": 83,
+      "title": "[LL-10.2] 特別条項が無ければ、協定の月の上限超えは違反",
+      "ids": ["LL-10.2"]
+    },
+    {
+      "file": "packages/attendance-compliance/src/agreement36.test.ts",
+      "line": 88,
+      "title": "[LL-10.7] 上限の8割から予兆を出す",
+      "ids": ["LL-10.7"]
+    },
+    {
+      "file": "packages/attendance-compliance/src/agreement36.test.ts",
+      "line": 93,
+      "title": "[LL-10.2] 特別条項では、限度時間を超えた月が上限回数を超えたら違反",
+      "ids": ["LL-10.2"]
+    },
+    {
+      "file": "packages/attendance-compliance/src/agreement36.test.ts",
+      "line": 106,
+      "title": "[LL-10.3] 時間外と休日労働の合計が月100時間以上は、協定にかかわらず法違反",
+      "ids": ["LL-10.3"]
+    },
+    {
+      "file": "packages/attendance-compliance/src/agreement36.test.ts",
+      "line": 113,
+      "title": "[LL-10.4] 2〜6か月平均80時間超は違反。前の協定も上限の対象なら、その期間の月も含めて判定する",
+      "ids": ["LL-10.4"]
+    },
+    {
+      "file": "packages/attendance-compliance/src/agreement36.test.ts",
+      "line": 130,
+      "title": "[LL-10.4] 上限が適用されない期間の月は、複数月平均に含めない(既定では前の協定の月を含めない)",
+      "ids": ["LL-10.4"]
+    },
+    {
+      "file": "packages/attendance-compliance/src/agreement36.test.ts",
+      "line": 142,
+      "title": "[LL-10.6] 施行日をまたぐ期間の協定は、起算日から1年間は法律上の上限を適用しない(経過措置)",
+      "ids": ["LL-10.6"]
+    },
+    {
+      "file": "packages/attendance-compliance/src/agreement36.test.ts",
+      "line": 155,
+      "title": "[LL-10.8] 月度が連続していなければ例外",
+      "ids": ["LL-10.8"]
+    },
+    {
+      "file": "packages/attendance-compliance/src/agreement36.test.ts",
+      "line": 164,
+      "title": "[LL-10.5] 年の上限は特別条項の年の値で判定し、720時間超は法違反",
+      "ids": ["LL-10.5"]
+    },
+    {
+      "file": "packages/attendance-compliance/src/agreement36.test.ts",
+      "line": 176,
+      "title": "[LL-10.1] 協定の内容が法定の上限を超えていれば指摘する",
+      "ids": ["LL-10.1"]
+    },
+    {
+      "file": "packages/attendance-compliance/src/agreement36.test.ts",
+      "line": 186,
+      "title": "[LL-10.1] 1年単位の変形労働時間制の対象者は42時間・320時間",
+      "ids": ["LL-10.1"]
+    },
+    {
+      "file": "packages/attendance-compliance/src/agreement36.test.ts",
+      "line": 191,
+      "title": "[LL-10.6] 中小企業は2020年3月まで法律上の上限が適用されない",
+      "ids": ["LL-10.6"]
+    },
+    {
+      "file": "packages/attendance-compliance/src/agreement36.test.ts",
+      "line": 198,
+      "title": "[LL-10.7] 進行中の月は日割りで見込みを出す",
+      "ids": ["LL-10.7"]
+    },
+    {
+      "file": "packages/poc-db/src/executors.test.ts",
+      "line": 54,
+      "title": "前提条件が崩れた書き込みは、組の全体を取り消す",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/executors.test.ts",
+      "line": 66,
+      "title": "楽観ロック: 同じ版を読んだ2つの更新のうち、後のものは競合になる",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/executors.test.ts",
+      "line": 74,
+      "title": "業務の書き込みが競合したら、監査ログも残らない",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/executors.test.ts",
+      "line": 82,
+      "title": "業務の書き込みと監査ログは一緒に確定する",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/executors.test.ts",
+      "line": 93,
+      "title": "同時に追記しても監査ログのチェーンは分岐しない",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/executors.test.ts",
+      "line": 110,
+      "title": "監査ログは更新も削除もできない",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/executors.test.ts",
+      "line": 121,
+      "title": "特権で書き換えられた監査ログは検証で検出できる",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/schema.test.ts",
+      "line": 38,
+      "title": "アプリのロールは所有者でなく、RLS を迂回する権限を持たない",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/schema.test.ts",
+      "line": 45,
+      "title": "テナントの文脈では、そのテナントの行だけが見える",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/schema.test.ts",
+      "line": 50,
+      "title": "文脈が無ければ何も見えない(fail-closed)",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/schema.test.ts",
+      "line": 54,
+      "title": "トランザクションの終了後、プールで再利用された接続に文脈は残らない",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/schema.test.ts",
+      "line": 61,
+      "title": "(誤用の例)セッション単位で設定すると、次の利用者に文脈が漏れる",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/schema.test.ts",
+      "line": 69,
+      "title": "他テナントの行は、挿入も更新も削除もできない",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/schema.test.ts",
+      "line": 82,
+      "title": "アプリのロールから RLS を外す経路は塞がれている",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/schema.test.ts",
+      "line": 98,
+      "title": "row_security = off にすると、迂回せずにエラーになる",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/schema.test.ts",
+      "line": 107,
+      "title": "2つのテナントのリクエストが入り混じっても、互いの行は見えない",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/core.test.ts",
+      "line": 46,
+      "title": "同時に30件書いても競合せず、すべて1回で確定する",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/core.test.ts",
+      "line": 58,
+      "title": "封印すると、追記された順にチェーンが付く",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/core.test.ts",
+      "line": 63,
+      "title": "業務の書き込みが競合したら、監査イベントも残らない",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/core.test.ts",
+      "line": 70,
+      "title": "封印処理が同時に走ってもチェーンは分岐しない",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/core.test.ts",
+      "line": 85,
+      "title": "封印済みの行は書き換えられず、未封印の行も封印の列以外は書き換えられない",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-db/src/core.test.ts",
+      "line": 106,
+      "title": "特権で書き換えられた封印済みの行は検証で検出できる",
+      "ids": []
+    },
+    {
+      "file": "packages/db-sqlite/src/migrations.test.ts",
+      "line": 38,
+      "title": "SQLite: 0.2 のデータと監査保護を残して移行し、再実行しても重複適用しない",
+      "ids": []
+    },
+    {
+      "file": "packages/db-sqlite/src/migrations.test.ts",
+      "line": 59,
+      "title": "D1: 既存の従業員・監査記録を残して同じ追加マイグレーションを適用する",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-auth/src/app.test.ts",
+      "line": 83,
+      "title": "HTTP からの公開サインアップは拒否する",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-auth/src/app.test.ts",
+      "line": 91,
+      "title": "招待の無いメールアドレスでは、サーバー内からでもユーザーを作れない",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-auth/src/app.test.ts",
+      "line": 97,
+      "title": "初期管理者の招待を受諾すると、ログインした状態で管理者の所属ができる",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-auth/src/app.test.ts",
+      "line": 115,
+      "title": "招待で作ったユーザーはメールアドレスの確認が済んでいる",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-auth/src/app.test.ts",
+      "line": 130,
+      "title": "他サイトの Origin からの受諾・ログインは拒否する(CSRF)",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-auth/src/app.test.ts",
+      "line": 156,
+      "title": "ログイン・ログアウトとセッション",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-auth/src/app.test.ts",
+      "line": 179,
+      "title": "同じ IP からのログインの試行は回数で制限する(DB に記録)",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-auth/src/app.test.ts",
+      "line": 195,
+      "title": "パスワードの再設定は差し替え可能なメール送信を使い、既存のセッションを失効させる",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-auth/src/app.test.ts",
+      "line": 226,
+      "title": "認証と認可は別: ログインしていても、権限が無ければ業務データは見えない",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-auth/src/app.test.ts",
+      "line": 242,
+      "title": "所属していないテナントを指定すると、存在しないのと同じ応答になる",
+      "ids": []
+    },
+    {
+      "file": "packages/poc-auth/src/worker.test.ts",
+      "line": 56,
+      "title": "workerd 上で、招待の受諾・ログイン・業務データの取得ができる",
+      "ids": []
+    },
+    {
+      "file": "packages/db-postgres/src/index.test.ts",
+      "line": 100,
+      "title": "アプリのロールはスーパーユーザーでなく、RLS を迂回できない",
+      "ids": []
+    },
+    {
+      "file": "packages/db-postgres/src/index.test.ts",
+      "line": 104,
+      "title": "tenant_id を持つ表は、識別の表を除いてすべて RLS が有効かつ強制されている",
+      "ids": []
+    },
+    {
+      "file": "packages/db-postgres/src/index.test.ts",
+      "line": 154,
+      "title": "文脈の中では自テナントの行だけ、文脈が無ければ何も見えない",
+      "ids": []
+    },
+    {
+      "file": "packages/db-postgres/src/index.test.ts",
+      "line": 159,
+      "title": "トランザクションの終了後、プールで再利用された接続に文脈は残らない",
+      "ids": []
+    },
+    {
+      "file": "packages/db-postgres/src/index.test.ts",
+      "line": 164,
+      "title": "他テナントの行は挿入できず、更新しても 0 行",
+      "ids": []
+    },
+    {
+      "file": "packages/db-postgres/src/index.test.ts",
+      "line": 177,
+      "title": "アプリのロールから RLS・監査ログの保護を外す経路は塞がれている",
+      "ids": []
+    },
+    {
+      "file": "packages/db-postgres/src/index.test.ts",
+      "line": 191,
+      "title": "監査イベントは封印の列以外を更新できない(列単位の権限)",
+      "ids": []
+    },
+    {
+      "file": "packages/datetime/src/index.test.ts",
+      "line": 19,
+      "title": "日付の検証と曜日",
+      "ids": []
+    },
+    {
+      "file": "packages/datetime/src/index.test.ts",
+      "line": 27,
+      "title": "1000年より前の年は扱わない(Date.UTC が 0〜99 年を 1900 年代として解釈するため)",
+      "ids": []
+    },
+    {
+      "file": "packages/datetime/src/index.test.ts",
+      "line": 32,
+      "title": "JST の暦日と瞬間の変換",
+      "ids": []
+    },
+    {
+      "file": "packages/datetime/src/index.test.ts",
+      "line": 39,
+      "title": "応当日が無い月は翌月1日",
+      "ids": []
+    },
+    {
+      "file": "packages/datetime/src/index.test.ts",
+      "line": 45,
+      "title": "月度",
+      "ids": []
+    },
+    {
+      "file": "packages/datetime/src/index.test.ts",
+      "line": 51,
+      "title": "28日締めの月度は、平年の3月度が 3/1 から始まる",
+      "ids": []
+    },
+    {
+      "file": "packages/datetime/src/index.test.ts",
+      "line": 56,
+      "title": "区間の差",
+      "ids": []
+    },
+    {
+      "file": "packages/datetime/src/index.test.ts",
+      "line": 72,
+      "title": "[LL-1.2] 分への換算は切り上げ",
+      "ids": ["LL-1.2"]
+    },
+    {
+      "file": "packages/attendance-leave/src/ledger.test.ts",
+      "line": 12,
+      "title": "[LL-9.6] 時効の前日は使え、当日は使えない",
+      "ids": ["LL-9.6"]
+    },
+    {
+      "file": "packages/attendance-leave/src/ledger.test.ts",
+      "line": 19,
+      "title": "[LL-9.8] 時間単位の時間数の検証と、制度の施行前の取得",
+      "ids": ["LL-9.8"]
+    },
+    {
+      "file": "packages/attendance-leave/src/ledger.test.ts",
+      "line": 37,
+      "title": "[LL-9.8] 時間に崩した残りから半日は取れない",
+      "ids": ["LL-9.8"]
+    },
+    {
+      "file": "packages/attendance-leave/src/ledger.test.ts",
+      "line": 48,
+      "title": "[LL-9.8] 1日分の時間数は1〜24の整数でなければ例外",
+      "ids": ["LL-9.8"]
+    },
+    {
+      "file": "packages/attendance-leave/src/ledger.test.ts",
+      "line": 62,
+      "title": "[LL-9.7] 古い付与から充て、足りなければ次の付与にまたがる",
+      "ids": ["LL-9.7"]
+    },
+    {
+      "file": "packages/attendance-leave/src/ledger.test.ts",
+      "line": 81,
+      "title": "[LL-9.6] 時効を迎えた付与からは充てない",
+      "ids": ["LL-9.6"]
+    },
+    {
+      "file": "packages/attendance-leave/src/ledger.test.ts",
+      "line": 87,
+      "title": "[LL-9.8] 時間単位は1日を崩して充て、1年5日分を上限とする",
+      "ids": ["LL-9.8"]
+    },
+    {
+      "file": "packages/attendance-leave/src/ledger.test.ts",
+      "line": 100,
+      "title": "[LL-9.7] 残りが足りない取得はエラー",
+      "ids": ["LL-9.7"]
+    },
+    {
+      "file": "packages/attendance-leave/src/ledger.test.ts",
+      "line": 113,
+      "title": "[LL-9.8] 1日分の時間数は所定労働時間を時間単位に切り上げる",
+      "ids": ["LL-9.8"]
+    },
+    {
+      "file": "packages/attendance-leave/src/ledger.test.ts",
+      "line": 121,
+      "title": "[LL-9.9] 10日以上の付与から1年以内に5日。半日は0.5日、時間単位は数えない",
+      "ids": ["LL-9.9"]
+    },
+    {
+      "file": "packages/attendance-leave/src/ledger.test.ts",
+      "line": 143,
+      "title": "[LL-9.9] 10日未満の付与や2019年4月より前の付与は対象外",
+      "ids": ["LL-9.9"]
+    },
+    {
+      "file": "packages/attendance-leave/src/grant.test.ts",
+      "line": 9,
+      "title": "[LL-9.2] 比例付与の各区分の日数",
+      "ids": ["LL-9.2"]
+    },
+    {
+      "file": "packages/attendance-leave/src/grant.test.ts",
+      "line": 23,
+      "title": "[LL-9.4] 6か月経過日と基準日が同じ日でも二重に付与しない",
+      "ids": ["LL-9.4"]
+    },
+    {
+      "file": "packages/attendance-leave/src/grant.test.ts",
+      "line": 40,
+      "title": "[LL-9.1] 雇入れから6か月、以降1年ごとに法定の日数",
+      "ids": ["LL-9.1"]
+    },
+    {
+      "file": "packages/attendance-leave/src/grant.test.ts",
+      "line": 62,
+      "title": "[LL-9.3] 応当日が無いときは翌月1日に付与する",
+      "ids": ["LL-9.3"]
+    },
+    {
+      "file": "packages/attendance-leave/src/grant.test.ts",
+      "line": 73,
+      "title": "[LL-9.2] 比例付与(週3日)",
+      "ids": ["LL-9.2"]
+    },
+    {
+      "file": "packages/attendance-leave/src/grant.test.ts",
+      "line": 84,
+      "title": "[LL-9.4] 基準日方式は2回目から基準日に前倒しで付与する",
+      "ids": ["LL-9.4"]
+    },
+    {
+      "file": "packages/attendance-leave/src/grant.test.ts",
+      "line": 100,
+      "title": "[LL-9.4] 2月29日は基準日にできない",
+      "ids": ["LL-9.4"]
+    },
+    {
+      "file": "packages/attendance-leave/src/grant.test.ts",
+      "line": 116,
+      "title": "[LL-9.5] 年休などは出勤とみなし、使用者の責めによる休業日は分母から除く",
+      "ids": ["LL-9.5"]
+    },
+    {
+      "file": "apps/kumibase/e2e/attendance.test.ts",
+      "line": 82,
+      "title": "初期登録から設定・台帳・招待・本人の打刻・日次月次を操作できる @critical",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/e2e/attendance.test.ts",
+      "line": 175,
+      "title": "打刻保存後に応答が途切れても、再読み込みと再送で二重登録しない @critical",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/e2e/attendance.test.ts",
+      "line": 216,
+      "title": "会社の切り替え後に、前の会社の台帳や遅い応答を表示しない",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/e2e/attendance.test.ts",
+      "line": 281,
+      "title": "勤務制度・未来の暦・変形制のシフトを設定して置き換えられる",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/entry-worker.test.ts",
+      "line": 88,
+      "title": "初期登録 → 招待の受諾 → 従業員の登録 → 監査ログの検証",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/entry-worker.test.ts",
+      "line": 115,
+      "title": "配布用バンドルのまま、設定・暗号化台帳・本人打刻・再送・集計を扱う",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/http.test.ts",
+      "line": 165,
+      "title": "初期登録 → 管理者の招待を受諾すると、ログインした状態になる",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/http.test.ts",
+      "line": 202,
+      "title": "従業員の登録・一覧・変更。古い版での変更は 409",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/http.test.ts",
+      "line": 224,
+      "title": "入力の不正は 400 で、コードを返す",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/http.test.ts",
+      "line": 259,
+      "title": "招待した従業員は、本人の従業員だけを見られ、登録はできない",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/http.test.ts",
+      "line": 284,
+      "title": "ログインしていなければ 401、公開サインアップは 403、他サイトからの変更は 403",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/http.test.ts",
+      "line": 305,
+      "title": "監査ログは書き込みのたびに封印され、チェーンを検証できる",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/http.test.ts",
+      "line": 312,
+      "title": "接続先の発見のエンドポイントは認証なしで読める",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/http.test.ts",
+      "line": 318,
+      "title": "勤怠の設定API → 本人の打刻 → 日次・月次集計と暗号化された台帳を扱える",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/personnel-key.test.ts",
+      "line": 5,
+      "title": "未設定なら無効、設定された鍵は正規形の32バイトだけを許す",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/response-validation.test.ts",
+      "line": 8,
+      "title": "契約にない値・追加の個人情報を送信せず、ログにも本文を残さない",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/response-validation.test.ts",
+      "line": 27,
+      "title": "正常な応答は保持し、仕様にない成功コードや JSON でない本文を拒否する",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/response-validation.test.ts",
+      "line": 46,
+      "title": "仕様のドットを正規表現として扱わず、別のパスの404を変更しない",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/response-validation.test.ts",
+      "line": 53,
+      "title": "宣言にないエラーステータスや旧形式のエラーも本文を漏らさず Problem Details にする",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/timezone.test.ts",
+      "line": 4,
+      "title": "地域の暦日とオフセットを解決し、夏時間によるオフセットの差を保持する",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/problem.test.ts",
+      "line": 28,
+      "title": "入力不正・壊れた JSON・本文サイズ・未認証・Origin を同じメディアタイプで返す",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/problem.test.ts",
+      "line": 43,
+      "title": "例外の message・details・クエリや Host を本文や識別 URI に使わない",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/problem.test.ts",
+      "line": 69,
+      "title": "発生ごとに instance が異なり、同じ問題の type・title は固定する",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/problem.test.ts",
+      "line": 79,
+      "title": "type URI をログインなしで参照でき、JSON と HTML の説明が実際の応答と一致する",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/problem.test.ts",
+      "line": 102,
+      "title": "未知の API が SPA の HTML に流れず、Problem Details を返す",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/problem.test.ts",
+      "line": 107,
+      "title": "認証の 429 と 5xx を統一し、Retry-After・Cookie を保ち、古い本文ヘッダは除く",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/server/problem.test.ts",
+      "line": 138,
+      "title": "Better Auth のエラーも HTTP 境界で変換する",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/api/openapi.test.ts",
+      "line": 11,
+      "title": "全ての独自エンドポイントが仕様と一致し、認証・仕様自身の入口は明示的に分ける",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/api/openapi.test.ts",
+      "line": 40,
+      "title": "Problem Details の生成スキーマが全標準フィールドを許可し、allOf の閉じた型同士で衝突しない",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/api/openapi.test.ts",
+      "line": 60,
+      "title": "DB・ログインなしで公開する仕様が、保存用の生成元と一致する",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/api/openapi.test.ts",
+      "line": 77,
+      "title": "認証・Origin・本文サイズの制約をスキーマ検証より前に適用する",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/client/punch-state.test.ts",
+      "line": 6,
+      "title": "元の時刻とキーを保持し、別の会社・利用者の再送には使わない",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/client/punch-state.test.ts",
+      "line": 34,
+      "title": "再送情報が保存できなければ新規打刻の前に止める",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/client/punch-state.test.ts",
+      "line": 47,
+      "title": "勤務中・休憩中・勤務外で操作を絞る",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/client/format.test.ts",
+      "line": 4,
+      "title": "秒・端数を落とさず、24時間を超える集計時間も表示する",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/client/format.test.ts",
+      "line": 8,
+      "title": "締め日と年をまたいだ次の適用開始日を案内する",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/client/api.test.ts",
+      "line": 15,
+      "title": "生成関数から必須の本文・キー・パス・応答を決める",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/client/api.test.ts",
+      "line": 27,
+      "title": "元の打刻時刻・キー・固定した会社をそのまま送信する",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/client/api.test.ts",
+      "line": 60,
+      "title": "パス・クエリを符号化し、読み取り中断の signal を渡す",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/client/api.test.ts",
+      "line": 78,
+      "title": "HTTP エラーを成功として読まず、未認証の通知も維持する",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/client/api.test.ts",
+      "line": 88,
+      "title": "Better Auth の応答は業務 DTO として扱わず、会社も送信しない",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/client/api.test.ts",
+      "line": 106,
+      "title": "Problem Details の type で分類し、HTTP status を本文より優先する",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/client/problem.test.ts",
+      "line": 6,
+      "title": "type を主識別子にし、相対 URI を応答 URI に対して解決する",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/client/problem.test.ts",
+      "line": 21,
+      "title": "未知の拡張と型の違うメンバーを無視し、type の省略は about:blank にする",
+      "ids": []
+    },
+    {
+      "file": "apps/kumibase/src/client/problem.test.ts",
+      "line": 27,
+      "title": "同じパスでも別 origin や未知の type を code 拡張で既知の問題に偽装しない",
+      "ids": []
+    },
+    {
+      "file": "tools/test/traceability.test.ts",
+      "line": 68,
+      "title": "要件の ID が重複していない",
+      "ids": []
+    },
+    {
+      "file": "tools/test/traceability.test.ts",
+      "line": 74,
+      "title": "実装・制約の要件にはテストがある",
+      "ids": []
+    },
+    {
+      "file": "tools/test/traceability.test.ts",
+      "line": 79,
+      "title": "テストが参照する ID は文書に存在する",
+      "ids": []
+    },
+    {
+      "file": "tools/test/conventions.test.ts",
+      "line": 44,
+      "title": "データの形は type で書き、interface はメソッドを持つ契約にだけ使う",
+      "ids": []
+    },
+    {
+      "file": "tools/test/domain-model-coverage.test.ts",
+      "line": 23,
+      "title": "全テーブルの所有モデルを明示し、対応の重複と未分類を検出する",
+      "ids": []
+    },
+    {
+      "file": "tools/test/domain-model-coverage.test.ts",
+      "line": 32,
+      "title": "要件の『やること』全領域をモデルと検証へ対応させる",
+      "ids": []
+    },
+    {
+      "file": "tools/test/domain-model-coverage.test.ts",
+      "line": 42,
+      "title": "対応表の参照先に実装と検証が存在する",
+      "ids": []
+    },
+    {
+      "file": "tools/test/boundaries.test.ts",
+      "line": 161,
+      "title": "トップレベルは apps と packages だけにパッケージを置く",
+      "ids": []
+    },
+    {
+      "file": "tools/test/boundaries.test.ts",
+      "line": 184,
+      "title": "すべてのパッケージが層を宣言している",
+      "ids": []
+    }
+  ],
+  "lawRequirements": 62,
+  "lawRequirementsWithTaggedTest": 56
+}

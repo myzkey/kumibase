@@ -1,0 +1,31 @@
+{
+  "renamed": {
+    "InvitationsPage.tsx": "invitations-page.tsx",
+    "App.tsx": "app.tsx",
+    "WorkplaceRules.tsx": "workplace-rules.tsx",
+    "SupportedScopePanel.tsx": "supported-scope-panel.tsx",
+    "SettingsPage.tsx": "settings-page.tsx",
+    "EmployeeDetail.tsx": "employee-detail.tsx",
+    "PayrollHandoffPanel.tsx": "payroll-handoff-panel.tsx",
+    "LaborPage.tsx": "labor-page.tsx",
+    "EmployeeAssignment.tsx": "employee-assignment.tsx",
+    "AuditPage.tsx": "audit-page.tsx",
+    "AttendancePage.tsx": "attendance-page.tsx",
+    "FutureSettingsPanel.tsx": "future-settings-panel.tsx",
+    "OperationsPage.tsx": "operations-page.tsx",
+    "CompliancePanel.tsx": "compliance-panel.tsx",
+    "EmployeesPage.tsx": "employees-page.tsx",
+    "PunchPage.tsx": "punch-page.tsx"
+  },
+  "updatedReferences": [
+    "docs/reviews/attendance/organization-policy-review.md",
+    "docs/reviews/attendance/remediation-operations.md",
+    "apps/kumibase/src/client/app.tsx",
+    "apps/kumibase/src/client/main.tsx",
+    "apps/kumibase/src/client/employee-detail.tsx",
+    "apps/kumibase/src/client/settings-page.tsx",
+    "apps/kumibase/src/client/employees-page.tsx",
+    "apps/kumibase/src/client/attendance-page.tsx",
+    "apps/kumibase/src/client/operations-page.tsx"
+  ]
+}

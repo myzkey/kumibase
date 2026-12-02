@@ -1,0 +1,1408 @@
+{
+  "numTotalTestSuites": 5,
+  "numPassedTestSuites": 0,
+  "numFailedTestSuites": 5,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 147,
+  "numPassedTests": 129,
+  "numFailedTests": 18,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1796145256272,
+  "success": false,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 会社別36条件の設定は履歴・資料・理由を保持し、他者/他tenant・旧版・締め後変更を拒否する",
+          "status": "passed",
+          "title": "会社別36条件の設定は履歴・資料・理由を保持し、他者/他tenant・旧版・締め後変更を拒否する",
+          "duration": 115.0915,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 会社別36条件の同時設定は一方だけ確定し、失敗側の原本と監査を残さない",
+          "status": "passed",
+          "title": "会社別36条件の同時設定は一方だけ確定し、失敗側の原本と監査を残さない",
+          "duration": 13.891458000000057,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 会社別36条件の日一般2時間と実績7200秒を正確に比較し、超過は例外記録を保持する",
+          "status": "passed",
+          "title": "会社別36条件の日一般2時間と実績7200秒を正確に比較し、超過は例外記録を保持する",
+          "duration": 79.26966700000003,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 会社別36条件の日一般2時間と実績7201秒を正確に比較し、超過は例外記録を保持する",
+          "status": "failed",
+          "title": "会社別36条件の日一般2時間と実績7201秒を正確に比較し、超過は例外記録を保持する",
+          "duration": 78.00558299999989,
+          "failureMessages": [
+            "AssertionError: expected { schemaVersion: 1, …(23) } to match object { agreementConditions: { …(8) }, …(1) }\n(40 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1155:10)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1029:14)\n    at Proxy.methodWrapper (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1686:25)\n    at /Users/y_miyazaki/src/blog/kumibase/packages/db-sql/src/operations-testing.ts:388:65\n    at file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+          ],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 会社別36条件の対象者に含まれない実績は正常確定せず違反確認を保持する",
+          "status": "passed",
+          "title": "会社別36条件の対象者に含まれない実績は正常確定せず違反確認を保持する",
+          "duration": 72.19237500000031,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 会社別36条件の休日実区間・日数・時間を照合する: '休日不許可'",
+          "status": "failed",
+          "title": "会社別36条件の休日実区間・日数・時間を照合する: '休日不許可'",
+          "duration": 60.45520799999986,
+          "failureMessages": [
+            "AssertionError: expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }\n(49 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1155:10)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1029:14)\n    at Proxy.methodWrapper (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1686:25)\n    at /Users/y_miyazaki/src/blog/kumibase/packages/db-sql/src/operations-testing.ts:508:65\n    at file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+          ],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 会社別36条件の休日実区間・日数・時間を照合する: '1日8時間/1日数/9時18時の境界ちょうど'",
+          "status": "passed",
+          "title": "会社別36条件の休日実区間・日数・時間を照合する: '1日8時間/1日数/9時18時の境界ちょうど'",
+          "duration": 53.86145799999986,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 会社別36条件の休日実区間・日数・時間を照合する: '1日4時間を超える'",
+          "status": "failed",
+          "title": "会社別36条件の休日実区間・日数・時間を照合する: '1日4時間を超える'",
+          "duration": 65.3839579999999,
+          "failureMessages": [
+            "AssertionError: expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }\n(49 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1155:10)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1029:14)\n    at Proxy.methodWrapper (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1686:25)\n    at /Users/y_miyazaki/src/blog/kumibase/packages/db-sql/src/operations-testing.ts:508:65\n    at file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+          ],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 会社別36条件の休日実区間・日数・時間を照合する: '17時許可までに18時退勤'",
+          "status": "failed",
+          "title": "会社別36条件の休日実区間・日数・時間を照合する: '17時許可までに18時退勤'",
+          "duration": 67.97524999999996,
+          "failureMessages": [
+            "AssertionError: expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }\n(49 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1155:10)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1029:14)\n    at Proxy.methodWrapper (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1686:25)\n    at /Users/y_miyazaki/src/blog/kumibase/packages/db-sql/src/operations-testing.ts:508:65\n    at file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+          ],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 会社別36条件の休日実区間・日数・時間を照合する: '1日数許可に日曜2回'",
+          "status": "failed",
+          "title": "会社別36条件の休日実区間・日数・時間を照合する: '1日数許可に日曜2回'",
+          "duration": 87.89820899999995,
+          "failureMessages": [
+            "AssertionError: expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }\n(49 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1155:10)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1029:14)\n    at Proxy.methodWrapper (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1686:25)\n    at /Users/y_miyazaki/src/blog/kumibase/packages/db-sql/src/operations-testing.ts:508:65\n    at file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+          ],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 有効な別人承認者の人数を超える段数や承認者不在の申請を作成しない",
+          "status": "failed",
+          "title": "有効な別人承認者の人数を超える段数や承認者不在の申請を作成しない",
+          "duration": 12.788125000000036,
+          "failureMessages": [
+            "Error: promise resolved \"{ …(14) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1610:17)\n    at _Assertion.propertyGetter (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1557:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1645:22)\n    at /Users/y_miyazaki/src/blog/kumibase/packages/db-sql/src/operations-testing.ts:526:46\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+          ],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 月中の事業場異動者を転入先の締めから黙って除外しない",
+          "status": "passed",
+          "title": "月中の事業場異動者を転入先の締めから黙って除外しない",
+          "duration": 27.524875000000065,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 本人対象の代理申請も本人adminが自己承認できず他者だけが反映できる",
+          "status": "passed",
+          "title": "本人対象の代理申請も本人adminが自己承認できず他者だけが反映できる",
+          "duration": 38.3918749999998,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) [再監査] 全日と時間休業は両順序で重複を拒否し、取消理由を監査へ保持する",
+          "status": "passed",
+          "title": "[再監査] 全日と時間休業は両順序で重複を拒否し、取消理由を監査へ保持する",
+          "duration": 48.232584000000315,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) [再監査] 休業取消の理由を原子的な監査へ残す",
+          "status": "passed",
+          "title": "[再監査] 休業取消の理由を原子的な監査へ残す",
+          "duration": 15.469499999999698,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) [再監査] 利用条件の確認資料は管理者だけが読める",
+          "status": "passed",
+          "title": "[再監査] 利用条件の確認資料は管理者だけが読める",
+          "duration": 3.239708000000064,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) [再監査] 固定8時間の時間年休協定を1日1時間と設定できない",
+          "status": "passed",
+          "title": "[再監査] 固定8時間の時間年休協定を1日1時間と設定できない",
+          "duration": 16.371999999999844,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) [再監査] 旧原本の全日と時間休業の重複も警告し、理由付き締めを拒否する",
+          "status": "passed",
+          "title": "[再監査] 旧原本の全日と時間休業の重複も警告し、理由付き締めを拒否する",
+          "duration": 17.852084000000104,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) [再監査] 時間休業は所定1日8時間を超えて登録できず、同日の合計も超えない",
+          "status": "passed",
+          "title": "[再監査] 時間休業は所定1日8時間を超えて登録できず、同日の合計も超えない",
+          "duration": 16.54879200000005,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) [再監査] 所定内8時間の実労働と時間休業の二重計上を検出して締めない",
+          "status": "passed",
+          "title": "[再監査] 所定内8時間の実労働と時間休業の二重計上を検出して締めない",
+          "duration": 81.56700000000001,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) [再監査] 2023年中小60時間率改正を跨ぐ月度は確認理由があっても締めない",
+          "status": "passed",
+          "title": "[再監査] 2023年中小60時間率改正を跨ぐ月度は確認理由があっても締めない",
+          "duration": 19.375292000000172,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) [再監査] 比例法定7日へ会社が10日付与しても5日取得義務と誤認しない",
+          "status": "passed",
+          "title": "[再監査] 比例法定7日へ会社が10日付与しても5日取得義務と誤認しない",
+          "duration": 15.263792000000194,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) [再監査] 所定枠との分類が未確認の遅出・遅退勤は確認理由でも締められない",
+          "status": "passed",
+          "title": "[再監査] 所定枠との分類が未確認の遅出・遅退勤は確認理由でも締められない",
+          "duration": 35.680624999999964,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) [再監査] 半日年休だけで残り半日の勤務記録が無い日は締めない",
+          "status": "passed",
+          "title": "[再監査] 半日年休だけで残り半日の勤務記録が無い日は締めない",
+          "duration": 42.11137499999995,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) [再監査] 2時間単位協定では1時間申請・旧不適合申請の承認を拒否する",
+          "status": "passed",
+          "title": "[再監査] 2時間単位協定では1時間申請・旧不適合申請の承認を拒否する",
+          "duration": 38.31208400000014,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) [再監査] 旧協定の未確認単位を1時間と推測せず、日単位残高は閲覧できる",
+          "status": "passed",
+          "title": "[再監査] 旧協定の未確認単位を1時間と推測せず、日単位残高は閲覧できる",
+          "duration": 30.86791699999958,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) [再監査] 36条件未設定は参照や例外理由で迂回できず、構造化設定後だけ条件内の実績を締める",
+          "status": "passed",
+          "title": "[再監査] 36条件未設定は参照や例外理由で迂回できず、構造化設定後だけ条件内の実績を締める",
+          "duration": 91.9532079999999,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) [再監査] 翌月を表示日とする当月打刻訂正の未決申請も当月締めを止める",
+          "status": "passed",
+          "title": "[再監査] 翌月を表示日とする当月打刻訂正の未決申請も当月締めを止める",
+          "duration": 64.77133300000014,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 終日休業と年休の追加を両順序で拒否し旧二重データも警告で締めを止める",
+          "status": "passed",
+          "title": "終日休業と年休の追加を両順序で拒否し旧二重データも警告で締めを止める",
+          "duration": 64.61562499999991,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 事業場の適用条件確認は全条件・管理権限を要し撤回後は打刻と締めを停止する",
+          "status": "passed",
+          "title": "事業場の適用条件確認は全条件・管理権限を要し撤回後は打刻と締めを停止する",
+          "duration": 78.81454200000007,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 労働条件の交付本人受領と保全追加解除を監査に永続化し再送で重複しない",
+          "status": "passed",
+          "title": "労働条件の交付本人受領と保全追加解除を監査に永続化し再送で重複しない",
+          "duration": 21.44866600000023,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 未来・在籍期間外訂正を申請時にも旧申請の承認時にも拒否し原本を保つ",
+          "status": "passed",
+          "title": "未来・在籍期間外訂正を申請時にも旧申請の承認時にも拒否し原本を保つ",
+          "duration": 74.90620799999988,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 24か月先の締めに影響する過去年休申請を解除前に追加しない",
+          "status": "passed",
+          "title": "24か月先の締めに影響する過去年休申請を解除前に追加しない",
+          "duration": 45.441749999999956,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 非年休休業の有給無給差分と取消除外を確定CSVへ保存し旧v1/v2出力を再現する",
+          "status": "passed",
+          "title": "非年休休業の有給無給差分と取消除外を確定CSVへ保存し旧v1/v2出力を再現する",
+          "duration": 99.624417,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 申請の同一キー再送・同時再送は一件になり内容を変えた再送を拒否する",
+          "status": "passed",
+          "title": "申請の同一キー再送・同時再送は一件になり内容を変えた再送を拒否する",
+          "duration": 24.446416000000227,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 給与受領の同時再送は一件で保存され、再締めの版差分と旧版の要再照合を保持する",
+          "status": "passed",
+          "title": "給与受領の同時再送は一件で保存され、再締めの版差分と旧版の要再照合を保持する",
+          "duration": 104.89129200000025,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 未退勤を訂正申請し、自己承認は拒否・他者承認で8時間になり原本を変更しない",
+          "status": "passed",
+          "title": "未退勤を訂正申請し、自己承認は拒否・他者承認で8時間になり原本を変更しない",
+          "duration": 39.609791000000314,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 古い承認版・別テナント・他者取下げを拒否し、多段承認は異なる担当者で進める",
+          "status": "passed",
+          "title": "古い承認版・別テナント・他者取下げを拒否し、多段承認は異なる担当者で進める",
+          "duration": 37.28475000000026,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 同じ版への競合承認は1件だけ確定し、訂正打刻も一度だけ作る",
+          "status": "passed",
+          "title": "同じ版への競合承認は1件だけ確定し、訂正打刻も一度だけ作る",
+          "duration": 30.745334000000184,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 締めsnapshotと同版給与CSVは改姓後も一致し、解除・訂正・再締めで旧版を保持する",
+          "status": "passed",
+          "title": "締めsnapshotと同版給与CSVは改姓後も一致し、解除・訂正・再締めで旧版を保持する",
+          "duration": 85.48687500000005,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 承認待ちがある期間を締めず、失敗した締めイベントやsnapshotを保存しない",
+          "status": "passed",
+          "title": "承認待ちがある期間を締めず、失敗した締めイベントやsnapshotを保存しない",
+          "duration": 36.591457999999875,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 打刻も休暇もない所定日をmissing_work_recordとして検出して締めを拒否",
+          "status": "passed",
+          "title": "打刻も休暇もない所定日をmissing_work_recordとして検出して締めを拒否",
+          "duration": 16.54291699999976,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 無給育児休業は年休残高を消化せず、年休と別に記録・取消する",
+          "status": "passed",
+          "title": "無給育児休業は年休残高を消化せず、年休と別に記録・取消する",
+          "duration": 29.859958000000006,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 従業員と他テナント管理者は締め・出力・労務更新の権限境界を越えられない",
+          "status": "passed",
+          "title": "従業員と他テナント管理者は締め・出力・労務更新の権限境界を越えられない",
+          "duration": 22.677624999999807,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 競合した締めは1件だけ確定し、同じ従業員のsnapshotを重複させない",
+          "status": "passed",
+          "title": "競合した締めは1件だけ確定し、同じ従業員のsnapshotを重複させない",
+          "duration": 37.125082999999904,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 残年休1日の異なる2申請を同時承認しても一件だけ消化し残高を負にしない",
+          "status": "passed",
+          "title": "残年休1日の異なる2申請を同時承認しても一件だけ消化し残高を負にしない",
+          "duration": 31.587999999999738,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 年休の法定初回10日付与から本人申請・他者承認で1日だけ消化して締められる",
+          "status": "passed",
+          "title": "年休の法定初回10日付与から本人申請・他者承認で1日だけ消化して締められる",
+          "duration": 62.54016700000011,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 取れなかった休憩は架空控除せず、他者の理由付き確認で実労働8時間と警告を確定出力する",
+          "status": "passed",
+          "title": "取れなかった休憩は架空控除せず、他者の理由付き確認で実労働8時間と警告を確定出力する",
+          "duration": 59.791833000000224,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(PostgreSQL)"],
+          "fullName": "勤怠修正・締めの業務契約(PostgreSQL) 未退勤・勤務記録不足は例外確認理由があっても締めを確定しない",
+          "status": "passed",
+          "title": "未退勤・勤務記録不足は例外確認理由があっても締めを確定しない",
+          "duration": 45.10366600000043,
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1796145258043,
+      "endTime": 1796145260403.1038,
+      "status": "failed",
+      "message": "",
+      "name": "/Users/y_miyazaki/src/blog/kumibase/packages/db-postgres/src/operations.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 会社別36条件の設定は履歴・資料・理由を保持し、他者/他tenant・旧版・締め後変更を拒否する",
+          "status": "passed",
+          "title": "会社別36条件の設定は履歴・資料・理由を保持し、他者/他tenant・旧版・締め後変更を拒否する",
+          "duration": 29.750625000000014,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 会社別36条件の同時設定は一方だけ確定し、失敗側の原本と監査を残さない",
+          "status": "passed",
+          "title": "会社別36条件の同時設定は一方だけ確定し、失敗側の原本と監査を残さない",
+          "duration": 4.068125000000009,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 会社別36条件の日一般2時間と実績7200秒を正確に比較し、超過は例外記録を保持する",
+          "status": "passed",
+          "title": "会社別36条件の日一般2時間と実績7200秒を正確に比較し、超過は例外記録を保持する",
+          "duration": 19.351457999999866,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 会社別36条件の日一般2時間と実績7201秒を正確に比較し、超過は例外記録を保持する",
+          "status": "failed",
+          "title": "会社別36条件の日一般2時間と実績7201秒を正確に比較し、超過は例外記録を保持する",
+          "duration": 24.686332999999877,
+          "failureMessages": [
+            "AssertionError: expected { schemaVersion: 1, …(23) } to match object { agreementConditions: { …(8) }, …(1) }\n(40 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1155:10)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1029:14)\n    at Proxy.methodWrapper (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1686:25)\n    at /Users/y_miyazaki/src/blog/kumibase/packages/db-sql/src/operations-testing.ts:388:65\n    at file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+          ],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 会社別36条件の対象者に含まれない実績は正常確定せず違反確認を保持する",
+          "status": "passed",
+          "title": "会社別36条件の対象者に含まれない実績は正常確定せず違反確認を保持する",
+          "duration": 21.83420799999999,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 会社別36条件の休日実区間・日数・時間を照合する: '休日不許可'",
+          "status": "failed",
+          "title": "会社別36条件の休日実区間・日数・時間を照合する: '休日不許可'",
+          "duration": 15.29708299999993,
+          "failureMessages": [
+            "AssertionError: expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }\n(49 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1155:10)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1029:14)\n    at Proxy.methodWrapper (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1686:25)\n    at /Users/y_miyazaki/src/blog/kumibase/packages/db-sql/src/operations-testing.ts:508:65\n    at file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+          ],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 会社別36条件の休日実区間・日数・時間を照合する: '1日8時間/1日数/9時18時の境界ちょうど'",
+          "status": "passed",
+          "title": "会社別36条件の休日実区間・日数・時間を照合する: '1日8時間/1日数/9時18時の境界ちょうど'",
+          "duration": 11.848833999999897,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 会社別36条件の休日実区間・日数・時間を照合する: '1日4時間を超える'",
+          "status": "failed",
+          "title": "会社別36条件の休日実区間・日数・時間を照合する: '1日4時間を超える'",
+          "duration": 16.375041999999894,
+          "failureMessages": [
+            "AssertionError: expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }\n(49 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1155:10)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1029:14)\n    at Proxy.methodWrapper (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1686:25)\n    at /Users/y_miyazaki/src/blog/kumibase/packages/db-sql/src/operations-testing.ts:508:65\n    at file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+          ],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 会社別36条件の休日実区間・日数・時間を照合する: '17時許可までに18時退勤'",
+          "status": "failed",
+          "title": "会社別36条件の休日実区間・日数・時間を照合する: '17時許可までに18時退勤'",
+          "duration": 16.00283400000012,
+          "failureMessages": [
+            "AssertionError: expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }\n(49 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1155:10)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1029:14)\n    at Proxy.methodWrapper (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1686:25)\n    at /Users/y_miyazaki/src/blog/kumibase/packages/db-sql/src/operations-testing.ts:508:65\n    at file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+          ],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 会社別36条件の休日実区間・日数・時間を照合する: '1日数許可に日曜2回'",
+          "status": "failed",
+          "title": "会社別36条件の休日実区間・日数・時間を照合する: '1日数許可に日曜2回'",
+          "duration": 23.02712499999984,
+          "failureMessages": [
+            "AssertionError: expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }\n(49 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1155:10)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1029:14)\n    at Proxy.methodWrapper (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1686:25)\n    at /Users/y_miyazaki/src/blog/kumibase/packages/db-sql/src/operations-testing.ts:508:65\n    at file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+          ],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 有効な別人承認者の人数を超える段数や承認者不在の申請を作成しない",
+          "status": "failed",
+          "title": "有効な別人承認者の人数を超える段数や承認者不在の申請を作成しない",
+          "duration": 3.9902499999998327,
+          "failureMessages": [
+            "Error: promise resolved \"{ …(14) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1610:17)\n    at _Assertion.propertyGetter (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1557:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1645:22)\n    at /Users/y_miyazaki/src/blog/kumibase/packages/db-sql/src/operations-testing.ts:526:46\n    at file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+          ],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 月中の事業場異動者を転入先の締めから黙って除外しない",
+          "status": "passed",
+          "title": "月中の事業場異動者を転入先の締めから黙って除外しない",
+          "duration": 7.703209000000015,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 本人対象の代理申請も本人adminが自己承認できず他者だけが反映できる",
+          "status": "passed",
+          "title": "本人対象の代理申請も本人adminが自己承認できず他者だけが反映できる",
+          "duration": 9.220499999999902,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) [再監査] 全日と時間休業は両順序で重複を拒否し、取消理由を監査へ保持する",
+          "status": "passed",
+          "title": "[再監査] 全日と時間休業は両順序で重複を拒否し、取消理由を監査へ保持する",
+          "duration": 9.158707999999933,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) [再監査] 休業取消の理由を原子的な監査へ残す",
+          "status": "passed",
+          "title": "[再監査] 休業取消の理由を原子的な監査へ残す",
+          "duration": 3.3486250000000837,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) [再監査] 利用条件の確認資料は管理者だけが読める",
+          "status": "passed",
+          "title": "[再監査] 利用条件の確認資料は管理者だけが読める",
+          "duration": 1.0340000000001055,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) [再監査] 固定8時間の時間年休協定を1日1時間と設定できない",
+          "status": "passed",
+          "title": "[再監査] 固定8時間の時間年休協定を1日1時間と設定できない",
+          "duration": 2.783333000000084,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) [再監査] 旧原本の全日と時間休業の重複も警告し、理由付き締めを拒否する",
+          "status": "passed",
+          "title": "[再監査] 旧原本の全日と時間休業の重複も警告し、理由付き締めを拒否する",
+          "duration": 4.837207999999919,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) [再監査] 時間休業は所定1日8時間を超えて登録できず、同日の合計も超えない",
+          "status": "passed",
+          "title": "[再監査] 時間休業は所定1日8時間を超えて登録できず、同日の合計も超えない",
+          "duration": 2.5572500000000673,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) [再監査] 所定内8時間の実労働と時間休業の二重計上を検出して締めない",
+          "status": "passed",
+          "title": "[再監査] 所定内8時間の実労働と時間休業の二重計上を検出して締めない",
+          "duration": 17.963584000000083,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) [再監査] 2023年中小60時間率改正を跨ぐ月度は確認理由があっても締めない",
+          "status": "passed",
+          "title": "[再監査] 2023年中小60時間率改正を跨ぐ月度は確認理由があっても締めない",
+          "duration": 4.596166999999923,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) [再監査] 比例法定7日へ会社が10日付与しても5日取得義務と誤認しない",
+          "status": "passed",
+          "title": "[再監査] 比例法定7日へ会社が10日付与しても5日取得義務と誤認しない",
+          "duration": 3.595291999999972,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) [再監査] 所定枠との分類が未確認の遅出・遅退勤は確認理由でも締められない",
+          "status": "passed",
+          "title": "[再監査] 所定枠との分類が未確認の遅出・遅退勤は確認理由でも締められない",
+          "duration": 16.68441599999983,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) [再監査] 半日年休だけで残り半日の勤務記録が無い日は締めない",
+          "status": "passed",
+          "title": "[再監査] 半日年休だけで残り半日の勤務記録が無い日は締めない",
+          "duration": 8.988124999999854,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) [再監査] 2時間単位協定では1時間申請・旧不適合申請の承認を拒否する",
+          "status": "passed",
+          "title": "[再監査] 2時間単位協定では1時間申請・旧不適合申請の承認を拒否する",
+          "duration": 8.527332999999999,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) [再監査] 旧協定の未確認単位を1時間と推測せず、日単位残高は閲覧できる",
+          "status": "passed",
+          "title": "[再監査] 旧協定の未確認単位を1時間と推測せず、日単位残高は閲覧できる",
+          "duration": 6.720499999999902,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) [再監査] 36条件未設定は参照や例外理由で迂回できず、構造化設定後だけ条件内の実績を締める",
+          "status": "passed",
+          "title": "[再監査] 36条件未設定は参照や例外理由で迂回できず、構造化設定後だけ条件内の実績を締める",
+          "duration": 19.114207999999962,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) [再監査] 翌月を表示日とする当月打刻訂正の未決申請も当月締めを止める",
+          "status": "passed",
+          "title": "[再監査] 翌月を表示日とする当月打刻訂正の未決申請も当月締めを止める",
+          "duration": 12.151834000000008,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 終日休業と年休の追加を両順序で拒否し旧二重データも警告で締めを止める",
+          "status": "passed",
+          "title": "終日休業と年休の追加を両順序で拒否し旧二重データも警告で締めを止める",
+          "duration": 13.86995899999988,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 事業場の適用条件確認は全条件・管理権限を要し撤回後は打刻と締めを停止する",
+          "status": "passed",
+          "title": "事業場の適用条件確認は全条件・管理権限を要し撤回後は打刻と締めを停止する",
+          "duration": 13.617040999999972,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 労働条件の交付本人受領と保全追加解除を監査に永続化し再送で重複しない",
+          "status": "passed",
+          "title": "労働条件の交付本人受領と保全追加解除を監査に永続化し再送で重複しない",
+          "duration": 8.714833999999883,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 未来・在籍期間外訂正を申請時にも旧申請の承認時にも拒否し原本を保つ",
+          "status": "passed",
+          "title": "未来・在籍期間外訂正を申請時にも旧申請の承認時にも拒否し原本を保つ",
+          "duration": 15.80291699999998,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 24か月先の締めに影響する過去年休申請を解除前に追加しない",
+          "status": "passed",
+          "title": "24か月先の締めに影響する過去年休申請を解除前に追加しない",
+          "duration": 9.302916000000096,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 非年休休業の有給無給差分と取消除外を確定CSVへ保存し旧v1/v2出力を再現する",
+          "status": "passed",
+          "title": "非年休休業の有給無給差分と取消除外を確定CSVへ保存し旧v1/v2出力を再現する",
+          "duration": 28.35199999999986,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 申請の同一キー再送・同時再送は一件になり内容を変えた再送を拒否する",
+          "status": "passed",
+          "title": "申請の同一キー再送・同時再送は一件になり内容を変えた再送を拒否する",
+          "duration": 5.514625000000024,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 給与受領の同時再送は一件で保存され、再締めの版差分と旧版の要再照合を保持する",
+          "status": "passed",
+          "title": "給与受領の同時再送は一件で保存され、再締めの版差分と旧版の要再照合を保持する",
+          "duration": 23.144917000000078,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 未退勤を訂正申請し、自己承認は拒否・他者承認で8時間になり原本を変更しない",
+          "status": "passed",
+          "title": "未退勤を訂正申請し、自己承認は拒否・他者承認で8時間になり原本を変更しない",
+          "duration": 9.591499999999996,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 古い承認版・別テナント・他者取下げを拒否し、多段承認は異なる担当者で進める",
+          "status": "passed",
+          "title": "古い承認版・別テナント・他者取下げを拒否し、多段承認は異なる担当者で進める",
+          "duration": 6.495499999999993,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 同じ版への競合承認は1件だけ確定し、訂正打刻も一度だけ作る",
+          "status": "passed",
+          "title": "同じ版への競合承認は1件だけ確定し、訂正打刻も一度だけ作る",
+          "duration": 6.9741670000000795,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 締めsnapshotと同版給与CSVは改姓後も一致し、解除・訂正・再締めで旧版を保持する",
+          "status": "passed",
+          "title": "締めsnapshotと同版給与CSVは改姓後も一致し、解除・訂正・再締めで旧版を保持する",
+          "duration": 17.639834000000064,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 承認待ちがある期間を締めず、失敗した締めイベントやsnapshotを保存しない",
+          "status": "passed",
+          "title": "承認待ちがある期間を締めず、失敗した締めイベントやsnapshotを保存しない",
+          "duration": 8.670208000000002,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 打刻も休暇もない所定日をmissing_work_recordとして検出して締めを拒否",
+          "status": "passed",
+          "title": "打刻も休暇もない所定日をmissing_work_recordとして検出して締めを拒否",
+          "duration": 4.3787079999999605,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 無給育児休業は年休残高を消化せず、年休と別に記録・取消する",
+          "status": "passed",
+          "title": "無給育児休業は年休残高を消化せず、年休と別に記録・取消する",
+          "duration": 5.605666999999812,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 従業員と他テナント管理者は締め・出力・労務更新の権限境界を越えられない",
+          "status": "passed",
+          "title": "従業員と他テナント管理者は締め・出力・労務更新の権限境界を越えられない",
+          "duration": 6.081625000000031,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 競合した締めは1件だけ確定し、同じ従業員のsnapshotを重複させない",
+          "status": "passed",
+          "title": "競合した締めは1件だけ確定し、同じ従業員のsnapshotを重複させない",
+          "duration": 11.220458000000008,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 残年休1日の異なる2申請を同時承認しても一件だけ消化し残高を負にしない",
+          "status": "passed",
+          "title": "残年休1日の異なる2申請を同時承認しても一件だけ消化し残高を負にしない",
+          "duration": 8.965040999999928,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 年休の法定初回10日付与から本人申請・他者承認で1日だけ消化して締められる",
+          "status": "passed",
+          "title": "年休の法定初回10日付与から本人申請・他者承認で1日だけ消化して締められる",
+          "duration": 18.482208000000128,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 取れなかった休憩は架空控除せず、他者の理由付き確認で実労働8時間と警告を確定出力する",
+          "status": "passed",
+          "title": "取れなかった休憩は架空控除せず、他者の理由付き確認で実労働8時間と警告を確定出力する",
+          "duration": 14.648333000000093,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(SQLite)"],
+          "fullName": "勤怠修正・締めの業務契約(SQLite) 未退勤・勤務記録不足は例外確認理由があっても締めを確定しない",
+          "status": "passed",
+          "title": "未退勤・勤務記録不足は例外確認理由があっても締めを確定しない",
+          "duration": 9.788792000000058,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 会社別36条件の設定は履歴・資料・理由を保持し、他者/他tenant・旧版・締め後変更を拒否する",
+          "status": "passed",
+          "title": "会社別36条件の設定は履歴・資料・理由を保持し、他者/他tenant・旧版・締め後変更を拒否する",
+          "duration": 2581.788584,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 会社別36条件の同時設定は一方だけ確定し、失敗側の原本と監査を残さない",
+          "status": "passed",
+          "title": "会社別36条件の同時設定は一方だけ確定し、失敗側の原本と監査を残さない",
+          "duration": 861.9948750000012,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 会社別36条件の日一般2時間と実績7200秒を正確に比較し、超過は例外記録を保持する",
+          "status": "passed",
+          "title": "会社別36条件の日一般2時間と実績7200秒を正確に比較し、超過は例外記録を保持する",
+          "duration": 3462.737333000001,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 会社別36条件の日一般2時間と実績7201秒を正確に比較し、超過は例外記録を保持する",
+          "status": "failed",
+          "title": "会社別36条件の日一般2時間と実績7201秒を正確に比較し、超過は例外記録を保持する",
+          "duration": 3828.9494589999995,
+          "failureMessages": [
+            "AssertionError: expected { schemaVersion: 1, …(23) } to match object { agreementConditions: { …(8) }, …(1) }\n(40 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1155:10)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1029:14)\n    at Proxy.methodWrapper (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1686:25)\n    at /Users/y_miyazaki/src/blog/kumibase/packages/db-sql/src/operations-testing.ts:388:65\n    at file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+          ],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 会社別36条件の対象者に含まれない実績は正常確定せず違反確認を保持する",
+          "status": "passed",
+          "title": "会社別36条件の対象者に含まれない実績は正常確定せず違反確認を保持する",
+          "duration": 3529.6143749999974,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 会社別36条件の休日実区間・日数・時間を照合する: '休日不許可'",
+          "status": "failed",
+          "title": "会社別36条件の休日実区間・日数・時間を照合する: '休日不許可'",
+          "duration": 3366.2351249999992,
+          "failureMessages": [
+            "AssertionError: expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }\n(49 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1155:10)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1029:14)\n    at Proxy.methodWrapper (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1686:25)\n    at /Users/y_miyazaki/src/blog/kumibase/packages/db-sql/src/operations-testing.ts:508:65\n    at file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+          ],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 会社別36条件の休日実区間・日数・時間を照合する: '1日8時間/1日数/9時18時の境界ちょうど'",
+          "status": "passed",
+          "title": "会社別36条件の休日実区間・日数・時間を照合する: '1日8時間/1日数/9時18時の境界ちょうど'",
+          "duration": 3025.2299999999996,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 会社別36条件の休日実区間・日数・時間を照合する: '1日4時間を超える'",
+          "status": "failed",
+          "title": "会社別36条件の休日実区間・日数・時間を照合する: '1日4時間を超える'",
+          "duration": 3360.045167,
+          "failureMessages": [
+            "AssertionError: expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }\n(49 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1155:10)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1029:14)\n    at Proxy.methodWrapper (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1686:25)\n    at /Users/y_miyazaki/src/blog/kumibase/packages/db-sql/src/operations-testing.ts:508:65\n    at file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+          ],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 会社別36条件の休日実区間・日数・時間を照合する: '17時許可までに18時退勤'",
+          "status": "failed",
+          "title": "会社別36条件の休日実区間・日数・時間を照合する: '17時許可までに18時退勤'",
+          "duration": 3381.9957079999986,
+          "failureMessages": [
+            "AssertionError: expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }\n(49 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1155:10)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1029:14)\n    at Proxy.methodWrapper (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1686:25)\n    at /Users/y_miyazaki/src/blog/kumibase/packages/db-sql/src/operations-testing.ts:508:65\n    at file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+          ],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 会社別36条件の休日実区間・日数・時間を照合する: '1日数許可に日曜2回'",
+          "status": "failed",
+          "title": "会社別36条件の休日実区間・日数・時間を照合する: '1日数許可に日曜2回'",
+          "duration": 5009.357874999998,
+          "failureMessages": [
+            "AssertionError: expected { schemaVersion: 1, …(23) } to match object { Object (closingReview) }\n(49 matching properties omitted from actual)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1155:10)\n    at Proxy.<anonymous> (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1029:14)\n    at Proxy.methodWrapper (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1686:25)\n    at /Users/y_miyazaki/src/blog/kumibase/packages/db-sql/src/operations-testing.ts:508:65\n    at file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+          ],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 有効な別人承認者の人数を超える段数や承認者不在の申請を作成しない",
+          "status": "failed",
+          "title": "有効な別人承認者の人数を超える段数や承認者不在の申請を作成しない",
+          "duration": 617.0164160000058,
+          "failureMessages": [
+            "Error: promise resolved \"{ …(14) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+expect@3.2.7/node_modules/@vitest/expect/dist/index.js:1610:17)\n    at _Assertion.propertyGetter (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1557:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/chai@5.3.3/node_modules/chai/index.js:1645:22)\n    at /Users/y_miyazaki/src/blog/kumibase/packages/db-sql/src/operations-testing.ts:526:46\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at file:///Users/y_miyazaki/src/blog/kumibase/node_modules/.pnpm/@vitest+runner@3.2.7/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+          ],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 月中の事業場異動者を転入先の締めから黙って除外しない",
+          "status": "passed",
+          "title": "月中の事業場異動者を転入先の締めから黙って除外しない",
+          "duration": 1531.963917000001,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 本人対象の代理申請も本人adminが自己承認できず他者だけが反映できる",
+          "status": "passed",
+          "title": "本人対象の代理申請も本人adminが自己承認できず他者だけが反映できる",
+          "duration": 2031.344459,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) [再監査] 全日と時間休業は両順序で重複を拒否し、取消理由を監査へ保持する",
+          "status": "passed",
+          "title": "[再監査] 全日と時間休業は両順序で重複を拒否し、取消理由を監査へ保持する",
+          "duration": 3260.8440000000046,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) [再監査] 休業取消の理由を原子的な監査へ残す",
+          "status": "passed",
+          "title": "[再監査] 休業取消の理由を原子的な監査へ残す",
+          "duration": 943.9125829999975,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) [再監査] 利用条件の確認資料は管理者だけが読める",
+          "status": "passed",
+          "title": "[再監査] 利用条件の確認資料は管理者だけが読める",
+          "duration": 192.11433399999805,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) [再監査] 固定8時間の時間年休協定を1日1時間と設定できない",
+          "status": "passed",
+          "title": "[再監査] 固定8時間の時間年休協定を1日1時間と設定できない",
+          "duration": 490.38391599999886,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) [再監査] 旧原本の全日と時間休業の重複も警告し、理由付き締めを拒否する",
+          "status": "passed",
+          "title": "[再監査] 旧原本の全日と時間休業の重複も警告し、理由付き締めを拒否する",
+          "duration": 928.0178749999977,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) [再監査] 時間休業は所定1日8時間を超えて登録できず、同日の合計も超えない",
+          "status": "passed",
+          "title": "[再監査] 時間休業は所定1日8時間を超えて登録できず、同日の合計も超えない",
+          "duration": 965.4305000000022,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) [再監査] 所定内8時間の実労働と時間休業の二重計上を検出して締めない",
+          "status": "passed",
+          "title": "[再監査] 所定内8時間の実労働と時間休業の二重計上を検出して締めない",
+          "duration": 4649.331749999998,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) [再監査] 2023年中小60時間率改正を跨ぐ月度は確認理由があっても締めない",
+          "status": "passed",
+          "title": "[再監査] 2023年中小60時間率改正を跨ぐ月度は確認理由があっても締めない",
+          "duration": 943.4599170000001,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) [再監査] 比例法定7日へ会社が10日付与しても5日取得義務と誤認しない",
+          "status": "passed",
+          "title": "[再監査] 比例法定7日へ会社が10日付与しても5日取得義務と誤認しない",
+          "duration": 664.466042,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) [再監査] 所定枠との分類が未確認の遅出・遅退勤は確認理由でも締められない",
+          "status": "passed",
+          "title": "[再監査] 所定枠との分類が未確認の遅出・遅退勤は確認理由でも締められない",
+          "duration": 1465.9271660000013,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) [再監査] 半日年休だけで残り半日の勤務記録が無い日は締めない",
+          "status": "passed",
+          "title": "[再監査] 半日年休だけで残り半日の勤務記録が無い日は締めない",
+          "duration": 2362.2827500000058,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) [再監査] 2時間単位協定では1時間申請・旧不適合申請の承認を拒否する",
+          "status": "passed",
+          "title": "[再監査] 2時間単位協定では1時間申請・旧不適合申請の承認を拒否する",
+          "duration": 2280.9486250000045,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) [再監査] 旧協定の未確認単位を1時間と推測せず、日単位残高は閲覧できる",
+          "status": "passed",
+          "title": "[再監査] 旧協定の未確認単位を1時間と推測せず、日単位残高は閲覧できる",
+          "duration": 1633.1588330000013,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) [再監査] 36条件未設定は参照や例外理由で迂回できず、構造化設定後だけ条件内の実績を締める",
+          "status": "passed",
+          "title": "[再監査] 36条件未設定は参照や例外理由で迂回できず、構造化設定後だけ条件内の実績を締める",
+          "duration": 5026.718458999996,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) [再監査] 翌月を表示日とする当月打刻訂正の未決申請も当月締めを止める",
+          "status": "passed",
+          "title": "[再監査] 翌月を表示日とする当月打刻訂正の未決申請も当月締めを止める",
+          "duration": 3669.1117920000106,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 終日休業と年休の追加を両順序で拒否し旧二重データも警告で締めを止める",
+          "status": "passed",
+          "title": "終日休業と年休の追加を両順序で拒否し旧二重データも警告で締めを止める",
+          "duration": 4432.468541999988,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 事業場の適用条件確認は全条件・管理権限を要し撤回後は打刻と締めを停止する",
+          "status": "passed",
+          "title": "事業場の適用条件確認は全条件・管理権限を要し撤回後は打刻と締めを停止する",
+          "duration": 3548.0607080000045,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 労働条件の交付本人受領と保全追加解除を監査に永続化し再送で重複しない",
+          "status": "passed",
+          "title": "労働条件の交付本人受領と保全追加解除を監査に永続化し再送で重複しない",
+          "duration": 936.7783330000093,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 未来・在籍期間外訂正を申請時にも旧申請の承認時にも拒否し原本を保つ",
+          "status": "passed",
+          "title": "未来・在籍期間外訂正を申請時にも旧申請の承認時にも拒否し原本を保つ",
+          "duration": 4858.994500000001,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 24か月先の締めに影響する過去年休申請を解除前に追加しない",
+          "status": "passed",
+          "title": "24か月先の締めに影響する過去年休申請を解除前に追加しない",
+          "duration": 2381.259416000001,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 非年休休業の有給無給差分と取消除外を確定CSVへ保存し旧v1/v2出力を再現する",
+          "status": "passed",
+          "title": "非年休休業の有給無給差分と取消除外を確定CSVへ保存し旧v1/v2出力を再現する",
+          "duration": 6392.131207999992,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 申請の同一キー再送・同時再送は一件になり内容を変えた再送を拒否する",
+          "status": "passed",
+          "title": "申請の同一キー再送・同時再送は一件になり内容を変えた再送を拒否する",
+          "duration": 1863.3278750000027,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 給与受領の同時再送は一件で保存され、再締めの版差分と旧版の要再照合を保持する",
+          "status": "passed",
+          "title": "給与受領の同時再送は一件で保存され、再締めの版差分と旧版の要再照合を保持する",
+          "duration": 6094.869707999998,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 未退勤を訂正申請し、自己承認は拒否・他者承認で8時間になり原本を変更しない",
+          "status": "passed",
+          "title": "未退勤を訂正申請し、自己承認は拒否・他者承認で8時間になり原本を変更しない",
+          "duration": 2444.1062089999905,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 古い承認版・別テナント・他者取下げを拒否し、多段承認は異なる担当者で進める",
+          "status": "passed",
+          "title": "古い承認版・別テナント・他者取下げを拒否し、多段承認は異なる担当者で進める",
+          "duration": 2245.4341249999998,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 同じ版への競合承認は1件だけ確定し、訂正打刻も一度だけ作る",
+          "status": "passed",
+          "title": "同じ版への競合承認は1件だけ確定し、訂正打刻も一度だけ作る",
+          "duration": 2568.1044580000016,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 締めsnapshotと同版給与CSVは改姓後も一致し、解除・訂正・再締めで旧版を保持する",
+          "status": "passed",
+          "title": "締めsnapshotと同版給与CSVは改姓後も一致し、解除・訂正・再締めで旧版を保持する",
+          "duration": 5212.978415999998,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 承認待ちがある期間を締めず、失敗した締めイベントやsnapshotを保存しない",
+          "status": "passed",
+          "title": "承認待ちがある期間を締めず、失敗した締めイベントやsnapshotを保存しない",
+          "duration": 2025.8094579999888,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 打刻も休暇もない所定日をmissing_work_recordとして検出して締めを拒否",
+          "status": "passed",
+          "title": "打刻も休暇もない所定日をmissing_work_recordとして検出して締めを拒否",
+          "duration": 1044.878749999989,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 無給育児休業は年休残高を消化せず、年休と別に記録・取消する",
+          "status": "passed",
+          "title": "無給育児休業は年休残高を消化せず、年休と別に記録・取消する",
+          "duration": 1729.0555840000015,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 従業員と他テナント管理者は締め・出力・労務更新の権限境界を越えられない",
+          "status": "passed",
+          "title": "従業員と他テナント管理者は締め・出力・労務更新の権限境界を越えられない",
+          "duration": 1166.7229169999919,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 競合した締めは1件だけ確定し、同じ従業員のsnapshotを重複させない",
+          "status": "passed",
+          "title": "競合した締めは1件だけ確定し、同じ従業員のsnapshotを重複させない",
+          "duration": 3201.6040000000066,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 残年休1日の異なる2申請を同時承認しても一件だけ消化し残高を負にしない",
+          "status": "passed",
+          "title": "残年休1日の異なる2申請を同時承認しても一件だけ消化し残高を負にしない",
+          "duration": 2535.495584000004,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 年休の法定初回10日付与から本人申請・他者承認で1日だけ消化して締められる",
+          "status": "passed",
+          "title": "年休の法定初回10日付与から本人申請・他者承認で1日だけ消化して締められる",
+          "duration": 4216.786584000001,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 取れなかった休憩は架空控除せず、他者の理由付き確認で実労働8時間と警告を確定出力する",
+          "status": "passed",
+          "title": "取れなかった休憩は架空控除せず、他者の理由付き確認で実労働8時間と警告を確定出力する",
+          "duration": 4116.5981249999895,
+          "failureMessages": [],
+          "meta": {}
+        },
+        {
+          "ancestorTitles": ["勤怠修正・締めの業務契約(D1(miniflare))"],
+          "fullName": "勤怠修正・締めの業務契約(D1(miniflare)) 未退勤・勤務記録不足は例外確認理由があっても締めを確定しない",
+          "status": "passed",
+          "title": "未退勤・勤務記録不足は例外確認理由があっても締めを確定しない",
+          "duration": 3116.8780839999963,
+          "failureMessages": [],
+          "meta": {}
+        }
+      ],
+      "startTime": 1796145257257,
+      "endTime": 1796145393257.8782,
+      "status": "failed",
+      "message": "",
+      "name": "/Users/y_miyazaki/src/blog/kumibase/packages/db-sqlite/src/operations.test.ts"
+    }
+  ]
+}

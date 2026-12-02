@@ -1,0 +1,939 @@
+$ vitest run
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+stderr | packages/poc-auth/src/app.test.ts > sqlite > 他サイトの Origin からの受諾・ログインは拒否する(CSRF)
+2026-12-01T13:09:09.163Z ERROR [Better Auth]: Invalid origin: https://evil.example
+
+stderr | packages/poc-auth/src/app.test.ts > sqlite > ログイン・ログアウトとセッション
+2026-12-01T13:09:09.221Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/app.test.ts > sqlite > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T13:09:09.342Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/app.test.ts > sqlite > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T13:09:09.397Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/app.test.ts > sqlite > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T13:09:09.450Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/worker.test.ts > workerd 上で、招待の受諾・ログイン・業務データの取得ができる
+2026-12-01T13:09:09.704Z WARN [Better Auth]: Rate limiting could not determine a client IP and is falling back to a single shared per-path bucket. Ensure your runtime forwards a trusted client IP header, then set `advanced.ipAddress.ipAddressHeaders` or `advanced.ipAddress.trustedProxies` so the address can be resolved.
+
+stdout | packages/poc-auth/src/worker.test.ts > workerd 上で、招待の受諾・ログイン・業務データの取得ができる
+[workerd] ログイン(scrypt の検証を含む)の所要 131ms
+
+ ✓ packages/poc-auth/src/worker.test.ts (1 test) 1929ms
+   ✓ workerd 上で、招待の受諾・ログイン・業務データの取得ができる  325ms
+ ✓ apps/kumibase/src/api/openapi.test.ts (8 tests) 107ms
+ ✓ apps/kumibase/src/server/response-validation.test.ts (4 tests) 9ms
+stdout | packages/poc-db/src/core.test.ts > sqlite(方式B) > 同時に30件書いても競合せず、すべて1回で確定する
+[sqlite] 方式B: 30件の同時書き込み 5ms
+
+stdout | packages/poc-db/src/executors.test.ts > sqlite > 同時に追記しても監査ログのチェーンは分岐しない
+[sqlite] 30件の同時追記: 試行回数の合計 135, 最大 7
+
+ ✓ apps/kumibase/src/server/problem.test.ts (7 tests) 25ms
+ ✓ packages/db-sqlite/src/migrations.test.ts (2 tests) 3068ms
+   ✓ D1: 既存の従業員・監査記録を残して同じ追加マイグレーションを適用する  2996ms
+ ✓ packages/poc-db/src/schema.test.ts (9 tests) 2938ms
+ ✓ packages/attendance-engine/src/daily.test.ts (12 tests) 11ms
+ ✓ tools/test/conventions.test.ts (1 test) 19ms
+ ✓ packages/attendance-engine/src/fixed.test.ts (12 tests) 13ms
+ ✓ apps/kumibase/src/server/personnel-key.test.ts (1 test) 4ms
+ ❯ apps/kumibase/src/server/http.test.ts (16 tests | 12 failed) 2570ms
+   × HTTP の API(SQLite) > 初期登録 → 管理者の招待を受諾すると、ログインした状態になる 102ms
+     → expected 400 to be 201 // Object.is equality
+   × HTTP の API(SQLite) > 従業員の登録・一覧・変更。古い版での変更は 409 1ms
+     → expected 401 to be 201 // Object.is equality
+   × HTTP の API(SQLite) > 入力の不正は 400 で、コードを返す 2ms
+     → expected { …(6) } to match object { code: 'invalid_date' }
+(5 matching properties omitted from actual)
+   × HTTP の API(SQLite) > 招待した従業員は、本人の従業員だけを見られ、登録はできない 1ms
+     → object is not iterable (cannot read property Symbol(Symbol.iterator))
+   ✓ HTTP の API(SQLite) > ログインしていなければ 401、公開サインアップは 403、他サイトからの変更は 403 10ms
+   × HTTP の API(SQLite) > 監査ログは書き込みのたびに封印され、チェーンを検証できる 2ms
+     → expected { …(6) } to match object { ok: true, unsealed: +0 }
+(6 matching properties omitted from actual)
+   ✓ HTTP の API(SQLite) > 接続先の発見のエンドポイントは認証なしで読める 1ms
+   × HTTP の API(SQLite) > 勤怠の設定API → 本人の打刻 → 日次・月次集計と暗号化された台帳を扱える 1ms
+     → expected 401 to be 200 // Object.is equality
+   × HTTP の API(PostgreSQL) > 初期登録 → 管理者の招待を受諾すると、ログインした状態になる 106ms
+     → expected 400 to be 201 // Object.is equality
+   × HTTP の API(PostgreSQL) > 従業員の登録・一覧・変更。古い版での変更は 409 1ms
+     → expected 401 to be 201 // Object.is equality
+   × HTTP の API(PostgreSQL) > 入力の不正は 400 で、コードを返す 1ms
+     → expected { …(6) } to match object { code: 'invalid_date' }
+(5 matching properties omitted from actual)
+   × HTTP の API(PostgreSQL) > 招待した従業員は、本人の従業員だけを見られ、登録はできない 0ms
+     → object is not iterable (cannot read property Symbol(Symbol.iterator))
+   ✓ HTTP の API(PostgreSQL) > ログインしていなければ 401、公開サインアップは 403、他サイトからの変更は 403 5ms
+   × HTTP の API(PostgreSQL) > 監査ログは書き込みのたびに封印され、チェーンを検証できる 1ms
+     → expected { …(6) } to match object { ok: true, unsealed: +0 }
+(6 matching properties omitted from actual)
+   ✓ HTTP の API(PostgreSQL) > 接続先の発見のエンドポイントは認証なしで読める 0ms
+   × HTTP の API(PostgreSQL) > 勤怠の設定API → 本人の打刻 → 日次・月次集計と暗号化された台帳を扱える 1ms
+     → expected 401 to be 200 // Object.is equality
+ ✓ tools/test/boundaries.test.ts (15 tests) 16ms
+stderr | packages/poc-auth/src/app.test.ts > d1 > 他サイトの Origin からの受諾・ログインは拒否する(CSRF)
+2026-12-01T13:09:11.822Z ERROR [Better Auth]: Invalid origin: https://evil.example
+
+ ✓ packages/attendance-engine/src/spans.test.ts (10 tests) 11ms
+stderr | packages/poc-auth/src/app.test.ts > d1 > ログイン・ログアウトとセッション
+2026-12-01T13:09:11.939Z WARN [Better Auth]: Invalid password
+
+ ✓ packages/datetime/src/index.test.ts (8 tests) 3ms
+ ✓ apps/kumibase/src/server/timezone.test.ts (1 test) 33ms
+stdout | packages/poc-db/src/core.test.ts > d1(方式B) > 同時に30件書いても競合せず、すべて1回で確定する
+[d1] 方式B: 30件の同時書き込み 433ms
+
+ ❯ packages/platform-domain/src/invitation/invitation.test.ts (4 tests | 1 failed) 10ms
+   ✓ 招待 > 期限内・未受諾・宛先が一致するときだけ受諾でき、招待どおりの所属が生まれる 3ms
+   ✓ 招待 > 期限ちょうど・受諾済み・宛先違いは受諾できない(理由を区別せず NotFoundError) 2ms
+   × 招待 > 外部の利用者への招待は external の所属に、初期管理者の招待は従業員の所属になる 3ms
+     → invalid_membership_employee
+   ✓ 招待 > イベントに氏名・メールアドレスを入れない 2ms
+ ✓ packages/platform-domain/src/workplace/workplace.test.ts (2 tests) 12ms
+ ✓ packages/platform-domain/src/shared/values.test.ts (13 tests) 18ms
+ ✓ packages/attendance-domain/src/shift/shift-assignment.test.ts (1 test) 2ms
+ ✓ packages/db-postgres/src/migrations.test.ts (1 test) 3886ms
+   ✓ PostgreSQL: 既存のデータ・監査保護・RLS を残して移行し、権限を更新できる  3886ms
+ ✓ apps/kumibase/src/client/api.test.ts (6 tests) 8ms
+ ✓ packages/attendance-engine/src/flex.test.ts (15 tests) 7ms
+ ✓ packages/attendance-engine/src/index.test.ts (7 tests) 8ms
+ ✓ packages/platform-domain/src/shared/history.test.ts (3 tests) 3ms
+ ✓ packages/attendance-compliance/src/agreement36.test.ts (17 tests) 4ms
+ ✓ packages/attendance-engine/src/variable.test.ts (8 tests) 6ms
+stderr | packages/poc-auth/src/app.test.ts > d1 > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T13:09:12.462Z WARN [Better Auth]: Invalid password
+
+ ✓ packages/attendance-domain/src/overtime-agreement/overtime-agreement.test.ts (3 tests) 7ms
+stderr | packages/poc-auth/src/app.test.ts > d1 > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T13:09:12.576Z WARN [Better Auth]: Invalid password
+
+ ✓ packages/attendance-domain/src/closing/closing-period.test.ts (4 tests) 12ms
+ ✓ packages/attendance-domain/src/shared/values.test.ts (10 tests) 4ms
+ ✓ packages/platform-domain/src/employment/employment.test.ts (3 tests) 3ms
+ ✓ packages/attendance-leave/src/ledger.test.ts (11 tests) 3ms
+stderr | packages/poc-auth/src/app.test.ts > d1 > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T13:09:12.691Z WARN [Better Auth]: Invalid password
+
+ ✓ packages/attendance-domain/src/leave/leave.test.ts (4 tests) 4ms
+ ✓ packages/attendance-domain/src/punch/punch-event.test.ts (5 tests) 3ms
+ ✓ packages/platform-domain/src/personnel/personnel-record.test.ts (5 tests) 3ms
+ ✓ packages/attendance-domain/src/request/attendance-request.test.ts (6 tests) 4ms
+ ✓ packages/platform-domain/src/employee/employee.test.ts (3 tests) 6ms
+ ✓ packages/attendance-domain/src/calendar/holiday-calendar.test.ts (6 tests) 4ms
+ ✓ packages/platform-domain/src/access/access.test.ts (5 tests) 2ms
+ ✓ apps/kumibase/src/client/format.test.ts (2 tests) 3ms
+ ✓ packages/attendance-leave/src/grant.test.ts (8 tests) 3ms
+ ✓ packages/attendance-domain/src/work-system/work-system.test.ts (3 tests) 2ms
+ ✓ packages/platform-domain/src/department/department.test.ts (5 tests) 2ms
+ ✓ apps/kumibase/src/client/problem.test.ts (3 tests) 2ms
+ ✓ apps/kumibase/src/client/punch-state.test.ts (7 tests) 2ms
+ ✓ packages/jp/src/holidays.test.ts (1 test) 1ms
+ ✓ packages/jp/src/resolve.test.ts (7 tests) 2ms
+ ✓ tools/test/traceability.test.ts (3 tests) 1ms
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers の API 構築前のエラー > missing-secret でも Problem Details を返す
+[kumibase] request_failed: urn:uuid:d3ca21f8-e3ae-4d9a-8796-1c2640f597e8
+
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers の API 構築前のエラー > invalid-public-url でも Problem Details を返す
+[kumibase] request_failed: urn:uuid:71e21cc8-ca12-43fd-86d9-b94e770fc32c
+
+ ❯ packages/db-sqlite/src/sqlite.test.ts (82 tests | 18 failed | 2 skipped) 5696ms
+   × リポジトリと作業単位の契約(SQLite(better-sqlite3)) > 初期登録は、正しいトークンでだけ、1回だけできる(同時に走っても1件) 7ms
+     → invalid_membership_employee
+   × リポジトリと作業単位の契約(SQLite(better-sqlite3)) > 招待は1回しか受諾できない(同時に受諾しても1件だけ) 0ms
+     → Cannot read properties of undefined (reading 'membership')
+   × リポジトリと作業単位の契約(SQLite(better-sqlite3)) > 期限切れの招待・別のメールアドレス宛ての招待は受諾できない 0ms
+     → Cannot read properties of undefined (reading 'membership')
+   × リポジトリと作業単位の契約(SQLite(better-sqlite3)) > 値オブジェクトの不変条件に反する入力は、書き込む前に拒否する 2ms
+     → expected TypeError: Cannot read properties of unde… to be an instance of ValidationError
+   × リポジトリと作業単位の契約(SQLite(better-sqlite3)) > 従業員の登録と一覧。社員番号はテナントの中で一意 0ms
+     → Cannot read properties of undefined (reading 'membership')
+   × リポジトリと作業単位の契約(SQLite(better-sqlite3)) > 楽観ロック: 古い版をもとにした更新は競合になる(同時に更新しても1件だけ) 0ms
+     → Cannot read properties of undefined (reading 'membership')
+   × リポジトリと作業単位の契約(SQLite(better-sqlite3)) > 認可: 従業員のロールは登録・招待できず、一覧には本人だけが見える 0ms
+     → Cannot read properties of undefined (reading 'membership')
+   × リポジトリと作業単位の契約(SQLite(better-sqlite3)) > 監査ログ: 操作ごとに追記され、封印でチェーンが付き、同時の封印でも分岐しない 1ms
+     → expected 2 to be greater than 5
+   × リポジトリと作業単位の契約(SQLite(better-sqlite3)) > 特権で書き換えられた監査ログは検証で検出できる 4ms
+     → expected { ok: true, sealed: +0, unsealed: 2 } to match object { ok: false, brokenAt: 2 }
+(2 matching properties omitted from actual)
+   ↓ リポジトリと作業単位の契約(SQLite(better-sqlite3)) > テナントの分離: 他テナントの範囲では、読めず・更新できない 0ms
+   × リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 初期登録は、正しいトークンでだけ、1回だけできる(同時に走っても1件) 267ms
+     → invalid_membership_employee
+   × リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 招待は1回しか受諾できない(同時に受諾しても1件だけ) 0ms
+     → Cannot read properties of undefined (reading 'membership')
+   × リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 期限切れの招待・別のメールアドレス宛ての招待は受諾できない 0ms
+     → Cannot read properties of undefined (reading 'membership')
+   × リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 値オブジェクトの不変条件に反する入力は、書き込む前に拒否する 0ms
+     → expected TypeError: Cannot read properties of unde… to be an instance of ValidationError
+   × リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 従業員の登録と一覧。社員番号はテナントの中で一意 0ms
+     → Cannot read properties of undefined (reading 'membership')
+   × リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 楽観ロック: 古い版をもとにした更新は競合になる(同時に更新しても1件だけ) 0ms
+     → Cannot read properties of undefined (reading 'membership')
+   × リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 認可: 従業員のロールは登録・招待できず、一覧には本人だけが見える 0ms
+     → Cannot read properties of undefined (reading 'membership')
+   × リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 監査ログ: 操作ごとに追記され、封印でチェーンが付き、同時の封印でも分岐しない 47ms
+     → expected 2 to be greater than 5
+   × リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 特権で書き換えられた監査ログは検証で検出できる 162ms
+     → expected { ok: true, sealed: +0, unsealed: 2 } to match object { ok: false, brokenAt: 2 }
+(2 matching properties omitted from actual)
+   ↓ リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > テナントの分離: 他テナントの範囲では、読めず・更新できない 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 正しい行は入る(拒否が制約によるものであることの前提) 1ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 文字数は上限ちょうどまで入り、1文字でも超えれば拒否する(コードポイントで数える) 2ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: テナント: 空の名前 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: テナント: 規模が想定外 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: テナント: ID が UUID でない 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: テナント: 作成日時が負 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 従業員: 社員番号に空白 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 従業員: 社員番号に全角 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 従業員: 空の氏名 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 従業員: 入社日の形式 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 従業員: 退職日が入社日より前 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 従業員: 版が 0 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 従業員: 更新日時が作成日時より前 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 所属: 種類が想定外 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 所属: ロールが配列でない 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 所属: ロールが JSON でない 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 所属: ユーザー ID が UUID でない 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 招待: メールアドレスが大文字を含む 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 招待: メールアドレスに @ が無い 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 招待: @ の前が上限を超える 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 招待: 種類が想定外 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 招待: トークンのハッシュの形式 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 招待: 期限が作成日時以前 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 招待: 受諾日時が作成日時より前 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 監査: 操作の形式 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 監査: 対象の形式 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 監査: 付帯情報がオブジェクトでない 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 監査: 付帯情報が 2 KiB を超える 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 監査: 封印の列が一部だけ埋まっている 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 監査: ハッシュの形式 0ms
+   ✓ DB の制約(SQLite(better-sqlite3)) > 不正な行は拒否する: 監査の先頭: 連番が負 0ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 正しい行は入る(拒否が制約によるものであることの前提) 58ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 文字数は上限ちょうどまで入り、1文字でも超えれば拒否する(コードポイントで数える) 143ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: テナント: 空の名前 16ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: テナント: 規模が想定外 12ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: テナント: ID が UUID でない 16ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: テナント: 作成日時が負 23ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 従業員: 社員番号に空白 20ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 従業員: 社員番号に全角 14ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 従業員: 空の氏名 15ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 従業員: 入社日の形式 14ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 従業員: 退職日が入社日より前 14ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 従業員: 版が 0 15ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 従業員: 更新日時が作成日時より前 15ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 所属: 種類が想定外 15ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 所属: ロールが配列でない 15ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 所属: ロールが JSON でない 15ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 所属: ユーザー ID が UUID でない 15ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 招待: メールアドレスが大文字を含む 15ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 招待: メールアドレスに @ が無い 19ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 招待: @ の前が上限を超える 20ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 招待: 種類が想定外 13ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 招待: トークンのハッシュの形式 13ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 招待: 期限が作成日時以前 12ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 招待: 受諾日時が作成日時より前 12ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 監査: 操作の形式 13ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 監査: 対象の形式 17ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 監査: 付帯情報がオブジェクトでない 15ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 監査: 付帯情報が 2 KiB を超える 14ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 監査: 封印の列が一部だけ埋まっている 15ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 監査: ハッシュの形式 18ms
+   ✓ DB の制約(Cloudflare D1(miniflare)) > 不正な行は拒否する: 監査の先頭: 連番が負 21ms
+stderr | apps/kumibase/src/entry-worker.test.ts > Workers の API 構築前のエラー > invalid-personnel-key でも Problem Details を返す
+[kumibase] request_failed: urn:uuid:6dea2c6b-4fcd-435c-a585-5cf6deaa0eed
+
+ ❯ apps/kumibase/src/entry-worker.test.ts (5 tests | 2 failed) 5979ms
+   × Workers の入口(workerd + D1) > 初期登録 → 招待の受諾 → 従業員の登録 → 監査ログの検証 105ms
+     → expected 400 to be 201 // Object.is equality
+   × Workers の入口(workerd + D1) > 配布用バンドルのまま、設定・暗号化台帳・本人打刻・再送・集計を扱う 3ms
+     → Cannot read properties of undefined (reading 'id')
+   ✓ Workers の API 構築前のエラー > missing-secret でも Problem Details を返す  330ms
+   ✓ Workers の API 構築前のエラー > invalid-public-url でも Problem Details を返す 281ms
+   ✓ Workers の API 構築前のエラー > invalid-personnel-key でも Problem Details を返す 230ms
+ ❯ packages/db-postgres/src/index.test.ts (48 tests | 10 failed) 6459ms
+   ✓ DB の制約(PostgreSQL) > 正しい行は入る(拒否が制約によるものであることの前提) 6ms
+   ✓ DB の制約(PostgreSQL) > 文字数は上限ちょうどまで入り、1文字でも超えれば拒否する(コードポイントで数える) 30ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: テナント: 空の名前 6ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: テナント: 規模が想定外 7ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: テナント: ID が UUID でない 4ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: テナント: 作成日時が負 6ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 従業員: 社員番号に空白 6ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 従業員: 社員番号に全角 3ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 従業員: 空の氏名 5ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 従業員: 入社日の形式 4ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 従業員: 退職日が入社日より前 7ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 従業員: 版が 0 7ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 従業員: 更新日時が作成日時より前 18ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 所属: 種類が想定外 9ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 所属: ロールが配列でない 5ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 所属: ロールが JSON でない 3ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 所属: ユーザー ID が UUID でない 4ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 招待: メールアドレスが大文字を含む 4ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 招待: メールアドレスに @ が無い 5ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 招待: @ の前が上限を超える 7ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 招待: 種類が想定外 5ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 招待: トークンのハッシュの形式 4ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 招待: 期限が作成日時以前 4ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 招待: 受諾日時が作成日時より前 5ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 監査: 操作の形式 3ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 監査: 対象の形式 4ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 監査: 付帯情報がオブジェクトでない 4ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 監査: 付帯情報が 2 KiB を超える 5ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 監査: 封印の列が一部だけ埋まっている 6ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 監査: ハッシュの形式 3ms
+   ✓ DB の制約(PostgreSQL) > 不正な行は拒否する: 監査の先頭: 連番が負 5ms
+   × リポジトリと作業単位の契約(PostgreSQL) > 初期登録は、正しいトークンでだけ、1回だけできる(同時に走っても1件) 18ms
+     → invalid_membership_employee
+   × リポジトリと作業単位の契約(PostgreSQL) > 招待は1回しか受諾できない(同時に受諾しても1件だけ) 0ms
+     → Cannot read properties of undefined (reading 'membership')
+   × リポジトリと作業単位の契約(PostgreSQL) > 期限切れの招待・別のメールアドレス宛ての招待は受諾できない 0ms
+     → Cannot read properties of undefined (reading 'membership')
+   × リポジトリと作業単位の契約(PostgreSQL) > 値オブジェクトの不変条件に反する入力は、書き込む前に拒否する 2ms
+     → expected TypeError: Cannot read properties of unde… to be an instance of ValidationError
+   × リポジトリと作業単位の契約(PostgreSQL) > 従業員の登録と一覧。社員番号はテナントの中で一意 0ms
+     → Cannot read properties of undefined (reading 'membership')
+   × リポジトリと作業単位の契約(PostgreSQL) > 楽観ロック: 古い版をもとにした更新は競合になる(同時に更新しても1件だけ) 0ms
+     → Cannot read properties of undefined (reading 'membership')
+   × リポジトリと作業単位の契約(PostgreSQL) > 認可: 従業員のロールは登録・招待できず、一覧には本人だけが見える 0ms
+     → Cannot read properties of undefined (reading 'membership')
+   × リポジトリと作業単位の契約(PostgreSQL) > 監査ログ: 操作ごとに追記され、封印でチェーンが付き、同時の封印でも分岐しない 3ms
+     → expected 2 to be greater than 5
+   × リポジトリと作業単位の契約(PostgreSQL) > 特権で書き換えられた監査ログは検証で検出できる 7ms
+     → expected { ok: true, sealed: +0, unsealed: 2 } to match object { ok: false, brokenAt: 2 }
+(2 matching properties omitted from actual)
+   × リポジトリと作業単位の契約(PostgreSQL) > テナントの分離: 他テナントの範囲では、読めず・更新できない 6ms
+     → Cannot read properties of undefined (reading 'id')
+   ✓ PostgreSQL の RLS(ADR-0004) > アプリのロールはスーパーユーザーでなく、RLS を迂回できない 5ms
+   ✓ PostgreSQL の RLS(ADR-0004) > tenant_id を持つ表は、識別の表を除いてすべて RLS が有効かつ強制されている 7ms
+   ✓ PostgreSQL の RLS(ADR-0004) > 文脈の中では自テナントの行だけ、文脈が無ければ何も見えない 3ms
+   ✓ PostgreSQL の RLS(ADR-0004) > トランザクションの終了後、プールで再利用された接続に文脈は残らない 1ms
+   ✓ PostgreSQL の RLS(ADR-0004) > 他テナントの行は挿入できず、更新しても 0 行 3ms
+   ✓ PostgreSQL の RLS(ADR-0004) > アプリのロールから RLS・監査ログの保護を外す経路は塞がれている 19ms
+   ✓ PostgreSQL の RLS(ADR-0004) > 監査イベントは封印の列以外を更新できない(列単位の権限) 5ms
+stdout | packages/poc-db/src/core.test.ts > postgres(方式B) > 同時に30件書いても競合せず、すべて1回で確定する
+[postgres] 方式B: 30件の同時書き込み 18ms
+
+stderr | packages/poc-auth/src/app.test.ts > postgres > 他サイトの Origin からの受諾・ログインは拒否する(CSRF)
+2026-12-01T13:09:15.245Z ERROR [Better Auth]: Invalid origin: https://evil.example
+
+stderr | packages/poc-auth/src/app.test.ts > postgres > ログイン・ログアウトとセッション
+2026-12-01T13:09:15.289Z WARN [Better Auth]: Invalid password
+
+ ✓ packages/poc-db/src/core.test.ts (18 tests) 6915ms
+   ✓ d1(方式B) > 同時に30件書いても競合せず、すべて1回で確定する  455ms
+   ✓ d1(方式B) > 封印すると、追記された順にチェーンが付く  1182ms
+   ✓ d1(方式B) > 封印処理が同時に走ってもチェーンは分岐しない  1766ms
+stderr | packages/poc-auth/src/app.test.ts > postgres > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T13:09:15.383Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/app.test.ts > postgres > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T13:09:15.429Z WARN [Better Auth]: Invalid password
+
+stderr | packages/poc-auth/src/app.test.ts > postgres > 同じ IP からのログインの試行は回数で制限する(DB に記録)
+2026-12-01T13:09:15.485Z WARN [Better Auth]: Invalid password
+
+ ✓ packages/poc-auth/src/app.test.ts (36 tests | 4 skipped) 7241ms
+   ✓ d1 > 初期管理者の招待を受諾すると、ログインした状態で管理者の所属ができる  339ms
+   ✓ d1 > 招待で作ったユーザーはメールアドレスの確認が済んでいる  487ms
+   ✓ d1 > ログイン・ログアウトとセッション  505ms
+   ✓ d1 > 同じ IP からのログインの試行は回数で制限する(DB に記録)  459ms
+   ✓ d1 > パスワードの再設定は差し替え可能なメール送信を使い、既存のセッションを失効させる  753ms
+   ✓ d1 > 認証と認可は別: ログインしていても、権限が無ければ業務データは見えない  339ms
+ ✓ packages/db-postgres/src/business.test.ts (121 tests) 7852ms
+stdout | packages/poc-db/src/executors.test.ts > d1 > 同時に追記しても監査ログのチェーンは分岐しない
+[d1] 30件の同時追記: 試行回数の合計 371, 最大 21
+
+stdout | packages/poc-db/src/executors.test.ts > d1 (drizzle) > 同時に追記しても監査ログのチェーンは分岐しない
+[d1 (drizzle)] 30件の同時追記: 試行回数の合計 366, 最大 22
+
+stdout | packages/poc-db/src/executors.test.ts > postgres > 同時に追記しても監査ログのチェーンは分岐しない
+[postgres] 30件の同時追記: 試行回数の合計 134, 最大 8
+
+ ✓ packages/poc-db/src/executors.test.ts (28 tests) 25553ms
+   ✓ d1 > 同時に追記しても監査ログのチェーンは分岐しない  11280ms
+   ✓ d1 (drizzle) > 同時に追記しても監査ログのチェーンは分岐しない  9803ms
+ ✓ packages/db-sqlite/src/business.test.ts (242 tests | 2 skipped) 34067ms
+   ✓ 業務の永続化(D1(miniflare)) > 事業場・部署を保存して復元し、変更は commit まで見えず、他テナントからは見えない  353ms
+   ✓ 業務の永続化(D1(miniflare)) > 勤怠の割り当て・就業規則・休日カレンダーは履歴を追記し、個別指定は追加・削除する  579ms
+   ✓ 業務の永続化(D1(miniflare)) > 多段承認は判断を追記して復元し、同時承認は1件だけ、監査記録も一緒に取り消す  304ms
+   ✓ 業務の永続化(D1(miniflare)) > 締め・解除・締め直しを追記し、以前の集計の写しも残し、同時の締めは競合する  319ms
+   ✓ 業務の永続化(D1(miniflare)) > 全ての版付き集約は古い版の更新を拒否する  749ms
+   ✓ 業務のDB制約(D1(miniflare)) > 名前・理由・コメントはコードポイントで数え、上限ちょうどの値を保存できる  786ms
+   ✓ 業務のDB制約(D1(miniflare)) > 追記のみの表は UPDATE と DELETE を拒否し、打刻の証跡は消去だけを許す  1301ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 設定 → 打刻 → 月次・日次まで接続し、秒を丸めず集計する  1157ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 同じキーの同時送信も1件だけ保存し、後日の再送でも元の時刻と ID を返す  789ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 異なるキーで同時に打刻しても、月度の作成競合を読み直して保存する  719ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 未退勤の勤務は推測で埋めず、本人以外の閲覧・設定・打刻を拒否する  817ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > HR・管理者でも自分自身の雇用条件・勤怠の割り当てを変えられない  444ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 過去の打刻の直接追加・未来の打刻・修正経路の偽装と不正なキーを拒否する  353ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 日またぎの退勤は、出勤日の月度が締められていれば新しい月度も打刻も保存しない  652ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 週の40時間超は、日次APIでも月次APIと同じ結果になる  2246ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 2か月・3か月フレックスは前月を読み、清算期間全体の所定時間を重複加算しない  2767ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 月途中の入社は入社前の所定を数えず、祝日データも暦に反映する  735ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 個人情報は暗号化して保存し、期待版の一致と労務担当の権限を要求する  416ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 未来の暦の個別指定は監査つきで追加・削除できる  567ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 変形制のシフトは期間開始前に保存・置換し、締め済みの月度では変更しない  865ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 変形制の勤務日と明示的な休日を区別して集計する  911ms
+   ✓ 勤怠ユースケース(D1(miniflare)) > 夏時間を含む期間を固定オフセットで誤計算しない  389ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 43 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/kumibase/src/entry-worker.test.ts > Workers の入口(workerd + D1) > 初期登録 → 招待の受諾 → 従業員の登録 → 監査ログの検証
+AssertionError: expected 400 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 400
+
+ ❯ apps/kumibase/src/entry-worker.test.ts:106:29
+    104|       password: "correct horse battery staple",
+    105|     });
+    106|     expect(accepted.status).toBe(201);
+       |                             ^
+    107|     expect(cookie).toContain("kumibase.session_token");
+    108|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/43]⎯
+
+ FAIL  apps/kumibase/src/entry-worker.test.ts > Workers の入口(workerd + D1) > 配布用バンドルのまま、設定・暗号化台帳・本人打刻・再送・集計を扱う
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ apps/kumibase/src/entry-worker.test.ts:118:38
+    116|     const adminCookie = cookie;
+    117|     const employees = (await call("GET", "/api/employees")).json as un…
+    118|     const employeeId = employees[0]!.id;
+       |                                      ^
+    119|     const w = await call("POST", "/api/workplaces", { name: "本社", spec…
+    120|     expect(w.status).toBe(201);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/43]⎯
+
+ FAIL  packages/db-postgres/src/index.test.ts > リポジトリと作業単位の契約(PostgreSQL) > 初期登録は、正しいトークンでだけ、1回だけできる(同時に走っても1件)
+ FAIL  packages/db-sqlite/src/sqlite.test.ts > リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 初期登録は、正しいトークンでだけ、1回だけできる(同時に走っても1件)
+ValidationError: invalid_membership_employee
+ ❯ Membership.validate packages/platform-domain/src/membership/membership.ts:36:13
+     34|   private static validate(props: MembershipProps): void {
+     35|     if ((props.kind.value === "employee") !== (props.employeeId !== nu…
+     36|       throw new ValidationError("invalid_membership_employee");
+       |             ^
+     37|   }
+     38|   /** 操作者の member.manage の権限は呼び出し側で確認。自分のロール変更は禁止する。 */
+ ❯ Membership.create packages/platform-domain/src/membership/membership.ts:25:16
+ ❯ Invitation.accept packages/platform-domain/src/invitation/invitation.ts:87:35
+ ❯ accept packages/platform-application/src/platform.ts:68:35
+ ❯ Object.acceptAsNewUser packages/platform-application/src/platform.ts:221:15
+ ❯ packages/platform-application/src/testing/index.ts:120:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/43]⎯
+
+ FAIL  packages/db-postgres/src/index.test.ts > リポジトリと作業単位の契約(PostgreSQL) > 招待は1回しか受諾できない(同時に受諾しても1件だけ)
+ FAIL  packages/db-sqlite/src/sqlite.test.ts > リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 招待は1回しか受諾できない(同時に受諾しても1件だけ)
+TypeError: Cannot read properties of undefined (reading 'membership')
+ ❯ Object.issue packages/platform-application/src/platform.ts:166:15
+    164|         input: { email: string; kind: string; roles: string[]; employe…
+    165|       ): Promise<{ invitationId: string; url: string }> {
+    166|         actor.membership.authorize("invitation.manage");
+       |               ^
+    167|         // 外から作れるのは従業員・外部の利用者の招待だけ。初期管理者の招待は初期登録だけが作る
+    168|         const kind = InvitationKind.of(input.kind);
+ ❯ packages/platform-application/src/testing/index.ts:138:50
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/43]⎯
+
+ FAIL  packages/db-postgres/src/index.test.ts > リポジトリと作業単位の契約(PostgreSQL) > 期限切れの招待・別のメールアドレス宛ての招待は受諾できない
+ FAIL  packages/db-sqlite/src/sqlite.test.ts > リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 期限切れの招待・別のメールアドレス宛ての招待は受諾できない
+TypeError: Cannot read properties of undefined (reading 'membership')
+ ❯ Object.issue packages/platform-application/src/platform.ts:166:15
+    164|         input: { email: string; kind: string; roles: string[]; employe…
+    165|       ): Promise<{ invitationId: string; url: string }> {
+    166|         actor.membership.authorize("invitation.manage");
+       |               ^
+    167|         // 外から作れるのは従業員・外部の利用者の招待だけ。初期管理者の招待は初期登録だけが作る
+    168|         const kind = InvitationKind.of(input.kind);
+ ❯ packages/platform-application/src/testing/index.ts:157:47
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/43]⎯
+
+ FAIL  packages/db-postgres/src/index.test.ts > リポジトリと作業単位の契約(PostgreSQL) > 値オブジェクトの不変条件に反する入力は、書き込む前に拒否する
+ FAIL  packages/db-sqlite/src/sqlite.test.ts > リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 値オブジェクトの不変条件に反する入力は、書き込む前に拒否する
+AssertionError: expected TypeError: Cannot read properties of unde… to be an instance of ValidationError
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/43]⎯
+
+ FAIL  packages/db-postgres/src/index.test.ts > リポジトリと作業単位の契約(PostgreSQL) > 従業員の登録と一覧。社員番号はテナントの中で一意
+ FAIL  packages/db-sqlite/src/sqlite.test.ts > リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 従業員の登録と一覧。社員番号はテナントの中で一意
+TypeError: Cannot read properties of undefined (reading 'membership')
+ ❯ Object.register packages/platform-application/src/platform.ts:257:15
+    255|         input: { employeeCode: string; name: string; nameKana?: string…
+    256|       ): Promise<EmployeeDto> {
+    257|         actor.membership.authorize("member.manage");
+       |               ^
+    258|         const employee = Employee.register({
+    259|           id: EmployeeId.of(newId()),
+ ❯ packages/platform-application/src/testing/index.ts:197:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/43]⎯
+
+ FAIL  packages/db-postgres/src/index.test.ts > リポジトリと作業単位の契約(PostgreSQL) > 楽観ロック: 古い版をもとにした更新は競合になる(同時に更新しても1件だけ)
+ FAIL  packages/db-sqlite/src/sqlite.test.ts > リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 楽観ロック: 古い版をもとにした更新は競合になる(同時に更新しても1件だけ)
+TypeError: Cannot read properties of undefined (reading 'membership')
+ ❯ Object.list packages/platform-application/src/platform.ts:247:29
+    245|     employees: {
+    246|       async list(actor: Actor): Promise<EmployeeDto[]> {
+    247|         const scope = actor.membership.authorize("member.view");
+       |                             ^
+    248|         const all = await deps.uow.begin().employees.listByTenant(acto…
+    249|         const own = actor.membership.employeeId;
+ ❯ packages/platform-application/src/testing/index.ts:218:44
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/43]⎯
+
+ FAIL  packages/db-postgres/src/index.test.ts > リポジトリと作業単位の契約(PostgreSQL) > 認可: 従業員のロールは登録・招待できず、一覧には本人だけが見える
+ FAIL  packages/db-sqlite/src/sqlite.test.ts > リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 認可: 従業員のロールは登録・招待できず、一覧には本人だけが見える
+TypeError: Cannot read properties of undefined (reading 'membership')
+ ❯ Object.list packages/platform-application/src/platform.ts:247:29
+    245|     employees: {
+    246|       async list(actor: Actor): Promise<EmployeeDto[]> {
+    247|         const scope = actor.membership.authorize("member.view");
+       |                             ^
+    248|         const all = await deps.uow.begin().employees.listByTenant(acto…
+    249|         const own = actor.membership.employeeId;
+ ❯ packages/platform-application/src/testing/index.ts:233:44
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/43]⎯
+
+ FAIL  packages/db-postgres/src/index.test.ts > リポジトリと作業単位の契約(PostgreSQL) > 監査ログ: 操作ごとに追記され、封印でチェーンが付き、同時の封印でも分岐しない
+ FAIL  packages/db-sqlite/src/sqlite.test.ts > リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 監査ログ: 操作ごとに追記され、封印でチェーンが付き、同時の封印でも分岐しない
+AssertionError: expected 2 to be greater than 5
+ ❯ packages/platform-application/src/testing/index.ts:250:31
+    248|       const before = await platform.audit.verify(tenantId);
+    249|       expect(before.ok).toBe(true);
+    250|       expect(before.unsealed).toBeGreaterThan(5);
+       |                               ^
+    251|       const counts = await Promise.all([
+    252|         platform.audit.seal(tenantId),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/43]⎯
+
+ FAIL  packages/db-postgres/src/index.test.ts > リポジトリと作業単位の契約(PostgreSQL) > 特権で書き換えられた監査ログは検証で検出できる
+ FAIL  packages/db-sqlite/src/sqlite.test.ts > リポジトリと作業単位の契約(Cloudflare D1(miniflare)) > 特権で書き換えられた監査ログは検証で検出できる
+AssertionError: expected { ok: true, sealed: +0, unsealed: 2 } to match object { ok: false, brokenAt: 2 }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "brokenAt": 2,
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ packages/platform-application/src/testing/index.ts:276:53
+    274|     it("特権で書き換えられた監査ログは検証で検出できる", async () => {
+    275|       await h.tamperAuditRecord(tenantId, 2);
+    276|       expect(await platform.audit.verify(tenantId)).toMatchObject({ ok…
+       |                                                     ^
+    277|     });
+    278| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/43]⎯
+
+ FAIL  packages/db-postgres/src/index.test.ts > リポジトリと作業単位の契約(PostgreSQL) > テナントの分離: 他テナントの範囲では、読めず・更新できない
+TypeError: Cannot read properties of undefined (reading 'id')
+ ❯ packages/platform-application/src/testing/index.ts:291:59
+    289|       const [mine] = await uow.employees.listByTenant(TenantId.of(tena…
+    290|       expect(await uow.employees.listByTenant(other.id)).toEqual([]);
+    291|       expect(await uow.employees.findById(other.id, mine!.id)).toBeNul…
+       |                                                           ^
+    292|       expect(await uow.employees.findById(TenantId.of(tenantId), Emplo…
+    293|       // 所属していないテナントは、存在しないのと同じ扱い
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/43]⎯
+
+ FAIL  packages/db-sqlite/src/sqlite.test.ts > リポジトリと作業単位の契約(SQLite(better-sqlite3)) > 初期登録は、正しいトークンでだけ、1回だけできる(同時に走っても1件)
+ValidationError: invalid_membership_employee
+ ❯ Membership.validate packages/platform-domain/src/membership/membership.ts:36:13
+     34|   private static validate(props: MembershipProps): void {
+     35|     if ((props.kind.value === "employee") !== (props.employeeId !== nu…
+     36|       throw new ValidationError("invalid_membership_employee");
+       |             ^
+     37|   }
+     38|   /** 操作者の member.manage の権限は呼び出し側で確認。自分のロール変更は禁止する。 */
+ ❯ Membership.create packages/platform-domain/src/membership/membership.ts:25:16
+ ❯ Invitation.accept packages/platform-domain/src/invitation/invitation.ts:87:35
+ ❯ accept packages/platform-application/src/platform.ts:68:35
+ ❯ Object.acceptAsNewUser packages/platform-application/src/platform.ts:221:15
+ ❯ packages/platform-application/src/testing/index.ts:120:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/43]⎯
+
+ FAIL  packages/db-sqlite/src/sqlite.test.ts > リポジトリと作業単位の契約(SQLite(better-sqlite3)) > 招待は1回しか受諾できない(同時に受諾しても1件だけ)
+TypeError: Cannot read properties of undefined (reading 'membership')
+ ❯ Object.issue packages/platform-application/src/platform.ts:166:15
+    164|         input: { email: string; kind: string; roles: string[]; employe…
+    165|       ): Promise<{ invitationId: string; url: string }> {
+    166|         actor.membership.authorize("invitation.manage");
+       |               ^
+    167|         // 外から作れるのは従業員・外部の利用者の招待だけ。初期管理者の招待は初期登録だけが作る
+    168|         const kind = InvitationKind.of(input.kind);
+ ❯ packages/platform-application/src/testing/index.ts:138:50
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/43]⎯
+
+ FAIL  packages/db-sqlite/src/sqlite.test.ts > リポジトリと作業単位の契約(SQLite(better-sqlite3)) > 期限切れの招待・別のメールアドレス宛ての招待は受諾できない
+TypeError: Cannot read properties of undefined (reading 'membership')
+ ❯ Object.issue packages/platform-application/src/platform.ts:166:15
+    164|         input: { email: string; kind: string; roles: string[]; employe…
+    165|       ): Promise<{ invitationId: string; url: string }> {
+    166|         actor.membership.authorize("invitation.manage");
+       |               ^
+    167|         // 外から作れるのは従業員・外部の利用者の招待だけ。初期管理者の招待は初期登録だけが作る
+    168|         const kind = InvitationKind.of(input.kind);
+ ❯ packages/platform-application/src/testing/index.ts:157:47
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/43]⎯
+
+ FAIL  packages/db-sqlite/src/sqlite.test.ts > リポジトリと作業単位の契約(SQLite(better-sqlite3)) > 値オブジェクトの不変条件に反する入力は、書き込む前に拒否する
+AssertionError: expected TypeError: Cannot read properties of unde… to be an instance of ValidationError
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/43]⎯
+
+ FAIL  packages/db-sqlite/src/sqlite.test.ts > リポジトリと作業単位の契約(SQLite(better-sqlite3)) > 従業員の登録と一覧。社員番号はテナントの中で一意
+TypeError: Cannot read properties of undefined (reading 'membership')
+ ❯ Object.register packages/platform-application/src/platform.ts:257:15
+    255|         input: { employeeCode: string; name: string; nameKana?: string…
+    256|       ): Promise<EmployeeDto> {
+    257|         actor.membership.authorize("member.manage");
+       |               ^
+    258|         const employee = Employee.register({
+    259|           id: EmployeeId.of(newId()),
+ ❯ packages/platform-application/src/testing/index.ts:197:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/43]⎯
+
+ FAIL  packages/db-sqlite/src/sqlite.test.ts > リポジトリと作業単位の契約(SQLite(better-sqlite3)) > 楽観ロック: 古い版をもとにした更新は競合になる(同時に更新しても1件だけ)
+TypeError: Cannot read properties of undefined (reading 'membership')
+ ❯ Object.list packages/platform-application/src/platform.ts:247:29
+    245|     employees: {
+    246|       async list(actor: Actor): Promise<EmployeeDto[]> {
+    247|         const scope = actor.membership.authorize("member.view");
+       |                             ^
+    248|         const all = await deps.uow.begin().employees.listByTenant(acto…
+    249|         const own = actor.membership.employeeId;
+ ❯ packages/platform-application/src/testing/index.ts:218:44
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/43]⎯
+
+ FAIL  packages/db-sqlite/src/sqlite.test.ts > リポジトリと作業単位の契約(SQLite(better-sqlite3)) > 認可: 従業員のロールは登録・招待できず、一覧には本人だけが見える
+TypeError: Cannot read properties of undefined (reading 'membership')
+ ❯ Object.list packages/platform-application/src/platform.ts:247:29
+    245|     employees: {
+    246|       async list(actor: Actor): Promise<EmployeeDto[]> {
+    247|         const scope = actor.membership.authorize("member.view");
+       |                             ^
+    248|         const all = await deps.uow.begin().employees.listByTenant(acto…
+    249|         const own = actor.membership.employeeId;
+ ❯ packages/platform-application/src/testing/index.ts:233:44
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/43]⎯
+
+ FAIL  packages/db-sqlite/src/sqlite.test.ts > リポジトリと作業単位の契約(SQLite(better-sqlite3)) > 監査ログ: 操作ごとに追記され、封印でチェーンが付き、同時の封印でも分岐しない
+AssertionError: expected 2 to be greater than 5
+ ❯ packages/platform-application/src/testing/index.ts:250:31
+    248|       const before = await platform.audit.verify(tenantId);
+    249|       expect(before.ok).toBe(true);
+    250|       expect(before.unsealed).toBeGreaterThan(5);
+       |                               ^
+    251|       const counts = await Promise.all([
+    252|         platform.audit.seal(tenantId),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/43]⎯
+
+ FAIL  packages/db-sqlite/src/sqlite.test.ts > リポジトリと作業単位の契約(SQLite(better-sqlite3)) > 特権で書き換えられた監査ログは検証で検出できる
+AssertionError: expected { ok: true, sealed: +0, unsealed: 2 } to match object { ok: false, brokenAt: 2 }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "brokenAt": 2,
+-   "ok": false,
++   "ok": true,
+  }
+
+ ❯ packages/platform-application/src/testing/index.ts:276:53
+    274|     it("特権で書き換えられた監査ログは検証で検出できる", async () => {
+    275|       await h.tamperAuditRecord(tenantId, 2);
+    276|       expect(await platform.audit.verify(tenantId)).toMatchObject({ ok…
+       |                                                     ^
+    277|     });
+    278| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/43]⎯
+
+ FAIL  apps/kumibase/src/server/http.test.ts > HTTP の API(SQLite) > 初期登録 → 管理者の招待を受諾すると、ログインした状態になる
+AssertionError: expected 400 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 400
+
+ ❯ apps/kumibase/src/server/http.test.ts:188:29
+    186|       password: PASSWORD,
+    187|     });
+    188|     expect(accepted.status).toBe(201);
+       |                             ^
+    189|     tenantId = String(accepted.json!.tenantId);
+    190|     adminClient.setTenant(tenantId);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/43]⎯
+
+ FAIL  apps/kumibase/src/server/http.test.ts > HTTP の API(SQLite) > 従業員の登録・一覧・変更。古い版での変更は 409
+AssertionError: expected 401 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 401
+
+ ❯ apps/kumibase/src/server/http.test.ts:209:28
+    207|       hireDate: "2026-04-01",
+    208|     });
+    209|     expect(created.status).toBe(201);
+       |                            ^
+    210|     const id = String(created.json!.id);
+    211|     expect((await adminClient.call("GET", "/api/employees")).json).toH…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/43]⎯
+
+ FAIL  apps/kumibase/src/server/http.test.ts > HTTP の API(SQLite) > 入力の不正は 400 で、コードを返す
+AssertionError: expected { …(6) } to match object { code: 'invalid_date' }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "code": "invalid_date",
++   "code": "unauthenticated",
+  }
+
+ ❯ apps/kumibase/src/server/http.test.ts:228:7
+    226|       (await adminClient.call("POST", "/api/employees", { employeeCode…
+    227|         .json,
+    228|     ).toMatchObject({ code: "invalid_date" });
+       |       ^
+    229|     expect(
+    230|       (
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/43]⎯
+
+ FAIL  apps/kumibase/src/server/http.test.ts > HTTP の API(SQLite) > 招待した従業員は、本人の従業員だけを見られ、登録はできない
+TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))
+ ❯ apps/kumibase/src/server/http.test.ts:260:20
+    258| 
+    259|   it("招待した従業員は、本人の従業員だけを見られ、登録はできない", async () => {
+    260|     const [employee] = (await adminClient.call("GET", "/api/employees"…
+       |                    ^
+    261|     const issued = await adminClient.call("POST", "/api/invitations", {
+    262|       email: "member@example.com",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/43]⎯
+
+ FAIL  apps/kumibase/src/server/http.test.ts > HTTP の API(SQLite) > 監査ログは書き込みのたびに封印され、チェーンを検証できる
+AssertionError: expected { …(6) } to match object { ok: true, unsealed: +0 }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
+-   "unsealed": 0,
++   "code": "unauthenticated",
++   "detail": "ログインし直してください。",
++   "instance": "urn:uuid:a5839f52-b901-4dcc-98b0-d5747961a5fe",
++   "status": 401,
++   "title": "認証が必要です",
++   "type": "https://kumibase.test/api/problems/unauthenticated",
+  }
+
+ ❯ apps/kumibase/src/server/http.test.ts:308:20
+    306|     await h.settle();
+    307|     const v = await adminClient.call("GET", "/api/audit/verification");
+    308|     expect(v.json).toMatchObject({ ok: true, unsealed: 0 });
+       |                    ^
+    309|     expect(Number(v.json!.sealed)).toBeGreaterThan(5);
+    310|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/43]⎯
+
+ FAIL  apps/kumibase/src/server/http.test.ts > HTTP の API(SQLite) > 勤怠の設定API → 本人の打刻 → 日次・月次集計と暗号化された台帳を扱える
+AssertionError: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ apps/kumibase/src/server/http.test.ts:327:33
+    325|     ).json!;
+    326|     const unconfigured = await adminClient.call("GET", `/api/attendanc…
+    327|     expect(unconfigured.status).toBe(200);
+       |                                 ^
+    328|     expect(unconfigured.json).toMatchObject({ canPunch: false, issues:…
+    329|     const w = await adminClient.call("POST", "/api/workplaces", {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/43]⎯
+
+ FAIL  apps/kumibase/src/server/http.test.ts > HTTP の API(PostgreSQL) > 初期登録 → 管理者の招待を受諾すると、ログインした状態になる
+AssertionError: expected 400 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 400
+
+ ❯ apps/kumibase/src/server/http.test.ts:188:29
+    186|       password: PASSWORD,
+    187|     });
+    188|     expect(accepted.status).toBe(201);
+       |                             ^
+    189|     tenantId = String(accepted.json!.tenantId);
+    190|     adminClient.setTenant(tenantId);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/43]⎯
+
+ FAIL  apps/kumibase/src/server/http.test.ts > HTTP の API(PostgreSQL) > 従業員の登録・一覧・変更。古い版での変更は 409
+AssertionError: expected 401 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 401
+
+ ❯ apps/kumibase/src/server/http.test.ts:209:28
+    207|       hireDate: "2026-04-01",
+    208|     });
+    209|     expect(created.status).toBe(201);
+       |                            ^
+    210|     const id = String(created.json!.id);
+    211|     expect((await adminClient.call("GET", "/api/employees")).json).toH…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/43]⎯
+
+ FAIL  apps/kumibase/src/server/http.test.ts > HTTP の API(PostgreSQL) > 入力の不正は 400 で、コードを返す
+AssertionError: expected { …(6) } to match object { code: 'invalid_date' }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "code": "invalid_date",
++   "code": "unauthenticated",
+  }
+
+ ❯ apps/kumibase/src/server/http.test.ts:228:7
+    226|       (await adminClient.call("POST", "/api/employees", { employeeCode…
+    227|         .json,
+    228|     ).toMatchObject({ code: "invalid_date" });
+       |       ^
+    229|     expect(
+    230|       (
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/43]⎯
+
+ FAIL  apps/kumibase/src/server/http.test.ts > HTTP の API(PostgreSQL) > 招待した従業員は、本人の従業員だけを見られ、登録はできない
+TypeError: object is not iterable (cannot read property Symbol(Symbol.iterator))
+ ❯ apps/kumibase/src/server/http.test.ts:260:20
+    258| 
+    259|   it("招待した従業員は、本人の従業員だけを見られ、登録はできない", async () => {
+    260|     const [employee] = (await adminClient.call("GET", "/api/employees"…
+       |                    ^
+    261|     const issued = await adminClient.call("POST", "/api/invitations", {
+    262|       email: "member@example.com",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/43]⎯
+
+ FAIL  apps/kumibase/src/server/http.test.ts > HTTP の API(PostgreSQL) > 監査ログは書き込みのたびに封印され、チェーンを検証できる
+AssertionError: expected { …(6) } to match object { ok: true, unsealed: +0 }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "ok": true,
+-   "unsealed": 0,
++   "code": "unauthenticated",
++   "detail": "ログインし直してください。",
++   "instance": "urn:uuid:7bf751ba-d8de-4de5-9139-3ca5011fd7b1",
++   "status": 401,
++   "title": "認証が必要です",
++   "type": "https://kumibase.test/api/problems/unauthenticated",
+  }
+
+ ❯ apps/kumibase/src/server/http.test.ts:308:20
+    306|     await h.settle();
+    307|     const v = await adminClient.call("GET", "/api/audit/verification");
+    308|     expect(v.json).toMatchObject({ ok: true, unsealed: 0 });
+       |                    ^
+    309|     expect(Number(v.json!.sealed)).toBeGreaterThan(5);
+    310|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/43]⎯
+
+ FAIL  apps/kumibase/src/server/http.test.ts > HTTP の API(PostgreSQL) > 勤怠の設定API → 本人の打刻 → 日次・月次集計と暗号化された台帳を扱える
+AssertionError: expected 401 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 401
+
+ ❯ apps/kumibase/src/server/http.test.ts:327:33
+    325|     ).json!;
+    326|     const unconfigured = await adminClient.call("GET", `/api/attendanc…
+    327|     expect(unconfigured.status).toBe(200);
+       |                                 ^
+    328|     expect(unconfigured.json).toMatchObject({ canPunch: false, issues:…
+    329|     const w = await adminClient.call("POST", "/api/workplaces", {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/43]⎯
+
+ FAIL  packages/platform-domain/src/invitation/invitation.test.ts > 招待 > 外部の利用者への招待は external の所属に、初期管理者の招待は従業員の所属になる
+ValidationError: invalid_membership_employee
+ ❯ Membership.validate packages/platform-domain/src/membership/membership.ts:36:13
+     34|   private static validate(props: MembershipProps): void {
+     35|     if ((props.kind.value === "employee") !== (props.employeeId !== nu…
+     36|       throw new ValidationError("invalid_membership_employee");
+       |             ^
+     37|   }
+     38|   /** 操作者の member.manage の権限は呼び出し側で確認。自分のロール変更は禁止する。 */
+ ❯ Membership.create packages/platform-domain/src/membership/membership.ts:25:16
+ ❯ Invitation.accept packages/platform-domain/src/invitation/invitation.ts:87:35
+ ❯ acceptBy packages/platform-domain/src/invitation/invitation.test.ts:36:7
+ ❯ packages/platform-domain/src/invitation/invitation.test.ts:66:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/43]⎯
+
+
+ Test Files  5 failed | 50 passed (55)
+      Tests  43 failed | 817 passed | 8 skipped (868)
+   Start at  22:09:07
+   Duration  35.57s (transform 1.47s, setup 0ms, collect 15.74s, tests 114.56s, environment 7ms, prepare 2.44s)
+
+[ELIFECYCLE] Test failed. See above for more details.

@@ -1,0 +1,37 @@
+
+ RUN  v3.2.7 /Users/y_miyazaki/src/blog/kumibase
+
+ ✓ packages/jp/src/isolation-audit.test.ts > 規則解決の独立性 > 1呼出の戻り値の編集が別日・別providerの法定値を破壊しない 1ms
+ ✓ packages/jp/src/isolation-audit.test.ts > 規則解決の独立性 > 外部profileの後からの変更が、日付cacheの有無で適用される規則を変えない 0ms
+ ✓ packages/jp/src/isolation-audit.test.ts > 規則解決の独立性 > 妥当でない暦日を法令施行済と推測しない 0ms
+ × packages/jp/src/isolation-audit.test.ts > 公開した改正メタデータから後続計算の施行日を書き換えられない 3ms
+   → expected true to be false // Object.is equality
+ ✓ packages/jp/src/isolation-audit.test.ts > 同一provider・日付のキャッシュと直接解決結果を呼出元の編集から守る 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/jp/src/isolation-audit.test.ts > 公開した改正メタデータから後続計算の施行日を書き換えられない
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ packages/jp/src/isolation-audit.test.ts:41:65
+     39|   const original = amendment.effectiveFrom;
+     40|   try {
+     41|     expect(Reflect.set(amendment,"effectiveFrom","2099-01-01")).toBe(f…
+       |                                                                 ^
+     42|     expect(lawRulesOn("2026-04-01",profile).overtimeOver60h.enabled).t…
+     43|   } finally { Reflect.set(amendment,"effectiveFrom",original); }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  01:23:41
+   Duration  180ms (transform 38ms, setup 0ms, collect 45ms, tests 4ms, environment 0ms, prepare 37ms)
+

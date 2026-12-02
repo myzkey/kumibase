@@ -1,0 +1,103 @@
+{
+  "inputs": {
+    "register": { "employeeCode": "E001", "name": "山田 太郎", "hireDate": "2026-04-01" },
+    "invite": {
+      "email": "member@example.test",
+      "kind": "employee",
+      "roles": ["member"],
+      "employeeId": "00000000-0000-4000-8000-000000000001"
+    },
+    "system": {
+      "name": "通常勤務",
+      "effectiveFrom": "2026-04-01",
+      "definition": {
+        "kind": "fixed",
+        "schedule": { "start": 32400, "end": 64800, "breakSeconds": 3600 },
+        "flex": null
+      }
+    },
+    "rule": {
+      "effectiveFrom": "2026-04-01",
+      "weekStart": 1,
+      "closingDay": 0,
+      "autoDeductBreak": false,
+      "legalHoliday": { "kind": "weekday", "day": 0 },
+      "expectedVersion": null
+    },
+    "calendar": {
+      "effectiveFrom": "2026-04-01",
+      "weekdays": [0, 6],
+      "includeNationalHolidays": true,
+      "expectedVersion": null
+    },
+    "assignment": {
+      "effectiveFrom": "2026-04-01",
+      "workSystemId": "00000000-0000-4000-8000-000000000001",
+      "leaveGrantClass": "full",
+      "leaveGrantMethod": "hire_date",
+      "weeklyWorkdays": 5,
+      "expectedVersion": null
+    },
+    "personnel": {
+      "birthDate": "1990-01-01",
+      "gender": "female",
+      "address": "東京都",
+      "retireReason": null,
+      "expectedVersion": null
+    },
+    "punch": { "kind": "clock_in" }
+  },
+  "outputs": {
+    "Employee": {
+      "id": "string",
+      "employeeCode": "string",
+      "name": "string",
+      "hireDate": "string",
+      "version": "integer"
+    },
+    "Punch": {
+      "id": "string",
+      "employeeId": "string",
+      "kind": "string",
+      "source": "string",
+      "occurredAt": "integer",
+      "recordedAt": "integer"
+    },
+    "MonthlyReport": {
+      "employeeId": "string",
+      "workplaceId": "string",
+      "month": "string",
+      "isClosed": "boolean",
+      "period": "object",
+      "days": "array",
+      "totals": "object",
+      "warnings": "array"
+    },
+    "DailyReport": {
+      "employeeId": "string",
+      "workplaceId": "string",
+      "month": "string",
+      "date": "string",
+      "isClosed": "boolean",
+      "day": "object",
+      "warnings": "array"
+    },
+    "AttendanceContext": {
+      "employeeId": "string",
+      "employeeName": "string",
+      "serverTime": "integer",
+      "canPunch": "boolean",
+      "issues": "array",
+      "workplaces": "array",
+      "departments": "array",
+      "systems": "array"
+    }
+  },
+  "operations": {
+    "punch": "/api/attendance/punches",
+    "monthlyReport": "/api/attendance/employees/{id}/monthly",
+    "dailyReport": "/api/attendance/employees/{id}/daily",
+    "employees": "/api/employees",
+    "attendanceContext": "/api/attendance/employees/{id}/context"
+  }
+}
