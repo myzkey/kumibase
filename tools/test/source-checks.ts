@@ -17,6 +17,63 @@ function calleeName(expression: Expression): string {
   return "";
 }
 
+/** Public business errors must have a catalogue entry; native Error messages stay private. */
+export function publicProblemCodes(file: string, code: string, forwarded: ReadonlySet<string> = new Set()) {
+  const codes = new Set<string>(),
+    families = new Set<string>(),
+    unresolved: string[] = [];
+  const constructors = new Set([
+    "DomainError",
+    "ValidationError",
+    "ConflictError",
+    "ForbiddenError",
+    "NotFoundError",
+    "UnauthenticatedError",
+  ]);
+  const collect = (expression: Expression) => {
+    if (forwarded.has(code.slice(expression.start, expression.end))) return;
+    if (expression.type === "Literal" && typeof expression.value === "string") {
+      codes.add(expression.value);
+    } else if (expression.type === "ConditionalExpression") {
+      collect(expression.consequent);
+      collect(expression.alternate);
+    } else if (expression.type === "TemplateLiteral") {
+      if (!expression.expressions.length) codes.add(expression.quasis[0]?.value.cooked ?? "");
+      else families.add(expression.quasis.map((part) => part.value.cooked ?? "").join("*"));
+    } else unresolved.push(`${file}: uncheckable public error code at ${expression.start}`);
+  };
+  const program = parse(file, code);
+  new Visitor({
+    ImportDeclaration(node) {
+      for (const specifier of node.specifiers) {
+        if (
+          specifier.type === "ImportSpecifier" &&
+          specifier.imported.type === "Identifier" &&
+          constructors.has(specifier.imported.name)
+        )
+          constructors.add(specifier.local.name);
+      }
+    },
+  }).visit(program);
+  new Visitor({
+    NewExpression(node) {
+      if (!constructors.has(calleeName(node.callee).split(".").at(-1)!)) return;
+      const expression = node.arguments[0];
+      if (expression && expression.type !== "SpreadElement") collect(expression);
+      else unresolved.push(`${file}: missing public error code at ${node.start}`);
+    },
+    CallExpression(node) {
+      const name = calleeName(node.callee);
+      const index = name === "problem" ? 3 : name === "makeProblem" ? 2 : null;
+      const expression = index === null ? undefined : node.arguments[index];
+      // makeProblem serializes arbitrary codes, including unknown provider codes at the boundary.
+      if (name === "makeProblem" && expression?.type !== "Literal") return;
+      if (expression && expression.type !== "SpreadElement") collect(expression);
+    },
+  }).visit(program);
+  return { codes, families, unresolved };
+}
+
 export function auditActions(file: string, code: string): Set<string> {
   const actions = new Set<string>();
   let auditDepth = 0;

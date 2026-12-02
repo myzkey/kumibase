@@ -57,6 +57,29 @@ Better Auth owns `/api/auth/*`; business APIs use session cookies. Select compan
 
 Failures use `application/problem+json`. Branch on `code` and HTTP status, not translated prose. `Accept-Language: ja`/`en` selects safe titles/details; responses include `Content-Language` and vary by `Accept-Language`. Unknown languages fall back to Japanese. Codes, type URIs, statuses and wire schemas stay language-independent. Never expose arbitrary provider/DB exception messages.
 
+## Backend translation coverage
+
+The standalone checker compares the JSON structure of the typed TypeScript catalogues for UI, audit and API errors. Translated wording may differ; missing/extra keys, value types, empty messages and interpolation variables such as `{{name}}` must match.
+
+```sh
+pnpm lint:i18n
+pnpm lint:i18n --json                    # Machine-readable results
+pnpm lint:i18n ja.json en.json --keys    # Compare arbitrary JSON keys and types
+pnpm lint:i18n before.json after.json   # Compare values too, ignoring object key order
+```
+
+Exit codes are 0 for a match, 1 for differences, and 2 for invalid arguments or unreadable/invalid JSON. Array order and length matter. Reports contain difference paths and reasons, without printing source values.
+
+`pnpm check` parses public business errors to require Japanese and English catalogue entries for literal codes. Type checking catches inconsistent catalogue keys; tests catch empty text and Japanese text in the English catalogue. Error serializers and auth-error adapters require an explicit language argument, so omitting it fails type checking.
+
+API integration tests compare the language negotiated from `Accept-Language` with `Content-Language`, the `Vary: Accept-Language` token, and the catalogue text for every failed request. Coverage includes auth, input validation, body size, conflicts, 404, 500 and response contract failures.
+
+Runtime response validation also checks language headers, text and type URIs for application API errors, including API routes without a declared contract. A mismatch is replaced with a safe 500 error in the requested language and a fixed diagnostic is logged. Replacement updates the previous response's language headers and retains existing `Vary` conditions. This validates the shared output boundary; it does not mean every business branch on every endpoint has been executed in tests.
+
+Dynamic `invalid_<field>`, `<field>_required` and `<field>_too_long` codes use translated generic fallbacks. Forwarded leave-ledger errors are checked against the ledger code type and catalogue type. New dynamic code patterns or unreviewed forwarding expressions fail the source check. Unknown external provider codes receive safe generic explanations. This does not statically enumerate every possible dynamic or external provider code.
+
+See `tools/test/backend-i18n.test.ts`, `server/problem-locale.test.ts` and `server/testing/problem-response.test.ts`. Internal diagnostic logs and versioned Japanese legal register/CSV formats are outside this translation check.
+
 ## Main endpoints
 
 | Operation                    | Path                                                               |

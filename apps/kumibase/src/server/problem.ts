@@ -2,13 +2,13 @@ import type { z } from "@hono/zod-openapi";
 import type { Context } from "hono";
 
 import { problemMessagesEn } from "../api/problem-messages-en.ts";
-import { problemMessages } from "../api/problem-messages.ts";
+import { isProblemCode, problemMessages } from "../api/problem-messages.ts";
 import type { error } from "../api/schemas.ts";
 import { requestLanguage, type Language } from "../i18n/locale.ts";
 
 export type ProblemDetails = z.infer<typeof error>;
 export type ProblemStatus = 400 | 401 | 403 | 404 | 409 | 413 | 429 | 500;
-const titles: Record<string, string> = {
+const titles = {
   invalid_request: "入力形式が正しくありません",
   invalid_json: "JSON が正しくありません",
   unauthenticated: "認証が必要です",
@@ -23,7 +23,7 @@ const titles: Record<string, string> = {
   INVALID_EMAIL_OR_PASSWORD: "ログインできません",
   authentication_error: "認証できません",
 };
-const titlesEn: Record<string, string> = {
+const titlesEn: Record<keyof typeof titles, string> = {
   invalid_request: "Invalid input",
   invalid_json: "Invalid JSON",
   unauthenticated: "Authentication required",
@@ -38,24 +38,24 @@ const titlesEn: Record<string, string> = {
   INVALID_EMAIL_OR_PASSWORD: "Sign-in failed",
   authentication_error: "Authentication failed",
 };
-export const problemHeaders = {
+const isTitleCode = (code: string): code is keyof typeof titles => Object.hasOwn(titles, code);
+const problemHeaders = {
   "Content-Type": "application/problem+json",
-  "Content-Language": "ja",
   "Cache-Control": "no-store",
 };
 export function problemHeadersFor(language: Language) {
   return { ...problemHeaders, "Content-Language": language, Vary: "Accept-Language" };
 }
-export function describeProblem(baseUrl: string, code: string, language: Language = "ja") {
+export function describeProblem(baseUrl: string, code: string, language: Language) {
   const localizedTitles = language === "en" ? titlesEn : titles;
   const localizedMessages = language === "en" ? problemMessagesEn : problemMessages;
   return {
     type: new URL(`/api/problems/${encodeURIComponent(code)}`, new URL(baseUrl).origin).href,
     title:
-      (Object.hasOwn(localizedTitles, code) ? localizedTitles[code] : undefined) ??
+      (isTitleCode(code) ? localizedTitles[code] : undefined) ??
       (language === "en" ? "Unable to process request" : "リクエストを処理できません"),
     detail:
-      (Object.hasOwn(localizedMessages, code) ? localizedMessages[code] : undefined) ??
+      (isProblemCode(code) ? localizedMessages[code] : undefined) ??
       (code.endsWith("_too_long")
         ? language === "en"
           ? "The input exceeds the character limit."
@@ -66,21 +66,30 @@ export function describeProblem(baseUrl: string, code: string, language: Languag
     code,
   };
 }
-export function makeProblem(baseUrl: string, status: number, code: string, language: Language = "ja"): ProblemDetails {
+export function makeProblem(baseUrl: string, status: number, code: string, language: Language): ProblemDetails {
   return { ...describeProblem(baseUrl, code, language), status, instance: `urn:uuid:${crypto.randomUUID()}` };
 }
 export function problem<S extends ProblemStatus>(c: Context, baseUrl: string, status: S, code: string) {
   for (const header of ["content-length", "content-encoding", "etag"]) c.header(header, undefined);
   const language = requestLanguage(c.req.header("accept-language") ?? null);
-  return c.json(makeProblem(baseUrl, status, code, language), status, problemHeadersFor(language));
+  const vary = c.res.headers.get("vary");
+  const headers = problemHeadersFor(language);
+  if (
+    vary &&
+    !vary
+      .toLowerCase()
+      .split(",")
+      .some((token) => token.trim() === "accept-language")
+  )
+    headers.Vary = `${vary}, Accept-Language`;
+  else if (vary) headers.Vary = vary;
+  // Hono merges the old response headers when c.res is replaced; update them before returning.
+  for (const [name, value] of Object.entries(headers)) c.header(name, value);
+  return c.json(makeProblem(baseUrl, status, code, language), status, headers);
 }
 
 /** 認証サービスのエラーも同じ形式へ。プロバイダの message・入力・スタックは公開しない。 */
-export async function normalizeAuthError(
-  response: Response,
-  baseUrl: string,
-  language: Language = "ja",
-): Promise<Response> {
+export async function normalizeAuthError(response: Response, baseUrl: string, language: Language): Promise<Response> {
   if (response.status < 400) return response;
   let code =
     response.status === 429

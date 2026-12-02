@@ -8,10 +8,10 @@ import { findPgBin, startPgTestCluster } from "@kumibase/db-postgres/test-setup"
 import { openSqlite } from "@kumibase/db-sqlite/node";
 import * as sqliteSchema from "@kumibase/db-sqlite/schema";
 import type { MailMessage } from "@kumibase/platform-application";
-import { expect } from "vitest";
 
-import { error as problemSchema } from "../../api/schemas.ts";
+import { requestLanguage } from "../../i18n/locale.ts";
 import { compose, type ComposeInput } from "../compose.ts";
+import { assertProblemResponse } from "./problem-response.ts";
 
 /**
  * HTTP の API の結合テスト。同じシナリオを SQLite と PostgreSQL で走らせ、HTTP から見たふるまいが DB で変わらないことを確かめる。
@@ -100,15 +100,6 @@ if (pgBin) {
   ]);
 }
 
-function assertProblemResponse(res: Response, text: string): void {
-  if (res.status < 400) return;
-  expect(res.headers.get("content-type")).toMatch(/^application\/problem\+json/);
-  const problem = problemSchema.parse(JSON.parse(text));
-  expect(problem.status).toBe(res.status);
-  expect(problem.type).toBe(`${BASE}/api/problems/${problem.code}`);
-  expect(problem.instance).toMatch(/^urn:uuid:/);
-}
-
 function isJsonObject(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object";
 }
@@ -150,7 +141,7 @@ export function client(h: Harness, ip: string) {
         cookie = [...jar.values()].join("; ");
       }
       const text = await res.text();
-      assertProblemResponse(res, text);
+      assertProblemResponse(res, text, BASE, requestLanguage(new Headers(headers).get("accept-language")));
       const parsed: unknown = text ? JSON.parse(text) : null;
       if (parsed !== null && !isJsonObject(parsed)) throw new Error("unexpected_api_response");
       return { status: res.status, json: parsed };

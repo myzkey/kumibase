@@ -22,6 +22,7 @@
     "packages/*/src",
     "apps/*/src",
     "tools/test",
+    "tools/i18n",
     "apps/*/e2e",
     "apps/*/playwright.config.ts",
     "apps/*/scripts/*.ts"

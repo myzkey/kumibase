@@ -5,6 +5,7 @@
   "scripts": {
     "prepare": "node .husky/install.mjs",
     "commitlint": "commitlint",
+    "lint:i18n": "node tools/i18n/lint-catalogues.ts",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
@@ -16,7 +17,7 @@
     "lint:fix": "oxlint --type-aware --fix .",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "check": "pnpm data:check && pnpm --filter @kumibase/app api:check && pnpm typecheck && pnpm lint && pnpm format:check && pnpm docs:check && pnpm test",
+    "check": "pnpm lint:i18n && pnpm data:check && pnpm --filter @kumibase/app api:check && pnpm typecheck && pnpm lint && pnpm format:check && pnpm docs:check && pnpm test",
     "data:check": "node tools/data/generate-holidays.mjs --check"
   },
   "devDependencies": {

@@ -1,30 +1,53 @@
 import type { z } from "@hono/zod-openapi";
 import type { MiddlewareHandler } from "hono";
 
-import { problem } from "./problem.ts";
+import { error as problemSchema } from "../api/schemas.ts";
+import { requestLanguage } from "../i18n/locale.ts";
+import { describeProblem, problem } from "./problem.ts";
 import { findRouteContract } from "./route-contract.ts";
 /** 成功応答・エラー応答を検証し、契約違反の本文を返す前に止める。ログに利用者のデータを含めない。 */
 export function validateResponses(baseUrl: string): MiddlewareHandler {
   return async (c, next) => {
     await next();
     const contract = findRouteContract(c.req.method, c.req.path);
-    if (!contract) return;
-    const response = Object.entries(contract.responses).find(([status]) => Number(status) === c.res.status)?.[1];
+    const isError = c.res.status >= 400;
+    const apiPath = c.req.path === "/api" || c.req.path.startsWith("/api/");
+    if (!contract && (!isError || !apiPath)) return;
+    const response = Object.entries(contract?.responses ?? {}).find(([status]) => Number(status) === c.res.status)?.[1];
     let valid = false;
     try {
       const mediaType = c.res.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase();
       const representations: Record<string, { schema: z.ZodType }> = response?.content ?? {};
       const content = Object.entries(representations).find(([key]) => key === mediaType)?.[1];
       const payload: unknown = mediaType === "text/html" ? await c.res.clone().text() : await c.res.clone().json();
-      valid = content?.schema.safeParse(payload).success ?? false;
-      if (valid && mediaType === "application/problem+json")
+      valid = !contract || (content?.schema.safeParse(payload).success ?? false);
+      if (isError || mediaType === "application/problem+json") {
+        const parsed = problemSchema.safeParse(payload);
+        const language = requestLanguage(c.req.header("accept-language") ?? null);
+        const vary = (c.res.headers.get("vary") ?? "")
+          .toLowerCase()
+          .split(",")
+          .map((token) => token.trim());
         valid =
-          typeof payload === "object" && payload !== null && "status" in payload && payload.status === c.res.status;
+          valid &&
+          mediaType === "application/problem+json" &&
+          parsed.success &&
+          parsed.data.status === c.res.status &&
+          c.res.headers.get("content-language") === language &&
+          vary.includes("accept-language");
+        if (valid && parsed.success) {
+          const expected = describeProblem(baseUrl, parsed.data.code, language);
+          valid =
+            parsed.data.type === expected.type &&
+            parsed.data.title === expected.title &&
+            parsed.data.detail === expected.detail;
+        }
+      }
     } catch {
       /* 読めない本文も契約違反として扱う */
     }
     if (!valid) {
-      console.error(`[kumibase] response contract mismatch: ${contract.operationId}`);
+      console.error(`[kumibase] response contract mismatch: ${contract?.operationId ?? "unregistered"}`);
       c.res = problem(c, baseUrl, 500, "internal_error");
     }
   };

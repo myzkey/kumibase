@@ -1,6 +1,8 @@
 import { Hono } from "hono";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { problemMessagesEn } from "../api/problem-messages-en.ts";
+import { makeProblem, problemHeadersFor } from "./problem.ts";
 import { validateResponses } from "./response-validation.ts";
 
 afterEach(() => vi.restoreAllMocks());
@@ -75,4 +77,42 @@ it("宣言にないエラーステータスや旧形式のエラーも本文を�
     expect(result.headers.get("content-type")).toContain("application/problem+json");
     expect(await result.json()).toMatchObject({ code: "internal_error", status: 500 });
   }
+});
+
+describe("runtime error locale validation", () => {
+  const baseUrl = "https://kumibase.test";
+  it.each(["ja", "en"] as const)(
+    "preserves valid %s errors on routes without an OpenAPI contract",
+    async (language) => {
+      const body = makeProblem(baseUrl, 409, "period_already_closed", language);
+      const app = new Hono();
+      app.use("*", validateResponses(baseUrl));
+      app.get("/api/extension", () => Response.json(body, { status: 409, headers: problemHeadersFor(language) }));
+      const response = await app.request("/api/extension", { headers: { "accept-language": language } });
+      expect(response.status).toBe(409);
+      expect(await response.json()).toEqual(body);
+    },
+  );
+  it.each(["missing-language", "wrong-language", "missing-vary", "wrong-body", "raw-json"])(
+    "detects and replaces %s without exposing the original response",
+    async (failure) => {
+      const log = vi.spyOn(console, "error").mockImplementation(() => {});
+      const headers = new Headers(problemHeadersFor("en"));
+      let body = makeProblem(baseUrl, 409, "period_already_closed", "en");
+      if (failure === "missing-language") headers.delete("content-language");
+      if (failure === "wrong-language") headers.set("content-language", "ja");
+      if (failure === "missing-vary") headers.set("vary", "Origin");
+      if (failure === "wrong-body") body = makeProblem(baseUrl, 409, "period_already_closed", "ja");
+      if (failure === "raw-json") headers.set("content-type", "application/json");
+      const app = new Hono();
+      app.use("*", validateResponses(baseUrl));
+      app.get("/api/extension", () => Response.json(body, { status: 409, headers }));
+      const response = await app.request("/api/extension", { headers: { "accept-language": "en-US" } });
+      expect(response.status).toBe(500);
+      expect(response.headers.get("content-language")).toBe("en");
+      expect(response.headers.get("vary")).toContain("Accept-Language");
+      expect(await response.json()).toMatchObject({ code: "internal_error", detail: problemMessagesEn.internal_error });
+      expect(log).toHaveBeenCalledExactlyOnceWith("[kumibase] response contract mismatch: unregistered");
+    },
+  );
 });

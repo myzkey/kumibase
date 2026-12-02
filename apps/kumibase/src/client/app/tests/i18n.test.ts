@@ -107,7 +107,7 @@ describe("Japanese/English application language", () => {
       "workplace_not_configured",
       "work_system_not_configured",
       "calendar_not_effective",
-    ]) {
+    ] as const) {
       const error = new ApiError(409, code);
       expect(messageOf(error)).not.toBe(t("処理を完了できませんでした。時間をおいて再試行してください。"));
       await setLanguage("en");

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { auditActions, translationViolations } from "./source-checks.ts";
+import { auditActions, publicProblemCodes, translationViolations } from "./source-checks.ts";
 
 describe("source checks without the TypeScript compiler API", () => {
   it("collects direct, conditional and nested audit events after Unicode source text", () => {
@@ -43,5 +43,36 @@ describe("source checks without the TypeScript compiler API", () => {
   it("does not silently skip unparsable input", () => {
     expect(() => translationViolations("broken.tsx", "function {")).toThrow("broken.tsx");
     expect(() => auditActions("broken.ts", "const =")).toThrow("broken.ts");
+  });
+});
+
+describe("public backend error extraction", () => {
+  it("tracks namespace and aliased constructors, conditionals and HTTP error codes", () => {
+    const result = publicProblemCodes(
+      "service.ts",
+      `
+      import { ValidationError as InputError } from '@kumibase/platform-domain';
+      throw new InputError('invalid_duration');
+      throw new P.ConflictError(active ? 'stale_version' : 'period_closed');
+      problem(c, base, 403, 'forbidden');
+      makeProblem(base, 500, 'internal_error', language);
+      throw new Error('private diagnostic');
+    `,
+    );
+    expect([...result.codes]).toEqual([
+      "invalid_duration",
+      "stale_version",
+      "period_closed",
+      "forbidden",
+      "internal_error",
+    ]);
+    expect(result.unresolved).toEqual([]);
+  });
+  it("records dynamic families and rejects unaudited forwarding", () => {
+    const code = "throw new ValidationError(`invalid_${field}`); throw new P.ConflictError(ledger.errors[0]!.code);";
+    expect([...publicProblemCodes("service.ts", code).families]).toEqual(["invalid_*"]);
+    expect(publicProblemCodes("service.ts", code).unresolved).toHaveLength(1);
+    expect(publicProblemCodes("service.ts", code, new Set(["ledger.errors[0]!.code"])).unresolved).toEqual([]);
+    expect(publicProblemCodes("service.ts", "throw new ValidationError(unknown);").unresolved).toHaveLength(1);
   });
 });

@@ -67,18 +67,18 @@ describe("RFC 9457 のエラーレスポンス", () => {
     expect(JSON.stringify(log.mock.calls)).not.toMatch(/秘密|SQL|password/);
   });
   it("発生ごとに instance が異なり、同じ問題の type・title は固定する", () => {
-    const first = makeProblem(BASE, 409, "stale_version"),
-      second = makeProblem(BASE, 409, "stale_version");
+    const first = makeProblem(BASE, 409, "stale_version", "ja"),
+      second = makeProblem(BASE, 409, "stale_version", "ja");
     expect(first.instance).not.toBe(second.instance);
     expect(first.type).toBe(second.type);
     expect(first.title).toBe(second.title);
-    expect(makeProblem("https://user:secret@kumibase.test/base?token=secret", 409, "stale_version").type).toBe(
+    expect(makeProblem("https://user:secret@kumibase.test/base?token=secret", 409, "stale_version", "ja").type).toBe(
       `${BASE}/api/problems/stale_version`,
     );
   });
   it("type URI をログインなしで参照でき、JSON と HTML の説明が実際の応答と一致する", async () => {
     const server = app(),
-      definition = makeProblem(BASE, 409, "stale_version"),
+      definition = makeProblem(BASE, 409, "stale_version", "ja"),
       response = await server.request(definition.type);
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({
@@ -118,7 +118,7 @@ describe("RFC 9457 のエラーレスポンス", () => {
         },
       },
     );
-    const normalized = await normalizeAuthError(response, BASE);
+    const normalized = await normalizeAuthError(response, BASE, "ja");
     await inspect(normalized, 429, "rate_limited");
     expect(normalized.headers.get("retry-after")).toBe("60");
     expect(normalized.headers.getSetCookie()).toEqual(["session=; Max-Age=0"]);
@@ -128,12 +128,13 @@ describe("RFC 9457 のエラーレスポンス", () => {
       await normalizeAuthError(
         Response.json({ code: "INVALID_EMAIL_OR_PASSWORD", message: "秘密" }, { status: 503 }),
         BASE,
+        "ja",
       ),
       503,
       "internal_error",
     );
     const success = Response.json({ success: true }, { headers: { "set-cookie": "session=new" } });
-    expect(await normalizeAuthError(success, BASE)).toBe(success);
+    expect(await normalizeAuthError(success, BASE, "ja")).toBe(success);
   });
   it("Better Auth のエラーも HTTP 境界で変換する", async () => {
     const auth = {

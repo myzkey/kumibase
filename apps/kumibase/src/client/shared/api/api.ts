@@ -1,5 +1,5 @@
 import { problemMessagesEn } from "../../../api/problem-messages-en.ts";
-import { problemMessages as messages } from "../../../api/problem-messages.ts";
+import { isProblemCode, problemMessages as messages } from "../../../api/problem-messages.ts";
 import { currentLanguage, t } from "../i18n/index.ts";
 import { identifyProblem, readProblem, type ReceivedProblem } from "./problem.ts";
 /** セッションは Cookie、会社はリクエストごとに固定する。 */
@@ -86,7 +86,7 @@ export async function customFetch<T>(path: string, options: ApiOptions = {}): Pr
 export function messageOf(error: unknown): string {
   if (!(error instanceof ApiError)) return t("通信に失敗しました。時間をおいて再試行してください。");
   const localized = currentLanguage() === "en" ? problemMessagesEn : messages;
-  if (Object.hasOwn(localized, error.code)) return localized[error.code]!;
+  if (isProblemCode(error.code)) return localized[error.code];
   if (error.code.endsWith("_too_long")) return t("入力が文字数の上限を超えています。");
   if (error.status === 403) return t("この操作の権限がありません。");
   if (error.status === 404) return t("対象が見つかりません。最新の情報を読み込んでください。");

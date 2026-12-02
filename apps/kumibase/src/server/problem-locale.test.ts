@@ -1,6 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { ConflictError } from "@kumibase/platform-domain";
+import { describe, expect, expectTypeOf, it, vi } from "vitest";
 
 import { problemMessagesEn } from "../api/problem-messages-en.ts";
+import type { Language } from "../i18n/locale.ts";
 import { createHttpApp, type HttpDeps } from "./http.ts";
 import { describeProblem, makeProblem, normalizeAuthError } from "./problem.ts";
 
@@ -8,15 +10,22 @@ const baseUrl = "https://kumibase.test";
 const app = () =>
   createHttpApp({ baseUrl, platform: {}, auth: { authenticate: async () => null } } as unknown as HttpDeps);
 describe("localized Problem Details", () => {
+  it("requires an explicit language at every serializer and auth adapter call", () => {
+    expectTypeOf<typeof makeProblem>().parameters.toEqualTypeOf<[string, number, string, Language]>();
+    expectTypeOf<typeof describeProblem>().parameters.toEqualTypeOf<[string, string, Language]>();
+    expectTypeOf<typeof normalizeAuthError>().parameters.toEqualTypeOf<[Response, string, Language]>();
+  });
   it("keeps codes, type URIs and statuses invariant, with unique correlation IDs", () => {
-    for (const code of Object.keys(problemMessagesEn)) {
+    for (const [code, message] of Object.entries(problemMessagesEn)) {
       const ja = makeProblem(baseUrl, 409, code, "ja"),
         en = makeProblem(baseUrl, 409, code, "en");
       expect(en.code).toBe(ja.code);
       expect(en.type).toBe(ja.type);
       expect(en.status).toBe(ja.status);
       expect(en.instance).not.toBe(ja.instance);
-      expect(en.detail).toBe(problemMessagesEn[code]);
+      expect(en.detail).toBe(message);
+      expect(en.title.trim()).not.toBe("");
+      expect(ja.title.trim()).not.toBe("");
       expect(en.title).not.toMatch(/[ぁ-んァ-ヶ一-龠]/u);
     }
   });
@@ -54,6 +63,16 @@ describe("localized Problem Details", () => {
       expect(describeProblem(baseUrl, code, "en").detail).toEqual(expect.any(String));
     }
   });
+  it("keeps the locale headers and status for a HEAD error without a response body", async () => {
+    const response = await app().request(baseUrl + "/api/employees", {
+      method: "HEAD",
+      headers: { "accept-language": "en" },
+    });
+    expect(response.status).toBe(401);
+    expect(response.headers.get("content-language")).toBe("en");
+    expect(response.headers.get("vary")).toContain("Accept-Language");
+    expect(await response.text()).toBe("");
+  });
   it("normalises auth errors in English without leaking provider input or losing headers", async () => {
     const result = await normalizeAuthError(
       Response.json(
@@ -79,5 +98,75 @@ describe("localized Problem Details", () => {
       "en",
     );
     expect((await unavailable.json()).code).toBe("internal_error");
+  });
+  it("localises schema, oversized-body, conflict, not-found, auth-limit and internal errors", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      for (const [path, init, status, dependencies] of [
+        ["/api/setup", { method: "POST", body: "{}", headers: { "content-type": "application/json" } }, 400, {}],
+        ["/api/setup", { method: "POST", body: "x".repeat(65537) }, 413, {}],
+        [
+          "/api/setup",
+          {},
+          409,
+          {
+            platform: {
+              setup: {
+                isRequired: async () => {
+                  throw new ConflictError("period_already_closed");
+                },
+              },
+            },
+          },
+        ],
+        ["/api/missing", {}, 404, { auth: { authenticate: async () => ({ userId: crypto.randomUUID() }) } }],
+        [
+          "/api/auth/sign-in/email",
+          {},
+          429,
+          { auth: { handler: async () => Response.json({ message: "secret" }, { status: 429 }) } },
+        ],
+        [
+          "/api/setup",
+          {},
+          500,
+          {
+            platform: {
+              setup: {
+                isRequired: async () => {
+                  throw new Error("secret");
+                },
+              },
+            },
+          },
+        ],
+        ["/api/setup", {}, 500, { platform: { setup: { isRequired: async () => undefined } } }],
+      ] as const) {
+        const server = createHttpApp({
+          baseUrl,
+          platform: {},
+          auth: { authenticate: async () => null },
+          ...dependencies,
+        } as unknown as HttpDeps);
+        const response = await server.request(baseUrl + path, {
+          ...init,
+          headers: { ...("headers" in init ? init.headers : {}), "accept-language": "en" },
+        });
+        expect(response.status, path).toBe(status);
+        expect(response.headers.get("content-language")).toBe("en");
+        expect(
+          response.headers
+            .get("vary")
+            ?.toLowerCase()
+            .split(",")
+            .map((part) => part.trim()),
+        ).toContain("accept-language");
+        const body = await response.json();
+        expect(body).toMatchObject(describeProblem(baseUrl, body.code, "en"));
+        expect(JSON.stringify(body)).not.toMatch(/[ぁ-んァ-ヶ一-龠]|secret/u);
+      }
+    } finally {
+      log.mockRestore();
+    }
   });
 });
