@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  "workspaces": {
+    ".": {
+      // Standalone review probes record how the existing review evidence was reproduced.
+      "entry": [
+        "docs/reviews/attendance/evidence/calculation-probes.ts",
+        "docs/reviews/attendance/evidence/invariant-probes.ts",
+        "docs/reviews/attendance/evidence/ops-probes.ts",
+        "docs/reviews/attendance/evidence/policy-probe.mjs",
+      ],
+    },
+    "apps/kumibase": {
+      // build-node.mjs constructs this esbuild entry with path.join().
+      "entry": ["src/entry-node.ts"],
+    },
+    "packages/poc-auth": {
+      // CLI-only schema generation configs and the standalone Worker proof of concept.
+      "entry": ["src/cli-config-pg.ts", "src/cli-config-sqlite.ts", "src/worker.ts"],
+      "drizzle": { "config": ["drizzle.pg.config.ts", "drizzle.sqlite.config.ts"] },
+    },
+  },
+}

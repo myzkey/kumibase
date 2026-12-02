@@ -130,6 +130,12 @@ See [MHLW agreement guidance](https://www.mhlw.go.jp/content/001202904.pdf) and 
 
 ## Development
 
+### Unused file detection
+
+`pnpm lint:unused` runs Knip across all workspaces. It also runs through `pnpm lint`, `pnpm check`, the Husky pre-commit hook and GitHub Actions, and fails when unused files are found. This command checks files; unused exports and package dependencies are outside its scope.
+
+`knip.jsonc` declares the Node entry assembled dynamically by the build script, the auth proof-of-concept Worker and schema-generation configs, and standalone scripts that reproduce review evidence. Tests, frontend code, Rspress and package public entries are also analysed. Generated files and build outputs are not promoted to entries to suppress findings. Update the configuration when an actual entry is added or renamed, and verify references and purpose before deleting files.
+
 Use Node 24+ and the repository's pnpm version.
 
 ```sh

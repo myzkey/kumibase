@@ -6,3 +6,7 @@ allowBuilds:
   better-sqlite3: true
   esbuild: true
   workerd: true
+
+minimumReleaseAgeExclude:
+  - globster@1.0.0
+  - knip@6.50.0

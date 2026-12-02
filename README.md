@@ -96,6 +96,7 @@ React画面の `apps/kumibase/src/client/` はFeature-Sliced Designで構成す�
 pnpm install
 pnpm check       # API・型・lint・整形・サポートサイト・テストを検査
 pnpm lint:i18n  # 日英辞書のキー・型・空の文言・埋め込み変数を検査
+pnpm lint:unused # Knipで未使用ファイルを検査（lint・check・pre-commit・CIにも含む）
 pnpm test:coverage # 単体・結合テストの実行範囲をcoverage/へ出力
 pnpm docs:dev    # 利用者向けサポートサイト
 pnpm docs:build  # サポートサイトを静的ファイルへ出力
