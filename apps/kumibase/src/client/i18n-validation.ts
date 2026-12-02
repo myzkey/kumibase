@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { i18n, t } from "./i18n.ts";
+import { onLanguageChange, t } from "./i18n.ts";
 
 type InvalidState = Pick<
   ValidityState,
@@ -57,13 +57,13 @@ export function useLocalizedValidation() {
     document.addEventListener("input", clear, true);
     document.addEventListener("change", clear, true);
     document.addEventListener("reset", clearAll, true);
-    i18n.on("languageChanged", clearAll);
+    const unsubscribe = onLanguageChange(clearAll);
     return () => {
       document.removeEventListener("invalid", invalid, true);
       document.removeEventListener("input", clear, true);
       document.removeEventListener("change", clear, true);
       document.removeEventListener("reset", clearAll, true);
-      i18n.off("languageChanged", clearAll);
+      unsubscribe();
     };
   }, []);
 }

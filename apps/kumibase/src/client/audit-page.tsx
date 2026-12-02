@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import * as ep from "../api/generated/client.ts";
+import { auditAction, auditField, auditSubject, auditValue } from "./audit-format.ts";
 import { t, useTranslation, intlLocale } from "./i18n.ts";
 import type { Workspace } from "./types.ts";
 import { LoadState, PageTitle, Panel, useGet } from "./ui.tsx";
@@ -19,18 +20,18 @@ export function AuditPage({ workspace }: { workspace: Workspace }) {
         <LoadState {...records} />
         {records.data?.items.map((r) => (
           <article key={r.id} className="panel">
-            <h3>{r.action}</h3>
+            <h3>{auditAction(r.action)}</h3>
             <p>
               {new Date(r.at * 1000).toLocaleString(intlLocale(), { timeZone: "Asia/Tokyo" })} ／{" "}
               {r.sealed ? t("封印済み") : t("封印待ち")}
             </p>
             <p>{t("実行者：{{value1}}", { value1: r.actorUserId ?? t("システム") })}</p>
-            <p>{t("対象：{{value1}}", { value1: r.subject })}</p>
+            <p>{t("対象：{{value1}}", { value1: auditSubject(r.subject) })}</p>
             <dl>
               {Object.entries(r.data).map(([k, v]) => (
                 <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{Array.isArray(v) ? v.join("、") : String(v ?? "—")}</dd>
+                  <dt>{auditField(k)}</dt>
+                  <dd>{auditValue(r.action, k, v)}</dd>
                 </div>
               ))}
             </dl>

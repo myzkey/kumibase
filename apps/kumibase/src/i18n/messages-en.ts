@@ -1,5 +1,7 @@
+import { auditMessagesEn } from "./audit-messages-en.ts";
 import type { messagesJa } from "./messages-ja.ts";
 export const messagesEn = {
+  ...auditMessagesEn,
   "入力または選択してください。": "Enter a value or make a selection.",
   "有効なメールアドレスを入力してください。": "Enter a valid email address.",
   "{{value1}}以上の値を入力してください。": "Enter a value of at least {{value1}}.",

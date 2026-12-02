@@ -114,6 +114,28 @@ test("English administration, live success messages and all primary screens reta
   ] as const) {
     await page.getByRole("link", { name: en(key), exact: true }).click();
     await expect(page.locator("main h1")).toBeVisible();
+    if (key === "監査履歴") {
+      const companyRecord = page
+        .getByRole("article")
+        .filter({ has: page.getByRole("heading", { name: "Company registered", exact: true }) });
+      await expect(companyRecord).toContainText("Enterprise size");
+      await expect(companyRecord).toContainText("Small or medium enterprise");
+      const invitationRecord = page
+        .getByRole("article")
+        .filter({ has: page.getByRole("heading", { name: "Invitation issued", exact: true }) });
+      await expect(invitationRecord).toContainText("Initial administrator");
+      await expect(invitationRecord).toContainText("Administrator");
+      await expect(page.locator("main")).not.toContainText("tenant.create");
+      await expect(page.locator("main")).not.toContainText("bootstrap_admin");
+      const beforeSwitch = writes.length;
+      await switchLanguage(page, "ja");
+      await expect(page.getByRole("heading", { name: "会社を登録", exact: true })).toBeVisible();
+      await expect(page.locator("main")).toContainText("中小企業");
+      await expect(page.locator("main")).toContainText("初回管理者");
+      await switchLanguage(page, "en");
+      await expect(companyRecord).toBeVisible();
+      expect(writes.length).toBe(beforeSwitch);
+    }
     await noUntranslatedText(page);
     await noOverflow(page);
   }

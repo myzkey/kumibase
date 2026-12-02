@@ -155,14 +155,14 @@ export function PayrollHandoffPanel({
                 {r.beforeAbsences.map((a) => (
                   <p key={a.id}>
                     {a.start}〜{a.end} ／ {a.kind} ／ {a.paid ? t("有給") : t("無給")} ／{" "}
-                    {a.unit === "day" ? t("日単位") : t("1日{{value1}}秒", { value1: a.secondsPerDay })}
+                    {a.unit === "day" ? t("日単位") : t("1日{{value1}}秒", { value1: a.secondsPerDay ?? "—" })}
                   </p>
                 ))}
                 <h4>{t("修正後の年休以外の休業")}</h4>
                 {r.afterAbsences.map((a) => (
                   <p key={a.id}>
                     {a.start}〜{a.end} ／ {a.kind} ／ {a.paid ? t("有給") : t("無給")} ／{" "}
-                    {a.unit === "day" ? t("日単位") : t("1日{{value1}}秒", { value1: a.secondsPerDay })}
+                    {a.unit === "day" ? t("日単位") : t("1日{{value1}}秒", { value1: a.secondsPerDay ?? "—" })}
                   </p>
                 ))}
                 <p>

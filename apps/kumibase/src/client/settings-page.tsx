@@ -110,7 +110,7 @@ export function SettingsPage({ workspace }: { workspace: Workspace }) {
                           d.kind === "fixed"
                             ? t("固定時間制")
                             : d.kind === "flex"
-                              ? t("フレックス・{{value1}}か月清算", { value1: d.flex?.settlementMonths })
+                              ? t("フレックス・{{value1}}か月清算", { value1: d.flex?.settlementMonths ?? "—" })
                               : t("1か月単位の変形労働時間制"),
                         value2: d.effectiveFrom,
                         value3: d.schedule

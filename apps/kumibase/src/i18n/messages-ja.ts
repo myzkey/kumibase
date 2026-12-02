@@ -1,4 +1,7 @@
+import { auditMessagesJa } from "./audit-messages-ja.ts";
+
 export const messagesJa = {
+  ...auditMessagesJa,
   "入力または選択してください。": "入力または選択してください。",
   "有効なメールアドレスを入力してください。": "有効なメールアドレスを入力してください。",
   "{{value1}}以上の値を入力してください。": "{{value1}}以上の値を入力してください。",
@@ -917,4 +920,4 @@ export const messagesJa = {
   "（現在の確定版）": "（現在の確定版）",
   "（解除・再締め後の再照合が必要）": "（解除・再締め後の再照合が必要）",
   "＋ 従業員を登録": "＋ 従業員を登録",
-};
+} as const;

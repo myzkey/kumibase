@@ -50,7 +50,7 @@ export function SupportedScopePanel({ workspace: w, workplaceId }: { workspace: 
       {state.data?.confirmed ? (
         <Notice tone="success">
           {t("確認済み：{{value1}}。対象者や制度が変わるときは確認を取り消し、適用を見直してください。", {
-            value1: state.data.reference,
+            value1: state.data.reference ?? "—",
           })}
         </Notice>
       ) : (

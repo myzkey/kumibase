@@ -1,12 +1,13 @@
 import { createInstance } from "i18next";
-import { initReactI18next } from "react-i18next";
+import { initReactI18next, useTranslation as useReactTranslation } from "react-i18next";
 
 import { languageFromLocale, languageStorageKey, preferredLanguage, type Language } from "../i18n/locale.ts";
 import { messagesEn } from "../i18n/messages-en.ts";
 import { messagesJa } from "../i18n/messages-ja.ts";
+import type { Translate } from "../i18n/translation-contract.ts";
 
-export { useTranslation } from "react-i18next";
 export type { Language } from "../i18n/locale.ts";
+export type { TranslationKey } from "../i18n/translation-contract.ts";
 
 export function initialLanguage(storage?: Pick<Storage, "getItem">, locales: readonly string[] = []): Language {
   try {
@@ -29,7 +30,7 @@ function browserLanguage(): Language {
   return initialLanguage(storage, navigator.languages);
 }
 
-export const i18n = createInstance();
+const i18n = createInstance();
 void i18n.use(initReactI18next).init({
   resources: { ja: { translation: messagesJa }, en: { translation: messagesEn } },
   lng: browserLanguage(),
@@ -44,7 +45,22 @@ void i18n.use(initReactI18next).init({
 
 export const currentLanguage = (): Language => languageFromLocale(i18n.resolvedLanguage ?? i18n.language) ?? "ja";
 export const intlLocale = () => (currentLanguage() === "ja" ? "ja-JP" : "en-US");
-export const t = (key: string, values: Record<string, unknown> = {}): string => i18n.t(key, values);
+function translateText(key: string, values: Record<string, string | number>): string {
+  return i18n.t(key, values);
+}
+export const t: Translate = (key, ...args) => translateText(key, args[0] ?? {});
+
+export function onLanguageChange(listener: () => void): () => void {
+  i18n.on("languageChanged", listener);
+  return () => {
+    i18n.off("languageChanged", listener);
+  };
+}
+
+export function useTranslation(): { t: Translate } {
+  useReactTranslation();
+  return { t };
+}
 
 function updateDocument() {
   if (typeof document === "undefined") return;

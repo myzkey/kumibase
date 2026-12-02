@@ -190,7 +190,7 @@ function PunchBoard({
           {latest && (
             <p className="last-punch">
               {t("直近の記録：{{value1}} {{value2}}", {
-                value1: punchLabels()[latest.kind],
+                value1: punchLabels()[latest.kind] ?? latest.kind,
                 value2: timestamp(latest.occurredAt, zone),
               })}
             </p>

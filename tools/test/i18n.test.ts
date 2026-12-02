@@ -4,6 +4,7 @@ import { join } from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
+import { auditMessagesJa } from "../../apps/kumibase/src/i18n/audit-messages-ja.ts";
 import { messagesJa } from "../../apps/kumibase/src/i18n/messages-ja.ts";
 
 const root = new URL("../../", import.meta.url).pathname;
@@ -13,6 +14,38 @@ const files = (dir: string): string[] =>
     entry.isDirectory() ? files(join(dir, entry.name)) : [join(dir, entry.name)],
   );
 describe("bilingual source coverage", () => {
+  it("provides labels for emitted audit actions, including actions assembled from defined event kinds", () => {
+    const actions = new Set([
+      "closing.close",
+      "closing.reopen",
+      "labor_record.delivery",
+      "labor_record.receipt",
+      "labor_record.inventory",
+      "labor_record.hold",
+      "labor_record.release",
+    ]);
+    for (const folder of ["platform-domain", "attendance-domain", "platform-application", "attendance-application"]) {
+      for (const file of files(join(root, "packages", folder, "src")).filter(
+        (path) => path.endsWith(".ts") && !path.endsWith(".test.ts") && !path.includes("/testing/"),
+      )) {
+        const source = ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true);
+        function collect(node: ts.Node) {
+          if (ts.isStringLiteral(node) && /^[a-z_]+\.[a-z_]+$/.test(node.text)) actions.add(node.text);
+          ts.forEachChild(node, collect);
+        }
+        function visit(node: ts.Node) {
+          if (
+            ts.isCallExpression(node) &&
+            /(AuditAction\.of|\.event|\.changed|\.revised)$/.test(node.expression.getText(source))
+          )
+            node.arguments.forEach(collect);
+          ts.forEachChild(node, visit);
+        }
+        visit(source);
+      }
+    }
+    for (const action of actions) expect(Object.hasOwn(auditMessagesJa, `audit.action.${action}`), action).toBe(true);
+  });
   it("routes every authored Japanese UI literal through a known translation key", () => {
     const failures: string[] = [];
     for (const file of files(join(root, "apps/kumibase/src/client")).filter(
@@ -26,6 +59,13 @@ describe("bilingual source coverage", () => {
         file.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
       );
       function visit(node: ts.Node) {
+        if (
+          ts.isImportDeclaration(node) &&
+          ts.isStringLiteral(node.moduleSpecifier) &&
+          ["i18next", "react-i18next"].includes(node.moduleSpecifier.text) &&
+          !file.endsWith("/i18n.ts")
+        )
+          failures.push(`${file}: import translations through the application adapter`);
         if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isJsxText(node)) {
           if (japanese.test(node.text)) {
             const parent = node.parent;

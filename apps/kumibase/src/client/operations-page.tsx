@@ -371,7 +371,7 @@ function RequestDecision({
                 ? t("1日")
                 : r.leave.unit === "half"
                   ? t("半日")
-                  : t("{{value1}}時間", { value1: r.leave.hours }),
+                  : t("{{value1}}時間", { value1: r.leave.hours ?? "—" }),
           })}
         </p>
       )}
@@ -479,7 +479,11 @@ function Leave({ workspace: w, employee }: { workspace: Workspace; employee: str
           {leave.data.usages.map((u) => (
             <p key={u.id}>
               {u.date}　
-              {u.unit === "day" ? t("1日") : u.unit === "half" ? t("半日") : t("{{value1}}時間", { value1: u.hours })}
+              {u.unit === "day"
+                ? t("1日")
+                : u.unit === "half"
+                  ? t("半日")
+                  : t("{{value1}}時間", { value1: u.hours ?? "—" })}
               {u.cancelledAt ? t("（取消し）") : ""}
             </p>
           ))}
@@ -767,7 +771,7 @@ function Closing({ workspace: w }: { workspace: Workspace }) {
         >
           <p>
             {closing.data?.isClosed
-              ? t("確定済み（締め連番 {{value1}}）", { value1: closing.data.closingSeq })
+              ? t("確定済み（締め連番 {{value1}}）", { value1: closing.data.closingSeq ?? "—" })
               : t("未確定")}
           </p>
           {!closing.data?.isClosed ? (

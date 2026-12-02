@@ -64,8 +64,8 @@ describe("Japanese/English application language", () => {
     expect(roleLabels().admin).toBe("Administrator");
     expect(punchLabels().clock_in).toBe("Clock in");
     const input = "<img src=x onerror=alert(1)>株式会社 山田";
-    expect(t("{{value1}}の勤怠", { value1: input })).toContain(input);
-    expect(t("{{value1}}の勤怠", { value1: input })).not.toContain("{{");
+    expect(t("対象：{{value1}}", { value1: input })).toContain(input);
+    expect(t("対象：{{value1}}", { value1: input })).not.toContain("{{");
   });
   it("localises dates/weekdays without changing JST dates or duration quantities", async () => {
     const instant = Date.UTC(2026, 11, 1, 15, 1, 2) / 1000;
