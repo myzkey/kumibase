@@ -4,7 +4,16 @@ description: Review attendance, close/reopen periods, export versioned CSV and r
 ---
 # Closing and payroll handoff
 
+> Screenshots use a fictional company and employee. Dates, balances and attendance are examples, not values to copy into your own records.
+
 Administrators/HR select a workplace and payroll month in closing/exports. Closing fixes a version of the records; it does not make unlawful work lawful.
+
+![Closing and exports screen with workplace, payroll month and period review](/screenshots/en/monthly-closing.png)
+
+1. Open **Closing & exports**.
+2. Select the workplace and payroll month. This screenshot shows an unclosed period, not a successful close.
+3. Complete the checks below and close only a period that has ended.
+4. Confirm the closed status and sequence number before selecting that version in the payroll CSV section further down the screen.
 
 ## Before closing
 

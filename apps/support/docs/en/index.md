@@ -36,6 +36,10 @@ features:
 | Run your own server | [Self-hosting](./operations/install.md) |
 | Switch Japanese/English | [Language settings](./guide/language.md) |
 
+## Follow the screens
+
+Employees can start with [Punching and attendance](./guide/punch.md), then [Correction requests](./guide/requests.md). HR operators can follow [Initial setup](./guide/setup.md), [Leave management](./guide/leave.md) and [Closing and payroll](./guide/closing-payroll.md). The guides include Japanese/English screenshots and checks after each operation. [Language settings](./guide/language.md) also shows mobile screens. Screen examples were verified against the implementation on December 3, 2026.
+
 :::info Current scope
 Kumibase is in development. Initial operation covers ordinary industries, fixed hours, a forty-hour week, a fixed weekly calendar-day statutory holiday and hire-date-based annual leave. Calculation libraries and complete operational workflows have different scope. Check [Eligibility and limitations](./guide/scope.md) before adoption.
 :::

@@ -4,7 +4,13 @@ description: Effective-date settings, future amendments/cancellations and versio
 ---
 # Work rules and future settings
 
+> Screenshots use a fictional company and employee. Dates, balances and attendance are examples, not values to copy into your own records.
+
 Calculations use history effective on the target date rather than overwrite past conditions with today's values.
+
+![Work rule settings form with the effective date, week start, closing day and holidays](/screenshots/en/work-rules.png)
+
+In **Settings**, select the workplace and effective date in the work-rule form. Reconcile values with company rules and choose **Save**. Configure the holiday calendar too. Confirm the saved status, then select the target date again to inspect the stored settings. The screenshot was taken after the initial settings were saved and shows the next future effective date. The initially fixed week start and closing day cannot be changed.
 
 | Level | Main settings |
 | --- | --- |

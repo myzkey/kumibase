@@ -4,11 +4,30 @@ description: Record work and actual breaks, retry uncertain saves and inspect da
 ---
 # Punching and attendance
 
+> Screenshots use a fictional company and employee. Dates, balances and attendance are examples, not values to copy into your own records.
+
 ## Record work and breaks
 
 Open **Punch** in your own account and record **Clock in → Start break → End break → Clock out** as appropriate. The app uses time obtained from the server rather than relying solely on the device clock.
 
 If punching is blocked, ask HR to check your employee link, employment period, employment terms, attendance assignment, rules, holiday calendar and workplace scope confirmation.
+
+## Follow the screen
+
+![Employee punch screen before work, with Clock in available](/screenshots/en/punch-ready.png)
+
+1. Choose **Clock in** once when work starts.
+2. Confirm the success message and that **Start break** and **Clock out** become available.
+3. Choose **Start break** when the actual break starts and **End break** when it ends.
+4. Choose **Clock out** when work finishes and confirm it was recorded.
+
+![Working state after clock-in, with Start break and Clock out available](/screenshots/en/punch-working.png)
+
+Available buttons follow the recorded punch sequence. If an action is unavailable, inspect the records rather than substitute a different punch.
+
+![Mobile-width employee punch screen during work](/screenshots/en/punch-mobile.png)
+
+The mobile flow uses the same sequence. Use the navigation above the content to open **My attendance** or **Requests & approvals**.
 
 ## When the connection is interrupted
 
@@ -29,6 +48,10 @@ Open your attendance or the attendance list and choose the employee, workplace a
 | Recorded breaks | Breaks actually recorded through punches/corrections. |
 
 Do not add all columns to obtain actual hours or wages. Reconcile overlapping attributes and premiums with payroll.
+
+![My attendance monthly table showing daily hours and warnings](/screenshots/en/attendance-month.png)
+
+Choose a month and select a date button to open daily details. Close the dialog with its close button or `Esc`. Review missing scheduled-day records and other warnings as well as the totals; open requests/approvals when a correction is needed.
 
 | Warning | Action |
 | --- | --- |

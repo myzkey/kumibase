@@ -4,6 +4,22 @@ description: Switch Japanese/English without changing attendance rules, entered 
 ---
 # Language settings
 
+> Screenshots use a fictional company and employee. Dates, balances and attendance are examples, not values to copy into your own records.
+
+## Account screens
+
+![My account with account information and the Language selector](/screenshots/en/account-language.png)
+
+1. Open the account-name menu at the bottom of the sidebar.
+2. Choose **My account**, then select Japanese or English under **Language**.
+3. Confirm that headings and navigation change language, then choose **Back to previous screen** to resume work.
+
+![Mobile My account screen with account information and display settings](/screenshots/en/account-mobile.png)
+
+On mobile, open the account menu in the navigation above the content. Company names, employee names and entered reasons keep their original content.
+
+## Preference storage and behaviour
+
 After signing in, click your account name at the bottom of the sidebar, then choose **My account** → **Language** to select Japanese or English. On mobile, the account button appears above the navigation. My account opens on its own page (`/account`). Use **Back to previous screen** to return to your work. Unfinished input is retained while moving between My account and that screen in the same tab. Reloading the page does not retain unsaved input. On the sign-in/setup screen, use the **Language** selector shown on that screen.
 
 Selection updates the current screen, navigation, labels, warnings, errors and dates. The browser saves the choice for later visits and shares it with other tabs. If storage is unavailable, the choice still works for the current session.

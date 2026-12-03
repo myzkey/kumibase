@@ -50,3 +50,12 @@ html:not(.rp-dark) {
 .rspress-doc td {
   overflow-wrap: anywhere;
 }
+
+.rspress-doc img[src*="/screenshots/"] {
+  border: 1px solid var(--rp-c-divider);
+  border-radius: 8px;
+}
+
+.rspress-doc img[src$="-mobile.png"] {
+  max-width: min(100%, 390px);
+}

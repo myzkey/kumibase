@@ -4,6 +4,8 @@ description: Annual-leave grants, balances, hourly agreements, five-day obligati
 ---
 # Leave and absences
 
+> Screenshots use a fictional company and employee. Dates, balances and attendance are examples, not values to copy into your own records.
+
 Annual paid leave and maternity, childcare, family-care and other absences are separate records. Do not use an annual-leave request as a substitute for statutory absence administration.
 
 ## Grants and balances
@@ -11,6 +13,14 @@ Annual paid leave and maternity, childcare, family-care and other absences are s
 In leave management, choose an employee and reference date to inspect planned grants, usage, balances and obligations. HR/admin users verify total working days, days treated as attendance and evidence before recording a grant. Ordinary/proportionate entitlement is checked against scheduled hours/days; grants below the required statutory amount are rejected. Current operation uses hire-date-based grants.
 
 A planned grant is not a completed grant. Operators must review outstanding plans rather than assume an automatic grant/notification job runs. This does not mean the legal entitlement begins only when an operator completes the process.
+
+![HR leave management with employee, reference date and annual-leave grant form](/screenshots/en/leave-management.png)
+
+1. Select the employee and reference date, then inspect grant plans and history further down the page.
+2. For a due grant, confirm the grant date and days, enter all working days and days counted as attended for the relevant period, and record the evidence/reason.
+3. Choose **Review and grant**, confirm success and inspect grant history and the balance. Do not submit the example’s defaults or empty fields.
+
+If employment settings are missing, follow the employee-register link and configure the conditions effective on the target date. Missing configuration cannot be fixed by inventing a leave balance.
 
 | Display | Interpretation |
 | --- | --- |

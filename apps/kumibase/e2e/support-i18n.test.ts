@@ -136,3 +136,44 @@ test("support language switch keeps the page, English navigation/search stay Eng
   expect(errors).toEqual([]);
   expect(failedAssets).toEqual([]);
 });
+
+test("usage screenshots load in both languages under the deployment base and fit mobile", async ({
+  page,
+  supportURL,
+}) => {
+  for (const language of ["ja", "en"] as const) {
+    const prefix = language === "ja" ? "" : "/en";
+    for (const guide of ["setup", "settings", "punch", "requests", "leave", "closing-payroll", "language"]) {
+      await page.goto(`${supportURL}${prefix}/guide/${guide}`);
+      const images = page.locator('.rspress-doc img[src*="/screenshots/"]');
+      expect(await images.count(), `${language}/${guide} screenshots`).toBeGreaterThan(0);
+      for (const screenshot of await images.all()) {
+        await expect(screenshot).toHaveAttribute(
+          "src",
+          new RegExp(`${basePath}/screenshots/${language}/[a-z-]+\\.png$`),
+        );
+        expect((await screenshot.getAttribute("alt"))?.length).toBeGreaterThan(10);
+        await screenshot.scrollIntoViewIfNeeded();
+        await expect
+          .poll(() =>
+            screenshot.evaluate(
+              (image) => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0,
+            ),
+          )
+          .toBe(true);
+      }
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const guide of ["punch", "language"]) {
+      await page.goto(`${supportURL}${prefix}/guide/${guide}`);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      for (const screenshot of await page.locator('.rspress-doc img[src*="/screenshots/"]').all()) {
+        await screenshot.scrollIntoViewIfNeeded();
+        const box = await screenshot.boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.width).toBeLessThanOrEqual(390);
+      }
+    }
+    await page.setViewportSize({ width: 1440, height: 1000 });
+  }
+});

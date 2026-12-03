@@ -45,6 +45,21 @@ Checks cover all Japanese/English pages, language switching, search, mobile layo
 
 Never paste real employee information, invitation links, secrets, connection credentials or audit data into public pages. Keep language page sets in sync.
 
+## Refresh usage screenshots
+
+Run from the repository root. Install Chromium on the first run.
+
+```sh
+pnpm --filter @kumibase/app exec playwright install chromium --only-shell
+pnpm docs:screenshots
+```
+
+The command builds the app, starts a temporary SQLite database, and creates a fictional company, administrator and employee. It performs employee punches and a correction request, then opens the independent administrator’s review screen. It writes thirteen images per language to `apps/support/docs/public/screenshots/ja` and `en`. It does not use your local D1 or running server’s data. Temporary servers and databases are removed afterwards.
+
+This command overwrites public image assets; normal E2E runs skip image generation. Visually inspect the images, defaults, saved history and button labels against the instructions before committing. Dates and work durations reflect capture-time examples and must not be copied into production records.
+
+In Markdown, use a public image path such as `/screenshots/en/punch-ready.png` and descriptive alt text. Rspress adds the deployment base path. Keep Japanese/English counterparts and mobile views aligned. The support E2E command above also verifies image loading, language-specific paths, alt text and mobile overflow across the illustrated guides.
+
 ## Update sources and implementation
 
 Distinguish legislation, administrative interpretation, company rules and product controls. Legal changes require primary publisher, article/circular, effective date, applicability and review date; update feature guides and the source directory together. English explanations retain Japanese primary links and must not imply authoritative English legislation.
