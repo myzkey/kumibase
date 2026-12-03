@@ -22,7 +22,21 @@ pnpm --filter @kumibase/support preview
 
 開発・previewのURLは起動ログを確認してください。開発サーバーは既定でlocalhostだけを待ち受けます。ビルド出力は `apps/support/dist` で、静的ファイルを配信できるホストへ配置できます。公開やデプロイはこれらのコマンドでは行いません。
 
-サブパスに配信する場合は、たとえば `SUPPORT_BASE_PATH=/support/` を設定してからビルドします。配信先は末尾スラッシュ・静的HTML・404ページも含めて確認してください。公開先URLはまだ固定していません。
+サブパスに配信する場合は、たとえば `SUPPORT_BASE_PATH=/support/` を設定してからビルドします。配信先は末尾スラッシュ・静的HTML・404ページも含めて確認してください。
+
+## GitHub Pagesへの公開
+
+`.github/workflows/support-pages.yaml` は `/<リポジトリ名>/` を基準にビルドし、ブラウザ検証後にGitHub Pagesへ配信します。公開URLは [日本語](https://myzkey.github.io/kumibase/)・[English](https://myzkey.github.io/kumibase/en/) です。
+
+初回はGitHubのリポジトリ設定で **Pages → Source → GitHub Actions** を選択します。関連ファイルを `main` へpushするか、**Actions → Support Pages → Run workflow** で公開できます。PRでは検証だけを行います。独自ドメインではworkflowの `SUPPORT_BASE_PATH` も合わせて変更してください。
+
+```sh
+SUPPORT_BASE_PATH=/kumibase/ pnpm docs:check
+SUPPORT_BASE_PATH=/kumibase/ pnpm --filter @kumibase/app exec playwright test e2e/support-i18n.test.ts
+SUPPORT_URL=https://myzkey.github.io/kumibase/ pnpm --filter @kumibase/app exec playwright test e2e/support-i18n.test.ts
+```
+
+日本語・英語の全ページ、言語切替、検索、モバイル表示、アイコン・API仕様・404ページを確認します。GitHub Pagesへの配信方法は[GitHub公式のカスタムワークフロー](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)を参照してください。
 
 ## ページを追加する
 

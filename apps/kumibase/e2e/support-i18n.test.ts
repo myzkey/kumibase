@@ -6,10 +6,18 @@ import { test as base, expect } from "@playwright/test";
 
 // Run pnpm docs:build before this suite, just as the app suite needs an app build.
 const support = join(import.meta.dirname, "../../support");
-const basePath = (process.env.SUPPORT_BASE_PATH ?? "/").replace(/\/$/, "");
+const deployedURL = process.env.SUPPORT_URL?.replace(/\/$/, "");
+const basePath = (deployedURL ? new URL(deployedURL).pathname : (process.env.SUPPORT_BASE_PATH ?? "/")).replace(
+  /\/$/,
+  "",
+);
 const test = base.extend<{ supportURL: string }>({
   // oxlint-disable-next-line no-empty-pattern -- Playwright parses fixture dependencies from destructuring.
   supportURL: async ({}, use, testInfo) => {
+    if (deployedURL) {
+      await use(deployedURL);
+      return;
+    }
     const port = 18590 + testInfo.workerIndex,
       url = `http://127.0.0.1:${port}`;
     const server = spawn(
@@ -65,6 +73,15 @@ test("all support pages preserve Japanese URLs and serve complete English HTML",
       expect(await response.text(), path).not.toContain("rspress-visited");
     }
   }
+  const icon = await request.get(supportURL + "/icon.svg");
+  expect(icon.status()).toBe(200);
+  expect(icon.headers()["content-type"]).toContain("image/svg+xml");
+  const specification = await request.get(supportURL + "/openapi.json");
+  expect(specification.status()).toBe(200);
+  expect(await specification.json()).toMatchObject({ openapi: "3.1.0" });
+  const notFound = await request.get(supportURL + "/404.html");
+  expect(notFound.status()).toBe(200);
+  expect(await notFound.text()).toContain("<html");
 });
 
 test("support language switch keeps the page, English navigation/search stay English and mobile fits", async ({
@@ -72,7 +89,12 @@ test("support language switch keeps the page, English navigation/search stay Eng
   supportURL,
 }) => {
   const errors: string[] = [];
+  const failedAssets: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
+  page.on("response", (response) => {
+    if (response.url().startsWith(supportURL + "/") && response.status() >= 400)
+      failedAssets.push(new URL(response.url()).pathname);
+  });
   await page.goto(supportURL + "/en/guide/setup");
   await expect(page).toHaveURL(/\/en\/guide\/setup$/);
   await expect(page).toHaveTitle("Initial setup - Kumibase Support");
@@ -112,4 +134,5 @@ test("support language switch keeps the page, English navigation/search stay Eng
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: "../../docs/reviews/attendance/evidence/i18n-support-mobile.png", fullPage: true });
   expect(errors).toEqual([]);
+  expect(failedAssets).toEqual([]);
 });

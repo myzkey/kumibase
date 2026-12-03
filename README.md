@@ -10,6 +10,8 @@
 
 利用者向けドキュメントは [apps/support](apps/support/README.md) のRspressサイトにまとめる。`pnpm docs:dev` で機能・操作・対応範囲・法令の一次資料を確認できる。
 
+公開サポートサイト: [日本語](https://myzkey.github.io/kumibase/) / [English](https://myzkey.github.io/kumibase/en/)。
+
 ## 特徴
 
 - **3つの配布形態**: SQLite の単一コンテナ、PostgreSQL の Docker Compose、Cloudflare Workers + D1(ADR-0003・0007・0015)

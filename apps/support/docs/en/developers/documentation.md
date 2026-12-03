@@ -19,7 +19,21 @@ pnpm docs:build
 pnpm --filter @kumibase/support preview
 ```
 
-Read the server log for local URLs. Development listens on localhost. Static output is `apps/support/dist`; these commands do not publish/deploy it. To serve a subpath, build with e.g. `SUPPORT_BASE_PATH=/support/` and verify trailing slashes, static HTML, 404s and both languages. A public host is not fixed yet.
+Read the server log for local URLs. Development listens on localhost. Static output is `apps/support/dist`; these commands do not publish/deploy it. To serve a subpath, build with e.g. `SUPPORT_BASE_PATH=/support/` and verify trailing slashes, static HTML, 404s and both languages.
+
+## Publishing with GitHub Pages
+
+`.github/workflows/support-pages.yaml` builds for `/<repository-name>/`, runs browser checks, then deploys to GitHub Pages. The public URLs are [Japanese](https://myzkey.github.io/kumibase/) and [English](https://myzkey.github.io/kumibase/en/).
+
+For the initial setup, choose **Pages → Source → GitHub Actions** in the repository settings. Push relevant changes to `main` or use **Actions → Support Pages → Run workflow** to publish. Pull requests only run validation. For a custom domain, update the workflow's `SUPPORT_BASE_PATH` to match the hosting path.
+
+```sh
+SUPPORT_BASE_PATH=/kumibase/ pnpm docs:check
+SUPPORT_BASE_PATH=/kumibase/ pnpm --filter @kumibase/app exec playwright test e2e/support-i18n.test.ts
+SUPPORT_URL=https://myzkey.github.io/kumibase/ pnpm --filter @kumibase/app exec playwright test e2e/support-i18n.test.ts
+```
+
+Checks cover all Japanese/English pages, language switching, search, mobile layout, the icon, API specification and 404 page. See [GitHub's custom workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) for the publishing mechanism.
 
 ## Add or change a page
 
