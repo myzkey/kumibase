@@ -3,7 +3,7 @@ pageType: home
 title: Kumibase Support
 description: Understand attendance, approvals, closing, payroll handoff and Japanese legal sources.
 hero:
-  badge: In development 0.5 / For Japanese SMEs
+  badge: In development 0.0.1 / For Japanese SMEs
   name: Kumibase
   text: Understand attendance and HR from the evidence.
   tagline: Setup, daily operations, corrections and primary legal sources for HR operators and employees.

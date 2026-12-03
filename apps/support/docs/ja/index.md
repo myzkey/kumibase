@@ -3,7 +3,7 @@ pageType: home
 title: Kumibase サポート
 description: 勤怠の記録から承認、締め、給与への引継ぎまで。Kumibaseの機能と法的根拠を確認できます。
 hero:
-  badge: 開発中 0.5 / 日本の中小企業向け
+  badge: 開発中 0.0.1 / 日本の中小企業向け
   name: Kumibase
   text: 勤怠と労務を、根拠から理解する。
   tagline: 導入の準備、日々の操作、締め直し、法令の一次資料まで。総務担当者と従業員のためのガイドです。

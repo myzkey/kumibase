@@ -29,7 +29,7 @@ import { configuredMail } from "./server/mail.ts";
  * - KUMIBASE_IP_HEADER           信頼プロキシのIPヘッダ。TRUST_PROXY=1と組み合わせる。既定はsocket IP
  * - PORT                         既定 8080
  */
-const VERSION = process.env.KUMIBASE_VERSION ?? "0.5.0-dev";
+const VERSION = process.env.KUMIBASE_VERSION ?? "0.0.1";
 const here = dirname(new URL(import.meta.url).pathname);
 const env = (key: string) => process.env[key] || undefined;
 

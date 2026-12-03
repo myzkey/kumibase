@@ -41,7 +41,7 @@ async function appFor(env: Env, baseUrl: string, ctx: ExecutionContextLike) {
     ipAddressHeaders: ["cf-connecting-ip"],
     background: (task) => ctx.waitUntil(task()),
     ...(env.KUMIBASE_AUDIT_ALERT_EMAIL ? { auditAlertEmail: env.KUMIBASE_AUDIT_ALERT_EMAIL } : {}),
-    version: env.KUMIBASE_VERSION ?? "0.5.0-dev",
+    version: env.KUMIBASE_VERSION ?? "0.0.1",
     ...(env.LOGS ? { auditArchive: createR2AuditArchive(env.LOGS) } : {}),
   });
 }

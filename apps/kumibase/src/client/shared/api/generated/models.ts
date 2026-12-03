@@ -3,7 +3,7 @@
  * Do not edit manually.
  * kumibase API
  * 独自の業務 API。認証は Better Auth の /api/auth/* が管理する。セッション Cookie と、複数所属時の X-Kumibase-Tenant を使用する。変更リクエストには公開 URL の Origin を送る。本文上限64 KiB。業務ルール・認可はユースケースで検証する。
- * OpenAPI spec version: 0.5.0
+ * OpenAPI spec version: 0.0.1
  */
 export type AgreementConditionsHolidayWorkWindowsItem = {
   /**
