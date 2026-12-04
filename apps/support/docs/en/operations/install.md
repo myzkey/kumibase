@@ -14,6 +14,32 @@ The application and this support site are distributed separately. Run commands f
 
 Kumibase is in development. These instructions build source rather than assume a finished public registry image or one-click installer.
 
+## Local sample environment
+
+Install Node 24+ and pnpm, then run from the repository root. No Cloudflare account login is needed.
+
+```sh
+pnpm install
+pnpm seed:local
+pnpm dev:seed
+```
+
+Open the [sample login page](http://127.0.0.1:18793/login). All three accounts use the password `kumibase-local-demo-123456`.
+
+| Role | Email | Example tasks |
+| --- | --- | --- |
+| Administrator | `admin@kumibase.test` | Employee/settings administration and independent request approval |
+| Employee | `employee@kumibase.test` | Own punches, attendance and correction requests |
+| HR | `hr@kumibase.test` | Attendance, leave and period review |
+
+The seeder creates a fictional company, workplace, department, two employees, a fixed 09:00–18:00 schedule, employment/attendance assignments, work rules, a holiday calendar and a sample scope confirmation. Hire dates and initial settings start on `2026-01-01`. It does not create leave grants, historical punches, approvals or closings. Use the employee account to try punching; the administrator is not linked to an employee.
+
+Data persists in `apps/kumibase/.wrangler/local-seed`, separately from the D1 used by ordinary `pnpm --filter @kumibase/app dev`. Use `pnpm dev:seed` for sample data and ordinary dev for your existing development data. Stop the sample server before running the seeder again.
+
+Reruns reuse existing samples and preserve employee names and saved employment/assignment history. Partial runs fill missing settings, with invitation acceptance progress saved locally. An unrelated company or changed login credentials stop the operation. A manually revoked scope confirmation is not automatically reinstated.
+
+This loopback-only development profile uses public dummy credentials; do not use it for production or real employee data. Configuration is in `apps/kumibase/scripts/local-seed/wrangler.jsonc`; the entry point is `apps/kumibase/scripts/seed-local.ts`. Migrations always use `--local`, remote bindings are disabled, and the state directory is ignored by Git.
+
 ## SQLite container
 
 Install Docker and generate secrets **once**, store them safely and reuse them after restarts. Do not regenerate on each restart. Key generation below also requires Node on the host.

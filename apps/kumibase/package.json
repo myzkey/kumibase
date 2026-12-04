@@ -13,7 +13,9 @@
     "api:generate": "tsx scripts/generate-api.ts",
     "api:check": "tsx scripts/generate-api.ts --check",
     "maintenance": "tsx src/maintenance-node.ts",
-    "docs:screenshots": "pnpm build && KUMIBASE_CAPTURE_SUPPORT=1 playwright test e2e/support-screenshots.test.ts --workers=1"
+    "docs:screenshots": "pnpm build && KUMIBASE_CAPTURE_SUPPORT=1 playwright test e2e/support-screenshots.test.ts --workers=1",
+    "seed:local": "tsx scripts/seed-local.ts",
+    "dev:seed": "vite --mode seed"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
