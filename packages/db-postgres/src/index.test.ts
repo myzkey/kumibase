@@ -116,6 +116,11 @@ describe.skipIf(!bin)("PostgreSQL の RLS(ADR-0004)", () => {
     const tenantTables = rows.filter((r) => !identityTables.has(r.table));
     expect(tenantTables.map((r) => r.table).toSorted()).toEqual(
       [
+        "integration_tokens",
+        "webhook_endpoints",
+        "webhook_subscriptions",
+        "webhook_deliveries",
+        "webhook_attempts",
         "absence_records",
         "future_setting_revisions",
         "agreement_conditions",

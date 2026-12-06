@@ -1,4 +1,4 @@
-import { ATTENDANCE_LIMITS, WorkDuration } from "@kumibase/attendance-domain";
+import { ATTENDANCE_LIMITS } from "@kumibase/attendance-domain";
 import { LIMITS } from "@kumibase/platform-domain";
 import { useState } from "react";
 
@@ -10,7 +10,7 @@ import { useGet } from "../../../shared/api/index.ts";
 import { t, useTranslation } from "../../../shared/i18n/index.ts";
 import { duration, today } from "../../../shared/lib/format/index.ts";
 import { choice, checked, number, optional, useForm, value } from "../../../shared/lib/forms/index.ts";
-import { Empty, Field, FormStatus, LoadState, PageTitle, Panel, Submit } from "../../../shared/ui/index.ts";
+import { Empty, Field, FormStatus, LoadState, Notice, PageTitle, Panel, Submit } from "../../../shared/ui/index.ts";
 import { AgreementSettingsPanel } from "../../../widgets/agreement-settings/index.ts";
 import { FutureSettingsPanel } from "./future-settings-panel.tsx";
 import { SupportedScopePanel } from "./supported-scope-panel.tsx";
@@ -239,13 +239,13 @@ function DepartmentForm({
 function SystemForm({ workspace, refresh }: { workspace: Workspace; refresh: () => void }) {
   useTranslation();
   const [kind, setKind] = useState("fixed"),
-    [custom, setCustom] = useState(false),
     [weekdays, setWeekdays] = useState(false);
   const form = useForm(
     async (data) => {
-      const contract = checked(data, "custom")
-        ? number(data, "hours") * 3600 + number(data, "minutes") * 60 + number(data, "seconds")
-        : null;
+      const contract =
+        kind === "flex" || checked(data, "custom")
+          ? number(data, "hours") * 3600 + number(data, "minutes") * 60 + number(data, "seconds")
+          : null;
       await workspace.request(endpoints.createWorkSystem, [
         {
           name: value(data, "name"),
@@ -266,6 +266,13 @@ function SystemForm({ workspace, refresh }: { workspace: Workspace; refresh: () 
                     settlementMonths: number(data, "months"),
                     frameBasis: choice(value(data, "frameBasis"), "statutory", "scheduled_days"),
                     contractSeconds: contract,
+                    standardDaySeconds: number(data, "standardHours") * 3600 + number(data, "standardMinutes") * 60,
+                    operationReview: {
+                      agreementReference: value(data, "flexAgreement"),
+                      rulesReference: value(data, "flexRules"),
+                      autonomousStartEnd: true,
+                      noCarry: true,
+                    },
                   }
                 : null,
           },
@@ -282,7 +289,6 @@ function SystemForm({ workspace, refresh }: { workspace: Workspace; refresh: () 
       onSubmit={form.onSubmit}
       onReset={() => {
         setKind("fixed");
-        setCustom(false);
         setWeekdays(false);
       }}
     >
@@ -301,9 +307,7 @@ function SystemForm({ workspace, refresh }: { workspace: Workspace; refresh: () 
         <Field label={t("勤務制度の種類")}>
           <select value={kind} onChange={(e) => setKind(e.currentTarget.value)}>
             <option value="fixed">{t("固定時間制")}</option>
-            <option value="flex" disabled>
-              {t("フレックスタイム制（運用要件を確認中）")}
-            </option>
+            <option value="flex">{t("フレックスタイム制（1か月清算）")}</option>
             <option value="monthly_variable" disabled>
               {t("1か月単位の変形労働時間制（運用要件を確認中）")}
             </option>
@@ -333,57 +337,46 @@ function SystemForm({ workspace, refresh }: { workspace: Workspace; refresh: () 
       )}
       {kind === "flex" && (
         <>
+          <Notice>
+            {t(
+              "1か月清算・週40時間の法定総枠・月ごとに一定の契約時間（160時間以下）に対応します。2〜3か月清算、完全週休2日制の特例総枠、時間休、時間単位の休業、期間途中の入退社、時間不足の繰越は対象外です。フレックスの自動締め・給与出力は未対応です。",
+            )}
+          </Notice>
+          <input type="hidden" name="months" value="1" />
+          <input type="hidden" name="frameBasis" value="statutory" />
           <div className="form-grid">
-            <Field label={t("清算期間（月）")}>
-              <input
-                type="number"
-                name="months"
-                required
-                min="1"
-                max={ATTENDANCE_LIMITS.flexSettlementMonths.max}
-                defaultValue="1"
-              />
+            <Field label={t("清算期間の契約時間（時間）")}>
+              <input name="hours" type="number" min="1" max="160" step="1" defaultValue="160" required />
             </Field>
-            <Field label={t("法定総枠の決め方")}>
-              <select name="frameBasis">
-                <option value="statutory">{t("週の法定労働時間と暦日数から計算")}</option>
-                <option value="scheduled_days">{t("所定労働日数から計算（協定あり）")}</option>
-              </select>
+            <Field label={t("契約時間の分")}>
+              <input name="minutes" type="number" min="0" max="59" defaultValue="0" required />
+            </Field>
+            <Field label={t("契約時間の秒")}>
+              <input name="seconds" type="number" min="0" max="59" defaultValue="0" required />
+            </Field>
+            <Field label={t("標準となる1日の時間（時間）")}>
+              <input name="standardHours" type="number" min="1" max="24" defaultValue="8" required />
+            </Field>
+            <Field label={t("標準となる1日の時間（分）")}>
+              <input name="standardMinutes" type="number" min="0" max="59" defaultValue="0" required />
             </Field>
           </div>
+          <Field label={t("フレックス労使協定の名称・版・保存場所")}>
+            <input name="flexAgreement" maxLength={1000} required />
+          </Field>
+          <Field label={t("始業・終業の自主決定を定めた就業規則の参照")}>
+            <input name="flexRules" maxLength={1000} required />
+          </Field>
           <label className="check-field">
-            <input
-              type="checkbox"
-              name="custom"
-              checked={custom}
-              onChange={(e) => setCustom(e.currentTarget.checked)}
-            />
-            {t("清算期間全体の所定総労働時間を指定する")}
+            <input type="checkbox" required />
+            {t(
+              "対象者・清算期間・契約時間・標準時間を労使協定と照合し、始業・終業を本人が決定する定めを確認しました。",
+            )}
           </label>
-          {custom && (
-            <div className="form-grid">
-              <Field label={t("所定総労働時間（時間）")}>
-                <input
-                  name="hours"
-                  type="number"
-                  min="0"
-                  max={WorkDuration.MAX / 3600}
-                  step="1"
-                  defaultValue="160"
-                  required
-                />
-              </Field>
-              <Field label={t("分")}>
-                <input name="minutes" type="number" min="0" max="59" defaultValue="0" required />
-              </Field>
-              <Field label={t("秒")}>
-                <input name="seconds" type="number" min="0" max="59" defaultValue="0" required />
-              </Field>
-            </div>
-          )}
-          <p className="field-help">
-            {t("労使協定の定めに合わせて選択してください。指定しない場合は法定の総枠を使います。")}
-          </p>
+          <label className="check-field">
+            <input type="checkbox" required />
+            {t("不足時間の翌期間への繰越を使用せず、コアタイム等の会社規程は別途管理します。")}
+          </label>
         </>
       )}
       <Submit busy={form.busy}>{t("勤務制度を作成")}</Submit>

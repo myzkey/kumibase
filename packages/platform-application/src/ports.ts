@@ -16,6 +16,8 @@ import type {
   TenantRepository,
 } from "@kumibase/platform-domain";
 
+import type { IntegrationRepository } from "./integration-ports.ts";
+
 /**
  * アプリケーション層のポート。実装はインフラ層(DB・認証・メール)が持ち、apps の composition root で差し込む。
  */
@@ -26,6 +28,7 @@ import type {
  * 前提条件(楽観ロックの版・一意制約・二重の受諾)が崩れていれば、何も書かずに ConflictError を投げる。
  */
 export interface UnitOfWork {
+  readonly integrations: IntegrationRepository;
   readonly tenants: TenantRepository;
   readonly employees: EmployeeRepository;
   readonly memberships: MembershipRepository;

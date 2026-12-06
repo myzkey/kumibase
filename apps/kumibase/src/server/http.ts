@@ -1,6 +1,7 @@
 import { OpenAPIHono } from "@hono/zod-openapi";
 import type { Attendance } from "@kumibase/attendance-application";
 import type { KumibaseAuth } from "@kumibase/auth-better-auth";
+import type { Integrations } from "@kumibase/platform-application";
 import type { Organization } from "@kumibase/platform-application";
 import type { Actor, Platform } from "@kumibase/platform-application";
 import { DomainError, UnauthenticatedError } from "@kumibase/platform-domain";
@@ -12,6 +13,7 @@ import { routes } from "../api/contracts.ts";
 import { openapiConfig, registerSecurity } from "../api/openapi.ts";
 import { requestLanguage } from "../i18n/locale.ts";
 import { mountAttendanceRoutes } from "./attendance-http.ts";
+import { mountIntegrationRoutes } from "./integration-http.ts";
 import { mountOperationRoutes } from "./operations-http.ts";
 import { problem, describeProblem, normalizeAuthError, type ProblemStatus } from "./problem.ts";
 import { validateResponses } from "./response-validation.ts";
@@ -22,6 +24,8 @@ import { validateResponses } from "./response-validation.ts";
  */
 export type HttpDeps = {
   platform: Platform;
+  integrations: Integrations;
+  webhookDispatchOnChange: boolean;
   organization: Organization;
   attendance: Attendance;
   ipAddressHeaders: string[];
@@ -39,6 +43,7 @@ const STATUS_BY_ERROR: Record<string, ProblemStatus> = {
   ForbiddenError: 403,
   NotFoundError: 404,
   ConflictError: 409,
+  IntegrationRateLimitError: 429,
 };
 
 export function createHttpApp(deps: HttpDeps) {
@@ -116,19 +121,34 @@ export function createHttpApp(deps: HttpDeps) {
         ?.trim() ?? null;
     return { ...resolved, auditContext: { requestId: crypto.randomUUID(), ip } };
   };
-  const sealLater = (tenantId: string) => deps.background(() => platform.audit.seal(tenantId));
+  const sealLater = (tenantId: string) =>
+    deps.background(async () => {
+      const results = await Promise.allSettled([
+        platform.audit.seal(tenantId),
+        ...(deps.webhookDispatchOnChange ? [deps.integrations.dispatch(2, tenantId)] : []),
+      ]);
+      if (results.some((result) => result.status === "rejected")) throw new Error("background_maintenance_failed");
+    });
 
   const publicPaths = new Set(["/api/setup", "/api/invitations/accept", "/api/health", "/api/openapi.json"]);
   app.use("/api/*", async (c, next) => {
     if (
       !publicPaths.has(c.req.path) &&
       !c.req.path.startsWith("/api/auth/") &&
+      !c.req.path.startsWith("/api/external/v1/") &&
       !c.req.path.startsWith("/api/problems/")
     )
       await user(c.req.raw);
     await next();
   });
   app.doc31("/api/openapi.json", openapiConfig);
+  mountIntegrationRoutes(app, {
+    integrations: deps.integrations,
+    platform,
+    attendance: deps.attendance,
+    actor,
+    changed: sealLater,
+  });
   mountOperationRoutes(app, { attendance: deps.attendance, platform, actor, sealLater });
   app.openapi(routes.problemType, (c) => {
     const language = requestLanguage(c.req.header("accept-language") ?? null);

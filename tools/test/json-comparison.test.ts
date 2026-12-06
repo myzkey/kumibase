@@ -61,6 +61,7 @@ describe("JSON and translation comparison", () => {
       expect(project.status).toBe(0);
       expect(project.stdout).toContain('"ok": true');
       expect(project.stdout).toContain('"name": "api-errors"');
+      expect(project.stdout).toContain('"name": "mcp"');
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

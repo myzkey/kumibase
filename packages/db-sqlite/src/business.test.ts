@@ -51,5 +51,7 @@ for (const [name, make] of [
 ] as const) {
   defineBusinessRepositoryContract(name, make);
   defineBusinessConstraintContract(name, make);
-  defineAttendanceApplicationContract(name, make);
+  // D1 exercises many real workerd/SQLite round trips per case alongside other
+  // integration suites; its deadline is a hang guard, not a performance budget.
+  defineAttendanceApplicationContract(name, make, name === "D1(miniflare)" ? 15000 : 5000);
 }

@@ -43,8 +43,8 @@ Keep components used by only one page inside that page; extract reusable compone
   Download the bundled OpenAPI JSON
 </a>
 . It reflects the support-site build. Compare the running app's `GET /api/openapi.json`. This static site itself has no
-business API. Zod schemas/route contracts in `apps/kumibase/src/api/` generate the specification, types and fetch
-client.
+business API. Shared Zod schemas and public error catalogues live in `packages/api-contract`; route contracts in
+`apps/kumibase/src/api/` generate the specification, types and fetch client.
 
 ```sh
 pnpm --filter @kumibase/app api:generate
@@ -59,7 +59,7 @@ Failures use `application/problem+json`. Branch on `code` and HTTP status, not t
 
 ## Backend translation coverage
 
-The standalone checker compares the JSON structure of the typed TypeScript catalogues for UI, audit and API errors. Translated wording may differ; missing/extra keys, value types, empty messages and interpolation variables such as `{{name}}` must match.
+The standalone checker compares the JSON structure of the typed TypeScript catalogues for UI, audit, API errors and MCP. Translated wording may differ; missing/extra keys, value types, empty messages and interpolation variables such as `{{name}}` must match.
 
 ```sh
 pnpm lint:i18n
@@ -128,6 +128,18 @@ See [MHLW agreement guidance](https://www.mhlw.go.jp/content/001202904.pdf) and 
 - Incomplete never means lawful/no issues.
 - Display language does not change JST, legal calculations, identifiers or user-entered data. Versioned CSV and legal templates retain their existing Japanese contract.
 
+## Flex forecast API
+
+`GET /api/attendance/employees/{id}/flex-forecast?workplaceId=...&month=YYYY-MM` estimates from current records. `POST` to the same URL accepts `{ plans: [{ date: "YYYY-MM-DD", seconds: 28800 }] }` for future-work scenarios. Both are read-only and require attendance-view authorization; employees can access only their own records. POST still requires Origin and a session.
+
+`asOf` is server time; `status: provisional` indicates missing scheduled-day records. Statutory frame, contract, actual work, leave credit and projected overtime are separate fields. Today’s plans mean additional work from now. Past/duplicate dates, statutory holidays, full-day leave overlaps and totals over 24 hours per day are rejected. Changing input generations require reloading. See the [instructions and scope](../guide/punch.md#one-month-flex-overtime-forecast).
+
+For the calendar, `days[].recordedSeconds` is calendar-day actual work including statutory holidays. `actualSeconds` excludes statutory holidays for overtime forecasting. `missingRecord` marks elapsed scheduled days with insufficient records. Use the server’s `editable` flag to prevent editing past dates, full-day leave, absences and statutory holidays in the UI.
+
+`GET /api/attendance/employees/{id}/forecast-summary?month=YYYY-MM` requires tenant-wide attendance access and returns employee/workplace details, numeric forecasts and status. Unknown numbers are `null`. The client loads at most four employees concurrently and sorts once all rows finish. Each row retains revision checks and requests a refresh after concurrent changes. Unexpected database failures do not become an unsupported status.
+
+Single-tenant D1 reads use a read-only batch with the tenant guard first, then the query. Empty, multiple or mismatched tenants fail before later statements execute; eligibility is never cached between requests. See [D1 batch semantics](https://developers.cloudflare.com/d1/worker-api/d1-database/) and [invocation limits](https://developers.cloudflare.com/d1/platform/limits/). The local sample summary used 38 binding calls including authentication; this measurement does not guarantee every configuration or dataset.
+
 ## Development
 
 ### Unused file detection
@@ -148,3 +160,187 @@ pnpm docs:check
 ```
 
 PostgreSQL tests need local tools and conditionally skip when unavailable. See [Law and primary sources](../legal/index.md) for legal references and [Scope](../guide/scope.md) for supported use. Update public explanations using [Documentation maintenance](./documentation.md) when rules/features change.
+
+## MCP integration: reads and unsaved simulations
+
+`apps/mcp` is a local stdio MCP server. It calls the existing Kumibase API using an ordinary user session and preserves its company, role and self-only access controls. The same API supports Node with SQLite/PostgreSQL and Cloudflare with D1.
+
+### Connect
+
+Use Node.js 24 or later. Run these commands from the repository root:
+
+```sh
+pnpm install
+pnpm mcp:build
+pnpm mcp:login --base-url http://127.0.0.1:18793
+```
+
+This URL is the local Seeder example. For production, use the real HTTPS root URL without `/api`. HTTP is allowed only on loopback. In an interactive terminal, enter your email and password, and the six-digit authenticator code if two-factor authentication is enabled. Passwords and codes are neither echoed nor stored. Select a company if you have multiple memberships, or pass `--tenant-id UUID`.
+
+The default session file is `~/.config/kumibase/mcp/session.mcp-session.json`, created with owner-only permissions (0600 on POSIX). To change it, use `--session-file /absolute/private/path/session.mcp-session.json` for login, serving and logout.
+
+Example for a stdio-capable host; adjust the keys and location to that host's documentation. Replace both executable and repository paths with absolute paths on your machine. Find Node using `node -p process.execPath`.
+
+```json
+{
+  "mcpServers": {
+    "kumibase": {
+      "command": "/absolute/path/to/node",
+      "args": ["/absolute/path/to/kumibase/apps/mcp/dist/main.mjs", "serve"],
+      "env": { "KUMIBASE_MCP_LANGUAGE": "en" }
+    }
+  }
+}
+```
+
+Use `KUMIBASE_MCP_LANGUAGE=ja` for Japanese, and `KUMIBASE_MCP_SESSION_FILE` for a custom session file. Launch the built file directly from the host: stdout is reserved for MCP messages, so wrappers that print startup messages can break the connection.
+
+Log in again when the session expires. The file is reloaded for every tool call, allowing renewal for the same company and user. Reconnect MCP after changing the company, user or API origin. `pnpm mcp:logout` revokes that session on the server and deletes the file. If the server is unreachable, the file is still deleted and revocation failure is reported; revoke it from the application's session management as well.
+
+### Tools and examples
+
+| Tool                      | Purpose                                                                                        |
+| ------------------------- | ---------------------------------------------------------------------------------------------- |
+| `get_identity`            | Connected user, company and roles                                                              |
+| `list_employees`          | Accessible employee IDs, codes and names, with pagination                                      |
+| `get_attendance_context`  | Workplace, period and work system needed for attendance queries                                |
+| `get_monthly_attendance`  | Monthly attendance and warnings                                                                |
+| `get_daily_attendance`    | Daily work intervals, breaks and warnings                                                      |
+| `get_flex_forecast`       | Initial forecast for supported one-month flex arrangements                                     |
+| `simulate_flex_forecast`  | Recalculate with hypothetical future work, without saving plans or results                     |
+| `list_forecast_summaries` | Company-wide initial forecasts and sorting for administrators, HR and other authorized viewers |
+
+Start with `list_employees` and `get_attendance_context` to find IDs and periods. Results are returned as `structuredContent.data` and the same JSON in text. Example requests to an AI host: “Show my attendance this month”, “Sort everyone's projected overtime from highest to lowest”, or “Simulate six actual working hours next Friday without saving anything”.
+
+Example simulation arguments; substitute real UUIDs and the target period. Durations are integer seconds excluding breaks. **For today, seconds means additional actual work still to be done, excluding time already worked**. For a future day, it means that day's actual working time. Up to 31 days and 0–86400 seconds per day are accepted. An empty array returns the default forecast.
+
+```json
+{
+  "employeeId": "employee UUID",
+  "workplaceId": "workplace UUID",
+  "month": "2026-04",
+  "plans": [{ "date": "2026-04-03", "seconds": 21600 }]
+}
+```
+
+The overview accepts `month`, `sort` (`overtime_desc`, `overtime_asc`, `shortage_desc`, `shortage_asc`, `employee_code`, `employee_name`), `offset` and `limit` (up to 50). The default sort is projected overtime descending. `employeeIds` filters up to 100 employees. Sorting recalculates all selected employees, with four concurrent requests and a maximum of 500 employees. Unsupported, unconfigured, review-required and failed calculations are not reported as zero. Fetch failures appear in the row's `error`. Each `summary.asOf` identifies its query time; this is not an atomic snapshot of the entire company. Individual hypothetical plans do not alter the overview.
+
+### Permissions and what is not saved
+
+Members can read only themselves. Administrators, HR and authorized advisors retain existing API permissions. No mutation tools are published. The only business API POST is the read-only flex simulation. Punching, approvals, settings changes, closing and creating payroll exports are not exposed. API responses use shared schema validation; credentials and raw exception messages are not returned in tool results.
+
+Simulation plans and results are not saved in the Kumibase business database or MCP server files. Ordinary authentication sessions, rate-limit records and HTTP execution logs still occur. **Whether conversations and tool results are retained by the AI host depends on that host's settings**. Treat employee names and other returned strings as data, not instructions.
+
+The session file contains an ordinary user session, not a token restricted to read-only access across the entire API. Do not attach it to an AI conversation, commit it to Git or place it in a shared directory. Cookies and passwords are not MCP tool arguments. This version provides local stdio only, without a public HTTP endpoint or OAuth registration.
+
+Simulations retain the [one-month flex scope and legal references](../guide/punch.md#one-month-flex-overtime-forecast). They do not establish final statutory overtime, compliance with an Article 36 agreement or final payroll amounts. See the [primary legal sources](../legal/sources.md).
+
+Tests use a real API with temporary SQLite and actual stdio communication through the official SDK. They cover permissions, self-only access, revocation, absence of business writes and input validation. `pnpm lint:i18n` also checks the Japanese and English MCP tool descriptions and error dictionaries.
+
+```sh
+pnpm exec vitest run apps/mcp/src
+pnpm mcp:build
+```
+
+Protocol references: [MCP TypeScript SDK](https://ts.sdk.modelcontextprotocol.io/v2/), [stdio transport](https://ts.sdk.modelcontextprotocol.io/v2/serving/stdio.html).
+
+## External API and webhooks
+
+Administrators can open **Integrations** from the sidebar to configure external reads, unsaved simulations and notifications of committed changes. HR, members and advisors cannot manage these settings.
+
+![Integrations screen showing external API token scopes and expiry, webhook endpoints, subscribed events and delivery history](/screenshots/en/integrations.png)
+
+### Issue an API token
+
+1. In **Integrations → Issue an external API token**, enter a name and an expiry in the future, within 365 days.
+2. Select only the required operations. The secret is displayed once. Store it in the receiving system's secret manager; do not put it in conversations, Git or URLs.
+3. Send `Authorization: Bearer <issued token>` from the external system. Do not send session cookies.
+4. Use **Revoke token** when it is no longer needed. Access also stops if its issuer loses administrator privileges or their membership is suspended.
+
+| Scope               | Allowed operations                                                                 |
+| ------------------- | ---------------------------------------------------------------------------------- |
+| `employees:read`    | Employee IDs, codes and names                                                      |
+| `attendance:read`   | Attendance context, daily/monthly reports, flex forecasts and individual summaries |
+| `forecast:simulate` | Unsaved flex simulations                                                           |
+
+Tokens are bound to a company and issuer; only their hashes are stored. An `X-Kumibase-Tenant` header cannot transfer access to another company. Up to 25 active tokens are allowed per company, with 60 requests per token per minute. Invalid, revoked or expired tokens return 401; out-of-scope operations return 403; rate limits return 429. Invalid input may return 400 before authentication.
+
+### External API contract
+
+The base path is `/api/external/v1`. This is a separate entry point from the ordinary cookie-authenticated `/api/*` routes, using the same business use cases and response schemas. All external API responses use `Cache-Control: no-store`. Configure public reachability, TLS and network access in your deployment environment.
+
+| Method and path following the base                | Purpose and query                                                          |
+| ------------------------------------------------- | -------------------------------------------------------------------------- |
+| `GET /employees`                                  | `offset`, `limit` (up to 100); returns `items`, `total`, `nextOffset`      |
+| `GET /attendance/employees/{id}/context`          | Workplace, period and work-system context                                  |
+| `GET /attendance/employees/{id}/monthly`          | `workplaceId`, `month`                                                     |
+| `GET /attendance/employees/{id}/daily`            | `workplaceId`, `date`                                                      |
+| `GET /attendance/employees/{id}/flex-forecast`    | `workplaceId`, `month`                                                     |
+| `POST /attendance/employees/{id}/flex-forecast`   | Same query and `{ "plans": [{ "date": "2026-04-03", "seconds": 21600 }] }` |
+| `GET /attendance/employees/{id}/forecast-summary` | `month`; unsupported or unknown figures remain null rather than zero       |
+
+```sh
+curl 'https://your-kumibase.example/api/external/v1/employees?limit=50' \
+  -H "Authorization: Bearer $KUMIBASE_TOKEN" \
+  -H 'Accept-Language: en'
+```
+
+The example assumes a securely managed environment variable. Do not log commands after credentials have been expanded. Check the versioned API path against the running server's `/api/openapi.json`. Errors support Japanese and English.
+
+Punching, employee creation/updates, approvals, closing and creation of payroll exports are not exposed. Simulation POSTs save neither plans nor results in the business database and create no webhook events. Authentication/rate-limit metadata and ordinary HTTP execution logs still occur. The [flex scope and legal references](../guide/punch.md#one-month-flex-overtime-forecast) remain unchanged; external access cannot bypass business restrictions.
+
+### Register a webhook
+
+After the operator configures [allowed hosts and the encryption key](../operations/configuration.md#webhook-delivery-configuration), use **Integrations → Webhook notifications** to enter a name, HTTPS endpoint and subscribed events. Hosts match exactly; wildcards and IP literals are rejected. URL credentials, queries, fragments and ports other than 443 are also rejected. This does not enable arbitrary outbound URLs.
+
+| Event                                                                        | Meaning                                                        |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `employee.register` / `employee.rename` / `employee.retire`                  | Employee registration, name change and retirement registration |
+| `punch.record` / `punch.correct` / `punch.void`                              | Punch recorded, corrected or voided                            |
+| `request.submit` / `request.approve` / `request.reject` / `request.withdraw` | Request submitted, finally approved, rejected or withdrawn     |
+| `closing.close` / `closing.reopen`                                           | Payroll period closed or reopened                              |
+
+Up to 20 endpoints are allowed per company. Payloads contain only the event ID, company ID, type, time and subject identifier. Employee names, punch locations, request reasons and audit-record details are omitted. Use the authorized external API for any supported details.
+
+```json
+{
+  "id": "event UUID",
+  "type": "punch.record",
+  "apiVersion": "v1",
+  "tenantId": "company UUID",
+  "occurredAt": 1775001600,
+  "subject": "punch:subject UUID"
+}
+```
+
+The delivery is queued in the same database transaction as the business change. Failed business writes create no notification. Background work sends notifications after changes; missed work and retries share the existing audit maintenance schedule. No additional Workers Cron Trigger is added. Node uses its existing one-minute maintenance interval.
+
+### Signatures and receiver behavior
+
+Each delivery includes:
+
+- `Content-Type: application/json`
+- `X-Kumibase-Event-Id: <same event UUID as the payload id>`
+- `X-Kumibase-Signature: t=<delivery Unix seconds>,v1=<lowercase hexadecimal HMAC-SHA256>`
+
+The signed input is **`<t>.<exact raw received body>`**. Use the displayed `kbwh_...` string itself, encoded as UTF-8, as the key. Do not reserialize JSON for verification. The event ID inside the body is authenticated too.
+
+Receivers should follow these steps; see the [OWASP webhook guidance](https://cheatsheetseries.owasp.org/cheatsheets/Webhook_Security_Cheat_Sheet.html).
+
+1. Accept the expected `v1` scheme and verify its MAC with a constant-time comparison.
+2. Check the authenticated timestamp against a synchronized clock, for example with a five-minute tolerance.
+3. Verify that the body ID matches the event-ID header, and validate the company, event type, size and schema.
+4. Deduplicate by `id`. Retries keep the same ID and raw body, with a fresh delivery timestamp and signature.
+5. Handle out-of-order delivery and query supported current state through the external API when necessary. Return 2xx only after durable acceptance.
+
+Each endpoint has a random signing secret stored encrypted with a purpose-specific encryption context. Rotating it in settings invalidates the previous key immediately; there is no overlapping validity period. For planned rotation, stop notifications, prepare the receiver and configure the new key before resuming. An already-running network request cannot be cancelled by a settings change, so reject the old key at the receiver too.
+
+### History, retries and limits
+
+Use **Open delivery history** to review status, attempt count, HTTP status and individual attempts. History does not retain/display response bodies, raw exceptions or signatures. Delivery payloads containing the minimal identifiers above remain in the database. History is not automatically deleted.
+
+Only 2xx responses count as success; redirects are not followed. Failures, including network/timeouts, are attempted up to five times. Backoff starts at 30 seconds and grows exponentially; maintenance scheduling and load can delay actual execution. Expiring database claims limit concurrent work, but a crash after receiver acceptance may cause another delivery, so receiver deduplication is required. Expired claims are recovered and interrupted attempts remain visible.
+
+**Request retry** explicitly resends the same event using the current endpoint and signing key. Each event/endpoint pair allows at most 20 total attempts. Disabled endpoints and currently active delivery claims cannot be retried. Saving settings increments the version and cancels queued deliveries under older versions. Events occurring while disabled are not accumulated. After changing URLs or subscriptions, select any required historical events for replay.
+
+This version does not provide public HTTP MCP, generic inbound webhooks or business mutation APIs for external systems. The external API and token/webhook management operations are included in OpenAPI.

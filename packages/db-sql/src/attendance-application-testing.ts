@@ -18,8 +18,12 @@ const fixed: DefinitionInput = {
   flex: null,
 };
 
-export function defineAttendanceApplicationContract(name: string, makeHarness: () => Promise<BusinessHarness>): void {
-  describe(`勤怠ユースケース(${name})`, () => {
+export function defineAttendanceApplicationContract(
+  name: string,
+  makeHarness: () => Promise<BusinessHarness>,
+  timeout = 5000,
+): void {
+  describe(`勤怠ユースケース(${name})`, { timeout }, () => {
     let h: BusinessHarness;
     let factory: ReturnType<typeof createSqlUnitOfWorkFactory>;
     let organization: ReturnType<typeof createOrganization>;

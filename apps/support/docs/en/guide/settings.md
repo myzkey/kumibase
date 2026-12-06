@@ -51,3 +51,5 @@ Months with overtime/statutory-holiday work cannot close without conditions. The
 History retains earlier values, original references, reasons, actors and times. The original file itself is not uploaded. Only one shared set per agreement is supported; do not flatten occupation-specific conditions into a convenient common value.
 
 These versions differ from future effective-date settings above. A change affecting a closed period is rejected until affected closings are reopened. Then review/re-close. See [Legal basis and evaluation scope](../legal/overtime.md).
+
+For one-month flex settings, evidence and supported limits, see [Flex forecasts](./punch.md#one-month-flex-overtime-forecast).

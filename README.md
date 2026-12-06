@@ -2,7 +2,7 @@
 
 日本の企業のバックオフィス(人事労務・勤怠・給与・経費精算・IT資産管理など)を統合する、セルフホストできる OSS。最初の業務モジュールは勤怠管理。
 
-**状態: 開発中(0.0.1)**。本人打刻、訂正・休暇の申請と多段承認、年休・休業管理、36協定の実績・予兆、月次締めと理由付き解除、帳簿・給与CSV、旧版との差分と給与受領申告を操作できる。未来設定の理由付き差替え・取消、労働条件通知書の作成用ひな形・交付/受領の記録、保存棚卸し・保全も扱う。初期の運用対象は日本時間・固定時間制・週40時間・毎週固定の法定休日・入社日基準の年休付与に制限する。事業場ごとに、一般業種・通常の労働者・他社労働時間なし等の適用条件を担当者が資料付きで確認し、確認を撤回すると打刻と締めを停止する。フレックスや変形制などの計算部品は、運用要件の確認が終わるまでUI/APIで有効化できない。法令適合性と本番配備の完了を意味しない。
+**状態: 開発中(0.0.1)**。本人打刻、訂正・休暇の申請と多段承認、年休・休業管理、36協定の実績・予兆、月次締めと理由付き解除、帳簿・給与CSV、旧版との差分と給与受領申告を操作できる。未来設定の理由付き差替え・取消、労働条件通知書の作成用ひな形・交付/受領の記録、保存棚卸し・保全も扱う。初期の運用対象は日本時間・固定時間制・週40時間・毎週固定の法定休日・入社日基準の年休付与に制限する。事業場ごとに、一般業種・通常の労働者・他社労働時間なし等の適用条件を担当者が資料付きで確認し、確認を撤回すると打刻と締めを停止する。1か月フレックスは制限付きの設定・打刻・時間外見込みと予定試算に対応する。フレックスの自動締め・給与CSV、2〜3か月清算と変形制の運用は未対応。法令適合性と本番配備の完了を意味しない。
 
 [対応範囲](apps/support/docs/ja/guide/scope.md) / [法令と根拠資料](apps/support/docs/ja/legal/index.md) / [バックアップ・復元](apps/support/docs/ja/operations/backup.md)
 
@@ -68,11 +68,34 @@ Node/Compose では環境変数、Workers では secret として渡す(`pnpm --
 
 Cloudflare版は非公開R2の `LOGS` bindingを接続すると、封印済み監査のアーカイブと、機密情報を除いたエラー・実行ログを保存する。既存の監査Cron 1個を共用する。[設定手順と保存範囲](apps/support/docs/ja/operations/configuration.md#workersのr2保存)を参照。
 
+## 1か月フレックスの見込み
+
+管理者・労務担当者は全従業員の見込みを一覧で並べ替え、選んだ人・月度のカレンダーを開ける。対象外や未計算は0時間と区別する。勤怠一覧・自分の勤怠の月間カレンダーに実績・予定・年休・休日・未打刻を表示し、日付を選んで予定を変更できる。時間外見込み、法定総枠までの残り、契約時間までの残り、不足見込みを表示する。今後の実労働予定を変えて再試算できる。当日の勤務中の時間はサーバー時刻まで含み、仮の退勤や予測を実績へ保存しない。対象範囲・設定・制約は [フレックス見込みガイド](apps/support/docs/ja/guide/punch.md#1か月フレックスの時間外見込み) を参照。
+
 ## 勤怠 API
 
 HTTP の入力・出力は Zod のスキーマを使い、OpenAPI 3.1・画面用の型と送信先を生成する。[API仕様](docs/api/openapi.json)と[開発・連携](apps/support/docs/ja/developers/index.mdx)を参照。稼働中は `GET /api/openapi.json` で取得できる。`pnpm check` は生成漏れも検出する。
 
 設定の手順・エンドポイント・制約は [設定ガイド](apps/support/docs/ja/guide/settings.md)と[開発・連携](apps/support/docs/ja/developers/index.mdx) を参照。設定 → 従業員との割り当て → 本人の打刻 → 日次・月次集計まで HTTP で操作できる。本人の打刻には `Idempotency-Key` が必須。同じ操作の再送には同じキーを送り、新しい操作には新しいキーを使う。
+
+## MCP連携
+
+読み取りと保存しないフレックス試算をローカルのstdio MCPから利用できる。既存APIの本人・会社・役割の認可を使い、打刻・承認・設定変更のツールは公開しない。
+
+```sh
+pnpm mcp:build
+pnpm mcp:login --base-url http://127.0.0.1:18793
+# ホストから node /absolute/path/to/kumibase/apps/mcp/dist/main.mjs serve を起動
+pnpm mcp:logout
+```
+
+[接続設定・ツール・認証情報の扱い](apps/mcp/README.md)と[日英の連携ガイド](apps/support/docs/ja/developers/index.mdx#mcp連携読み取り保存しない試算)を参照。試算をKumibaseへ保存しないことと、AIホストの会話保存設定は別に扱う。
+
+## 外部API・Webhook
+
+管理者の「外部連携」で、会社と発行者に紐付く期限・操作範囲付きAPIキー、Webhookの通知先・イベント・署名鍵、配信履歴・再送を管理できる。外部APIは `/api/external/v1` の読み取り・非保存試算だけを公開し、更新は受け付けない。Webhookは業務変更と同じcommitで配送待ちを作成し、変更後のバックグラウンド処理と既存の定期処理で送信・再試行する。Cronは追加しない。
+
+Webhookには `KUMIBASE_PERSONNEL_KEY` と、運用者が信頼する受信先の完全なホスト名を列挙した `KUMIBASE_WEBHOOK_HOSTS` が必要。設定がなくても外部APIキーは使える。[設定・操作・APIと署名の契約](apps/support/docs/ja/developers/index.mdx#外部apiとwebhook)を参照。
 
 ## 構成
 
@@ -80,6 +103,8 @@ HTTP の入力・出力は Zod のスキーマを使い、OpenAPI 3.1・画面�
 
 ```
 apps/kumibase                    API(Hono)+ 画面(React)、Node と Workers の入口
+apps/mcp                         読み取り・保存しないフレックス試算のstdio MCPサーバー
+packages/api-contract            APIスキーマ・公開エラー辞書の共有契約
 apps/support                     Rspressの利用ガイド・法令根拠・導入運用ドキュメント
 packages/platform-domain         値オブジェクト・集約・リポジトリのインターフェース
 packages/platform-application    ユースケース・ポート・契約テスト

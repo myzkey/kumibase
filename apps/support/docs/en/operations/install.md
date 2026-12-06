@@ -86,3 +86,5 @@ Use `apps/kumibase/wrangler.jsonc` as the configuration source. Prepare the acco
 Consult [D1](https://developers.cloudflare.com/d1/) and [Wrangler D1 commands](https://developers.cloudflare.com/d1/wrangler-commands/). Miniflare tests do not verify production deployment/restoration.
 
 Next read [Configuration](./configuration.md), [Setup](../guide/setup.md) and [Backup](./backup.md), then reconcile existing formal attendance/payroll records.
+
+Versions with flex forecasts require database schema 14. Stop the local app, then run `pnpm --filter @kumibase/app exec wrangler d1 migrations apply DB --local`; use `pnpm seed:local` for the sample D1. Existing fixed-hour records and unreviewed legacy flex settings are preserved.

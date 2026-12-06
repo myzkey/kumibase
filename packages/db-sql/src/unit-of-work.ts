@@ -39,6 +39,7 @@ import {
 import { attendanceRepositories } from "./attendance-repositories.ts";
 import type { Row, SqlExecutor, SqlStatement, SqlValue } from "./executor.ts";
 import { idempotencyRepository } from "./idempotency-repository.ts";
+import { integrationRepository, stageWebhookEvents } from "./integration-repository.ts";
 import type { PersonnelCipher } from "./personnel-cipher.ts";
 import { platformRepositories } from "./platform-repositories.ts";
 import type { Defer } from "./repository-context.ts";
@@ -343,6 +344,7 @@ function createUnitOfWork(db: SqlExecutor, options: SqlUnitOfWorkOptions): Atten
       ]);
     },
     append(r) {
+      stageWebhookEvents(context, r);
       stage(
         r.tenantId,
         "INSERT INTO audit_events (tenant_id, occurred_at, actor_user_id, action, subject, data) VALUES (?, ?, ?, ?, ?, ?)",
@@ -436,6 +438,7 @@ function createUnitOfWork(db: SqlExecutor, options: SqlUnitOfWorkOptions): Atten
   };
 
   return {
+    integrations: integrationRepository(context),
     revision: {
       async read(t) {
         const [r] = await db.read(scope(t), "SELECT version FROM data_revisions WHERE tenant_id = ?", [t.value]);
@@ -475,7 +478,9 @@ function createUnitOfWork(db: SqlExecutor, options: SqlUnitOfWorkOptions): Atten
         params: [tenantId!],
       });
       const business = statements.some((op) =>
-        /^(INSERT INTO|UPDATE|DELETE FROM) (?!audit_events\b|audit_heads\b|data_revisions\b)/i.test(op.sql),
+        /^(INSERT INTO|UPDATE|DELETE FROM) (?!audit_events\b|audit_heads\b|data_revisions\b|integration_\w+\b|webhook_\w+\b)/i.test(
+          op.sql,
+        ),
       );
       if (business)
         statements.push({

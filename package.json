@@ -22,7 +22,11 @@
     "data:check": "node tools/data/generate-holidays.mjs --check",
     "docs:screenshots": "pnpm --filter @kumibase/app docs:screenshots",
     "seed:local": "pnpm --filter @kumibase/app seed:local",
-    "dev:seed": "pnpm --filter @kumibase/app dev:seed"
+    "dev:seed": "pnpm --filter @kumibase/app dev:seed",
+    "mcp:build": "pnpm --filter @kumibase/mcp run build",
+    "mcp:login": "pnpm --filter @kumibase/mcp run login",
+    "mcp:logout": "pnpm --filter @kumibase/mcp run logout",
+    "mcp:start": "pnpm --filter @kumibase/mcp run start"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",

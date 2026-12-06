@@ -22,6 +22,7 @@ export const test = base.extend<{ appURL: string }>({
         KUMIBASE_SETUP_TOKEN: SETUP_TOKEN,
         BETTER_AUTH_SECRET: "browser-test-secret-browser-test-secret-0123",
         KUMIBASE_PERSONNEL_KEY: "A".repeat(43),
+        KUMIBASE_WEBHOOK_HOSTS: "hooks.example.test",
       },
       stdio: ["ignore", "pipe", "pipe"],
     });

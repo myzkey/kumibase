@@ -1,5 +1,6 @@
 import { createRoute, z } from "@hono/zod-openapi";
 
+import { integrationRoutes } from "./integration-contracts.ts";
 import { operationRoutes } from "./operation-contracts.ts";
 import * as s from "./schemas.ts";
 
@@ -30,6 +31,7 @@ const tenantHeaders = originHeaders.extend({
   "x-kumibase-tenant": s.id.optional().openapi({ description: "複数所属時に操作対象の会社を指定" }),
 });
 export const routes = {
+  ...integrationRoutes,
   ...operationRoutes,
   problemType: createRoute({
     method: "get",
@@ -377,6 +379,45 @@ export const routes = {
     summary: "月次集計",
     request: { headers: tenantHeaders, params, query: z.object({ workplaceId: s.id, month: s.month }) },
     responses: ok(s.monthly),
+  }),
+  flexForecastSummary: createRoute({
+    security: [{ session: [] }, { secureSession: [] }],
+    method: "get",
+    path: "/api/attendance/employees/{id}/forecast-summary",
+    operationId: "flexForecastSummary",
+    summary: "全従業員の見込み一覧用の1人分の要約（全件閲覧権限が必要）",
+    request: { headers: tenantHeaders, params, query: z.object({ month: s.month }) },
+    responses: ok(s.flexForecastSummary),
+  }),
+  flexForecast: createRoute({
+    security: [{ session: [] }, { secureSession: [] }],
+    method: "get",
+    path: "/api/attendance/employees/{id}/flex-forecast",
+    operationId: "flexForecast",
+    summary: "1か月フレックスの清算期間末の見込み（読取り専用）",
+    request: { headers: tenantHeaders, params, query: z.object({ workplaceId: s.id, month: s.month }) },
+    responses: ok(s.flexForecast),
+  }),
+  simulateFlexForecast: createRoute({
+    security: [{ session: [] }, { secureSession: [] }],
+    method: "post",
+    path: "/api/attendance/employees/{id}/flex-forecast",
+    operationId: "simulateFlexForecast",
+    summary: "今後の実労働予定による見込み試算（保存なし）",
+    request: {
+      headers: tenantHeaders,
+      params,
+      query: z.object({ workplaceId: s.id, month: s.month }),
+      body: body(
+        z.strictObject({
+          plans: z
+            .strictObject({ date: s.date, seconds: z.number().int().min(0).max(86400) })
+            .array()
+            .max(31),
+        }),
+      ),
+    },
+    responses: ok(s.flexForecast),
   }),
   dailyReport: createRoute({
     security: [{ session: [] }, { secureSession: [] }],

@@ -54,7 +54,7 @@ pnpm --filter @kumibase/app exec playwright install chromium --only-shell
 pnpm docs:screenshots
 ```
 
-The command builds the app, starts a temporary SQLite database, and creates a fictional company, administrator and employee. It performs employee punches and a correction request, then opens the independent administrator’s review screen. It writes thirteen images per language to `apps/support/docs/public/screenshots/ja` and `en`. It does not use your local D1 or running server’s data. Temporary servers and databases are removed afterwards.
+The command builds the app, starts a temporary SQLite database, and creates a fictional company, administrator and employee. It performs employee punches and a correction request, then opens the independent administrator’s review screen. It writes sixteen images per language to `apps/support/docs/public/screenshots/ja` and `en`. It does not use your local D1 or running server’s data. Temporary servers and databases are removed afterwards.
 
 This command overwrites public image assets; normal E2E runs skip image generation. Visually inspect the images, defaults, saved history and button labels against the instructions before committing. Dates and work durations reflect capture-time examples and must not be copied into production records.
 

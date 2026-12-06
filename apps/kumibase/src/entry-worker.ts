@@ -8,6 +8,7 @@ import { compose } from "./server/compose.ts";
 import { configuredMail } from "./server/mail.ts";
 import { makeProblem, problemHeadersFor } from "./server/problem.ts";
 import { beginRuntimeExecution, recordHttpExecution, recordScheduledExecution } from "./server/r2-runtime-log.ts";
+import { webhookHosts } from "./server/webhook-sender.ts";
 import type { WorkerEnv as Env, WorkerContext as ExecutionContextLike } from "./worker-types.ts";
 
 /**
@@ -27,6 +28,7 @@ async function appFor(env: Env, baseUrl: string, ctx: ExecutionContextLike) {
   const drizzleDb = drizzle(env.DB);
   return compose({
     executor: d1Executor(env.DB),
+    webhookHosts: webhookHosts(env.KUMIBASE_WEBHOOK_HOSTS),
     auth: { db: drizzleDb, provider: "sqlite", schema: sqliteSchema, transaction: false },
     baseUrl,
     secret: env.BETTER_AUTH_SECRET,

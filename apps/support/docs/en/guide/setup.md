@@ -27,3 +27,5 @@ At `/setup`, enter your server’s setup token, company name and administrator e
 Open **Employee register**, register a person and select them from the list. Save **Employment terms**, then **Attendance assignment**, using the correct effective dates. Check the saved history below the form. The example’s date input has advanced to the next future version after saving; the effective date already saved appears in the history. Creating an employee record alone does not enable punching. Invite a linked employee account after these steps are complete.
 
 Before production use, verify punches and actual breaks, monthly totals, independently approved corrections, cross-week calculations, leave grants/balances and backup restoration. See [Scope](./scope.md), [Settings](./settings.md) and [Permissions](./permissions.md).
+
+For one-month flex, use the [dedicated settings and forecast flow](./punch.md#one-month-flex-overtime-forecast) rather than registering it as fixed hours.

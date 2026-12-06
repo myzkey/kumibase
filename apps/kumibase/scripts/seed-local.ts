@@ -75,9 +75,8 @@ async function main() {
       });
     const result = await seedLocalData({
       dispatch: async (request) => {
-        const response = await app.http.fetch(request);
         await settle();
-        return response;
+        return app.http.fetch(request);
       },
       setupToken: env.KUMIBASE_SETUP_TOKEN,
       progress,

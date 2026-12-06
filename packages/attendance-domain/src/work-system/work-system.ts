@@ -9,6 +9,7 @@ import {
   type Timestamp,
   ValidationError,
   Version,
+  requireText,
 } from "@kumibase/platform-domain";
 
 import { correctFutureHistory } from "../shared/future-history.ts";
@@ -23,6 +24,34 @@ import {
   type WorkSystemName,
 } from "../shared/values.ts";
 
+export type FlexOperationReview = {
+  agreementReference: string;
+  rulesReference: string;
+  autonomousStartEnd: true;
+  noCarry: true;
+};
+export function flexOperationReview(value: unknown): FlexOperationReview {
+  if (
+    !value ||
+    typeof value !== "object" ||
+    !("agreementReference" in value) ||
+    !("rulesReference" in value) ||
+    !("autonomousStartEnd" in value) ||
+    value.autonomousStartEnd !== true ||
+    !("noCarry" in value) ||
+    value.noCarry !== true
+  )
+    throw new ValidationError("flex_operation_review_required");
+  if (typeof value.agreementReference !== "string" || typeof value.rulesReference !== "string")
+    throw new ValidationError("flex_operation_review_required");
+  return Object.freeze({
+    agreementReference: requireText(value.agreementReference, "flex_agreement_reference", 1000),
+    rulesReference: requireText(value.rulesReference, "flex_rules_reference", 1000),
+    autonomousStartEnd: true,
+    noCarry: true,
+  });
+}
+
 /** フレックスタイム制の定め(労使協定の内容。労基法32条の3) */
 export type FlexSettings = {
   readonly settlementMonths: SettlementMonths;
@@ -31,6 +60,7 @@ export type FlexSettings = {
   readonly contractSeconds: WorkDuration | null;
   /** 年休取得日に清算期間へ算入する標準となる1日の労働時間。旧版では未設定。 */
   readonly standardDaySeconds?: WorkDuration;
+  readonly operationReview?: FlexOperationReview;
 };
 
 /**
@@ -106,6 +136,8 @@ export class WorkSystemDefinition {
   }
 
   static flexTime(settings: FlexSettings): WorkSystemDefinition {
+    if (settings.operationReview)
+      settings = { ...settings, operationReview: flexOperationReview(settings.operationReview) };
     // 清算期間が1か月を超えるときの不足時間の繰越はできない(エンジンの前提と同じ)
     if (settings.contractSeconds && settings.contractSeconds.seconds === 0)
       throw new ValidationError("invalid_flex_contract_seconds");

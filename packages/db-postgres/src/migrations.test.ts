@@ -2,6 +2,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+import { DATABASE_SCHEMA_VERSION } from "@kumibase/db-sql";
 import pg from "pg";
 import { expect, it } from "vitest";
 
@@ -61,7 +62,7 @@ it.skipIf(!bin)(
 );
 
 it.skipIf(!bin)(
-  "PostgreSQL: schema12→13でも旧36条件はnullを保ち追記権限だけを与える",
+  "PostgreSQL: schema12→最新でも旧36条件はnullを保ち追記権限だけを与える",
   async () => {
     const cluster = await startPgTestCluster(bin!),
       folder = mkdtempSync(join(tmpdir(), "kumibase-pg-conditions-"));
@@ -98,7 +99,9 @@ it.skipIf(!bin)(
       expect((await admin.query("SELECT version FROM schema_version WHERE id=1")).rows).toEqual([{ version: 12 }]);
       await migratePostgres(owner);
       await grantAppRole(owner, "kumibase_app");
-      expect((await admin.query("SELECT version FROM schema_version WHERE id=1")).rows).toEqual([{ version: 13 }]);
+      expect((await admin.query("SELECT version FROM schema_version WHERE id=1")).rows).toEqual([
+        { version: DATABASE_SCHEMA_VERSION },
+      ]);
       expect((await admin.query("SELECT id FROM agreements36")).rows).toEqual([{ id: agreement }]);
       expect((await admin.query("SELECT * FROM agreement_conditions")).rows).toEqual([]);
       expect((await owner.query("SELECT * FROM agreement_conditions")).rows).toEqual([]);

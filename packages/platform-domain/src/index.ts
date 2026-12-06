@@ -20,3 +20,4 @@ export * from "./access/scoped-role.ts";
 export * from "./register/worker-register.ts";
 
 export * from "./shared/sha256.ts";
+export * from "./integration/integration.ts";

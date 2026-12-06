@@ -6,13 +6,14 @@ import { auditMessagesEn } from "../../apps/kumibase/src/i18n/audit-messages-en.
 import { auditMessagesJa } from "../../apps/kumibase/src/i18n/audit-messages-ja.ts";
 import { messagesEn } from "../../apps/kumibase/src/i18n/messages-en.ts";
 import { messagesJa } from "../../apps/kumibase/src/i18n/messages-ja.ts";
+import { messages as mcpMessages } from "../../apps/mcp/src/messages.ts";
 import { compareJson, type JsonDifference } from "./json-comparison.ts";
 
 const args = process.argv.slice(2);
 const flags = new Set(args.filter((arg) => arg.startsWith("--")));
 const paths = args.filter((arg) => !arg.startsWith("--") && arg !== "--");
 const known = new Set(["--", "--json", "--keys", "--values", "--help"]);
-const usage = `pnpm lint:i18n                           日英の画面・監査・APIエラー辞書を検査
+const usage = `pnpm lint:i18n                           日英の画面・監査・APIエラー・MCP辞書を検査
 pnpm lint:i18n left.json right.json       オブジェクトのキー順序を無視して値も比較
 pnpm lint:i18n left.json right.json --keys キー構成と値の型だけを比較
 --json                                   結果をJSONで出力（値は出力しない）`;
@@ -51,6 +52,7 @@ async function main(): Promise<number> {
       ["ui", messagesJa, messagesEn],
       ["audit", auditMessagesJa, auditMessagesEn],
       ["api-errors", problemMessages, problemMessagesEn],
+      ["mcp", mcpMessages.ja, mcpMessages.en],
     ] as const)
       comparisons.push({
         name,

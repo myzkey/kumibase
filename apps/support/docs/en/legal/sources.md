@@ -30,3 +30,5 @@ Reviewed December 1, 2026. These Japanese primary sources are published by e-Gov
 - [April 2024 notice changes](https://www.mhlw.go.jp/stf/newpage_32105.html)
 
 Links do not prove that a company's agreement is valid, an employee is eligible or an individual work pattern is lawful. Do not apply an old circular's numbers/coverage without checking subsequent amendments and exceptions. See [Product scope](../guide/scope.md) and [How to read the legal guides](./index.md).
+
+- [MHLW flexitime explanation and implementation guide (Japanese PDF)](https://www.mhlw.go.jp/content/001140964.pdf) — agreements, standard daily hours, settlement and overtime. Reviewed for the flex forecast implementation December 5, 2026.

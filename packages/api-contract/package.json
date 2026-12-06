@@ -1,0 +1,20 @@
+{
+  "name": "@kumibase/api-contract",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./schemas": "./src/schemas.ts",
+    "./problem-messages": "./src/problem-messages.ts",
+    "./problem-messages-en": "./src/problem-messages-en.ts",
+    "./integration-schemas": "./src/integration-schemas.ts"
+  },
+  "dependencies": {
+    "@hono/zod-openapi": "^1.6.3",
+    "@kumibase/attendance-domain": "workspace:*",
+    "@kumibase/platform-domain": "workspace:*"
+  },
+  "kumibase": {
+    "layer": "adapter"
+  }
+}

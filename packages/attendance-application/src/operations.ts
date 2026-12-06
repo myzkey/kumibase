@@ -1076,7 +1076,13 @@ export function createAttendanceOperations(
           if (affectsPeriod) throw new P.ConflictError("pending_requests_in_period");
         }
         const report = await reports(actor, { ...input, employeeId: e.id.value });
-        if (!(deps.capabilities ?? A.INITIAL_ATTENDANCE_CAPABILITIES).workSystems.includes(report.workSystem))
+        if (
+          !(
+            deps.capabilities?.closingWorkSystems ??
+            deps.capabilities?.workSystems ??
+            A.INITIAL_ATTENDANCE_CAPABILITIES.closingWorkSystems!
+          ).includes(report.workSystem)
+        )
           throw new P.ValidationError("work_system_operational_support_pending");
         const currentAssignment = (await tx.attendanceAssignments.findByEmployee(t, e.id))?.termsOn(
           e.hireDate.isAfter(range.start) ? e.hireDate : range.start,

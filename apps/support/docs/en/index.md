@@ -41,7 +41,7 @@ features:
 Employees can start with [Punching and attendance](./guide/punch.md), then [Correction requests](./guide/requests.md). HR operators can follow [Initial setup](./guide/setup.md), [Leave management](./guide/leave.md) and [Closing and payroll](./guide/closing-payroll.md). The guides include Japanese/English screenshots and checks after each operation. [Language settings](./guide/language.md) also shows mobile screens. Screen examples were verified against the implementation on December 3, 2026.
 
 :::info Current scope
-Kumibase is in development. Initial operation covers ordinary industries, fixed hours, a forty-hour week, a fixed weekly calendar-day statutory holiday and hire-date-based annual leave. Calculation libraries and complete operational workflows have different scope. Check [Eligibility and limitations](./guide/scope.md) before adoption.
+Kumibase is in development. Initial operation covers ordinary industries, fixed hours, a forty-hour week, a fixed weekly calendar-day statutory holiday and hire-date-based annual leave. One-month flex settings, punches and forecasts are [restricted](./guide/punch.md#one-month-flex-overtime-forecast); automated closing and payroll CSV are excluded. Calculation libraries and complete operational workflows have different scope. Check [Eligibility and limitations](./guide/scope.md) before adoption.
 :::
 
 These guides reflect implementation and source review dated December 1, 2026. They do not certify individual employment facts or legal compliance. English explanations link to Japanese primary sources.

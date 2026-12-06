@@ -26,6 +26,7 @@ export function singleTenantExecutor(db: SqlExecutor): SqlExecutor {
   };
   return {
     async read(scope, sql, params) {
+      if (scope && db.readSingleTenant) return db.readSingleTenant(scope, sql, params);
       if (scope) await check(scope);
       else if (!IDENTITY_READS.has(sql.trim().replace(/\s+/g, " "))) throw new ConflictError("tenant_scope_required");
       return db.read(scope, sql, params);

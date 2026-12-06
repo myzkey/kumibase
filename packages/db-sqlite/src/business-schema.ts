@@ -307,6 +307,7 @@ export const workSystemVersions = sqliteTable(
     contractSeconds: integer("contract_seconds"),
     fixedWeekdays: text("fixed_weekdays"),
     flexStandardDaySeconds: integer("flex_standard_day_seconds"),
+    flexOperationReview: text("flex_operation_review"),
   },
   (t) => [
     primaryKey({

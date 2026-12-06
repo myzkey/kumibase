@@ -1,6 +1,13 @@
 import type { auditMessagesJa } from "./audit-messages-ja.ts";
 
 export const auditMessagesEn = {
+  "audit.subject.integration": "External API token",
+  "audit.subject.webhook": "Webhook endpoint",
+  "audit.action.integration.token_issue": "External API token issued",
+  "audit.action.integration.token_revoke": "External API token revoked",
+  "audit.action.integration.webhook_save": "Webhook configured",
+  "audit.action.integration.webhook_retry": "Webhook retry requested",
+
   "audit.action.tenant.create": "Company registered",
   "audit.action.invitation.issue": "Invitation issued",
   "audit.action.invitation.accept": "Invitation accepted",

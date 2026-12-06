@@ -21,6 +21,8 @@ export type TenantScope = { tenantId: string };
 export interface SqlExecutor {
   /** scope があればテナントの文脈で読む(PostgreSQL では RLS の文脈を設定する)。null はテナントにまたがる識別の読み取り */
   read(scope: TenantScope | null, sql: string, params: readonly SqlValue[]): Promise<Row[]>;
+  /** Optional adapter operation: validate the single tenant and read atomically in one round trip. */
+  readSingleTenant?(scope: TenantScope, sql: string, params: readonly SqlValue[]): Promise<Row[]>;
   /** 文の組を原子的に確定する。前提条件の崩れ・一意制約の違反は ConflictError に変換する */
   commit(scope: TenantScope, statements: readonly SqlStatement[]): Promise<void>;
 }

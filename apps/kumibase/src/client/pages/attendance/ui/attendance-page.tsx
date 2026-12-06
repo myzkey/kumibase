@@ -7,13 +7,25 @@ import type { MonthlyReportParams } from "../../../shared/api/index.ts";
 import type { MonthlyReport } from "../../../shared/api/index.ts";
 import { useGet } from "../../../shared/api/index.ts";
 import { t, useTranslation } from "../../../shared/i18n/index.ts";
-import { dateLabel, duration, monthLabel, shiftMonth, timestamp } from "../../../shared/lib/format/index.ts";
+import { today, dateLabel, duration, monthLabel, shiftMonth, timestamp } from "../../../shared/lib/format/index.ts";
 import { Link } from "../../../shared/lib/navigation/index.ts";
 import { Empty, Field, LoadState, Notice, PageTitle } from "../../../shared/ui/index.ts";
 import { CompliancePanel } from "../../../widgets/compliance-summary/index.ts";
+import type { ForecastSelection } from "../model/forecast-overview.ts";
+import { FlexForecastPanel } from "./flex-forecast-panel.tsx";
+import { ForecastOverview } from "./forecast-overview.tsx";
 
 export function AttendancePage({ workspace }: { workspace: Workspace }) {
   useTranslation();
+  const [selection, setSelection] = useState<ForecastSelection | null>(null);
+  const detailHeading = useRef<HTMLHeadingElement>(null);
+  const overviewHeading = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (selection) {
+      detailHeading.current?.scrollIntoView({ block: "start" });
+      detailHeading.current?.focus({ preventScroll: true });
+    }
+  }, [selection]);
   const [chosen, setChosen] = useState(workspace.membership.employeeId ?? workspace.employees[0]?.id ?? "");
   const id = workspace.employees.some((e) => e.id === chosen) ? chosen : (workspace.employees[0]?.id ?? "");
   return (
@@ -32,9 +44,42 @@ export function AttendancePage({ workspace }: { workspace: Workspace }) {
         </Empty>
       ) : (
         <>
+          {workspace.canViewAll && (
+            <>
+              <div ref={overviewHeading} tabIndex={-1}>
+                <ForecastOverview
+                  workspace={workspace}
+                  onOpen={(next) => {
+                    setChosen(next.employeeId);
+                    setSelection(next);
+                  }}
+                />
+              </div>
+              <div className="forecast-detail-heading">
+                <h2 ref={detailHeading} tabIndex={-1}>
+                  {t("個人の勤怠")}
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => {
+                    overviewHeading.current?.scrollIntoView({ block: "start" });
+                    overviewHeading.current?.focus({ preventScroll: true });
+                  }}
+                >
+                  {t("見込み一覧に戻る")}
+                </button>
+              </div>
+            </>
+          )}
           <div className="filter-strip">
             <Field label={t("従業員")}>
-              <select value={id} onChange={(e) => setChosen(e.currentTarget.value)}>
+              <select
+                value={id}
+                onChange={(e) => {
+                  setChosen(e.currentTarget.value);
+                  setSelection(null);
+                }}
+              >
                 {workspace.employees.map((e) => (
                   <option key={e.id} value={e.id}>
                     {e.employeeCode}　{e.name}
@@ -43,16 +88,29 @@ export function AttendancePage({ workspace }: { workspace: Workspace }) {
               </select>
             </Field>
           </div>
-          <Report key={id} workspace={workspace} employeeId={id} />
+          <Report
+            key={`${id}:${selection?.month ?? ""}:${selection?.workplaceId ?? ""}`}
+            workspace={workspace}
+            employeeId={id}
+            initialFilters={selection?.employeeId === id ? selection : null}
+          />
         </>
       )}
     </>
   );
 }
-function Report({ workspace, employeeId }: { workspace: Workspace; employeeId: string }) {
+function Report({
+  workspace,
+  employeeId,
+  initialFilters,
+}: {
+  workspace: Workspace;
+  employeeId: string;
+  initialFilters: ForecastSelection | null;
+}) {
   useTranslation();
   const context = useGet(workspace.request, endpoints.attendanceContext, [employeeId, undefined]),
-    [filters, setFilters] = useState<{ workplaceId: string; month: string } | null>(null),
+    [filters, setFilters] = useState<{ workplaceId: string; month: string } | null>(initialFilters),
     [detail, setDetail] = useState<string | null>(null),
     w =
       context.data?.workplaces.find((x) => x.id === (filters?.workplaceId ?? context.data?.currentWorkplaceId)) ??
@@ -121,6 +179,16 @@ function Report({ workspace, employeeId }: { workspace: Workspace; employeeId: s
             </div>
             <LoadState {...report} />
             {!month && <Notice>{t("月度を選択してください。")}</Notice>}
+
+            {report.data?.workSystem === "flex" && (
+              <FlexForecastPanel
+                key={`flex:${employeeId}:${w.id}:${month}`}
+                workspace={workspace}
+                employeeId={employeeId}
+                workplaceId={w.id}
+                month={month}
+              />
+            )}
             {report.data && <Monthly result={report.data} onDay={setDetail} />}
             {report.data && (
               <CompliancePanel
@@ -207,11 +275,13 @@ function Monthly({ result, onDay }: { result: MonthlyReport; onDay: (date: strin
                 ? t("清算期間の最終月です。")
                 : t("清算期間の途中です。過不足は最終月に確定します。"),
               value2: duration(result.flex.legalFrameSeconds),
-              value3: result.flex.settlementClosed
-                ? t(" ／ 不足 {{value1}}", { value1: duration(result.flex.shortageSeconds) })
-                : "",
+              value3:
+                result.flex.settlementClosed && (result.isClosed || result.period.end < today())
+                  ? t(" ／ 不足 {{value1}}", { value1: duration(result.flex.shortageSeconds) })
+                  : "",
             })}
           </p>
+          {!result.isClosed && result.period.end >= today() && <p>{t("清算期間末までは過不足は確定しません。")}</p>}
         </Notice>
       )}
       {result.warnings.length > 0 && (

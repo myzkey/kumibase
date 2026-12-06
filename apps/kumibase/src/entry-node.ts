@@ -14,6 +14,8 @@ import pg from "pg";
 
 import { compose, type ComposeInput } from "./server/compose.ts";
 import { configuredMail } from "./server/mail.ts";
+import { createNodeWebhookSender } from "./server/webhook-node.ts";
+import { webhookHosts } from "./server/webhook-sender.ts";
 
 /**
  * Node の入口(単一コンテナ・Docker Compose。ADR-0007)。
@@ -91,6 +93,8 @@ async function main() {
     };
   }
 
+  const hosts = webhookHosts(env("KUMIBASE_WEBHOOK_HOSTS"));
+  const webhookConfig = { webhookHosts: hosts, webhookSender: createNodeWebhookSender(hosts) };
   const mail = configuredMail({
     ...(env("KUMIBASE_MAIL_URL") ? { endpoint: env("KUMIBASE_MAIL_URL")! } : {}),
     ...(env("KUMIBASE_MAIL_TOKEN") ? { token: env("KUMIBASE_MAIL_TOKEN")! } : {}),
@@ -99,6 +103,7 @@ async function main() {
   let setupToken = env("KUMIBASE_SETUP_TOKEN");
   const app = await compose({
     ...parts,
+    ...webhookConfig,
     baseUrl,
     secret,
     personnelKey: env("KUMIBASE_PERSONNEL_KEY"),
@@ -119,6 +124,7 @@ async function main() {
     }
     server = await compose({
       ...parts,
+      ...webhookConfig,
       baseUrl,
       secret,
       personnelKey: env("KUMIBASE_PERSONNEL_KEY"),

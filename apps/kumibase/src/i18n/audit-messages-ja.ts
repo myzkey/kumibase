@@ -1,4 +1,11 @@
 export const auditMessagesJa = {
+  "audit.subject.integration": "外部APIキー",
+  "audit.subject.webhook": "Webhook通知先",
+  "audit.action.integration.token_issue": "外部APIキーを発行",
+  "audit.action.integration.token_revoke": "外部APIキーを失効",
+  "audit.action.integration.webhook_save": "Webhookを設定",
+  "audit.action.integration.webhook_retry": "Webhookの再送を依頼",
+
   "audit.action.tenant.create": "会社を登録",
   "audit.action.invitation.issue": "招待を発行",
   "audit.action.invitation.accept": "招待を受諾",

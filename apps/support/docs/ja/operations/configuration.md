@@ -88,3 +88,15 @@ Nodeは既定でソケットの相手先IPを使い、任意の `X-Forwarded-For
 ## 初期登録と再起動
 
 公開URL、認証秘密、個人情報鍵、DBを再起動・復元後も整合させます。初期登録のトークンと招待リンクの共有先を管理し、必要な担当者だけが利用できるようにします。[権限・招待](../guide/permissions.md)と [復元](./backup.md)も確認してください。
+
+## Webhookの送信設定
+
+`KUMIBASE_WEBHOOK_HOSTS` に運用者が信頼する受信先の完全なホスト名をカンマ区切りで指定します（例：`hooks.example.jp,events.partner.example`）。DNSと受信先の管理を信頼できるホストだけを許可し、利用者が自由に作成できるホストやワイルドカードは使わないでください。未設定では登録・配送を無効にします。
+
+Webhookの署名鍵は、既存の `KUMIBASE_PERSONNEL_KEY` を用途別コンテキストで使い暗号化します。この永続鍵が未設定でもAPIキーの発行・利用は可能ですが、Webhookは利用できません。暗号鍵の変更は既存Webhookの復号にも影響するため、バックアップと合わせて管理してください。
+
+Nodeでは環境変数またはComposeの同名変数で設定します。Nodeの配送はDNSの全解決結果を検査し、プライベート・予約アドレスを拒否し、検査したアドレスへ接続を固定します。WorkersではWranglerの `vars` に同名変数を設定し、Cloudflareの外向きfetchとホスト許可を使います。Nodeと同じDNS固定処理ではないため、運用者が管理・信頼する公開ホストだけを許可してください。プライベートサービスへ到達するVPC・プロキシ等を汎用配送経路として追加しないでください。
+
+送信はHTTPSのみ、リダイレクト禁止、応答本文は読み込まず破棄します。鍵や署名・送信本文を通常ログへ出しません。APIキーと署名鍵は設定画面で一度だけ表示します。[管理画面と受信側の検証手順](../developers/index.mdx#外部apiとwebhook)を参照してください。
+
+外部連携の保存にはschema 15の `0015-external-integrations.sql` が必要です。Nodeは通常の起動時にmigrationを適用します。Workersの本番は既存のdeployスクリプトに含まれる `wrangler d1 migrations apply DB --remote`、通常のローカルD1は `wrangler d1 migrations apply DB --local` で適用してください。ローカルSeeder用D1はサーバーを止めて `pnpm seed:local` を再実行します。対象DBのバックアップと、接続先・プロファイルを確認してから適用してください。

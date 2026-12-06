@@ -5,9 +5,13 @@ import { join } from "node:path";
 import { drizzlePostgres, pgExecutor } from "@kumibase/db-postgres";
 import * as pgSchema from "@kumibase/db-postgres/schema";
 import { findPgBin, startPgTestCluster } from "@kumibase/db-postgres/test-setup";
+import { d1Executor } from "@kumibase/db-sqlite/d1";
+import { readMigrationStatements } from "@kumibase/db-sqlite/node";
 import { openSqlite } from "@kumibase/db-sqlite/node";
 import * as sqliteSchema from "@kumibase/db-sqlite/schema";
 import type { MailMessage } from "@kumibase/platform-application";
+import { drizzle } from "drizzle-orm/d1";
+import { Miniflare } from "miniflare";
 
 import { requestLanguage } from "../../i18n/locale.ts";
 import { compose, type ComposeInput } from "../compose.ts";
@@ -31,12 +35,14 @@ export type Harness = {
 async function build(
   executorAndAuth: Pick<ComposeInput, "executor" | "auth" | "tenancy">,
   close: () => Promise<void>,
+  integrations: Pick<ComposeInput, "webhookHosts" | "webhookSender" | "webhookDispatchOnChange"> = {},
 ): Promise<Harness> {
   const mails: MailMessage[] = [];
   const tasks: Promise<unknown>[] = [];
   let current = Date.UTC(2026, 3, 1, 0, 0, 0) / 1000;
   const app = await compose({
     ...executorAndAuth,
+    ...integrations,
     baseUrl: BASE,
     clock: { now: () => current },
     personnelKey: "A".repeat(43),
@@ -60,10 +66,13 @@ async function build(
   };
 }
 
-export const harnesses: [string, () => Promise<Harness>][] = [
+export const harnesses: [
+  string,
+  (options?: Pick<ComposeInput, "webhookHosts" | "webhookSender" | "webhookDispatchOnChange">) => Promise<Harness>,
+][] = [
   [
     "SQLite",
-    async () => {
+    async (options = {}) => {
       const dir = mkdtempSync(join(tmpdir(), "kumibase-app-"));
       const db = openSqlite(join(dir, "kumibase.db"));
       db.migrate();
@@ -77,6 +86,7 @@ export const harnesses: [string, () => Promise<Harness>][] = [
           db.close();
           rmSync(dir, { recursive: true, force: true });
         },
+        options,
       );
     },
   ],
@@ -85,7 +95,7 @@ const pgBin = findPgBin();
 if (pgBin) {
   harnesses.push([
     "PostgreSQL",
-    async () => {
+    async (options = {}) => {
       const cluster = await startPgTestCluster(pgBin);
       const pool = cluster.appPool();
       return build(
@@ -95,6 +105,7 @@ if (pgBin) {
           tenancy: "multi",
         },
         () => cluster.stop(),
+        options,
       );
     },
   ]);
@@ -148,3 +159,29 @@ export function client(h: Harness, ip: string) {
     },
   };
 }
+
+export const integrationHarnesses: typeof harnesses = [
+  ...harnesses,
+  [
+    "D1",
+    async (options = {}) => {
+      const mf = new Miniflare({
+        modules: true,
+        script: "export default { fetch() { return new Response('ok'); } };",
+        compatibilityDate: "2026-08-01",
+        d1Databases: { DB: crypto.randomUUID() },
+      });
+      const db = await mf.getD1Database("DB");
+      for (const sql of readMigrationStatements()) await db.prepare(sql).run();
+      return build(
+        {
+          executor: d1Executor(db),
+          auth: { db: drizzle(db), provider: "sqlite", schema: sqliteSchema, transaction: false },
+          tenancy: "single",
+        },
+        () => mf.dispose(),
+        options,
+      );
+    },
+  ],
+];

@@ -211,6 +211,9 @@ importers:
       '@hono/zod-openapi':
         specifier: ^1.6.3
         version: 1.6.3(hono@4.13.23)(zod@4.6.7)
+      '@kumibase/api-contract':
+        specifier: workspace:*
+        version: link:../../packages/api-contract
       '@kumibase/attendance-application':
         specifier: workspace:*
         version: link:../../packages/attendance-application
@@ -304,7 +307,7 @@ importers:
         version: 4.20260730.0
       orval:
         specifier: ^8.50.0
-        version: 8.50.0(zod@4.6.7)
+        version: 8.50.0(@modelcontextprotocol/server@2.4.0)(zod@4.6.7)
       tsx:
         specifier: ^4.23.15
         version: 4.23.15
@@ -317,6 +320,34 @@ importers:
       wrangler:
         specifier: ^4.169.1
         version: 4.169.1(@cloudflare/workers-types@5.20261129.1)(@types/node@24.19.4)(vitest@3.2.7(@types/debug@4.1.13)(@types/node@24.19.4)(jiti@2.7.0)(lightningcss@1.33.0)(supports-color@10.2.2)(tsx@4.23.15)(yaml@2.9.1))
+
+  apps/mcp:
+    dependencies:
+      '@kumibase/api-contract':
+        specifier: workspace:*
+        version: link:../../packages/api-contract
+      '@modelcontextprotocol/server':
+        specifier: 2.4.0
+        version: 2.4.0
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@hono/node-server':
+        specifier: ^2.1.11
+        version: 2.1.11(hono@4.13.23)
+      '@kumibase/db-sqlite':
+        specifier: workspace:*
+        version: link:../../packages/db-sqlite
+      '@kumibase/platform-domain':
+        specifier: workspace:*
+        version: link:../../packages/platform-domain
+      '@modelcontextprotocol/client':
+        specifier: 2.4.0
+        version: 2.4.0
+      esbuild:
+        specifier: ^0.28.2
+        version: 0.28.2
 
   apps/support:
     devDependencies:
@@ -335,6 +366,18 @@ importers:
       typescript:
         specifier: 7.0.2
         version: 7.0.2
+
+  packages/api-contract:
+    dependencies:
+      '@hono/zod-openapi':
+        specifier: ^1.6.3
+        version: 1.6.3(hono@4.13.23)(zod@4.6.7)
+      '@kumibase/attendance-domain':
+        specifier: workspace:*
+        version: link:../attendance-domain
+      '@kumibase/platform-domain':
+        specifier: workspace:*
+        version: link:../platform-domain
 
   packages/attendance-application:
     dependencies:
@@ -1797,6 +1840,18 @@ packages:
     peerDependencies:
       '@types/react': '>=16'
       react: '>=16'
+
+  '@modelcontextprotocol/client@2.4.0':
+    resolution: {integrity: sha512-LgrD2OphHuG12vfKFKz6SOnq7bKHQmhGJIAYdD+MZBn2npHEyry6uD8zvktodtl5CQM85MO0anUyD9JwmUmxww==}
+    engines: {node: '>=20'}
+
+  '@modelcontextprotocol/core@2.4.0':
+    resolution: {integrity: sha512-z8QBKqdfXLPzkLQuG4xp8hrVEMm1PZ1IgxMN2sMbJiFiAKOWXnAzogXn2W4aqIBlP1ea6U5yiqVquvUNM1Cj6Q==}
+    engines: {node: '>=20'}
+
+  '@modelcontextprotocol/server@2.4.0':
+    resolution: {integrity: sha512-rgR9yxSaAJ+bcsi/XroT/S2AfPiIWloXAnrdfYSCms9ivVju0ishu/wW0J21Ho6+ZOR1r7RyeRbjiRuF87ix5Q==}
+    engines: {node: '>=20'}
 
   '@napi-rs/wasm-runtime@1.2.7':
     resolution: {integrity: sha512-zJccwplOAbgfZju95IUHazLnx9RAPtPN2YGJXI6UbrgeaR9QfPjGrQL6ERkSAtnVCA4Q+83ApGyaX5zdpCaKkQ==}
@@ -3981,6 +4036,14 @@ packages:
     resolution: {integrity: sha512-i/2XbnSz/uxRCU6+NdVJgKWDTM427+MqYbkQzD321DuCQJUqOuJKIA0IM2+W2xtYHdKOmZ4dR6fExsd4SXL+WQ==}
     engines: {node: '>=6'}
 
+  eventsource-parser@3.1.1:
+    resolution: {integrity: sha512-EKN1vKAMcZ8MlYMpaNuxN6R9yakzH6uajHcHVTqWJzvu5pWw9DyhbP35HH8MVBQ+dZjAfDxk+A8NiR9KWaXiyQ==}
+    engines: {node: '>=18.0.0'}
+
+  eventsource@3.0.7:
+    resolution: {integrity: sha512-CRT1WTyuQoD771GW56XEZFQ/ZoSfWid1alKGDYMmkt2yl8UXrVR4pspqWNEcqKvVIzg6PAltWjxcSSPrboA4iA==}
+    engines: {node: '>=18.0.0'}
+
   execa@9.6.1:
     resolution: {integrity: sha512-9Be3ZoN4LmYR90tUoVu2te2BsbzHfhJyfEiAVfz7N5/zv+jduIfLrV2xdQXOHbaD6KgpGdO9PRPM1Y4Q9QkPkA==}
     engines: {node: ^18.19.0 || >=20.5.0}
@@ -4873,6 +4936,10 @@ packages:
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
+
+  pkce-challenge@5.0.2:
+    resolution: {integrity: sha512-vCc54+qyIfKC5e2UN28AZKElwqjLINgiIV3RKI8pDu93TjaAJoB3QrgMzEBouy8yOKsXVXdAinO1QArJf9x5WA==}
+    engines: {node: '>=16.20.0'}
 
   playwright-core@1.65.1:
     resolution: {integrity: sha512-hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw==}
@@ -6453,6 +6520,25 @@ snapshots:
       '@types/react': 19.3.3
       react: 19.3.1
 
+  '@modelcontextprotocol/client@2.4.0':
+    dependencies:
+      '@modelcontextprotocol/core': 2.4.0
+      cross-spawn: 7.1.2
+      eventsource: 3.0.7
+      eventsource-parser: 3.1.1
+      jose: 6.2.18
+      pkce-challenge: 5.0.2
+      zod: 4.6.7
+
+  '@modelcontextprotocol/core@2.4.0':
+    dependencies:
+      zod: 4.6.7
+
+  '@modelcontextprotocol/server@2.4.0':
+    dependencies:
+      '@modelcontextprotocol/core': 2.4.0
+      zod: 4.6.7
+
   '@napi-rs/wasm-runtime@1.2.7(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)':
     dependencies:
       '@emnapi/core': 1.11.2
@@ -6471,21 +6557,21 @@ snapshots:
 
   '@noble/hashes@2.4.0': {}
 
-  '@orval/angular@8.50.0':
+  '@orval/angular@8.50.0(@modelcontextprotocol/server@2.4.0)':
     dependencies:
-      '@orval/core': 8.50.0
+      '@orval/core': 8.50.0(@modelcontextprotocol/server@2.4.0)
     transitivePeerDependencies:
       - '@faker-js/faker'
       - '@modelcontextprotocol/server'
 
-  '@orval/axios@8.50.0':
+  '@orval/axios@8.50.0(@modelcontextprotocol/server@2.4.0)':
     dependencies:
-      '@orval/core': 8.50.0
+      '@orval/core': 8.50.0(@modelcontextprotocol/server@2.4.0)
     transitivePeerDependencies:
       - '@faker-js/faker'
       - '@modelcontextprotocol/server'
 
-  '@orval/core@8.50.0':
+  '@orval/core@8.50.0(@modelcontextprotocol/server@2.4.0)':
     dependencies:
       '@scalar/openapi-types': 0.9.8
       acorn: 8.19.0
@@ -6495,88 +6581,92 @@ snapshots:
       jiti: 2.7.0
       jsesc: 3.1.0
       tinyglobby: 0.2.17
+    optionalDependencies:
+      '@modelcontextprotocol/server': 2.4.0
 
-  '@orval/effect@8.50.0':
+  '@orval/effect@8.50.0(@modelcontextprotocol/server@2.4.0)':
     dependencies:
-      '@orval/core': 8.50.0
+      '@orval/core': 8.50.0(@modelcontextprotocol/server@2.4.0)
     transitivePeerDependencies:
       - '@faker-js/faker'
       - '@modelcontextprotocol/server'
 
-  '@orval/fetch@8.50.0':
+  '@orval/fetch@8.50.0(@modelcontextprotocol/server@2.4.0)':
     dependencies:
-      '@orval/core': 8.50.0
+      '@orval/core': 8.50.0(@modelcontextprotocol/server@2.4.0)
     transitivePeerDependencies:
       - '@faker-js/faker'
       - '@modelcontextprotocol/server'
 
-  '@orval/hono@8.50.0(zod@4.6.7)':
+  '@orval/hono@8.50.0(@modelcontextprotocol/server@2.4.0)(zod@4.6.7)':
     dependencies:
-      '@orval/core': 8.50.0
-      '@orval/zod': 8.50.0(zod@4.6.7)
+      '@orval/core': 8.50.0(@modelcontextprotocol/server@2.4.0)
+      '@orval/zod': 8.50.0(@modelcontextprotocol/server@2.4.0)(zod@4.6.7)
       oxc-parser: 0.159.0
     transitivePeerDependencies:
       - '@faker-js/faker'
       - '@modelcontextprotocol/server'
       - zod
 
-  '@orval/mcp@8.50.0(zod@4.6.7)':
+  '@orval/mcp@8.50.0(@modelcontextprotocol/server@2.4.0)(zod@4.6.7)':
     dependencies:
-      '@orval/core': 8.50.0
-      '@orval/fetch': 8.50.0
-      '@orval/zod': 8.50.0(zod@4.6.7)
+      '@orval/core': 8.50.0(@modelcontextprotocol/server@2.4.0)
+      '@orval/fetch': 8.50.0(@modelcontextprotocol/server@2.4.0)
+      '@orval/zod': 8.50.0(@modelcontextprotocol/server@2.4.0)(zod@4.6.7)
+    optionalDependencies:
+      '@modelcontextprotocol/server': 2.4.0
     transitivePeerDependencies:
       - '@faker-js/faker'
       - zod
 
-  '@orval/mock@8.50.0':
+  '@orval/mock@8.50.0(@modelcontextprotocol/server@2.4.0)':
     dependencies:
-      '@orval/core': 8.50.0
+      '@orval/core': 8.50.0(@modelcontextprotocol/server@2.4.0)
     transitivePeerDependencies:
       - '@modelcontextprotocol/server'
 
-  '@orval/pinia-colada@8.50.0':
+  '@orval/pinia-colada@8.50.0(@modelcontextprotocol/server@2.4.0)':
     dependencies:
-      '@orval/axios': 8.50.0
-      '@orval/core': 8.50.0
-      '@orval/fetch': 8.50.0
-    transitivePeerDependencies:
-      - '@faker-js/faker'
-      - '@modelcontextprotocol/server'
-
-  '@orval/query@8.50.0':
-    dependencies:
-      '@orval/core': 8.50.0
-      '@orval/fetch': 8.50.0
+      '@orval/axios': 8.50.0(@modelcontextprotocol/server@2.4.0)
+      '@orval/core': 8.50.0(@modelcontextprotocol/server@2.4.0)
+      '@orval/fetch': 8.50.0(@modelcontextprotocol/server@2.4.0)
     transitivePeerDependencies:
       - '@faker-js/faker'
       - '@modelcontextprotocol/server'
 
-  '@orval/solid-start@8.50.0':
+  '@orval/query@8.50.0(@modelcontextprotocol/server@2.4.0)':
     dependencies:
-      '@orval/core': 8.50.0
+      '@orval/core': 8.50.0(@modelcontextprotocol/server@2.4.0)
+      '@orval/fetch': 8.50.0(@modelcontextprotocol/server@2.4.0)
     transitivePeerDependencies:
       - '@faker-js/faker'
       - '@modelcontextprotocol/server'
 
-  '@orval/swr@8.50.0':
+  '@orval/solid-start@8.50.0(@modelcontextprotocol/server@2.4.0)':
     dependencies:
-      '@orval/core': 8.50.0
-      '@orval/fetch': 8.50.0
+      '@orval/core': 8.50.0(@modelcontextprotocol/server@2.4.0)
     transitivePeerDependencies:
       - '@faker-js/faker'
       - '@modelcontextprotocol/server'
 
-  '@orval/valibot@8.50.0':
+  '@orval/swr@8.50.0(@modelcontextprotocol/server@2.4.0)':
     dependencies:
-      '@orval/core': 8.50.0
+      '@orval/core': 8.50.0(@modelcontextprotocol/server@2.4.0)
+      '@orval/fetch': 8.50.0(@modelcontextprotocol/server@2.4.0)
     transitivePeerDependencies:
       - '@faker-js/faker'
       - '@modelcontextprotocol/server'
 
-  '@orval/zod@8.50.0(zod@4.6.7)':
+  '@orval/valibot@8.50.0(@modelcontextprotocol/server@2.4.0)':
     dependencies:
-      '@orval/core': 8.50.0
+      '@orval/core': 8.50.0(@modelcontextprotocol/server@2.4.0)
+    transitivePeerDependencies:
+      - '@faker-js/faker'
+      - '@modelcontextprotocol/server'
+
+  '@orval/zod@8.50.0(@modelcontextprotocol/server@2.4.0)(zod@4.6.7)':
+    dependencies:
+      '@orval/core': 8.50.0(@modelcontextprotocol/server@2.4.0)
       acorn: 8.19.0
       eslint-scope: 9.1.2
       globals: 17.14.0
@@ -8070,6 +8160,12 @@ snapshots:
 
   event-target-shim@5.0.1: {}
 
+  eventsource-parser@3.1.1: {}
+
+  eventsource@3.0.7:
+    dependencies:
+      eventsource-parser: 3.1.1
+
   execa@9.6.1:
     dependencies:
       '@sindresorhus/merge-streams': 4.0.0
@@ -9116,23 +9212,23 @@ snapshots:
     dependencies:
       yaml: 2.9.1
 
-  orval@8.50.0(zod@4.6.7):
+  orval@8.50.0(@modelcontextprotocol/server@2.4.0)(zod@4.6.7):
     dependencies:
       '@commander-js/extra-typings': 15.1.0(commander@15.1.0)
-      '@orval/angular': 8.50.0
-      '@orval/axios': 8.50.0
-      '@orval/core': 8.50.0
-      '@orval/effect': 8.50.0
-      '@orval/fetch': 8.50.0
-      '@orval/hono': 8.50.0(zod@4.6.7)
-      '@orval/mcp': 8.50.0(zod@4.6.7)
-      '@orval/mock': 8.50.0
-      '@orval/pinia-colada': 8.50.0
-      '@orval/query': 8.50.0
-      '@orval/solid-start': 8.50.0
-      '@orval/swr': 8.50.0
-      '@orval/valibot': 8.50.0
-      '@orval/zod': 8.50.0(zod@4.6.7)
+      '@orval/angular': 8.50.0(@modelcontextprotocol/server@2.4.0)
+      '@orval/axios': 8.50.0(@modelcontextprotocol/server@2.4.0)
+      '@orval/core': 8.50.0(@modelcontextprotocol/server@2.4.0)
+      '@orval/effect': 8.50.0(@modelcontextprotocol/server@2.4.0)
+      '@orval/fetch': 8.50.0(@modelcontextprotocol/server@2.4.0)
+      '@orval/hono': 8.50.0(@modelcontextprotocol/server@2.4.0)(zod@4.6.7)
+      '@orval/mcp': 8.50.0(@modelcontextprotocol/server@2.4.0)(zod@4.6.7)
+      '@orval/mock': 8.50.0(@modelcontextprotocol/server@2.4.0)
+      '@orval/pinia-colada': 8.50.0(@modelcontextprotocol/server@2.4.0)
+      '@orval/query': 8.50.0(@modelcontextprotocol/server@2.4.0)
+      '@orval/solid-start': 8.50.0(@modelcontextprotocol/server@2.4.0)
+      '@orval/swr': 8.50.0(@modelcontextprotocol/server@2.4.0)
+      '@orval/valibot': 8.50.0(@modelcontextprotocol/server@2.4.0)
+      '@orval/zod': 8.50.0(@modelcontextprotocol/server@2.4.0)(zod@4.6.7)
       '@scalar/json-magic': 0.16.1
       '@scalar/openapi-parser': 0.29.29
       '@scalar/openapi-types': 0.9.8
@@ -9402,6 +9498,8 @@ snapshots:
   picocolors@1.1.1: {}
 
   picomatch@4.0.7: {}
+
+  pkce-challenge@5.0.2: {}
 
   playwright-core@1.65.1: {}
 

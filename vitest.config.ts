@@ -8,7 +8,12 @@ export default defineConfig({
     exclude: ["**/node_modules/**", "references/**"],
     coverage: {
       provider: "v8",
-      include: ["packages/*/src/**/*.ts", "apps/kumibase/src/**/*.ts", "apps/kumibase/src/**/*.tsx"],
+      include: [
+        "packages/*/src/**/*.ts",
+        "apps/kumibase/src/**/*.ts",
+        "apps/kumibase/src/**/*.tsx",
+        "apps/mcp/src/**/*.ts",
+      ],
       exclude: [
         "**/*.test.ts",
         "**/testing/**",
@@ -16,6 +21,8 @@ export default defineConfig({
         "**/api/generated/**",
         "**/worker-configuration.d.ts",
         "**/test-setup.ts",
+        "apps/mcp/src/test-harness.ts",
+        "apps/mcp/src/test-helpers.ts",
       ],
       reporter: ["text-summary", "html", "json", "json-summary"],
     },

@@ -60,3 +60,7 @@ test-results/
 playwright-report/
 # サポートサイトへビルド時に複製するAPI仕様
 apps/support/docs/public/openapi.json
+
+# MCP session credentials (local only)
+*.mcp-session.json
+apps/mcp/.local/

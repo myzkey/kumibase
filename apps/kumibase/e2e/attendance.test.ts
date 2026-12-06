@@ -404,7 +404,7 @@ test("曜日別固定勤務・未来の暦を設定でき、未対応制度は�
   await configure(page);
   await page.getByRole("link", { name: "設定", exact: true }).click();
   const system = page.getByRole("form", { name: "勤務制度作成" });
-  await expect(system.locator('option[value="flex"]')).toBeDisabled();
+  await expect(system.locator('option[value="flex"]')).toBeEnabled();
   await expect(system.locator('option[value="monthly_variable"]')).toBeDisabled();
   await system.getByLabel("制度名", { exact: true }).fill("金曜短時間勤務");
   await system.getByLabel("曜日によって所定時刻を変える").check();
@@ -418,7 +418,7 @@ test("曜日別固定勤務・未来の暦を設定でき、未対応制度は�
   const created = await response.json();
   expect(created.entries[0].fixedWeekdays.find((v: { day: number }) => v.day === 5).schedule.end).toBe(17 * 3600);
   await expect(page.getByText("金曜短時間勤務", { exact: true })).toBeVisible();
-  // UIだけでなくHTTPでも、計算機能だけ存在する制度を運用に有効化できない。
+  // 必須の契約時間・運用確認がないフレックスはHTTPでも有効化できない。
   const rejected = await page.request.post("/api/attendance/work-systems", {
     data: {
       name: "未対応フレックス",
@@ -433,6 +433,10 @@ test("曜日別固定勤務・未来の暦を設定でき、未対応制度は�
   });
   expect(rejected.status()).toBe(400);
   const override = page.getByRole("form", { name: "個別の暦を追加" });
+  // The default is tomorrow, which can be a protected statutory Sunday.
+  const overrideDay = new Date((await override.getByLabel("対象日").inputValue()) + "T00:00:00Z");
+  while ([0, 6].includes(overrideDay.getUTCDay())) overrideDay.setUTCDate(overrideDay.getUTCDate() + 1);
+  await override.getByLabel("対象日").fill(overrideDay.toISOString().slice(0, 10));
   await override.getByRole("button", { name: "個別の暦を追加", exact: true }).click();
   await expect(page.getByRole("button", { name: /の個別指定を取り消す/ })).toBeVisible();
   await page.getByRole("button", { name: /の個別指定を取り消す/ }).click();

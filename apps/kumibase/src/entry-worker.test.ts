@@ -15,6 +15,7 @@ const BASE = "https://kumibase.example";
 const SETUP_TOKEN = "worker-setup-token";
 let mf: Miniflare;
 let workerOptions: MiniflareOptions;
+const webhookDeliveries: { body: string; signature: string | null }[] = [];
 
 beforeAll(async () => {
   // CLI の vite build と同じく、画面と Worker の両方の環境をビルドする(build() は1つの環境しかビルドしない)
@@ -44,11 +45,21 @@ beforeAll(async () => {
     compatibilityFlags,
     d1Databases: ["DB"],
     r2Buckets: ["LOGS"],
+    outboundService: async (request: {
+      url: string;
+      text(): Promise<string>;
+      headers: { get(name: string): string | null };
+    }) => {
+      if (new URL(request.url).hostname !== "hooks.example.test") throw new Error("unexpected_test_egress");
+      webhookDeliveries.push({ body: await request.text(), signature: request.headers.get("x-kumibase-signature") });
+      return new Response(null, { status: 204 });
+    },
     bindings: {
       KUMIBASE_PERSONNEL_KEY: "A".repeat(43),
       BETTER_AUTH_SECRET: "worker-secret-worker-secret-worker-0123",
       KUMIBASE_SETUP_TOKEN: SETUP_TOKEN,
       KUMIBASE_BASE_URL: BASE,
+      KUMIBASE_WEBHOOK_HOSTS: "hooks.example.test",
     },
   };
   mf = new Miniflare(workerOptions);
@@ -136,6 +147,50 @@ describe("Workers の入口(workerd + D1)", () => {
     });
     expect((await call("GET", "/api/audit/verification")).json).toMatchObject({ ok: true });
     expect((await call("GET", "/.well-known/kumibase")).json).toMatchObject({ product: "kumibase" });
+  });
+  it("外部APIの期限付き認証・失効と、署名付きWebhookをD1の配布バンドルで扱う", async () => {
+    const issued = await call("POST", "/api/integrations/tokens", {
+      name: "Worker API",
+      scopes: ["employees:read"],
+      expiresAt: Math.floor(Date.now() / 1000) + 86400,
+    });
+    expect(issued.status).toBe(200);
+    const secret = String(issued.json!.secret);
+    const listed = await mf.dispatchFetch(BASE + "/api/external/v1/employees", {
+      headers: { authorization: `Bearer ${secret}`, "accept-language": "en" },
+    });
+    expect(listed.status).toBe(200);
+    expect(listed.headers.get("cache-control")).toBe("no-store");
+    expect(await listed.json()).toMatchObject({ total: 1 });
+    const hook = await call("POST", "/api/integrations/webhooks", {
+      name: "Worker events",
+      url: "https://hooks.example.test/events",
+      events: ["employee.register"],
+      enabled: true,
+      expectedVersion: null,
+    });
+    expect(hook.status).toBe(200);
+    const newEmployee = await call("POST", "/api/employees", {
+      employeeCode: "WH001",
+      name: "Webhook worker fixture",
+      hireDate: "2026-04-01",
+    });
+    expect(newEmployee.status).toBe(201);
+    await expect.poll(() => webhookDeliveries.length).toBeGreaterThan(0);
+    const sent = webhookDeliveries.at(-1)!;
+    expect(sent.signature).toMatch(/^t=\d+,v1=[0-9a-f]{64}$/);
+    expect(JSON.parse(sent.body)).toMatchObject({ type: "employee.register", apiVersion: "v1" });
+    expect(sent.body).not.toContain("Webhook worker fixture");
+    const token: unknown = issued.json!.token;
+    if (!token || typeof token !== "object" || !("id" in token) || typeof token.id !== "string")
+      throw new Error("invalid_test_token");
+    expect((await call("POST", `/api/integrations/tokens/${token.id}/revoke`)).status).toBe(200);
+    const revoked = await mf.dispatchFetch(BASE + "/api/external/v1/employees", {
+      headers: { authorization: `Bearer ${secret}` },
+    });
+    expect(revoked.status).toBe(401);
+    await revoked.body?.cancel();
+    expect(JSON.stringify(await runtimeEvents())).not.toContain(secret);
   });
   it("配布用バンドルのまま、設定・暗号化台帳・本人打刻・再送・集計を扱う", async () => {
     const adminCookie = cookie;

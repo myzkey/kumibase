@@ -246,6 +246,36 @@ export function mountAttendanceRoutes(
       200,
     ),
   );
+  app.openapi(routes.flexForecastSummary, async (c) =>
+    c.json(
+      await attendance.flexForecast.summary(await deps.actor(c.req.raw), {
+        employeeId: c.req.valid("param").id,
+        month: c.req.valid("query").month,
+      }),
+      200,
+    ),
+  );
+  app.openapi(routes.flexForecast, async (c) =>
+    c.json(
+      await attendance.flexForecast.evaluate(await deps.actor(c.req.raw), {
+        employeeId: c.req.valid("param").id,
+        workplaceId: c.req.valid("query").workplaceId,
+        month: c.req.valid("query").month,
+      }),
+      200,
+    ),
+  );
+  app.openapi(routes.simulateFlexForecast, async (c) =>
+    c.json(
+      await attendance.flexForecast.evaluate(await deps.actor(c.req.raw), {
+        employeeId: c.req.valid("param").id,
+        workplaceId: c.req.valid("query").workplaceId,
+        month: c.req.valid("query").month,
+        plans: c.req.valid("json").plans,
+      }),
+      200,
+    ),
+  );
   app.openapi(routes.dailyReport, async (c) =>
     c.json(
       await attendance.daily(await deps.actor(c.req.raw), {

@@ -1,6 +1,7 @@
 import * as A from "@kumibase/attendance-domain";
 import {
   calculate,
+  buildWorkSpans,
   type CalculationResult,
   type DayContext,
   type WorkSystem as EngineSystem,
@@ -13,6 +14,7 @@ import * as P from "@kumibase/platform-domain";
 import { createAgreementConditionsService } from "./agreement-conditions.ts";
 import { guardOpenPeriod } from "./closing-guard.ts";
 import { createComplianceService } from "./compliance-service.ts";
+import { createFlexForecastService } from "./flex-forecast-service.ts";
 import { requireHourlyLeaveConversion } from "./hourly-leave-conversion.ts";
 import { createLaborRecords } from "./labor-records.ts";
 import { createAttendanceOperations, type OperationRules } from "./operations.ts";
@@ -131,13 +133,26 @@ export function createAttendance(deps: AttendanceDeps) {
     A.requireOperationalWorkplace(chosen.w);
     A.requireOperationalSystem(definition, deps.capabilities);
     A.requireOperationalRule(rule);
+    if (definition.kind.value === "flex") {
+      const range = A.PayrollMonth.containing(chosen.date, rule.closingDay).period(rule.closingDay);
+      A.requireFlexForecastPeriod(definition, {
+        start: range.start.value,
+        end: range.end.value,
+        hireDate: state.employee.hireDate.value,
+        retireDate: state.employee.retireDate?.value ?? null,
+      });
+    }
     if (assignment.leaveGrantMethod.kind !== "hire_date")
       throw new P.ConflictError("advanced_leave_grant_support_pending");
     return chosen;
   };
   const guard = (tx: AttendanceUnitOfWork, actor: Actor, w: P.Workplace, date: P.CalendarDate) =>
     guardOpenPeriod(tx, actor.membership.tenantId, w.id, date, deps.ids);
-  const report = async (actor: Actor, input: { employeeId: string; workplaceId: string; month: string }) => {
+  const report = async (
+    actor: Actor,
+    input: { employeeId: string; workplaceId: string; month: string },
+    cutoff?: number,
+  ) => {
     const id = P.EmployeeId.of(input.employeeId);
     actor.membership.authorize("attendance.view", { employeeId: id });
     const tx = deps.uow.begin(),
@@ -187,6 +202,21 @@ export function createAttendance(deps: AttendanceDeps) {
       const system = await loadSystem(assignment.workSystemId),
         def = system.definitionOn(reference);
       if (!def) throw new P.ConflictError("work_system_not_effective");
+      if (
+        def.kind.value === "flex" &&
+        (deps.capabilities ?? A.INITIAL_ATTENDANCE_CAPABILITIES).flexPolicy === "one_month"
+      ) {
+        A.requireOperationalWorkplace(w);
+        A.requireOperationalRule(terms);
+        A.requireOperationalSystem(def, deps.capabilities);
+        A.requireFlexForecastPeriod(def, {
+          start: period.start.value,
+          end: period.end.value,
+          hireDate: state.employee.hireDate.value,
+          retireDate: state.employee.retireDate?.value ?? null,
+        });
+      }
+
       // 現エンジンの1期間1オフセット・1週起算日の前提を検証する。変更を黙って丸めない。
       const offset = deps.time.offsetAt(startOfLocalDay(reference.value, 0) + 43200, w.timeZone.value);
       const overrides = await tx.calendarOverrides.listByWorkplace(t, w.id, from, to),
@@ -297,6 +327,46 @@ export function createAttendance(deps: AttendanceDeps) {
             : {}),
         };
       } else engineSystem = { kind: def.kind.value };
+      let enginePunches = A.PunchLog.of(id, punches).toEngine();
+      if (cutoff !== undefined) {
+        if (punches.some((punch) => punch.occurredAt.value > cutoff))
+          throw new P.ConflictError("flex_forecast_incomplete_records");
+        enginePunches = enginePunches.filter((p) => p.at <= cutoff);
+        let activeAt: number | null = null,
+          activeIndex = -1,
+          breakIndex = -1;
+        for (const [index, punch] of enginePunches.entries()) {
+          if (punch.kind === "clock_in") {
+            activeAt = punch.at;
+            activeIndex = index;
+            breakIndex = -1;
+          } else if (punch.kind === "clock_out") {
+            activeAt = null;
+            activeIndex = -1;
+            breakIndex = -1;
+          } else if (punch.kind === "break_start" && breakIndex === -1) breakIndex = index;
+          else if (punch.kind === "break_end") breakIndex = -1;
+        }
+        const sequence = buildWorkSpans(enginePunches).warnings;
+        const cleanOpenSession = sequence.length === 1 && sequence[0]?.code === "missing_clock_out";
+        if (
+          cleanOpenSession &&
+          activeAt !== null &&
+          deps.time.dateAt(activeAt, w.timeZone.value) === deps.time.dateAt(cutoff, w.timeZone.value)
+        ) {
+          const boundary = breakIndex >= 0 ? enginePunches[breakIndex]!.at : cutoff;
+          // End a preview at the current break's start. Equal-time clock-out is
+          // ordered before break-end by the engine, so fabricating both at now
+          // would create an invalid sequence. Persisted events are untouched.
+          enginePunches =
+            boundary === activeAt
+              ? enginePunches.slice(0, activeIndex)
+              : [
+                  ...enginePunches.filter((_p, index) => index !== breakIndex),
+                  { at: boundary, kind: "clock_out" as const },
+                ];
+        }
+      }
       let result: CalculationResult;
       try {
         result = calculate({
@@ -305,7 +375,7 @@ export function createAttendance(deps: AttendanceDeps) {
           timeZoneOffset: offset,
           weekStart: terms.weekStart.value,
           workSystem: engineSystem,
-          punches: A.PunchLog.of(id, punches).toEngine(),
+          punches: enginePunches,
           dayContext,
           options: { autoDeductBreakShortfall: terms.autoDeductBreak },
           paidLeave,
@@ -375,6 +445,7 @@ export function createAttendance(deps: AttendanceDeps) {
       exportPayroll: (actor, input) => operations.payroll(actor, input),
     }),
     compliance: createComplianceService(deps, report),
+    flexForecast: createFlexForecastService(deps, report),
     supportedScope: deps.supportedScope ?? createSupportedScope(deps),
     laborRecords: deps.retentionPolicy ? createLaborRecords({ ...deps, retentionPolicy: deps.retentionPolicy }) : null,
 
@@ -431,6 +502,25 @@ export function createAttendance(deps: AttendanceDeps) {
           if (!cal?.patternOn(today)) issues.push("calendar");
           if (a && !system?.definitionOn(today)) issues.push("work_system");
           canPunch = active(e, today) && Boolean(a && terms && cal?.patternOn(today) && system?.definitionOn(today));
+          const definition = system?.definitionOn(today);
+          if (canPunch && definition?.kind.value === "flex" && terms) {
+            try {
+              A.requireOperationalWorkplace(w);
+              A.requireOperationalRule(terms);
+              A.requireOperationalSystem(definition, deps.capabilities);
+              const period = A.PayrollMonth.containing(today, terms.closingDay).period(terms.closingDay);
+              A.requireFlexForecastPeriod(definition, {
+                start: period.start.value,
+                end: period.end.value,
+                hireDate: e.hireDate.value,
+                retireDate: e.retireDate?.value ?? null,
+              });
+            } catch (error) {
+              if (!(error instanceof P.ValidationError)) throw error;
+              issues.push("work_system");
+              canPunch = false;
+            }
+          }
           if (deps.supportedScope && !(await deps.supportedScope.check(actor, w.id.value)).confirmed) {
             issues.push("supported_scope");
             canPunch = false;

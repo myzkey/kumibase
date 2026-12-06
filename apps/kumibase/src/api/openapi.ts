@@ -8,10 +8,15 @@ export const openapiConfig = {
     title: "kumibase API",
     version: "0.0.1",
     description:
-      "独自の業務 API。認証は Better Auth の /api/auth/* が管理する。セッション Cookie と、複数所属時の X-Kumibase-Tenant を使用する。変更リクエストには公開 URL の Origin を送る。本文上限64 KiB。業務ルール・認可はユースケースで検証する。",
+      "独自の業務 API。認証は Better Auth の /api/auth/* が管理する。通常はセッション Cookie と、複数所属時の X-Kumibase-Tenant を使用する。/api/external/v1 は会社・発行者・操作範囲・有効期限付きのBearerトークンを使い、読み取りと保存しない試算だけを公開する。変更リクエストには公開 URL の Origin を送る。本文上限64 KiB。業務ルール・認可はユースケースで検証する。",
   },
 };
 export function registerSecurity(app: OpenAPIHono): void {
+  app.openAPIRegistry.registerComponent("securitySchemes", "integrationBearer", {
+    type: "http",
+    scheme: "bearer",
+    description: "Company-bound integration token with explicit scopes and expiration",
+  });
   app.openAPIRegistry.registerComponent("securitySchemes", "session", {
     type: "apiKey",
     in: "cookie",

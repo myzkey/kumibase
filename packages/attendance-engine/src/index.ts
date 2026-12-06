@@ -27,6 +27,13 @@ import { validateCalculationInput, validateDayContext, validateWorkingTimeRules 
 import { classifyMonthlyVariable } from "./variable.ts";
 
 export * from "./types.ts";
+export {
+  forecastFlexMonth,
+  type FlexForecastDay,
+  type FlexForecastInput,
+  type FlexForecastPlan,
+  type FlexForecastResult,
+} from "./flex-forecast.ts";
 export * from "./rules.ts";
 export { buildWorkSpans, attributeSpans, type WorkSpan, type AttributedPiece } from "./spans.ts";
 export { scheduledSeconds, weekStartOf } from "./classify.ts";

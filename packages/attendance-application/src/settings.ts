@@ -20,6 +20,7 @@ export type DefinitionInput = {
     frameBasis: string;
     contractSeconds: number | null;
     standardDaySeconds?: number | null | undefined;
+    operationReview?: A.FlexOperationReview | null | undefined;
   } | null;
   fixedWeekdays?:
     | readonly { day: number; schedule: { start: number; end: number; breakSeconds: number } | null }[]
@@ -38,6 +39,9 @@ export function definition(input: DefinitionInput): A.WorkSystemDefinition {
       input.flex === null
         ? null
         : {
+            ...(input.flex.operationReview == null
+              ? {}
+              : { operationReview: A.flexOperationReview(input.flex.operationReview) }),
             settlementMonths: A.SettlementMonths.of(input.flex.settlementMonths),
             frameBasis: A.FlexFrameBasis.of(input.flex.frameBasis),
             contractSeconds:
@@ -82,6 +86,7 @@ const systemDto = (s: A.WorkSystem) => ({
           frameBasis: e.value.flex.frameBasis.value,
           contractSeconds: e.value.flex.contractSeconds?.seconds ?? null,
           standardDaySeconds: e.value.flex.standardDaySeconds?.seconds ?? null,
+          operationReview: e.value.flex.operationReview ?? null,
         }
       : null,
     fixedWeekdays: e.value.fixedWeekdays?.map((d) => ({ day: d.day, schedule: d.schedule?.engine ?? null })) ?? null,
@@ -164,6 +169,7 @@ export function createAttendanceSettings(deps: AttendanceSettingsDeps) {
         flex: value.flex && {
           settlementMonths: value.flex.settlementMonths.value,
           standardDaySeconds: value.flex.standardDaySeconds?.seconds,
+          operationReview: value.flex.operationReview,
           contractSeconds: value.flex.contractSeconds?.seconds,
         },
       });

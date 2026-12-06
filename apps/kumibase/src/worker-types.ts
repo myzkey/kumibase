@@ -20,5 +20,6 @@ export type WorkerEnv = Omit<WorkerBindings, "LOGS"> &
     KUMIBASE_MAIL_TOKEN?: string;
     KUMIBASE_MAIL_FROM?: string;
     KUMIBASE_AUDIT_ALERT_EMAIL?: string;
+    KUMIBASE_WEBHOOK_HOSTS?: string;
   };
 export type WorkerContext = Pick<ExecutionContext, "waitUntil">;

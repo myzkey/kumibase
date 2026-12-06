@@ -15,6 +15,8 @@ Administrators/HR select a workplace and payroll month in closing/exports. Closi
 3. Complete the checks below and close only a period that has ended.
 4. Confirm the closed status and sequence number before selecting that version in the payroll CSV section further down the screen.
 
+
+Flex currently supports settings, punches and forecasts. A workplace with flex employees cannot use automated closing or payroll CSV export. Check the [supported scope](./punch.md#one-month-flex-overtime-forecast).
 ## Before closing
 
 1. Resolve missing clock-outs, end-breaks and scheduled-day records.

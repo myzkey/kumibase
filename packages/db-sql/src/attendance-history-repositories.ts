@@ -41,6 +41,9 @@ function definition(r: Row): A.WorkSystemDefinition {
       months === null
         ? null
         : {
+            ...(strOrNull(r, "flex_operation_review") === null
+              ? {}
+              : { operationReview: A.flexOperationReview(JSON.parse(str(r, "flex_operation_review"))) }),
             settlementMonths: A.SettlementMonths.of(months),
             frameBasis: A.FlexFrameBasis.of(str(r, "frame_basis")),
             contractSeconds: contract === null ? null : A.WorkDuration.ofSeconds(contract),
@@ -64,6 +67,7 @@ const systemRows = (s: A.WorkSystem): Values[] =>
       ? JSON.stringify(e.value.fixedWeekdays.map((d) => ({ day: d.day, schedule: d.schedule?.engine ?? null })))
       : null,
     flex_standard_day_seconds: e.value.flex?.standardDaySeconds?.seconds ?? null,
+    flex_operation_review: e.value.flex?.operationReview ? JSON.stringify(e.value.flex.operationReview) : null,
   }));
 const assignmentRows = (a: A.AttendanceAssignment): Values[] =>
   a.history.entries.map((e) => ({

@@ -2,6 +2,7 @@ import { createAttendance, createSupportedScope } from "@kumibase/attendance-app
 import { createBetterAuth } from "@kumibase/auth-better-auth";
 import { createSqlUnitOfWorkFactory, singleTenantExecutor, type SqlExecutor } from "@kumibase/db-sql";
 import { createJpRules, isNationalHoliday, absencePolicy, lawRulesOn } from "@kumibase/jp";
+import { createIntegrations, type WebhookSender } from "@kumibase/platform-application";
 import {
   createPlatform,
   createOrganization,
@@ -9,6 +10,7 @@ import {
   type MailSender,
   type Clock,
 } from "@kumibase/platform-application";
+import { UnauthenticatedError } from "@kumibase/platform-domain";
 import {
   SetupToken,
   TokenHash,
@@ -23,6 +25,7 @@ import { createHttpApp } from "./http.ts";
 import { personnelCipherFromConfig } from "./personnel-key.ts";
 import { civilTime } from "./timezone.ts";
 import { tokenHashVerifier } from "./token-verifier.ts";
+import { createWebhookSender } from "./webhook-sender.ts";
 
 /**
  * 組み立て(composition root)。どの DB・どのメール・どの実行環境かを、ここだけが知る。
@@ -30,6 +33,9 @@ import { tokenHashVerifier } from "./token-verifier.ts";
  */
 export type ComposeInput = {
   executor: SqlExecutor;
+  webhookHosts?: readonly string[];
+  webhookSender?: WebhookSender;
+  webhookDispatchOnChange?: boolean;
   /** Better Auth の Drizzle アダプタに渡す */
   auth: { db: object; provider: "pg" | "sqlite"; schema: Record<string, unknown>; transaction: boolean };
   baseUrl: string;
@@ -132,7 +138,22 @@ export async function compose(input: ComposeInput) {
     backgroundTask: (p) => input.background(() => p),
   });
   gateway = auth.gateway;
+  const integrations = createIntegrations({
+    uow,
+    clock,
+    tokenHashes: tokenHashVerifier,
+    allowedHosts: input.webhookHosts ?? [],
+    cipher: personnelCipher,
+    sender: input.webhookSender ?? createWebhookSender(input.webhookHosts ?? []),
+    resolveOwner: async (userId, tenantId) => {
+      const owner = await auth.gateway.lookupUser?.(userId);
+      if (!owner) throw new UnauthenticatedError("invalid_integration_token");
+      return platform.resolveActor({ userId, email: owner.email }, tenantId);
+    },
+  });
   const http = createHttpApp({
+    integrations,
+    webhookDispatchOnChange: input.webhookDispatchOnChange ?? true,
     platform,
     organization,
     attendance,
@@ -142,7 +163,7 @@ export async function compose(input: ComposeInput) {
     version: input.version,
     ipAddressHeaders: input.ipAddressHeaders,
   });
-  const monitor = () =>
+  const monitorAuditOnly = () =>
     monitorAudit({
       platform,
       uow,
@@ -152,7 +173,11 @@ export async function compose(input: ComposeInput) {
       now: clock.now(),
       ...(input.auditArchive ? { archive: input.auditArchive } : {}),
     });
-  return { http, platform, organization, attendance, auth, uow, monitor };
+  const monitor = async () => {
+    const results = await Promise.allSettled([monitorAuditOnly(), integrations.dispatch()]);
+    for (const result of results) if (result.status === "rejected") throw new Error("maintenance_failed");
+  };
+  return { http, platform, organization, attendance, auth, uow, monitor, integrations };
 }
 
 /** @deprecated テスト/既存利用向けの名前。資格リンクをログへ出さない。 */

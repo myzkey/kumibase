@@ -2,6 +2,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+import { DATABASE_SCHEMA_VERSION } from "@kumibase/db-sql";
 import { Miniflare } from "miniflare";
 import { expect, it } from "vitest";
 
@@ -160,7 +161,7 @@ it("D1: 子行を同一migration batchで退避して36協定の判定履歴を�
   }
 }, 30_000);
 
-it("SQLite: schema12から13へ36協定を保持して移行し、旧条件を推測しない", () => {
+it("SQLite: schema12から最新へ36協定を保持して移行し、旧条件を推測しない", () => {
   const folder = legacyFolder(13),
     db = openSqlite(":memory:"),
     f = agreementSeed();
@@ -170,7 +171,9 @@ it("SQLite: schema12から13へ36協定を保持して移行し、旧条件を�
     expect(db.client.prepare("SELECT version FROM schema_version WHERE id=1").get()).toEqual({ version: 12 });
     db.migrate();
     db.migrate();
-    expect(db.client.prepare("SELECT version FROM schema_version WHERE id=1").get()).toEqual({ version: 13 });
+    expect(db.client.prepare("SELECT version FROM schema_version WHERE id=1").get()).toEqual({
+      version: DATABASE_SCHEMA_VERSION,
+    });
     expect(db.client.prepare("SELECT id FROM agreements36").all()).toEqual([{ id: f.agreement }]);
     expect(db.client.prepare("SELECT * FROM agreement_conditions").all()).toEqual([]);
     expect(db.client.prepare("SELECT id FROM agreement36_findings").all()).toEqual([{ id: f.finding }]);
@@ -180,7 +183,7 @@ it("SQLite: schema12から13へ36協定を保持して移行し、旧条件を�
     rmSync(folder, { recursive: true, force: true });
   }
 });
-it("D1: schema12から13のmigration batchでも36協定原本と未設定を保持する", async () => {
+it("D1: schema12から最新のmigration batchでも36協定原本と未設定を保持する", async () => {
   const folder = legacyFolder(13),
     mf = new Miniflare({
       modules: true,
@@ -206,7 +209,7 @@ it("D1: schema12から13のmigration batchでも36協定原本と未設定を保
         .map((sql) => db.prepare(sql)),
     );
     expect((await db.prepare("SELECT version FROM schema_version WHERE id=1").all()).results).toEqual([
-      { version: 13 },
+      { version: DATABASE_SCHEMA_VERSION },
     ]);
     expect((await db.prepare("SELECT id FROM agreements36").all()).results).toEqual([{ id: f.agreement }]);
     expect((await db.prepare("SELECT * FROM agreement_conditions").all()).results).toEqual([]);

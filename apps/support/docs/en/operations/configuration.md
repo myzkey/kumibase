@@ -64,3 +64,15 @@ As reviewed December 2, 2026, [Workers limits](https://developers.cloudflare.com
 Node defaults to socket peer IP, ignoring arbitrary `X-Forwarded-For`. Only behind a controlled proxy, set `KUMIBASE_TRUST_PROXY=1` with e.g. `KUMIBASE_IP_HEADER=x-forwarded-for`. The proxy must replace external headers and block direct app access. Header configuration alone fails startup. Workers uses Cloudflare-provided client information.
 
 Keep public URL, secrets, key and database consistent across restarts/restores. Limit setup/invitation credentials to intended recipients. See [Permissions](../guide/permissions.md) and [Restoration](./backup.md).
+
+## Webhook delivery configuration
+
+Set `KUMIBASE_WEBHOOK_HOSTS` to a comma-separated list of exact trusted receiver hostnames, for example `hooks.example.jp,events.partner.example`. Only permit hosts whose DNS and receiver administration you trust. Do not allow user-controlled hosting domains or wildcards. An empty setting disables registration and delivery.
+
+Webhook signing secrets are encrypted using the existing persistent `KUMIBASE_PERSONNEL_KEY` with a purpose-specific context. API tokens work without this encryption key, but webhooks do not. Changing the persistent key also affects decryption of existing webhook secrets; manage it with your backups.
+
+On Node, use the environment variable or the equivalent Compose setting. Node delivery checks all DNS answers, rejects private/reserved addresses and pins the connection to a validated address. On Workers, configure the same variable in Wrangler `vars`; delivery uses Cloudflare outbound fetch and the host allowlist. This does not implement Node's DNS pinning, so allow only operator-controlled or trusted public hosts. Do not add VPC/private-service proxies as generic delivery paths.
+
+Only HTTPS is supported, redirects are not followed and response bodies are discarded. Do not log keys, signatures or payloads. API tokens and signing secrets are shown only once in settings. See the [management screen and receiver verification](../developers/index.mdx#external-api-and-webhooks).
+
+Integration storage requires schema 15, `0015-external-integrations.sql`. Node applies migrations during normal startup. For production Workers, the existing deployment script includes `wrangler d1 migrations apply DB --remote`; use `wrangler d1 migrations apply DB --local` for the ordinary local D1 profile. For the isolated local Seeder database, stop its server and rerun `pnpm seed:local`. Back up the target database and verify the connection/profile before applying migrations.

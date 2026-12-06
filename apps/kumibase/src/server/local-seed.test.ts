@@ -50,9 +50,8 @@ describe("local D1 sample seeder", () => {
       version: "test",
     });
     dispatch = async (request) => {
-      const response = await app.http.fetch(request);
       while (tasks.length) await tasks.shift();
-      return response;
+      return app.http.fetch(request);
     };
     progress = { invitations: {} };
     saved = structuredClone(progress);

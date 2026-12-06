@@ -33,8 +33,10 @@ services:
       KUMIBASE_MIGRATION_DATABASE_URL: postgres://kumibase_owner:${KUMIBASE_DB_OWNER_PASSWORD}@db:5432/kumibase
       KUMIBASE_BASE_URL: ${KUMIBASE_BASE_URL:-http://localhost:8080}
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET}
-      # 個人情報APIを使う場合だけ設定する。未設定では台帳の個人情報を保存・閲覧できない
+      # 個人情報APIとWebhook署名鍵の暗号化に使用。未設定では両機能を無効にする
       KUMIBASE_PERSONNEL_KEY: ${KUMIBASE_PERSONNEL_KEY:-}
+      # Exact trusted HTTPS receiver hosts, comma separated. Empty disables webhook registration/delivery.
+      KUMIBASE_WEBHOOK_HOSTS: ${KUMIBASE_WEBHOOK_HOSTS:-}
       KUMIBASE_TENANCY: single
 volumes:
   db:

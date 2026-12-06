@@ -130,6 +130,8 @@ export async function grantAppRole(pool: pg.Pool, role: string): Promise<void> {
     `GRANT SELECT, INSERT, UPDATE ON employees, audit_heads, data_revisions TO ${role}`,
     `GRANT SELECT, INSERT ON audit_events, idempotency_keys TO ${role}`,
     `GRANT SELECT, INSERT, DELETE ON operational_alerts TO ${role}`,
+    `GRANT SELECT, INSERT, UPDATE ON integration_tokens, webhook_endpoints, webhook_deliveries, webhook_attempts TO ${role}`,
+    `GRANT SELECT, INSERT, DELETE ON webhook_subscriptions TO ${role}`,
     `GRANT SELECT, INSERT, UPDATE ON absence_records TO ${role}`,
     `GRANT SELECT, INSERT ON future_setting_revisions, agreement_conditions TO ${role}`,
     `GRANT SELECT, INSERT, UPDATE ON workplaces, departments, employee_personnel, employment_histories, attendance_assignment_histories, work_rule_histories, holiday_calendar_histories, work_systems, shift_assignments, requests, leave_usages, closing_periods, agreements36, agreement36_findings TO ${role}`,

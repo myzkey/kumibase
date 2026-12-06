@@ -6,6 +6,7 @@ import {
   type SqlExecutor,
   type SqlValue,
 } from "@kumibase/db-sql";
+import { ConflictError } from "@kumibase/platform-domain";
 
 /**
  * Cloudflare D1。Workers の配布で使う(1社1インスタンス)。Node 専用のドライバを import しない。
@@ -24,9 +25,34 @@ export interface D1DatabaseLike {
 }
 
 const GUARD_SQL = "INSERT INTO tx_guard (ok) SELECT CASE WHEN changes() = ? THEN 1 ELSE 0 END";
+// json() deliberately fails for an invalid tenant. D1 aborts the ordered batch
+// before executing the payload, without writing a temporary guard row.
+const TENANT_READ_GUARD =
+  "SELECT json(CASE WHEN COUNT(*) = 1 AND MIN(id) = ? THEN 'true' ELSE 'single_tenant_scope_mismatch' END) FROM tenants";
+const isRows = (value: unknown): value is Row[] =>
+  Array.isArray(value) && value.every((row) => row !== null && typeof row === "object" && !Array.isArray(row));
 
 export function d1Executor(d1: D1DatabaseLike): SqlExecutor {
   return {
+    async readSingleTenant(scope, sql, params) {
+      try {
+        const result = await d1.batch([
+          d1.prepare(TENANT_READ_GUARD).bind(scope.tenantId),
+          d1.prepare(sql).bind(...params),
+        ]);
+        const payload = result[1];
+        if (!payload || typeof payload !== "object" || !("results" in payload) || !isRows(payload.results))
+          throw new Error("invalid_d1_query_result");
+        return payload.results;
+      } catch (error) {
+        // A payload can also contain invalid JSON. Preserve that error when the
+        // tenant is valid instead of misreporting it as a tenant mismatch.
+        const { results } = await d1.prepare("SELECT id FROM tenants").all();
+        if (results.length !== 1 || results[0]?.id !== scope.tenantId)
+          throw new ConflictError("single_tenant_scope_mismatch");
+        throw error;
+      }
+    },
     async read(_scope, sql, params) {
       return (
         await d1

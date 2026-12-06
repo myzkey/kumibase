@@ -20,9 +20,9 @@ An administrator must confirm the workplace's scope and supporting evidence. Unc
 
 ## Outside the initial automated operation
 
-Flexitime; monthly/yearly/weekly variable working hours; the 44-hour exception; four holidays over four weeks; continuous 24-hour work; statutory-holiday transfer workflows; managerial exemptions, discretionary/deemed hours and highly skilled professional exemptions; special rules for doctors, drivers, construction, agriculture and similar sectors; young/pregnant workers' special protections; concurrent/previous-employer hour aggregation; and common-date, advance or split annual-leave grants.
+Multi-month flexitime; monthly/yearly/weekly variable working hours; the 44-hour exception; four holidays over four weeks; continuous 24-hour work; statutory-holiday transfer workflows; managerial exemptions, discretionary/deemed hours and highly skilled professional exemptions; special rules for doctors, drivers, construction, agriculture and similar sectors; young/pregnant workers' special protections; concurrent/previous-employer hour aggregation; and common-date, advance or split annual-leave grants.
 
-The existence of calculation libraries or data types does not mean the full operational workflow is supported.
+One-month flex settings, employee punches and forecasts are supported within the [documented forecast restrictions](./punch.md#one-month-flex-overtime-forecast). Automated closing and payroll CSV remain restricted to fixed hours. Calculation libraries for multi-month flex and variable hours do not enable those operational workflows.
 
 | Case | Product response |
 | --- | --- |

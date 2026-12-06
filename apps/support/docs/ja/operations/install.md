@@ -102,3 +102,5 @@ docker compose -f apps/kumibase/compose.yaml -f compose.local.yaml logs app
 ## 次に行うこと
 
 [環境変数](./configuration.md)、[初期設定](../guide/setup.md)、[バックアップと復元](./backup.md)を確認し、既存の正式な勤怠・給与記録との照合を行ってください。
+
+フレックス見込みを含む版へ更新するときは、DBスキーマ14のmigrationを適用します。ローカルD1はアプリを停止して `pnpm --filter @kumibase/app exec wrangler d1 migrations apply DB --local`、サンプルD1は `pnpm seed:local` で適用できます。既存の固定時間制の記録と、過去のフレックス設定の未確認状態は保持します。

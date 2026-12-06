@@ -49,7 +49,7 @@ const futureDetails = {
   work_system_versions: {
     kind: "system",
     columns:
-      "tenant_id work_system_id effective_from kind start end break_seconds settlement_months frame_basis contract_seconds fixed_weekdays flex_standard_day_seconds",
+      "tenant_id work_system_id effective_from kind start end break_seconds settlement_months frame_basis contract_seconds fixed_weekdays flex_standard_day_seconds flex_operation_review",
   },
   attendance_assignments: {
     kind: "assignment",

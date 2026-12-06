@@ -1,0 +1,30 @@
+{
+  "name": "@kumibase/mcp",
+  "version": "0.0.1",
+  "private": true,
+  "bin": {
+    "kumibase-mcp": "./dist/main.mjs"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node dist/main.mjs",
+    "login": "node dist/main.mjs login",
+    "logout": "node dist/main.mjs logout"
+  },
+  "dependencies": {
+    "@kumibase/api-contract": "workspace:*",
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@kumibase/db-sqlite": "workspace:*",
+    "@kumibase/platform-domain": "workspace:*",
+    "@modelcontextprotocol/client": "2.4.0",
+    "esbuild": "^0.28.2"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

@@ -9,6 +9,7 @@ import { AuditPage } from "../../pages/audit/index.ts";
 import { AuthPage } from "../../pages/auth/index.ts";
 import { ClosingPage } from "../../pages/closing/index.ts";
 import { EmployeesPage } from "../../pages/employees/index.ts";
+import { IntegrationsPage } from "../../pages/integrations/index.ts";
 import { InvitationsPage } from "../../pages/invitations/index.ts";
 import { LaborPage } from "../../pages/labor/index.ts";
 import { LeavePage } from "../../pages/leave/index.ts";
@@ -144,7 +145,12 @@ function Company({
           ["/settings", t("設定"), "⚙"],
           ["/closing", t("締め・出力"), "▣"],
           ["/audit", t("監査履歴"), "▧"],
-          ...(membership.roles.includes("admin") ? [["/members", t("利用者の権限"), "♙"]] : []),
+          ...(membership.roles.includes("admin")
+            ? [
+                ["/members", t("利用者の権限"), "♙"],
+                ["/integrations", t("外部連携"), "↗"],
+              ]
+            : []),
           ["/invitations", t("ユーザーの招待"), "＋"],
         ]
       : []),
@@ -216,6 +222,8 @@ function Company({
               <LeavePage workspace={workspace} employee={operationEmployee} onEmployeeChange={setOperationEmployee} />
             ) : workspacePath === "/closing" ? (
               <ClosingPage workspace={workspace} />
+            ) : workspacePath === "/integrations" && current !== "/account" && membership.roles.includes("admin") ? (
+              <IntegrationsPage workspace={workspace} />
             ) : workspacePath === "/members" ? (
               <MembersPage workspace={workspace} />
             ) : workspacePath === "/employees" ? (
