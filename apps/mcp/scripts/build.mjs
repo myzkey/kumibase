@@ -8,7 +8,7 @@ await build({
   bundle: true,
   platform: "node",
   format: "esm",
-  target: "node24",
+  target: "node26",
   external: ["@modelcontextprotocol/server", "@modelcontextprotocol/server/*", "zod", "zod/*"],
   banner: { js: "#!/usr/bin/env node" },
   logLevel: "warning",

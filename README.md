@@ -145,7 +145,9 @@ pnpm dev:seed     # http://127.0.0.1:18793/login
 
 保存先は `apps/kumibase/.wrangler/local-seed` で、通常の開発用D1とは分離する。サンプル用サーバーを停止してから再投入する。公開済みのダミー認証情報を使うローカル専用プロファイルのため、本番には使用しない。[データの範囲と再実行の説明](apps/support/docs/ja/operations/install.md#ローカルのサンプル環境)を参照。
 
-Node 24 以上と pnpm が必要。アプリ・パッケージ・サポートサイトの型チェックはTypeScript 7.0.2、翻訳のソース検査は `oxc-parser` を使う。PostgreSQL のテストはローカルの `initdb` を使い、無ければ飛ばす。テストは実装の隣(`*.test.ts`)に置く。画面全体の E2E は `apps/kumibase/e2e`。各テストが一時 DB と Node サーバーを作成・破棄する。重要操作の反復は `pnpm --filter @kumibase/app test:e2e --grep @critical --repeat-each=5`。
+Node.js 26.14.0（26系）と pnpm が必要。アプリ・パッケージ・サポートサイトの型チェックはTypeScript 7.0.2、翻訳のソース検査は `oxc-parser` を使う。PostgreSQL のテストはローカルの `initdb` を使い、無ければ飛ばす。テストは実装の隣(`*.test.ts`)に置く。画面全体の E2E は `apps/kumibase/e2e`。各テストが一時 DB と Node サーバーを作成・破棄する。重要操作の反復は `pnpm --filter @kumibase/app test:e2e --grep @critical --repeat-each=5`。
+
+Nodeの版は `.node-version`、pnpmの実行用Nodeは `package.json` の `devEngines.runtime` で26.14.0に固定する。`pnpm install` が指定のNodeを用意し、`pnpm exec node --version` で実行版を確認できる。CIも `.node-version` を参照する。Node 26用DockerイメージではCorepackに依存せず、指定版のpnpmをインストールする。
 
 Huskyの `pre-commit` フックで作業ツリー全体に対して `pnpm lint`、`pnpm typecheck` を順に実行し、失敗した場合はコミットを中止する。
 

@@ -16,7 +16,7 @@ Kumibase is in development. These instructions build source rather than assume a
 
 ## Local sample environment
 
-Install Node 24+ and pnpm, then run from the repository root. No Cloudflare account login is needed.
+Install Node.js 26.14.0 (26.x) and pnpm, then run from the repository root. No Cloudflare account login is needed.
 
 ```sh
 pnpm install

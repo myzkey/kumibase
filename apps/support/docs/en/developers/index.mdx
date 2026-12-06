@@ -148,7 +148,7 @@ Single-tenant D1 reads use a read-only batch with the tenant guard first, then t
 
 `knip.jsonc` declares the Node entry assembled dynamically by the build script, the auth proof-of-concept Worker and schema-generation configs, and standalone scripts that reproduce review evidence. Tests, frontend code, Rspress and package public entries are also analysed. Generated files and build outputs are not promoted to entries to suppress findings. Update the configuration when an actual entry is added or renamed, and verify references and purpose before deleting files.
 
-Use Node 24+ and the repository's pnpm version.
+Use Node.js 26.14.0 (26.x) and the repository's pnpm version.
 
 ```sh
 pnpm install
@@ -167,7 +167,7 @@ PostgreSQL tests need local tools and conditionally skip when unavailable. See [
 
 ### Connect
 
-Use Node.js 24 or later. Run these commands from the repository root:
+Use Node.js 26.14.0 (26.x). Run these commands from the repository root:
 
 ```sh
 pnpm install

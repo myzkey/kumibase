@@ -8,6 +8,7 @@ on:
       - "apps/kumibase/e2e/support-i18n.test.ts"
       - "apps/kumibase/playwright.config.ts"
       - "docs/api/openapi.json"
+      - ".node-version"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
@@ -18,6 +19,7 @@ on:
       - "apps/kumibase/e2e/support-i18n.test.ts"
       - "apps/kumibase/playwright.config.ts"
       - "docs/api/openapi.json"
+      - ".node-version"
       - "package.json"
       - "pnpm-lock.yaml"
       - "pnpm-workspace.yaml"
@@ -45,7 +47,7 @@ jobs:
       - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: 24
+          node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm docs:check

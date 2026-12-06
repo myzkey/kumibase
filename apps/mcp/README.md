@@ -1,6 +1,6 @@
 # Kumibase MCP
 
-読み取りと保存しないフレックス試算を提供するローカルのstdio MCPサーバーです。Node.js 24以上が必要です。Kumibase API（NodeのSQLite/PostgreSQL版、Cloudflare D1版）の通常のユーザーセッションで接続します。
+読み取りと保存しないフレックス試算を提供するローカルのstdio MCPサーバーです。Node.js 26.14.0（26系）が必要です。Kumibase API（NodeのSQLite/PostgreSQL版、Cloudflare D1版）の通常のユーザーセッションで接続します。
 
 ## 起動
 
