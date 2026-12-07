@@ -106,6 +106,46 @@ describe("one-month flex forecast", () => {
     day.actualSeconds = 5 * H;
     expect(forecastFlexMonth(input).paceSeconds).toBe(10 * H);
   });
+  it("normalises the pace across an 8-to-6-hour change without reducing the statutory frame", () => {
+    const input = example();
+    input.days = input.days.map((day) => ({ ...day, standardDaySeconds: day.date < "2026-04-15" ? 8 * H : 6 * H }));
+    const result = forecastFlexMonth({ ...input, contractSeconds: 140 * H });
+    expect(result.paceSeconds).toBe(10 * H);
+    expect(result.days.find((d) => d.date === "2026-04-16")!.plannedSeconds).toBe(7.5 * H);
+    expect(result.projectedActualSeconds).toBe(190 * H);
+    expect(result.projectedOvertimeSeconds).toBe(190 * H - input.legalFrameSeconds);
+    expect(result.contractSeconds).toBe(140 * H);
+  });
+  it("excludes suspension from pace and plans and resumes at reduced hours", () => {
+    const input = example();
+    input.days = input.days.map((day) => ({
+      ...day,
+      actualSeconds: 0,
+      standardDaySeconds: 6 * H,
+      suspended: day.date < "2026-04-16",
+    }));
+    const result = forecastFlexMonth({ ...input, contractSeconds: 66 * H });
+    expect(result.paceBasis).toBe("standard_day");
+    expect(result.days.find((d) => d.date === "2026-04-15")).toMatchObject({ editable: false, plannedSeconds: 0 });
+    expect(result.days.find((d) => d.date === "2026-04-16")).toMatchObject({ editable: true, plannedSeconds: 6 * H });
+    expect(result.projectedShortageSeconds).toBe(0);
+    expect(() => forecastFlexMonth({ ...input, plans: [{ date: "2026-04-15", seconds: H }] })).toThrow(
+      /plan_requires_review/,
+    );
+  });
+  it("uses the date-specific standard for half-day leave and a full-period zero target", () => {
+    const input = example();
+    input.days = input.days.map((day) => ({ ...day, actualSeconds: 0, standardDaySeconds: 6 * H }));
+    input.days.find((d) => d.date === "2026-04-16")!.paidLeaveSeconds = 3 * H;
+    expect(forecastFlexMonth(input).days.find((d) => d.date === "2026-04-16")!.plannedSeconds).toBe(3 * H);
+    const result = forecastFlexMonth({
+      ...input,
+      contractSeconds: 0,
+      days: input.days.map((d) => Object.assign({}, d, { paidLeaveSeconds: 0, suspended: true })),
+    });
+    expect(result.projectedShortageSeconds).toBe(0);
+    expect(result.projectedActualSeconds).toBe(0);
+  });
   it("handles an ended settlement period without division by zero or future plans", () => {
     const input = example();
     input.today = "2026-05-01";

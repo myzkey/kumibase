@@ -1,5 +1,11 @@
 /** API と画面で共有する、公開してよい説明。例外の message や入力値は使わない。 */
 export const problemMessages = {
+  invalid_flex_period_conditions:
+    "清算期間全体を隙間なくカバーする期間・標準時間と、合意済み契約時間（0〜160時間）を指定してください。",
+  invalid_flex_period_reference: "合意した勤務条件の根拠・参照を入力してください。",
+  flex_conditions_period_changed: "清算期間が変更されています。個人の勤務条件を確認し直してください。",
+  flex_conditions_review_required: "休職・復職を含む清算期間の契約時間を、個人の勤務条件で確認・登録してください。",
+
   invalid_webhook_url:
     "WebhookのURLは運用者が許可したHTTPSホストを指定してください。クエリ・認証情報・別ポートは使えません。",
   invalid_integration_name: "外部連携の名前を100文字以内で入力してください。",

@@ -380,6 +380,31 @@ export const routes = {
     request: { headers: tenantHeaders, params, query: z.object({ workplaceId: s.id, month: s.month }) },
     responses: ok(s.monthly),
   }),
+  flexPeriodConditions: createRoute({
+    security: [{ session: [] }, { secureSession: [] }],
+    method: "get",
+    path: "/api/attendance/employees/{id}/flex-conditions",
+    operationId: "flexPeriodConditions",
+    summary: "個人の清算期間の勤務条件",
+    request: { headers: tenantHeaders, params, query: z.object({ workplaceId: s.id, month: s.month }) },
+    responses: ok(s.flexPeriodConditions),
+  }),
+  saveFlexPeriodConditions: createRoute({
+    security: [{ session: [] }, { secureSession: [] }],
+    method: "post",
+    path: "/api/attendance/employees/{id}/flex-conditions",
+    operationId: "saveFlexPeriodConditions",
+    summary: "時短・休職復職を含む個人の勤務条件を記録",
+    request: {
+      headers: tenantHeaders,
+      params,
+      query: z.object({ workplaceId: s.id, month: s.month }),
+      body: body(
+        z.strictObject({ expectedVersion: s.expectedVersion, conditions: s.flexPeriodConditionsInput.nullable() }),
+      ),
+    },
+    responses: ok(s.flexPeriodConditions),
+  }),
   flexForecastSummary: createRoute({
     security: [{ session: [] }, { secureSession: [] }],
     method: "get",

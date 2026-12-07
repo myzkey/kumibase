@@ -406,6 +406,8 @@ test("1か月フレックスを設定し、本人の打刻・数値見込み・�
         date,
         actualSeconds: 0,
         recordedSeconds: 0,
+        standardDaySeconds: 28800,
+        suspended: false,
         paidLeaveSeconds: 0,
         legalHoliday: weekday(date) === 0,
         scheduledHoliday: [0, 6].includes(weekday(date)),

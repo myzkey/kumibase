@@ -113,6 +113,13 @@
       "when": 1796515200000,
       "tag": "0015-external-integrations",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796601600000,
+      "tag": "0016-flex-period-conditions",
+      "breakpoints": true
     }
   ]
 }

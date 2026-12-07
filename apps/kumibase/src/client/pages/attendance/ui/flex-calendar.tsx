@@ -100,7 +100,7 @@ export function FlexCalendar({
                             {clock(day.paidLeaveSeconds)}
                           </span>
                         )}
-                        {day.absent && <span>{t("休業")}</span>}
+                        {(day.absent || day.suspended) && <span>{t("休業")}</span>}
                         {day.missingRecord && (
                           <span className="is-missing-label">
                             <span className="calendar-full-label">{t("未打刻")}</span>

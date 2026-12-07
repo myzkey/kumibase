@@ -13,6 +13,7 @@ export const auditMessagesJa = {
   "audit.action.membership.reactivate": "利用を再開",
   "audit.action.membership.change_roles": "権限を変更",
   "audit.action.membership.link_employee": "従業員との紐付けを変更",
+  "audit.action.employee.flex_conditions": "個人のフレックス勤務条件を記録",
   "audit.action.employee.register": "従業員を登録",
   "audit.action.employee.rename": "従業員の氏名を変更",
   "audit.action.employee.retire": "退職を登録",

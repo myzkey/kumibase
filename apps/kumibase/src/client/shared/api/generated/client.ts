@@ -119,6 +119,9 @@ import type {
   FlexForecastSummary,
   FlexForecastSummaryHeaders,
   FlexForecastSummaryParams,
+  FlexPeriodConditions,
+  FlexPeriodConditionsHeaders,
+  FlexPeriodConditionsParams,
   GrantEmployeeLeave200,
   GrantEmployeeLeaveBody,
   GrantEmployeeLeaveHeaders,
@@ -201,6 +204,9 @@ import type {
   RevokeIntegrationTokenHeaders,
   SaveAgreementConditionsBody,
   SaveAgreementConditionsHeaders,
+  SaveFlexPeriodConditionsBody,
+  SaveFlexPeriodConditionsHeaders,
+  SaveFlexPeriodConditionsParams,
   SaveOvertimeAgreement200,
   SaveOvertimeAgreementBody,
   SaveOvertimeAgreementHeaders,
@@ -2772,6 +2778,75 @@ export const monthlyReport = async (id: string,
     method: 'GET',
     headers: getHeaders(headers, options?.headers)
 
+  }
+);}
+
+
+
+export const getFlexPeriodConditionsUrl = (id: string,
+    params: FlexPeriodConditionsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/attendance/employees/${encodeURIComponent(String(id))}/flex-conditions?${stringifiedParams}` : `/api/attendance/employees/${encodeURIComponent(String(id))}/flex-conditions`
+}
+
+/**
+ * @summary 個人の清算期間の勤務条件
+ */
+export const flexPeriodConditions = async (id: string,
+    params: FlexPeriodConditionsParams,
+    headers?: FlexPeriodConditionsHeaders, options?: Parameters<typeof customFetch>[1]): Promise<FlexPeriodConditions> => {
+
+  return customFetch<FlexPeriodConditions>(getFlexPeriodConditionsUrl(id,params),
+  {
+    ...options,
+    method: 'GET',
+    headers: getHeaders(headers, options?.headers)
+
+  }
+);}
+
+
+
+export const getSaveFlexPeriodConditionsUrl = (id: string,
+    params: SaveFlexPeriodConditionsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/attendance/employees/${encodeURIComponent(String(id))}/flex-conditions?${stringifiedParams}` : `/api/attendance/employees/${encodeURIComponent(String(id))}/flex-conditions`
+}
+
+/**
+ * @summary 時短・休職復職を含む個人の勤務条件を記録
+ */
+export const saveFlexPeriodConditions = async (id: string,
+    saveFlexPeriodConditionsBody: SaveFlexPeriodConditionsBody,
+    params: SaveFlexPeriodConditionsParams,
+    headers?: SaveFlexPeriodConditionsHeaders, options?: Parameters<typeof customFetch>[1]): Promise<FlexPeriodConditions> => {
+
+  return customFetch<FlexPeriodConditions>(getSaveFlexPeriodConditionsUrl(id,params),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, headers, options?.headers),
+    body: JSON.stringify(saveFlexPeriodConditionsBody)
   }
 );}
 

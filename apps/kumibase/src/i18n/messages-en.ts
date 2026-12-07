@@ -1,6 +1,32 @@
 import { auditMessagesEn } from "./audit-messages-en.ts";
 import type { messagesJa } from "./messages-ja.ts";
 export const messagesEn = {
+  "個別条件がある日は、その日の標準時間に合わせて実績ペースを補正します。休職中は予測の対象から除きます。":
+    "On days with individual conditions, the observed pace is adjusted to that day’s standard hours. Leave of absence is excluded from the forecast.",
+  "標準となる1日の時間：{{value1}}": "Standard daily hours: {{value1}}",
+
+  勤務条件を保存: "Save working conditions",
+  "清算期間全体を、重複・空白のない期間に分けてください。休職終了の翌日から勤務を再開し、時短ならその期間の標準時間を設定します。":
+    "Cover the whole settlement period without overlaps or gaps. Resume work the day after leave ends, using reduced standard hours where applicable.",
+  勤務条件の期間を追加: "Add working conditions segment",
+  この期間を前の期間へ統合: "Merge this segment into the preceding segment",
+  "この期間は休職・休業（勤務予定を入れない）": "Leave of absence in this segment (no planned work)",
+  "期間{{value1}}の標準時間（分）": "Segment {{value1}} standard daily minutes",
+  "期間{{value1}}の終了日": "Segment {{value1}} end date",
+  "期間{{value1}}の開始日": "Segment {{value1}} start date",
+  "勤務条件の期間 {{value1}}": "Working conditions segment {{value1}}",
+  "勤務条件の根拠・参照": "Working conditions reference",
+  "休職日数から契約時間を自動按分しません。就業規則・労使協定・本人との合意で確認した時間を入力してください。この月度だけに適用します。":
+    "Contract hours are not prorated automatically from absence days. Enter the hours confirmed under the rules, labor-management agreement and individual agreement. These conditions apply only to this payroll period.",
+  "合意済みの清算期間の契約時間（時間）": "Agreed contract total for the settlement period (hours)",
+  共通の勤務制度へ戻す: "Restore the shared work system",
+  この清算期間の個別条件を登録: "Use individual conditions for this period",
+  勤務条件の適用: "Working conditions to apply",
+  "共通の勤務制度を適用しています。": "The shared work system applies.",
+  "個別条件の契約時間：{{value1}}": "Individual contract hours: {{value1}}",
+  "時短・休職・復職の期間と、清算期間全体で合意した契約時間を登録します。法定総枠は短縮しません。":
+    "Record reduced hours, leave of absence and return to work, with the agreed contract total for this settlement period. The statutory frame remains unchanged.",
+  個人のフレックス勤務条件: "Individual flex working conditions",
   有効: "Active",
   次へ: "Next",
 

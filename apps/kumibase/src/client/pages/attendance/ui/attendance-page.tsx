@@ -17,6 +17,7 @@ import { ForecastOverview } from "./forecast-overview.tsx";
 
 export function AttendancePage({ workspace }: { workspace: Workspace }) {
   useTranslation();
+  const [conditionsRevision, setConditionsRevision] = useState(0);
   const [selection, setSelection] = useState<ForecastSelection | null>(null);
   const detailHeading = useRef<HTMLHeadingElement>(null);
   const overviewHeading = useRef<HTMLDivElement>(null);
@@ -48,6 +49,7 @@ export function AttendancePage({ workspace }: { workspace: Workspace }) {
             <>
               <div ref={overviewHeading} tabIndex={-1}>
                 <ForecastOverview
+                  conditionsRevision={conditionsRevision}
                   workspace={workspace}
                   onOpen={(next) => {
                     setChosen(next.employeeId);
@@ -89,6 +91,7 @@ export function AttendancePage({ workspace }: { workspace: Workspace }) {
             </Field>
           </div>
           <Report
+            onConditionsSaved={() => setConditionsRevision((revision) => revision + 1)}
             key={`${id}:${selection?.month ?? ""}:${selection?.workplaceId ?? ""}`}
             workspace={workspace}
             employeeId={id}
@@ -103,10 +106,12 @@ function Report({
   workspace,
   employeeId,
   initialFilters,
+  onConditionsSaved,
 }: {
   workspace: Workspace;
   employeeId: string;
   initialFilters: ForecastSelection | null;
+  onConditionsSaved: () => void;
 }) {
   useTranslation();
   const context = useGet(workspace.request, endpoints.attendanceContext, [employeeId, undefined]),
@@ -182,6 +187,10 @@ function Report({
 
             {report.data?.workSystem === "flex" && (
               <FlexForecastPanel
+                onConditionsSaved={() => {
+                  report.reload();
+                  onConditionsSaved();
+                }}
                 key={`flex:${employeeId}:${w.id}:${month}`}
                 workspace={workspace}
                 employeeId={employeeId}

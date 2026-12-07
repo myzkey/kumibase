@@ -348,3 +348,9 @@ HMACの入力は **`<t>.<受信した生の本文>`**、鍵は発行画面の `k
 **再送を依頼** は、現在の通知先と署名鍵で同じイベントを再配送する明示的な操作です。1イベント・通知先につき合計20試行まで、停止中の通知先や配送中の有効なclaimには再送できません。設定を保存すると版番号が変わり、旧版で待機中の配送は取消扱いになります。停止中に発生したイベントは蓄積しません。通知先URL・対象イベントの変更後は、必要な履歴を選んで再送してください。
 
 公開HTTP MCPや、外部サービスからの汎用Webhook受信、外部からの業務更新APIはこの版には含めません。外部APIの入口・APIキーとWebhook設定の管理操作はOpenAPIにも掲載します。
+
+### 個人のフレックス勤務条件
+
+`GET /api/attendance/employees/{id}/flex-conditions?workplaceId=...&month=YYYY-MM` は現在の版、清算期間、共通の既定値と個別条件（未設定・共通へ戻した場合は `null`）を返します。`POST` は `{ expectedVersion, conditions }` を受け付けます。個別条件は `start`・`end`・`contractSeconds`・`reference` と連続する `segments: [{ start, end, standardDaySeconds, suspended }]` です。`conditions: null` も版を追記して共通設定へ戻します。
+
+読取りには勤怠閲覧権限（従業員は本人のみ）、書込みには `attendance.manage`・セッション・Origin が必要です。確認者・日時と各版を変更不可で保存し、テナントの世代番号と締めのガードで同時変更を検知します。画面・外部API・MCPの見込みは同じ個別契約時間・日別標準時間を使用します。SQLite・D1・PostgreSQLのschema 16で `flex_period_conditions` を追加します。

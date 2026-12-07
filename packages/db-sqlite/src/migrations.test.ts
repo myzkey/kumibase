@@ -220,3 +220,49 @@ it("D1: schema12から最新のmigration batchでも36協定原本と未設定�
     rmSync(folder, { recursive: true, force: true });
   }
 }, 30_000);
+
+it("SQLite: 個人フレックス条件は版を追記し、更新・削除・別会社の参照を拒否する", () => {
+  const db = openSqlite(":memory:");
+  const profileTenant = crypto.randomUUID(),
+    other = crypto.randomUUID(),
+    profileEmployee = crypto.randomUUID(),
+    workplace = crypto.randomUUID(),
+    user = crypto.randomUUID();
+  try {
+    db.migrate();
+    const run = (sql: string, ...params: (string | number)[]) => db.client.prepare(sql).run(...params);
+    run("INSERT INTO tenants(id,name,enterprise_size,created_at) VALUES (?,'Test','sme',100)", profileTenant);
+    run("INSERT INTO tenants(id,name,enterprise_size,created_at) VALUES (?,'Other','sme',100)", other);
+    run("INSERT INTO \"user\"(id,name,email,created_at,updated_at) VALUES (?,'HR','hr@example.test',100,100)", user);
+    run(
+      "INSERT INTO memberships(id,tenant_id,user_id,kind,employee_id,roles,created_at) VALUES (?,?,?,'external',NULL,'[\"admin\"]',100)",
+      crypto.randomUUID(),
+      profileTenant,
+      user,
+    );
+    run(
+      "INSERT INTO employees(id,tenant_id,employee_code,name,hire_date,version,created_at,updated_at) VALUES (?,?,'S1','Test','2026-04-01',1,100,100)",
+      profileEmployee,
+      profileTenant,
+    );
+    run(
+      "INSERT INTO workplaces(id,tenant_id,name,timezone,special_measure,version,created_at,updated_at) VALUES (?,?,'Test','Asia/Tokyo',0,1,100,100)",
+      workplace,
+      profileTenant,
+    );
+    const sql =
+      "INSERT INTO flex_period_conditions(tenant_id,employee_id,workplace_id,month,version,conditions,reviewed_by,reviewed_at) VALUES (?,?,?,'2026-04',?,'null',?,100)";
+    run(sql, profileTenant, profileEmployee, workplace, 1, user);
+    run(sql, profileTenant, profileEmployee, workplace, 2, user);
+    expect(() => run(sql, profileTenant, profileEmployee, workplace, 2, user)).toThrow(/UNIQUE/);
+    expect(() => run(sql, other, profileEmployee, workplace, 1, user)).toThrow(/FOREIGN KEY/);
+    expect(() => run("UPDATE flex_period_conditions SET conditions='{}'")).toThrow(/immutable/);
+    expect(() => run("DELETE FROM flex_period_conditions")).toThrow(/immutable/);
+    expect(db.client.prepare("SELECT version FROM flex_period_conditions ORDER BY version").all()).toEqual([
+      { version: 1 },
+      { version: 2 },
+    ]);
+  } finally {
+    db.close();
+  }
+});

@@ -2,6 +2,12 @@ import type { ProblemCode } from "./problem-messages.ts";
 
 /** Public English explanations. Keep the same codes as problem-messages.ts; never expose exception text. */
 export const problemMessagesEn = {
+  invalid_flex_period_conditions:
+    "Specify consecutive periods covering the entire settlement period, daily standard hours and an agreed contract total between 0 and 160 hours.",
+  invalid_flex_period_reference: "Enter the reference for the agreed working conditions.",
+  flex_conditions_period_changed: "The settlement period changed. Review and save the individual conditions again.",
+  flex_conditions_review_required:
+    "Review the agreed contract hours for this absence or return to work in the individual period conditions.",
   invalid_webhook_url:
     "Use an HTTPS webhook URL on an operator-approved host, without query parameters, credentials or a custom port.",
   invalid_integration_name: "Enter an integration name of up to 100 characters.",

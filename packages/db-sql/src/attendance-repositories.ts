@@ -7,12 +7,14 @@ import { agreementConditionsRepository } from "./agreement-conditions-repository
 import { attendanceHistoryRepositories, schedule, scheduleValues } from "./attendance-history-repositories.ts";
 import { closingRepository } from "./closing-repository.ts";
 import type { Row } from "./executor.ts";
+import { flexPeriodConditionsRepository } from "./flex-period-conditions-repository.ts";
 import { insert, read, type RepositoryContext, type Values } from "./repository-context.ts";
 import { requestRepository } from "./request-repository.ts";
 import { bool, num, numOrNull, str, strOrNull, ts, tsOrNull } from "./row.ts";
 
 type Repositories = Pick<
   AttendanceUnitOfWork,
+  | "flexPeriodConditions"
   | "absences"
   | "workSystems"
   | "attendanceAssignments"
@@ -153,6 +155,7 @@ const toFinding = (r: Row) =>
 
 export function attendanceRepositories(c: RepositoryContext): Repositories {
   return {
+    flexPeriodConditions: flexPeriodConditionsRepository(c),
     absences: absenceRepository(c),
     agreementConditions: agreementConditionsRepository(c),
     ...attendanceHistoryRepositories(c),

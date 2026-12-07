@@ -246,6 +246,25 @@ export function mountAttendanceRoutes(
       200,
     ),
   );
+  app.openapi(routes.flexPeriodConditions, async (c) =>
+    c.json(
+      await attendance.flexConditions.get(await deps.actor(c.req.raw), {
+        employeeId: c.req.valid("param").id,
+        ...c.req.valid("query"),
+      }),
+      200,
+    ),
+  );
+  app.openapi(routes.saveFlexPeriodConditions, async (c) => {
+    const actor = await deps.actor(c.req.raw);
+    const result = await attendance.flexConditions.save(actor, {
+      employeeId: c.req.valid("param").id,
+      ...c.req.valid("query"),
+      ...c.req.valid("json"),
+    });
+    changed(actor);
+    return c.json(result, 200);
+  });
   app.openapi(routes.flexForecastSummary, async (c) =>
     c.json(
       await attendance.flexForecast.summary(await deps.actor(c.req.raw), {

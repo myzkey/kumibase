@@ -2,7 +2,7 @@ import { eachDate } from "@kumibase/datetime";
 import { TenantId, Timestamp } from "@kumibase/platform-domain";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { client, harnesses, PASSWORD, SETUP_TOKEN, type Harness } from "./testing/http.ts";
+import { client, integrationHarnesses as harnesses, PASSWORD, SETUP_TOKEN, type Harness } from "./testing/http.ts";
 
 const H = 3600;
 const at = (value: string) => Date.parse(value + "+09:00") / 1000;
@@ -165,6 +165,103 @@ describe.each(harnesses)("one-month flex forecast HTTP (%s)", (_name, make) => {
     await h?.close();
   });
 
+  const conditionsQuery = () => query().replace("flex-forecast", "flex-conditions");
+  const conditions = () => ({
+    start: "2026-04-01",
+    end: "2026-04-30",
+    contractSeconds: 130 * H,
+    reference: "就業規則第10条と本人合意",
+    segments: [
+      { start: "2026-04-01", end: "2026-04-14", standardDaySeconds: 8 * H, suspended: false },
+      { start: "2026-04-15", end: "2026-04-20", standardDaySeconds: 6 * H, suspended: true },
+      { start: "2026-04-21", end: "2026-04-30", standardDaySeconds: 6 * H, suspended: false },
+    ],
+  });
+  it("persists reduced hours, suspension and return to work with version checks and read-only employee access", async () => {
+    expect((await member.call("GET", conditionsQuery())).json).toMatchObject({ version: null, conditions: null });
+    const profile = conditions();
+    expect((await member.call("POST", conditionsQuery(), { expectedVersion: null, conditions: profile })).status).toBe(
+      403,
+    );
+    const saved = await admin.call("POST", conditionsQuery(), { expectedVersion: null, conditions: profile });
+    expect(saved.status, JSON.stringify(saved.json)).toBe(200);
+    expect(saved.json).toMatchObject({ version: 1, conditions: profile });
+    expect((await member.call("GET", conditionsQuery())).json).toMatchObject({ version: 1, conditions: profile });
+    const result = await member.call("GET", query());
+    expect(result.status, JSON.stringify(result.json)).toBe(200);
+    expect(result.json).toMatchObject({
+      contractSeconds: 130 * H,
+      legalFrameSeconds: Math.floor((40 * H * 30) / 7),
+      days: expect.arrayContaining([
+        expect.objectContaining({ date: "2026-04-15", suspended: true, editable: false, plannedSeconds: 0 }),
+        expect.objectContaining({ date: "2026-04-21", suspended: false, standardDaySeconds: 6 * H }),
+      ]),
+    });
+    const monthly = await member.call("GET", query().replace("flex-forecast", "monthly"));
+    expect(monthly.status).toBe(200);
+    expect(monthly.json!.flex).toMatchObject({ contractSeconds: 130 * H });
+    expect((await admin.call("POST", conditionsQuery(), { expectedVersion: null, conditions: profile })).status).toBe(
+      409,
+    );
+    expect((await admin.call("POST", conditionsQuery(), { expectedVersion: 1, conditions: null })).json).toMatchObject({
+      version: 2,
+      conditions: null,
+    });
+    expect((await member.call("GET", query())).json!.contractSeconds).toBe(160 * H);
+    // A different month never inherits the one-off reduction.
+    expect((await admin.call("GET", conditionsQuery().replace("2026-04", "2026-05"))).json).toMatchObject({
+      version: null,
+      conditions: null,
+    });
+  });
+  it("rejects gaps, overlaps, impossible dates, excessive totals and suspension over actual work", async () => {
+    for (const profile of [
+      { ...conditions(), contractSeconds: 161 * H },
+      { ...conditions(), reference: " " },
+      {
+        ...conditions(),
+        segments: [{ ...conditions().segments[0], end: "2026-04-30" }, ...conditions().segments.slice(1)],
+      },
+      { ...conditions(), start: "2026-04-02" },
+    ]) {
+      expect((await admin.call("POST", conditionsQuery(), { expectedVersion: null, conditions: profile })).status).toBe(
+        400,
+      );
+    }
+    const profile = {
+      ...conditions(),
+      contractSeconds: 0,
+      segments: [{ start: "2026-04-01", end: "2026-04-30", standardDaySeconds: 6 * H, suspended: true }],
+    };
+    expect((await admin.call("POST", conditionsQuery(), { expectedVersion: null, conditions: profile })).status).toBe(
+      200,
+    );
+    expect((await member.call("GET", query())).status).toBe(409);
+  });
+  it("allows only one concurrent version and keeps the original reviewed conditions", async () => {
+    const profiles = [conditions(), { ...conditions(), contractSeconds: 120 * H }];
+    const results = await Promise.all(
+      profiles.map((profile) => admin.call("POST", conditionsQuery(), { expectedVersion: null, conditions: profile })),
+    );
+    expect(results.map((r) => r.status).toSorted((a, b) => a - b)).toEqual([200, 409]);
+    const current = await member.call("GET", conditionsQuery());
+    expect(current.json!.version).toBe(1);
+    const profile = current.json!.conditions;
+    expect((await admin.call("POST", conditionsQuery(), { expectedVersion: 1, conditions: null })).status).toBe(200);
+    const record = await h.app.uow
+      .begin()
+      .flexPeriodConditions.find(
+        TenantId.of(tenantId),
+        (await h.app.uow.begin().employees.listByTenant(TenantId.of(tenantId))).find((e) => e.id.value === employeeId)!
+          .id,
+        (await h.app.uow.begin().workplaces.listByTenant(TenantId.of(tenantId))).find(
+          (w) => w.id.value === workplaceId,
+        )!.id,
+        "2026-04",
+      );
+    expect(record?.version).toBe(2);
+    expect(profile).toMatchObject({ reference: conditions().reference });
+  });
   it("returns a read-only admin summary and rejects self-only viewers before employee lookup", async () => {
     const tenant = TenantId.of(tenantId),
       revision = await h.app.uow.begin().revision.read(tenant);

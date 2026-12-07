@@ -61,9 +61,10 @@ test("管理者が外部APIキー・Webhook・履歴を管理し、秘密情報�
       const response = await page.request.get(
         `${appURL}/api/integrations/webhooks/${configuration.webhooks[0].id}/deliveries`,
       );
-      return (await response.json()).items[0]?.attempts ?? 0;
+      const delivery = (await response.json()).items[0];
+      return Boolean(delivery && delivery.attempts > 0 && delivery.status !== "inflight");
     })
-    .toBeGreaterThan(0);
+    .toBe(true);
   await page.getByRole("button", { name: "履歴を更新", exact: true }).click();
   await page.getByRole("button", { name: "試行履歴", exact: true }).click();
   await expect(page.getByText("配信を完了できませんでした。", { exact: false })).toBeVisible();

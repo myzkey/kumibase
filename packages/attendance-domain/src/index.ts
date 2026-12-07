@@ -13,6 +13,7 @@ export * from "./shift/shift-assignment.ts";
 export * from "./work-rule/work-rule.ts";
 export * from "./work-system/work-system.ts";
 export * from "./work-system/operational-scope.ts";
+export * from "./work-system/flex-period-conditions.ts";
 export * from "./closing/flex-closing-summary.ts";
 export * from "./leave/leave-grant-proposal.ts";
 export * from "./leave/leave-obligation.ts";

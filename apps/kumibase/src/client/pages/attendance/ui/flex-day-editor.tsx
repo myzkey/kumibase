@@ -54,14 +54,18 @@ export function FlexDayEditor({
           <dd>{duration(day.plannedSeconds)}</dd>
         </div>
       </dl>
+      <p>{t("標準となる1日の時間：{{value1}}", { value1: duration(day.standardDaySeconds) })}</p>
       {day.missingRecord && <Notice>{t("未打刻の勤務日です。打刻・休暇・休業の記録を確認してください。")}</Notice>}
       {day.legalHoliday && (
         <Notice>{t("法定休日です。実績は表示しますが、時間外見込みの勤務予定は入力できません。")}</Notice>
       )}
-      {day.absent && <Notice>{t("休業の日です。勤務予定は入力できません。")}</Notice>}
-      {day.paidLeaveSeconds > 0 && !day.editable && day.date >= today && !day.legalHoliday && !day.absent && (
-        <Notice>{t("全日年休の日です。勤務予定は入力できません。")}</Notice>
-      )}
+      {(day.absent || day.suspended) && <Notice>{t("休業の日です。勤務予定は入力できません。")}</Notice>}
+      {day.paidLeaveSeconds > 0 &&
+        !day.editable &&
+        day.date >= today &&
+        !day.legalHoliday &&
+        !day.absent &&
+        !day.suspended && <Notice>{t("全日年休の日です。勤務予定は入力できません。")}</Notice>}
       {day.date < today && (
         <p>{t("過去日の実績はここでは変更できません。修正が必要な場合は訂正申請を利用してください。")}</p>
       )}

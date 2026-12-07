@@ -39,8 +39,10 @@ const amount = (seconds: number | null | undefined) =>
 export function ForecastOverview({
   workspace,
   onOpen,
+  conditionsRevision = 0,
 }: {
   workspace: Workspace;
+  conditionsRevision?: number;
   onOpen: (selection: ForecastSelection) => void;
 }) {
   useTranslation();
@@ -50,7 +52,7 @@ export function ForecastOverview({
   const rosterKey = JSON.stringify(
     workspace.employees.map((employee) => [employee.id, employee.employeeCode, employee.name]),
   );
-  const key = `${workspace.membership.tenantId}:${month}:${rosterKey}`;
+  const key = `${workspace.membership.tenantId}:${month}:${rosterKey}:${conditionsRevision}`;
   const loader = useMemo(
     () =>
       !month

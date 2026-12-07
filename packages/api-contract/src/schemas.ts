@@ -461,6 +461,8 @@ export const flexForecast = z
         scheduledHoliday: z.boolean(),
         absent: z.boolean(),
         plannedSeconds: z.number().int().nonnegative(),
+        standardDaySeconds: z.number().int().positive(),
+        suspended: z.boolean(),
         recordedSeconds: z.number().int().nonnegative(),
         missingRecord: z.boolean(),
         editable: z.boolean(),
@@ -495,3 +497,33 @@ export const flexForecastSummary = z
     projectedShortageSeconds: z.number().nonnegative().nullable(),
   })
   .openapi("FlexForecastSummary");
+
+export const flexPeriodConditionsInput = z
+  .strictObject({
+    start: date,
+    end: date,
+    contractSeconds: z.number().int().min(0).max(576000),
+    reference: z.string().min(1).max(1000),
+    segments: z
+      .strictObject({
+        start: date,
+        end: date,
+        standardDaySeconds: z.number().int().min(60).max(86400),
+        suspended: z.boolean(),
+      })
+      .array()
+      .min(1)
+      .max(31),
+  })
+  .openapi("FlexPeriodConditionsInput");
+export const flexPeriodConditions = z
+  .strictObject({
+    employeeId: id,
+    workplaceId: id,
+    month,
+    version: expectedVersion,
+    period: z.strictObject({ start: date, end: date }),
+    conditions: flexPeriodConditionsInput.nullable(),
+    defaults: z.strictObject({ contractSeconds: z.number().int(), standardDaySeconds: z.number().int() }),
+  })
+  .openapi("FlexPeriodConditions");

@@ -66,6 +66,11 @@ export function createFlexForecastService(
       const absences = (await tx.absences.listByEmployee(t, id)).filter((a) => a.isActive);
       if (absences.some((a) => a.unit === "hours" && !a.start.isAfter(period.end) && !a.end.isBefore(period.start)))
         throw new P.ConflictError("flex_forecast_incomplete_records");
+      const profile = (await tx.flexPeriodConditions.find(t, id, workplace.id, month.value))?.conditions ?? null;
+      if (profile && (profile.start !== period.start.value || profile.end !== period.end.value))
+        throw new P.ConflictError("flex_conditions_period_changed");
+      if (!profile && absences.some((a) => a.start.value <= period.end.value && a.end.value >= period.start.value))
+        throw new P.ConflictError("flex_conditions_review_required");
       const standard = flex.standardDaySeconds!.seconds;
       const intervals = report.days.flatMap((day) => day.workIntervals);
       const offset = deps.time.offsetAt(now, workplace.timeZone.value);
@@ -74,11 +79,13 @@ export function createFlexForecastService(
           day = workCalendar.dayOn(civilDate);
         const actual = report.days.find((d) => d.date === date);
         if (!day || !actual) throw new P.ConflictError("calendar_not_configured");
+        const segment = A.flexSegmentOn(profile, date);
+        const dailyStandard = segment?.standardDaySeconds ?? standard;
         const paidLeaveSeconds = usages
           .filter((u) => u.date.value === date)
           .reduce((sum, u) => {
             if (u.unit.value === "hours") throw new P.ConflictError("hourly_leave_average_requires_review");
-            return sum + standard * (u.unit.value === "half" ? 0.5 : 1);
+            return sum + dailyStandard * (u.unit.value === "half" ? 0.5 : 1);
           }, 0);
         const recordedSeconds = overlapWithAll(intervals, {
           start: startOfLocalDay(date, offset),
@@ -86,6 +93,8 @@ export function createFlexForecastService(
         });
         return {
           date,
+          standardDaySeconds: dailyStandard,
+          suspended: segment?.suspended ?? false,
           actualSeconds: day.legalHoliday ? 0 : recordedSeconds,
           recordedSeconds,
           missingRecord: report.warnings.some(
@@ -102,7 +111,7 @@ export function createFlexForecastService(
           period: { start: period.start.value, end: period.end.value },
           today: today.value,
           legalFrameSeconds: report.flex.legalFrameSeconds,
-          contractSeconds: flex.contractSeconds!.seconds,
+          contractSeconds: profile?.contractSeconds ?? flex.contractSeconds!.seconds,
           standardDaySeconds: standard,
           days,
           ...(input.plans === undefined ? {} : { plans: input.plans }),

@@ -2,6 +2,8 @@ import { eachDate, parseLocalDate, type Period } from "@kumibase/datetime";
 
 export type FlexForecastDay = {
   date: string;
+  standardDaySeconds?: number;
+  suspended?: boolean;
   /** Actual work within this calendar day, excluding statutory-holiday time. */
   actualSeconds: number;
   paidLeaveSeconds: number;
@@ -34,7 +36,12 @@ export type FlexForecastResult = {
   paceSeconds: number;
   paceBasis: "actual_workdays" | "standard_day";
   remainingWorkdays: number;
-  days: (FlexForecastDay & { plannedSeconds: number; editable: boolean })[];
+  days: (FlexForecastDay & {
+    standardDaySeconds: number;
+    suspended: boolean;
+    plannedSeconds: number;
+    editable: boolean;
+  })[];
 };
 
 const quantity = (n: number, max: number) => {
@@ -55,13 +62,19 @@ export function forecastFlexMonth(input: FlexForecastInput): FlexForecastResult 
   const byDate = new Map(input.days.map((day) => [day.date, day]));
   if (byDate.size !== dates.length || dates.some((date) => !byDate.has(date)))
     throw new RangeError("invalid_flex_forecast_days");
+  const standardOf = (day: FlexForecastDay) => day.standardDaySeconds ?? input.standardDaySeconds;
   for (const day of input.days) {
+    quantity(standardOf(day), 86400);
+    if (standardOf(day) === 0) throw new RangeError("invalid_flex_forecast_days");
     quantity(day.actualSeconds, 86400);
-    quantity(day.paidLeaveSeconds, input.standardDaySeconds);
-    if ((day.legalHoliday || day.absent || day.paidLeaveSeconds === input.standardDaySeconds) && day.actualSeconds > 0)
+    quantity(day.paidLeaveSeconds, standardOf(day));
+    if (
+      (day.legalHoliday || day.absent || day.suspended || day.paidLeaveSeconds === standardOf(day)) &&
+      day.actualSeconds > 0
+    )
       throw new RangeError("flex_forecast_records_require_review");
     if (day.date > input.today && day.actualSeconds !== 0) throw new RangeError("flex_forecast_future_actual");
-    if ((day.legalHoliday || day.scheduledHoliday || day.absent) && day.paidLeaveSeconds > 0)
+    if ((day.legalHoliday || day.scheduledHoliday || day.absent || day.suspended) && day.paidLeaveSeconds > 0)
       throw new RangeError("flex_forecast_leave_requires_review");
     if (day.actualSeconds + day.paidLeaveSeconds > 86400) throw new RangeError("invalid_flex_forecast_quantity");
   }
@@ -78,26 +91,41 @@ export function forecastFlexMonth(input: FlexForecastInput): FlexForecastResult 
       !day.legalHoliday &&
       !day.scheduledHoliday &&
       !day.absent &&
-      day.paidLeaveSeconds < input.standardDaySeconds,
+      !day.suspended &&
+      day.paidLeaveSeconds < standardOf(day),
   );
   // A half-day of annual leave is half a working day when deriving the pace.
-  const workedDayUnits = completed.reduce((sum, day) => sum + 1 - day.paidLeaveSeconds / input.standardDaySeconds, 0);
+  const workedDayUnits = completed.reduce(
+    (sum, day) => sum + (standardOf(day) - day.paidLeaveSeconds) / input.standardDaySeconds,
+    0,
+  );
   const completedActual = completed.reduce((sum, day) => sum + day.actualSeconds, 0);
   const hasPace = workedDayUnits > 0 && completedActual > 0;
   const pace = hasPace ? Math.min(86400, Math.round(completedActual / workedDayUnits)) : input.standardDaySeconds;
   const days = dates.map((date) => {
     const day = byDate.get(date)!;
     const editable =
-      date >= input.today && !day.legalHoliday && !day.absent && day.paidLeaveSeconds < input.standardDaySeconds;
+      date >= input.today &&
+      !day.legalHoliday &&
+      !day.absent &&
+      !day.suspended &&
+      day.paidLeaveSeconds < standardOf(day);
     const defaultSeconds =
       date < input.today || day.scheduledHoliday || !editable
         ? 0
-        : Math.max(0, pace - day.paidLeaveSeconds - (date === input.today ? day.actualSeconds : 0));
+        : Math.max(
+            0,
+            Math.min(86400, Math.round((pace * standardOf(day)) / input.standardDaySeconds)) -
+              day.paidLeaveSeconds -
+              (date === input.today ? day.actualSeconds : 0),
+          );
     const plannedSeconds = overrides.get(date) ?? defaultSeconds;
     if ((!editable && plannedSeconds !== 0) || plannedSeconds + day.actualSeconds + day.paidLeaveSeconds > 86400)
       throw new RangeError("flex_forecast_plan_requires_review");
     return {
       date: day.date,
+      standardDaySeconds: standardOf(day),
+      suspended: day.suspended ?? false,
       actualSeconds: day.actualSeconds,
       paidLeaveSeconds: day.paidLeaveSeconds,
       legalHoliday: day.legalHoliday,

@@ -399,6 +399,9 @@ export type FlexForecastDaysItem = {
   absent: boolean;
   /** @minimum 0 */
   plannedSeconds: number;
+  /** @exclusiveMinimum 0 */
+  standardDaySeconds: number;
+  suspended: boolean;
   /** @minimum 0 */
   recordedSeconds: number;
   missingRecord: boolean;
@@ -1183,6 +1186,73 @@ export type Punch = {
   occurredAt: number;
   /** @minimum 0 */
   recordedAt: number;
+};
+
+export type FlexPeriodConditionsPeriod = {
+  /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+  start: string;
+  /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+  end: string;
+};
+
+export type FlexPeriodConditionsDefaults = {
+  contractSeconds: number;
+  standardDaySeconds: number;
+};
+
+export type FlexPeriodConditionsInputSegmentsItem = {
+  /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+  start: string;
+  /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+  end: string;
+  /**
+     * @minimum 60
+     * @maximum 86400
+     */
+  standardDaySeconds: number;
+  suspended: boolean;
+};
+
+/**
+ * @nullable
+ */
+export type FlexPeriodConditionsInput = {
+  /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+  start: string;
+  /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+  end: string;
+  /**
+     * @minimum 0
+     * @maximum 576000
+     */
+  contractSeconds: number;
+  /**
+     * @minLength 1
+     * @maxLength 1000
+     */
+  reference: string;
+  /**
+     * @minItems 1
+     * @maxItems 31
+     */
+  segments: FlexPeriodConditionsInputSegmentsItem[];
+} | null;
+
+export type FlexPeriodConditions = {
+  /** @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i */
+  employeeId: string;
+  /** @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i */
+  workplaceId: string;
+  /** @pattern ^\d{4}-(0[1-9]|1[0-2])$ */
+  month: string;
+  /**
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  version: number | null;
+  period: FlexPeriodConditionsPeriod;
+  conditions: FlexPeriodConditionsInput | null;
+  defaults: FlexPeriodConditionsDefaults;
 };
 
 export type IntegrationSettingsHeaders = {
@@ -5059,6 +5129,49 @@ export type MonthlyReportHeaders = {
    * @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
    */
   'x-kumibase-tenant'?: string;
+};
+
+export type FlexPeriodConditionsParams = {
+  /** @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i */
+  workplaceId: string;
+  /** @pattern ^\d{4}-(0[1-9]|1[0-2])$ */
+  month: string;
+};
+
+export type FlexPeriodConditionsHeaders = {
+  /** Cookie を送る変更リクエストでは公開 URL の origin が必須。ブラウザは自動送信 */
+  origin?: string;
+  /**
+   * 複数所属時に操作対象の会社を指定
+   * @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+   */
+  'x-kumibase-tenant'?: string;
+};
+
+export type SaveFlexPeriodConditionsParams = {
+  /** @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i */
+  workplaceId: string;
+  /** @pattern ^\d{4}-(0[1-9]|1[0-2])$ */
+  month: string;
+};
+
+export type SaveFlexPeriodConditionsHeaders = {
+  /** Cookie を送る変更リクエストでは公開 URL の origin が必須。ブラウザは自動送信 */
+  origin?: string;
+  /**
+   * 複数所属時に操作対象の会社を指定
+   * @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+   */
+  'x-kumibase-tenant'?: string;
+};
+
+export type SaveFlexPeriodConditionsBody = {
+  /**
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  expectedVersion: number | null;
+  conditions: FlexPeriodConditionsInput | null;
 };
 
 export type FlexForecastSummaryParams = {

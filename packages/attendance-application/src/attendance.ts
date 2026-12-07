@@ -15,6 +15,7 @@ import { createAgreementConditionsService } from "./agreement-conditions.ts";
 import { guardOpenPeriod } from "./closing-guard.ts";
 import { createComplianceService } from "./compliance-service.ts";
 import { createFlexForecastService } from "./flex-forecast-service.ts";
+import { createFlexPeriodConditionsService } from "./flex-period-conditions.ts";
 import { requireHourlyLeaveConversion } from "./hourly-leave-conversion.ts";
 import { createLaborRecords } from "./labor-records.ts";
 import { createAttendanceOperations, type OperationRules } from "./operations.ts";
@@ -217,6 +218,12 @@ export function createAttendance(deps: AttendanceDeps) {
         });
       }
 
+      const profile =
+        def.kind.value === "flex"
+          ? ((await tx.flexPeriodConditions.find(t, id, w.id, month.value))?.conditions ?? null)
+          : null;
+      if (profile && (profile.start !== period.start.value || profile.end !== period.end.value))
+        throw new P.ConflictError("flex_conditions_period_changed");
       // 現エンジンの1期間1オフセット・1週起算日の前提を検証する。変更を黙って丸めない。
       const offset = deps.time.offsetAt(startOfLocalDay(reference.value, 0) + 43200, w.timeZone.value);
       const overrides = await tx.calendarOverrides.listByWorkplace(t, w.id, from, to),
@@ -247,9 +254,10 @@ export function createAttendance(deps: AttendanceDeps) {
           date.value >= period.start.value &&
           date.value <= period.end.value &&
           (d.kind.value !== def.kind.value ||
-            (d.kind.value === "flex" && JSON.stringify(d.flex) !== JSON.stringify(def.flex)))
+            (d.kind.value === "flex" && JSON.stringify(d.flex) !== JSON.stringify(def.flex) && !profile))
         )
           throw new P.ConflictError("work_system_change_requires_split");
+        if (profile && d.kind.value === "flex") A.requireOperationalSystem(d, deps.capabilities);
         const schedule =
           d.kind.value === "monthly_variable"
             ? (shiftMap.get(raw) ?? null)
@@ -290,7 +298,7 @@ export function createAttendance(deps: AttendanceDeps) {
           const schedule = dayContext(u.date.value).schedule;
           const standard = schedule
             ? schedule.end - schedule.start - schedule.breakSeconds
-            : def.flex?.standardDaySeconds?.seconds;
+            : (A.flexSegmentOn(profile, u.date.value)?.standardDaySeconds ?? def.flex?.standardDaySeconds?.seconds);
           if (u.unit.value !== "hours" && standard === undefined)
             throw new P.ConflictError("leave_day_schedule_required");
           return {
@@ -323,7 +331,7 @@ export function createAttendance(deps: AttendanceDeps) {
           ...(flex.contractSeconds
             ? flex.settlementMonths.value > 1
               ? { settlementContractSeconds: flex.contractSeconds.seconds }
-              : { contractSeconds: flex.contractSeconds.seconds }
+              : { contractSeconds: profile?.contractSeconds ?? flex.contractSeconds.seconds }
             : {}),
         };
       } else engineSystem = { kind: def.kind.value };
@@ -392,6 +400,9 @@ export function createAttendance(deps: AttendanceDeps) {
       const today = deps.time.dateAt(deps.clock.now(), w.timeZone.value);
       for (const d of result.days) {
         const context = dayContext(d.date);
+        const segment = A.flexSegmentOn(profile, d.date);
+        if (segment?.suspended && d.workedSeconds > 0)
+          result.warnings.push({ code: "absence_work_overlap", date: d.date });
         const taken = paidLeave.filter((u) => u.date === d.date).reduce((sum, u) => sum + u.seconds, 0);
         const absence = absences.filter((a) => a.isActive && a.unit === "day" && a.covers(P.CalendarDate.of(d.date)));
         if (
@@ -400,7 +411,7 @@ export function createAttendance(deps: AttendanceDeps) {
           taken >=
             (context.schedule
               ? context.schedule.end - context.schedule.start - context.schedule.breakSeconds
-              : (def.flex?.standardDaySeconds?.seconds ?? 0))
+              : (segment?.standardDaySeconds ?? def.flex?.standardDaySeconds?.seconds ?? 0))
         )
           result.warnings.push({ code: "leave_work_overlap", date: d.date });
         if (absence.length && absences.filter((a) => a.isActive && a.covers(P.CalendarDate.of(d.date))).length > 1)
@@ -414,10 +425,19 @@ export function createAttendance(deps: AttendanceDeps) {
         if (partialSeconds > 0 && (capacity === null || partialSeconds + taken + d.withinScheduledSeconds > capacity))
           result.warnings.push({ code: "absence_work_overlap", date: d.date });
         if (absence.length && d.workedSeconds > 0) result.warnings.push({ code: "absence_work_overlap", date: d.date });
-        if (absence.length && taken > 0) result.warnings.push({ code: "absence_leave_overlap", date: d.date });
-        const requiredSeconds = capacity ?? def.flex?.standardDaySeconds?.seconds ?? null;
+        if ((absence.length || segment?.suspended) && taken > 0)
+          result.warnings.push({ code: "absence_leave_overlap", date: d.date });
+        const requiredSeconds =
+          capacity ?? segment?.standardDaySeconds ?? def.flex?.standardDaySeconds?.seconds ?? null;
         const covered = requiredSeconds !== null && taken + partialSeconds >= requiredSeconds;
-        if (d.date < today && !context.scheduledHoliday && d.workedSeconds === 0 && !covered && absence.length === 0)
+        if (
+          d.date < today &&
+          !context.scheduledHoliday &&
+          d.workedSeconds === 0 &&
+          !covered &&
+          absence.length === 0 &&
+          !segment?.suspended
+        )
           result.warnings.push({ code: "missing_work_record", date: d.date });
       }
       resultCache.set(month.value, result);
@@ -445,6 +465,7 @@ export function createAttendance(deps: AttendanceDeps) {
       exportPayroll: (actor, input) => operations.payroll(actor, input),
     }),
     compliance: createComplianceService(deps, report),
+    flexConditions: createFlexPeriodConditionsService(deps),
     flexForecast: createFlexForecastService(deps, report),
     supportedScope: deps.supportedScope ?? createSupportedScope(deps),
     laborRecords: deps.retentionPolicy ? createLaborRecords({ ...deps, retentionPolicy: deps.retentionPolicy }) : null,
