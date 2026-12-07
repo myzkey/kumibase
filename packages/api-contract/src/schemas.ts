@@ -120,6 +120,9 @@ export const flexOperationReview = z.strictObject({
   rulesReference: z.string().trim().min(1).max(1000),
   autonomousStartEnd: z.literal(true),
   noCarry: z.literal(true),
+  settlementAnchorDate: date.optional(),
+  agreementFiledOn: date.optional(),
+  partialPeriodMethod: z.literal("calendar_days").optional(),
 });
 export const flexDefinition = z
   .strictObject({
@@ -241,6 +244,15 @@ const interval = z.strictObject({ start: instant, end: instant });
 export const warning = z
   .strictObject({
     code: z.enum([
+      "protected_work_prohibited",
+      "protected_prescribed_overtime",
+      "protected_statutory_overtime",
+      "protected_holiday_work",
+      "protected_night_work",
+      "protected_monthly_overtime",
+      "protected_annual_overtime",
+      "work_protection_requires_review",
+      "birth_date_confirmation_required",
       "missing_work_record",
       "leave_work_overlap",
       "absence_work_overlap",
@@ -290,6 +302,7 @@ const totals = z.strictObject({
   lateNightSeconds: seconds,
   legalHolidaySeconds: seconds,
   paidLeaveSeconds: seconds,
+  deferredOvertimeSeconds: seconds.optional(),
 });
 const flexSummary = z.strictObject({
   legalFrameNumerator: seconds.optional(),
@@ -441,6 +454,8 @@ export const flexForecast = z
     actualSeconds: z.number().int().nonnegative(),
     paidLeaveSeconds: z.number().int().nonnegative(),
     futurePaidLeaveSeconds: z.number().int().nonnegative(),
+    contractCreditSeconds: z.number().int().nonnegative(),
+    futureContractCreditSeconds: z.number().int().nonnegative(),
     legalFrameSeconds: z.number().int().nonnegative(),
     contractSeconds: z.number().int().nonnegative(),
     remainingContractSeconds: z.number().int().nonnegative(),
@@ -463,6 +478,8 @@ export const flexForecast = z
         plannedSeconds: z.number().int().nonnegative(),
         standardDaySeconds: z.number().int().positive(),
         suspended: z.boolean(),
+        absenceSeconds: z.number().int().nonnegative().optional(),
+        contractCreditSeconds: z.number().int().nonnegative().optional(),
         recordedSeconds: z.number().int().nonnegative(),
         missingRecord: z.boolean(),
         editable: z.boolean(),
@@ -473,6 +490,7 @@ export const flexForecast = z
 
 export const flexForecastSummary = z
   .strictObject({
+    workplaces: z.strictObject({ workplaceId: id, workplaceName: z.string() }).array().optional(),
     employeeId: id,
     employeeCode: z.string(),
     employeeName: z.string(),
@@ -527,3 +545,58 @@ export const flexPeriodConditions = z
     defaults: z.strictObject({ contractSeconds: z.number().int(), standardDaySeconds: z.number().int() }),
   })
   .openapi("FlexPeriodConditions");
+
+export const workRestriction = z.strictObject({
+  kind: z.enum([
+    "no_prescribed_overtime",
+    "no_statutory_overtime",
+    "no_holiday_work",
+    "no_night_work",
+    "overtime_24_150",
+    "no_work",
+  ]),
+  basis: z.enum(["maternity", "childcare", "caregiving", "company"]),
+  start: date,
+  end: date,
+  requestedOn: date,
+  reference: z.string().min(1).max(1000),
+  childBirthDate: date.nullable(),
+  annualStart: date.nullable(),
+});
+export const maternityConditions = z.strictObject({
+  dueDate: date,
+  birthDate: date.nullable(),
+  multipleBirths: z.boolean(),
+  prenatalStart: date.nullable(),
+  requestedOn: date.nullable(),
+  earlyReturnDate: date.nullable(),
+  medicalDate: date.nullable(),
+  medicalReference: z.string().min(1).max(1000).nullable(),
+  dutiesReference: z.string().min(1).max(1000).nullable(),
+  paid: z.boolean(),
+  contractTreatment: z.enum(["unchanged", "exclude", "credit"]),
+});
+export const workProtectionConditions = z
+  .strictObject({
+    reference: z.string().min(1).max(1000),
+    restrictions: workRestriction.array().max(50),
+    maternity: maternityConditions.nullable(),
+  })
+  .openapi("WorkProtectionConditions");
+export const employeeWorkProtection = z
+  .strictObject({
+    employeeId: id,
+    version: expectedVersion,
+    recordedAt: instant.nullable(),
+    conditions: workProtectionConditions.nullable(),
+    maternityPeriod: z
+      .strictObject({
+        start: date.nullable(),
+        end: date,
+        provisional: z.boolean(),
+        earliestReturnDate: date,
+        ordinaryReturnDate: date,
+      })
+      .nullable(),
+  })
+  .openapi("EmployeeWorkProtection");

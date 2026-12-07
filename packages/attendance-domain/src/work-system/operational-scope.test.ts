@@ -26,7 +26,7 @@ describe("運用対象の資格ガード", () => {
         noCarry: true,
       },
     });
-  it("確認済みの1か月フレックスだけを初期運用対象とする", () => {
+  it("複数月清算は起算日と届出の確認を必要とする", () => {
     const flex = reviewedFlex();
     expect(() => requireOperationalSystem(flex)).not.toThrow();
     for (const months of [2, 3])
@@ -34,7 +34,7 @@ describe("運用対象の資格ガード", () => {
         requireOperationalSystem(
           WorkSystemDefinition.flexTime({ ...flex.flex!, settlementMonths: SettlementMonths.of(months) }),
         ),
-      ).toThrow(/flex_one_month_required/);
+      ).toThrow(/flex_multimonth_review_required/);
     expect(() =>
       requireOperationalSystem(
         WorkSystemDefinition.flexTime({ ...flex.flex!, contractSeconds: WorkDuration.ofSeconds(160 * 3600 + 1) }),

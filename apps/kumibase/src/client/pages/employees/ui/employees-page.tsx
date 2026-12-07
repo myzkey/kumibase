@@ -5,6 +5,7 @@ import type { Workspace } from "../../../entities/workspace/index.ts";
 import * as endpoints from "../../../shared/api/index.ts";
 import { useGet } from "../../../shared/api/index.ts";
 import { t, useTranslation } from "../../../shared/i18n/index.ts";
+import { today } from "../../../shared/lib/format/index.ts";
 import { optional, useForm, value } from "../../../shared/lib/forms/index.ts";
 import { Empty, Field, FormStatus, LoadState, PageTitle, Panel, Submit } from "../../../shared/ui/index.ts";
 import { EmployeeDetail } from "./employee-detail.tsx";
@@ -100,7 +101,7 @@ export function EmployeesPage({ workspace }: { workspace: Workspace }) {
                     <strong>{e.name}</strong>
                     <small>
                       {e.employeeCode}
-                      {e.retireDate ? t(" ／ 退職済み") : ""}
+                      {e.retireDate ? (e.retireDate < today() ? t(" ／ 退職済み") : t(" ／ 退職予定")) : ""}
                     </small>
                   </span>
                   <span aria-hidden="true">›</span>

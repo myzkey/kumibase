@@ -87,6 +87,7 @@ const member = z.strictObject({
   version: z.number().int(),
 });
 const absence = z.strictObject({
+  managedByWorkProtection: z.boolean().optional(),
   id: s.id,
   employeeId: s.id,
   start: s.date,
@@ -96,6 +97,7 @@ const absence = z.strictObject({
   kind: z.string(),
   paid: z.boolean(),
   attendanceTreatment: z.string(),
+  contractTreatment: z.enum(["unchanged", "exclude", "credit"]).nullable(),
   reference: z.string(),
   cancelledAt: s.instant.nullable(),
 });
@@ -112,6 +114,7 @@ const payrollTimes = z.strictObject({
   paidLeaveSeconds: timeDelta,
 });
 const payrollAbsence = z.strictObject({
+  contractTreatment: z.enum(["unchanged", "exclude", "credit"]).nullable().optional(),
   id: s.id,
   kind: z.string(),
   start: s.date,
@@ -121,6 +124,14 @@ const payrollAbsence = z.strictObject({
   paid: z.boolean(),
   attendanceTreatment: z.enum(["deemed", "exclude", "ordinary_absence"]),
 });
+const payrollFlexFacts = z
+  .strictObject({
+    settlementClosed: z.boolean(),
+    shortageSeconds: sec,
+    withinStatutoryExcessSeconds: sec,
+    deferredOvertimeSeconds: sec,
+  })
+  .nullable();
 const payrollIdentity = z.strictObject({ employeeId: s.id, code: z.string(), name: z.string(), inputHash: z.string() });
 const receipt = period.extend({
   closingSeq: z.number().int().positive(),
@@ -221,6 +232,8 @@ export const operationRoutes = {
         rows: z
           .strictObject({
             employeeId: s.id,
+            beforeFlex: payrollFlexFacts,
+            afterFlex: payrollFlexFacts,
             beforeIdentity: payrollIdentity.nullable(),
             afterIdentity: payrollIdentity.nullable(),
             beforeReviewIssues: z.string().array(),
@@ -374,6 +387,7 @@ export const operationRoutes = {
           reference: reason,
           unit: z.enum(["day", "hours"]),
           secondsPerDay: sec.nullable(),
+          contractTreatment: z.enum(["unchanged", "exclude", "credit"]).nullish(),
         }),
       ),
     },

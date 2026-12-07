@@ -154,13 +154,16 @@ export function calculate(input: CalculationInput): CalculationResult {
         ...(workSystem.carriedShortageSeconds !== undefined
           ? { carriedShortageSeconds: workSystem.carriedShortageSeconds }
           : {}),
-        calendarDays: periodDays(period),
+        calendarDays: workSystem.activeCalendarDays ?? periodDays(period),
+        averageCalendarDays: workSystem.averageCalendarDays ?? periodDays(period),
         scheduledWorkdays: periodDates.filter((d) => !dayContext(d).scheduledHoliday).length,
         weeklyLimit,
         dailyLimit: rules.dailyLimit,
         multiMonthWeeklyAverageLimit: rules.flex.multiMonthWeeklyAverageLimit,
         actualSeconds: periodDates.reduce((s, d) => s + countable(d), 0),
-        leaveSeconds: paidLeaveSeconds,
+        leaveSeconds:
+          paidLeaveSeconds +
+          (input.contractCredits ?? []).filter((c) => inPeriod(c.date)).reduce((sum, c) => sum + c.seconds, 0),
         lastDate: period.end,
       });
       flex = computed.result;
@@ -220,7 +223,10 @@ export function calculate(input: CalculationInput): CalculationResult {
   const legalHoliday = sum((d) => d.legalHolidaySeconds);
   const totals: PeriodTotals = {
     workedSeconds: worked,
-    statutorySeconds: worked - legalHoliday - overtime,
+    statutorySeconds: Math.max(0, worked - legalHoliday - overtime),
+    ...(workSystem.kind === "flex" && overtime > worked - legalHoliday
+      ? { deferredOvertimeSeconds: overtime - worked + legalHoliday }
+      : {}),
     withinScheduledSeconds: sum((d) => d.withinScheduledSeconds),
     extraWithinStatutorySeconds: sum((d) => d.extraWithinStatutorySeconds),
     overtimeSeconds: overtime,

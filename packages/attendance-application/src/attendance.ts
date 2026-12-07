@@ -12,8 +12,11 @@ import { type Actor, type Clock, type IdGenerator, recordChanges } from "@kumiba
 import * as P from "@kumibase/platform-domain";
 
 import { createAgreementConditionsService } from "./agreement-conditions.ts";
+import { clipFlexPunches } from "./clip-flex-punches.ts";
 import { guardOpenPeriod } from "./closing-guard.ts";
 import { createComplianceService } from "./compliance-service.ts";
+import { createEmployeeRetirementService } from "./employee-retirement.ts";
+import { flexAbsenceConditions } from "./flex-absence-conditions.ts";
 import { createFlexForecastService } from "./flex-forecast-service.ts";
 import { createFlexPeriodConditionsService } from "./flex-period-conditions.ts";
 import { requireHourlyLeaveConversion } from "./hourly-leave-conversion.ts";
@@ -22,8 +25,11 @@ import { createAttendanceOperations, type OperationRules } from "./operations.ts
 import { createPayrollHandoff } from "./payroll-handoff.ts";
 import { periodBoundaryWarnings } from "./period-boundary.ts";
 import type { AttendanceUnitOfWork, AttendanceUnitOfWorkFactory, CivilTime } from "./ports.ts";
+import { protectedMonthFacts } from "./protected-month-facts.ts";
 import { createAttendanceSettings } from "./settings.ts";
 import { createSupportedScope } from "./supported-scope.ts";
+import { createWorkProtectionService } from "./work-protection.ts";
+import { workplaceEmploymentPeriods } from "./workplace-employment-periods.ts";
 
 export type AttendanceDeps = {
   uow: AttendanceUnitOfWorkFactory;
@@ -135,9 +141,17 @@ export function createAttendance(deps: AttendanceDeps) {
     A.requireOperationalSystem(definition, deps.capabilities);
     A.requireOperationalRule(rule);
     if (definition.kind.value === "flex") {
-      const range = A.PayrollMonth.containing(chosen.date, rule.closingDay).period(rule.closingDay);
+      const punchMonth = A.PayrollMonth.containing(chosen.date, rule.closingDay);
+      const range = punchMonth.period(rule.closingDay);
+      const punchConditions = await tx.flexPeriodConditions.find(
+        actor.membership.tenantId,
+        state.employee.id,
+        chosen.w.id,
+        punchMonth.value,
+      );
       A.requireFlexForecastPeriod(definition, {
         start: range.start.value,
+        contractReviewed: punchConditions?.conditions != null,
         end: range.end.value,
         hireDate: state.employee.hireDate.value,
         retireDate: state.employee.retireDate?.value ?? null,
@@ -153,6 +167,7 @@ export function createAttendance(deps: AttendanceDeps) {
     actor: Actor,
     input: { employeeId: string; workplaceId: string; month: string },
     cutoff?: number,
+    capture?: Map<string, CalculationResult>,
   ) => {
     const id = P.EmployeeId.of(input.employeeId);
     actor.membership.authorize("attendance.view", { employeeId: id });
@@ -169,6 +184,7 @@ export function createAttendance(deps: AttendanceDeps) {
       const snapshot = snapshots.find((v) => v.employeeId.equals(id));
       if (!snapshot?.report || !snapshot.manifest) throw new P.ConflictError("closing_manifest_required");
       await snapshot.manifest.verifyInput();
+      capture?.set(requestedMonth.value, snapshot.report);
       if ((await tx.revision.read(t)) !== revision) throw new P.ConflictError("calculation_inputs_changed");
       return { ...snapshot.report, employeeId: id.value, workplaceId: w.id.value, month: input.month, isClosed: true };
     }
@@ -177,16 +193,80 @@ export function createAttendance(deps: AttendanceDeps) {
     if (!rule || !calendar) throw new P.ConflictError("calendar_not_configured");
     const systemCache = new Map<string, A.WorkSystem>();
     const resultCache = new Map<string, CalculationResult>();
+    const protectionFacts = new Map<string, A.ProtectedMonthFacts>();
+    const frozenMonths = new Set<string>();
+    const protection = await tx.workProtections.latest(t, id);
+    const requestedTerms = rule.termsOn(P.CalendarDate.of(`${requestedMonth.value}-01`));
+    if (!requestedTerms) throw new P.ConflictError("work_rule_not_effective");
+    const requestedRange = requestedMonth.period(requestedTerms.closingDay);
+    const earliestRequest = protection?.conditions.restrictions
+      .filter(
+        (r) =>
+          r.kind === "overtime_24_150" &&
+          r.start <= requestedRange.end.value &&
+          r.end >= previousMonth(requestedMonth, 2).period(requestedTerms.closingDay).start.value,
+      )
+      .map((r) => r.annualStart!)
+      .toSorted()[0];
+    const historyStart = previousMonth(requestedMonth, 2).period(requestedTerms.closingDay).start;
+    const readFrom = P.CalendarDate.of(
+        earliestRequest && earliestRequest < historyStart.value ? earliestRequest : historyStart.value,
+      ).plusDays(-7),
+      readTo = A.shiftPayrollMonth(requestedMonth, 2).period(requestedTerms.closingDay).end.plusDays(1);
+    const allOverrides = await tx.calendarOverrides.listByWorkplace(t, w.id, readFrom, readTo);
+    const allShifts = await tx.shifts.listCurrent(t, id, readFrom, readTo);
+    const allPunches = await tx.punches.listByEmployee(
+      t,
+      id,
+      P.Timestamp.of(Math.max(0, startOfLocalDay(readFrom.value, 32400))),
+      P.Timestamp.of(startOfLocalDay(readTo.plusDays(1).value, 32400) - 1),
+    );
+    const usages = await tx.leaveUsages.listByEmployee(t, id),
+      requests = await tx.requests.listByEmployee(t, id),
+      absences = await tx.absences.listByEmployee(t, id);
+    const profiles = await tx.flexPeriodConditions.listLatest(t, id);
+
     const compute = async (month: A.PayrollMonth): Promise<CalculationResult> => {
       const cached = resultCache.get(month.value);
       if (cached) return cached;
+      if (!month.equals(requestedMonth)) {
+        const priorClosing = await tx.closingPeriods.find(t, w.id, month);
+        if (priorClosing?.isClosed) {
+          const snapshot = (await tx.closingPeriods.listSnapshots(t, priorClosing.id, priorClosing.closedSeq!)).find(
+            (row) => row.employeeId.equals(id),
+          );
+          if (!snapshot?.report || !snapshot.manifest) throw new P.ConflictError("closing_manifest_required");
+          await snapshot.manifest.verifyInput();
+          protectionFacts.set(
+            month.value,
+            protectedMonthFacts(
+              snapshot.report,
+              (date) =>
+                new A.WorkCalendar(rule, calendar, allOverrides, deps.holidays).dayOn(P.CalendarDate.of(date)) ?? {
+                  legalHoliday: false,
+                  scheduledHoliday: true,
+                },
+              32400,
+            ),
+          );
+          frozenMonths.add(month.value);
+          resultCache.set(month.value, snapshot.report);
+          return snapshot.report;
+        }
+      }
       const anchor = P.CalendarDate.of(`${month.value}-01`),
         terms = rule.termsOn(anchor);
       if (!terms) throw new P.ConflictError("work_rule_not_effective");
       const period = month.period(terms.closingDay),
         from = period.start.plusDays(-7),
         to = period.end.plusDays(1);
-      const reference = active(state.employee, period.start) ? period.start : state.employee.hireDate;
+      const ownedPeriods = workplaceEmploymentPeriods(state.employee, state.employment, w.id).filter(
+        (span) => span.start <= period.end.value && span.end >= period.start.value,
+      );
+      if (ownedPeriods.length === 0) throw new P.NotFoundError("employee_not_active_in_period");
+      if (ownedPeriods.length > 1) throw new P.ConflictError("workplace_multiple_segments_require_review");
+      const owned = ownedPeriods[0]!;
+      const reference = P.CalendarDate.of(owned.start > period.start.value ? owned.start : period.start.value);
       if (reference.isAfter(period.end) || !active(state.employee, reference))
         throw new P.NotFoundError("employee_not_active_in_period");
       const assignment = state.assignment.termsOn(reference);
@@ -203,9 +283,15 @@ export function createAttendance(deps: AttendanceDeps) {
       const system = await loadSystem(assignment.workSystemId),
         def = system.definitionOn(reference);
       if (!def) throw new P.ConflictError("work_system_not_effective");
+      const profile =
+        def.kind.value === "flex"
+          ? (profiles.find((p) => p.workplaceId.equals(w.id) && p.month === month.value)?.conditions ?? null)
+          : null;
+      if (profile && (profile.start !== period.start.value || profile.end !== period.end.value))
+        throw new P.ConflictError("flex_conditions_period_changed");
       if (
         def.kind.value === "flex" &&
-        (deps.capabilities ?? A.INITIAL_ATTENDANCE_CAPABILITIES).flexPolicy === "one_month"
+        (deps.capabilities ?? A.INITIAL_ATTENDANCE_CAPABILITIES).flexPolicy !== undefined
       ) {
         A.requireOperationalWorkplace(w);
         A.requireOperationalRule(terms);
@@ -214,21 +300,16 @@ export function createAttendance(deps: AttendanceDeps) {
           start: period.start.value,
           end: period.end.value,
           hireDate: state.employee.hireDate.value,
+          contractReviewed: profile !== null,
           retireDate: state.employee.retireDate?.value ?? null,
         });
       }
 
-      const profile =
-        def.kind.value === "flex"
-          ? ((await tx.flexPeriodConditions.find(t, id, w.id, month.value))?.conditions ?? null)
-          : null;
-      if (profile && (profile.start !== period.start.value || profile.end !== period.end.value))
-        throw new P.ConflictError("flex_conditions_period_changed");
       // 現エンジンの1期間1オフセット・1週起算日の前提を検証する。変更を黙って丸めない。
       const offset = deps.time.offsetAt(startOfLocalDay(reference.value, 0) + 43200, w.timeZone.value);
-      const overrides = await tx.calendarOverrides.listByWorkplace(t, w.id, from, to),
+      const overrides = allOverrides,
         workCalendar = new A.WorkCalendar(rule, calendar, overrides, deps.holidays),
-        shifts = await tx.shifts.listCurrent(t, id, from, to),
+        shifts = allShifts,
         shiftMap = new Map(shifts.map((s) => [s.date.value, s.schedule])),
         contexts = new Map<string, DayContext>();
       for (const raw of eachDate(from.value, to.value)) {
@@ -241,7 +322,11 @@ export function createAttendance(deps: AttendanceDeps) {
           continue;
         }
         if (!em || !at || !r) throw new P.ConflictError("attendance_not_effective");
-        if (!em.workplaceId.equals(w.id)) throw new P.ConflictError("workplace_change_requires_split");
+        if (!em.workplaceId.equals(w.id)) {
+          if (def.kind.value !== "flex") throw new P.ConflictError("workplace_change_requires_split");
+          contexts.set(raw, { legalHoliday: workCalendar.dayOn(date)?.legalHoliday ?? false, scheduledHoliday: true });
+          continue;
+        }
         if (!r.closingDay.equals(terms.closingDay) || !r.weekStart.equals(terms.weekStart))
           throw new P.ConflictError("work_rule_change_requires_split");
         for (const hour of [0, 12])
@@ -273,16 +358,20 @@ export function createAttendance(deps: AttendanceDeps) {
       }
       const dayContext = (date: string): DayContext =>
         contexts.get(date) ?? { legalHoliday: false, scheduledHoliday: true };
-      const punches = await tx.punches.listByEmployee(
-          t,
-          id,
-          P.Timestamp.of(Math.max(0, startOfLocalDay(from.value, offset))),
-          P.Timestamp.of(startOfLocalDay(to.plusDays(1).value, offset) - 1),
-        ),
-        usages = await tx.leaveUsages.listByEmployee(t, id),
-        requests = await tx.requests.listByEmployee(t, id);
+      const punches = allPunches.filter(
+        (p) =>
+          p.occurredAt.value >= startOfLocalDay(from.value, offset) &&
+          p.occurredAt.value < startOfLocalDay(to.plusDays(1).value, offset),
+      );
       const paidLeave = usages
-        .filter((u) => u.isActive && u.date.value >= period.start.value && u.date.value <= period.end.value)
+        .filter(
+          (u) =>
+            u.isActive &&
+            u.date.value >= period.start.value &&
+            u.date.value <= period.end.value &&
+            u.date.value >= owned.start &&
+            u.date.value <= owned.end,
+        )
         .map((u) => {
           const leaveTerms = state.assignment.termsOn(u.date);
           if (u.unit.value === "hours") {
@@ -293,7 +382,11 @@ export function createAttendance(deps: AttendanceDeps) {
               throw new P.ValidationError("hourly_leave_unit_mismatch");
             const definition = systemCache.get(leaveTerms.workSystemId.value)?.definitionOn(u.date);
             if (!definition) throw new P.ConflictError("leave_schedule_history_incomplete");
-            requireHourlyLeaveConversion(definition, leaveTerms.hourlyLeaveAgreement);
+            requireHourlyLeaveConversion(
+              definition,
+              leaveTerms.hourlyLeaveAgreement,
+              A.flexSegmentOn(profile, u.date.value)?.standardDaySeconds,
+            );
           }
           const schedule = dayContext(u.date.value).schedule;
           const standard = schedule
@@ -306,33 +399,66 @@ export function createAttendance(deps: AttendanceDeps) {
             seconds: u.unit.value === "hours" ? u.hours!.value * 3600 : standard! * (u.unit.value === "half" ? 0.5 : 1),
           };
         });
+      const assignmentStart = state.assignment.history.entries.findLast(
+        (e) => !e.effectiveFrom.isAfter(reference),
+      )!.effectiveFrom;
+      const systemStart = system.history.entries.findLast((e) => !e.effectiveFrom.isAfter(reference))!.effectiveFrom;
+      const fallbackStart = A.PayrollMonth.containing(
+        assignmentStart.isAfter(systemStart) ? assignmentStart : systemStart,
+        terms.closingDay,
+      ).period(terms.closingDay).start;
+      const settlementWindow = def.flex
+        ? A.flexSettlementWindow(
+            def.flex,
+            month,
+            terms.closingDay,
+            fallbackStart,
+            P.CalendarDate.of(owned.start),
+            owned.end === "9999-12-31" ? null : P.CalendarDate.of(owned.end),
+          )
+        : null;
+      if (settlementWindow?.partial && def.flex?.operationReview?.partialPeriodMethod !== "calendar_days" && !profile)
+        throw new P.ValidationError("flex_partial_period_requires_review");
+      const defaultContribution = settlementWindow?.contractContribution ?? 0;
+      const absenceConditions = def.flex
+        ? flexAbsenceConditions(
+            defaultContribution,
+            profile,
+            eachDate(period.start.value, period.end.value).map((date) => ({
+              date,
+              standardDaySeconds:
+                A.flexSegmentOn(profile, date)?.standardDaySeconds ?? def.flex!.standardDaySeconds?.seconds ?? 0,
+              scheduledHoliday: dayContext(date).scheduledHoliday,
+              legalHoliday: dayContext(date).legalHoliday,
+              employed: active(state.employee, P.CalendarDate.of(date)) && date >= owned.start && date <= owned.end,
+            })),
+            absences,
+          )
+        : null;
       let engineSystem: EngineSystem;
       if (def.kind.value === "flex") {
         const flex = def.flex!,
-          assignmentEntry = state.assignment.history.entries.findLast((e) => !e.effectiveFrom.isAfter(reference))!,
-          systemEntry = system.history.entries.findLast((e) => !e.effectiveFrom.isAfter(reference))!,
-          start = assignmentEntry.effectiveFrom.isAfter(systemEntry.effectiveFrom)
-            ? assignmentEntry.effectiveFrom
-            : systemEntry.effectiveFrom,
-          base = A.PayrollMonth.containing(start, terms.closingDay),
-          distance = (month.year - base.year) * 12 + month.month - base.month;
-        if (distance < 0) throw new P.ConflictError("flex_settlement_not_effective");
-        const index = distance % flex.settlementMonths.value,
+          window = settlementWindow!,
           prior = [];
-        for (let before = index; before > 0; before--) {
+        for (let before = window.activeIndex; before > 0; before--) {
           const previous = await compute(previousMonth(month, before));
           if (!previous.flex) throw new P.ConflictError("flex_prior_month_missing");
           prior.push(previous.flex.summary);
         }
         engineSystem = {
           kind: "flex",
-          settlement: { months: flex.settlementMonths.value, index, prior },
+          settlement: { months: window.activeMonths, index: window.activeIndex, prior },
           frameBasis: flex.frameBasis.value,
-          ...(flex.contractSeconds
-            ? flex.settlementMonths.value > 1
-              ? { settlementContractSeconds: flex.contractSeconds.seconds }
-              : { contractSeconds: profile?.contractSeconds ?? flex.contractSeconds.seconds }
+          contractSeconds: absenceConditions!.contractSeconds,
+          ...(window.activeIndex === window.activeMonths - 1
+            ? {
+                settlementContractSeconds:
+                  prior.reduce((sum, priorMonth) => sum + priorMonth.contractSeconds, 0) +
+                  absenceConditions!.contractSeconds,
+              }
             : {}),
+          activeCalendarDays: window.activeDays,
+          averageCalendarDays: eachDate(period.start.value, period.end.value).length,
         };
       } else engineSystem = { kind: def.kind.value };
       let enginePunches = A.PunchLog.of(id, punches).toEngine();
@@ -375,6 +501,15 @@ export function createAttendance(deps: AttendanceDeps) {
                 ];
         }
       }
+      let ownershipWarnings: CalculationResult["warnings"] = [];
+      if (
+        def.kind.value === "flex" &&
+        state.employment.history.entries.some((entry) => !entry.value.workplaceId.equals(w.id))
+      ) {
+        const clipped = clipFlexPunches(enginePunches, owned, offset);
+        enginePunches = clipped.punches;
+        ownershipWarnings = clipped.warnings;
+      }
       let result: CalculationResult;
       try {
         result = calculate({
@@ -387,6 +522,7 @@ export function createAttendance(deps: AttendanceDeps) {
           dayContext,
           options: { autoDeductBreakShortfall: terms.autoDeductBreak },
           paidLeave,
+          contractCredits: absenceConditions?.credits ?? [],
           breakDeductionWaivers: requests
             .filter((r) => r.isApproved && r.payload.type.value === "break_waiver")
             .map((r) => r.payload.date.value),
@@ -395,8 +531,12 @@ export function createAttendance(deps: AttendanceDeps) {
         if (error instanceof RangeError) throw new P.ValidationError("unsupported_calculation_period");
         throw error;
       }
-      result.warnings.push(...periodBoundaryWarnings(A.PunchLog.of(id, punches).toEngine(), result.period, offset));
-      const absences = await tx.absences.listByEmployee(t, id);
+      result.warnings.push(
+        ...ownershipWarnings.filter(
+          (warning) => !warning.date || (warning.date >= period.start.value && warning.date <= period.end.value),
+        ),
+        ...periodBoundaryWarnings(enginePunches, result.period, offset),
+      );
       const today = deps.time.dateAt(deps.clock.now(), w.timeZone.value);
       for (const d of result.days) {
         const context = dayContext(d.date);
@@ -416,13 +556,20 @@ export function createAttendance(deps: AttendanceDeps) {
           result.warnings.push({ code: "leave_work_overlap", date: d.date });
         if (absence.length && absences.filter((a) => a.isActive && a.covers(P.CalendarDate.of(d.date))).length > 1)
           result.warnings.push({ code: "overlapping_absence", date: d.date });
-        const partialSeconds = absences
-          .filter((a) => a.isActive && a.unit === "hours" && a.covers(P.CalendarDate.of(d.date)))
-          .reduce((sum, a) => sum + a.secondsPerDay!, 0);
+        const partialSeconds = context.scheduledHoliday
+          ? 0
+          : absences
+              .filter((a) => a.isActive && a.unit === "hours" && a.covers(P.CalendarDate.of(d.date)))
+              .reduce((sum, a) => sum + a.secondsPerDay!, 0);
         const capacity = context.schedule
           ? context.schedule.end - context.schedule.start - context.schedule.breakSeconds
-          : null;
-        if (partialSeconds > 0 && (capacity === null || partialSeconds + taken + d.withinScheduledSeconds > capacity))
+          : def.flex
+            ? (segment?.standardDaySeconds ?? def.flex.standardDaySeconds?.seconds ?? null)
+            : null;
+        if (
+          partialSeconds > 0 &&
+          (capacity === null || partialSeconds + taken + (def.flex ? 0 : d.withinScheduledSeconds) > capacity)
+        )
           result.warnings.push({ code: "absence_work_overlap", date: d.date });
         if (absence.length && d.workedSeconds > 0) result.warnings.push({ code: "absence_work_overlap", date: d.date });
         if ((absence.length || segment?.suspended) && taken > 0)
@@ -440,12 +587,167 @@ export function createAttendance(deps: AttendanceDeps) {
         )
           result.warnings.push({ code: "missing_work_record", date: d.date });
       }
+      const facts = protectedMonthFacts(result, dayContext, offset);
+      if (engineSystem.kind === "flex" && settlementWindow) {
+        facts.flexPeriodStart = settlementWindow.activeStart.value;
+        facts.flexPeriodEnd = settlementWindow.activeEnd.value;
+        if (
+          protection?.conditions.restrictions.some(
+            (restriction) =>
+              restriction.kind === "no_prescribed_overtime" &&
+              restriction.start <= result.period.end &&
+              restriction.end >= result.period.start,
+          )
+        ) {
+          try {
+            const firstMonth = A.PayrollMonth.containing(settlementWindow.activeStart, terms.closingDay);
+            let targetContract = 0,
+              nonannualCredit = 0;
+            const through = today < result.period.end ? today : result.period.end;
+            for (let index = 0; index < settlementWindow.activeMonths; index++) {
+              const cycleMonth = A.shiftPayrollMonth(firstMonth, index),
+                cycleRange = cycleMonth.period(terms.closingDay);
+              const cycleProfile =
+                profiles.find((record) => record.workplaceId.equals(w.id) && record.month === cycleMonth.value)
+                  ?.conditions ?? null;
+              const bounds = A.flexSettlementWindow(
+                def.flex!,
+                cycleMonth,
+                terms.closingDay,
+                fallbackStart,
+                P.CalendarDate.of(owned.start),
+                owned.end === "9999-12-31" ? null : P.CalendarDate.of(owned.end),
+              );
+              const cycleDays = eachDate(cycleRange.start.value, cycleRange.end.value).map((date) => {
+                const dateValue = P.CalendarDate.of(date),
+                  cal = workCalendar.dayOn(dateValue);
+                if (!cal) throw new P.ConflictError("calendar_not_configured");
+                if (date >= bounds.activeStart.value && date <= bounds.activeEnd.value) {
+                  const futureAssignment = state.assignment.termsOn(dateValue),
+                    futureDefinition = system.definitionOn(dateValue);
+                  if (
+                    !futureAssignment?.workSystemId.equals(system.id) ||
+                    JSON.stringify(futureDefinition?.flex) !== JSON.stringify(def.flex)
+                  )
+                    throw new P.ConflictError("flex_conditions_review_required");
+                }
+                return {
+                  date,
+                  standardDaySeconds:
+                    A.flexSegmentOn(cycleProfile, date)?.standardDaySeconds ?? def.flex!.standardDaySeconds!.seconds,
+                  scheduledHoliday: cal.scheduledHoliday,
+                  legalHoliday: cal.legalHoliday,
+                  employed: date >= bounds.activeStart.value && date <= bounds.activeEnd.value,
+                };
+              });
+              const conditions = flexAbsenceConditions(bounds.contractContribution, cycleProfile, cycleDays, absences);
+              targetContract += conditions.contractSeconds;
+              nonannualCredit += conditions.credits
+                .filter((credit) => credit.date <= through)
+                .reduce((sum, credit) => sum + credit.seconds, 0);
+            }
+            const annualCredit = usages
+              .filter(
+                (usage) =>
+                  usage.isActive &&
+                  usage.date.value >= settlementWindow.activeStart.value &&
+                  usage.date.value <= settlementWindow.activeEnd.value &&
+                  usage.date.value <= through,
+              )
+              .reduce((sum, usage) => {
+                const profileForDate =
+                  profiles.find(
+                    (record) =>
+                      record.workplaceId.equals(w.id) &&
+                      record.conditions &&
+                      record.conditions.start <= usage.date.value &&
+                      record.conditions.end >= usage.date.value,
+                  )?.conditions ?? null;
+                const standard =
+                  A.flexSegmentOn(profileForDate, usage.date.value)?.standardDaySeconds ??
+                  def.flex!.standardDaySeconds!.seconds;
+                return (
+                  sum +
+                  (usage.unit.value === "hours"
+                    ? usage.hours!.value * 3600
+                    : standard * (usage.unit.value === "half" ? 0.5 : 1))
+                );
+              }, 0);
+            facts.prescribedExcessSeconds = Math.max(
+              0,
+              engineSystem.settlement.prior.reduce((sum, priorMonth) => sum + priorMonth.actualSeconds, 0) +
+                result.flex!.actualSeconds +
+                annualCredit +
+                nonannualCredit -
+                targetContract,
+            );
+          } catch (error) {
+            if (!(error instanceof P.ConflictError || error instanceof P.ValidationError)) throw error;
+            result.warnings.push({ code: "work_protection_requires_review", date: result.period.end });
+          }
+        }
+      }
+      protectionFacts.set(month.value, facts);
       resultCache.set(month.value, result);
       return result;
     };
     const month = A.PayrollMonth.of(input.month),
       result = await compute(month),
       closed = await tx.closingPeriods.find(t, w.id, month);
+    if (protection) {
+      const annualStarts = protection.conditions.restrictions
+        .filter((r) => r.kind === "overtime_24_150" && r.start <= result.period.end && r.end >= historyStart.value)
+        .map((r) => r.annualStart!);
+      const earliest = annualStarts.toSorted()[0];
+      const capNeedsWorkplaceReview =
+        Boolean(earliest) &&
+        !workplaceEmploymentPeriods(state.employee, state.employment, w.id).some(
+          (span) =>
+            span.start <= (earliest! < state.employee.hireDate.value ? state.employee.hireDate.value : earliest!) &&
+            span.end >= result.period.end,
+        );
+      if (earliest && !capNeedsWorkplaceReview) {
+        let preceding = month;
+        for (let count = 0; count < 12; count++) {
+          preceding = previousMonth(preceding, 1);
+          const precedingRange = preceding.period(
+            rule.termsOn(P.CalendarDate.of(preceding.value + "-01"))?.closingDay ?? A.ClosingDay.endOfMonth(),
+          );
+          if (precedingRange.end.value < earliest || precedingRange.end.value < state.employee.hireDate.value) break;
+          const historical = await compute(preceding);
+          if (historical.warnings.some((warning) => warning.code !== "insufficient_break"))
+            protectionFacts.delete(preceding.value);
+        }
+      }
+      for (const [resultMonth, computed] of resultCache) {
+        if (frozenMonths.has(resultMonth)) continue;
+        if (
+          capNeedsWorkplaceReview &&
+          protection.conditions.restrictions.some(
+            (restriction) =>
+              restriction.kind === "overtime_24_150" &&
+              restriction.start <= computed.period.end &&
+              restriction.end >= computed.period.start,
+          )
+        )
+          computed.warnings.push({ code: "work_protection_requires_review", date: computed.period.end });
+        const facts = protectionFacts.get(resultMonth);
+        if (!facts) continue;
+        for (const finding of A.assessWorkProtection(
+          protection.conditions,
+          facts,
+          [...protectionFacts.values()],
+          deps.time.dateAt(deps.clock.now(), w.timeZone.value),
+        ))
+          computed.warnings.push({
+            code: finding.code,
+            date: finding.date,
+            detail: { seconds: finding.seconds, limitSeconds: finding.limitSeconds },
+          });
+      }
+    }
+    for (const [resultMonth, computed] of resultCache) capture?.set(resultMonth, computed);
+
     if ((await tx.revision.read(t)) !== revision) throw new P.ConflictError("calculation_inputs_changed");
     return {
       employeeId: id.value,
@@ -458,6 +760,7 @@ export function createAttendance(deps: AttendanceDeps) {
   const operations = createAttendanceOperations(deps, report);
   return {
     settings,
+    employeeRetirement: createEmployeeRetirementService(deps),
     agreementConditions: createAgreementConditionsService(deps),
     operations,
     payrollHandoff: createPayrollHandoff({
@@ -465,6 +768,7 @@ export function createAttendance(deps: AttendanceDeps) {
       exportPayroll: (actor, input) => operations.payroll(actor, input),
     }),
     compliance: createComplianceService(deps, report),
+    workProtections: createWorkProtectionService(deps),
     flexConditions: createFlexPeriodConditionsService(deps),
     flexForecast: createFlexForecastService(deps, report),
     supportedScope: deps.supportedScope ?? createSupportedScope(deps),

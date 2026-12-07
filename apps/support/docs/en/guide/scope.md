@@ -11,7 +11,7 @@ The initial product is intended for roughly 5–50 employees. This is a product 
 ## Supported initial operation
 
 - Japan, Japan Standard Time (JST).
-- Fixed schedules, including fixed weekday-specific schedules; ordinary eight-hour daily and forty-hour weekly limits.
+- Fixed schedules, including fixed weekday-specific schedules, and reviewed one-to-three-month flex; ordinary statutory limits with the applicable flex settlement rules.
 - A fixed calendar-based weekly statutory holiday.
 - Hire-date-based ordinary or proportionate statutory annual-leave grants.
 - Ordinary industries and employees without aggregation of hours from other employers.
@@ -20,9 +20,9 @@ An administrator must confirm the workplace's scope and supporting evidence. Unc
 
 ## Outside the initial automated operation
 
-Multi-month flexitime; monthly/yearly/weekly variable working hours; the 44-hour exception; four holidays over four weeks; continuous 24-hour work; statutory-holiday transfer workflows; managerial exemptions, discretionary/deemed hours and highly skilled professional exemptions; special rules for doctors, drivers, construction, agriculture and similar sectors; young/pregnant workers' special protections; concurrent/previous-employer hour aggregation; and common-date, advance or split annual-leave grants.
+monthly/yearly/weekly variable working hours; the 44-hour exception; four holidays over four weeks; continuous 24-hour work; statutory-holiday transfer workflows; managerial exemptions, discretionary/deemed hours and highly skilled professional exemptions; special rules for doctors, drivers, construction, agriculture and similar sectors; unimplemented special protections for minors and other unsupported conditions; concurrent/previous-employer hour aggregation; and common-date, advance or split annual-leave grants.
 
-One-month flex settings, employee punches and forecasts are supported within the [documented forecast restrictions](./punch.md#one-month-flex-overtime-forecast). Automated closing and payroll CSV remain restricted to fixed hours. Calculation libraries for multi-month flex and variable hours do not enable those operational workflows.
+Reviewed one-to-three-month flex supports settings, punches, full-cycle forecasts, closing and payroll CSV within the [documented restrictions](./punch.md#flex-overtime-forecast). Register maternity, childcare and caregiving conditions under [individual work restrictions](./work-protection.md). Violations or unresolved attribution block closing. Variable-hour systems remain outside operational support.
 
 | Case | Product response |
 | --- | --- |
@@ -30,7 +30,7 @@ One-month flex settings, employee punches and forecasts are supported within the
 | Insufficient actual breaks or an already incurred excess | Facts, response and an independent review are required; no fictional break is deducted. |
 | Work crossing a payroll month or an unconfirmed following start | Automated closing stops where attribution is unsupported. |
 | Different payroll/Article 36 origins or missing historical coverage | Required evidence is checked; incomplete results are not a finding of safety. |
-| Mid-month workplace transfer | Unsupported closing is rejected. |
+| Mid-month workplace transfer | Future transfers between reviewed flex workplaces with the same payroll and week origins settle separately. Fixed schedules, returning to the same workplace within one month, and different origins block closing. |
 | Unknown historical agreement conversion/unit | Not guessed as zero or one hour; confirm originals and migrate under controlled procedures. |
 
 Entering a reason does not make an unlawful situation lawful. Company settings cannot raise statutory limits.

@@ -76,7 +76,7 @@ export class Employee extends AggregateRoot {
     });
   }
 
-  retire(retireDate: CalendarDate, now: Timestamp): void {
+  retire(retireDate: CalendarDate, now: Timestamp, reference?: string): void {
     if (!retireDate.isAfter(this.props.hireDate) && !retireDate.equals(this.props.hireDate))
       throw new ValidationError("retire_before_hire");
     this.props = { ...this.props, retireDate, updatedAt: now };
@@ -84,7 +84,7 @@ export class Employee extends AggregateRoot {
       type: AuditAction.of("employee.retire"),
       subject: AuditSubject.ref("employee", this.props.id),
       occurredAt: now,
-      data: AuditData.of({ retireDate: retireDate.value }),
+      data: AuditData.of({ retireDate: retireDate.value, ...(reference ? { reference } : {}) }),
     });
   }
 

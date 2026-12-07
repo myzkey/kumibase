@@ -120,6 +120,13 @@
       "when": 1796601600000,
       "tag": "0016-flex-period-conditions",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796601601000,
+      "tag": "0017-work-protections",
+      "breakpoints": true
     }
   ]
 }

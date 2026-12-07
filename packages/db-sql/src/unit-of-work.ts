@@ -456,7 +456,7 @@ function createUnitOfWork(db: SqlExecutor, options: SqlUnitOfWorkOptions): Atten
     },
     idempotency: idempotencyRepository(context),
     ...platformRepositories(context, options.personnelCipher),
-    ...attendanceRepositories(context),
+    ...attendanceRepositories(context, options.personnelCipher),
     tenants,
     employees,
     memberships,

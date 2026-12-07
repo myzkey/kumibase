@@ -16,7 +16,7 @@ Administrators/HR select a workplace and payroll month in closing/exports. Closi
 4. Confirm the closed status and sequence number before selecting that version in the payroll CSV section further down the screen.
 
 
-Flex currently supports settings, punches and forecasts. A workplace with flex employees cannot use automated closing or payroll CSV export. Check the [supported scope](./punch.md#one-month-flex-overtime-forecast).
+Reviewed flex records support closing and payroll CSV. Intermediate months settle monthly overtime; shortage and within-statutory excess settle at the end. Flex does not apply a daily Article 36 extension limit; employee coverage, monthly/annual limits and holiday-work conditions remain checked. See [MHLW’s guide, page 13 (Japanese PDF)](https://www.mhlw.go.jp/content/11200000/001138969.pdf). Individual restrictions and incomplete attribution cannot be cleared by a review reason.
 ## Before closing
 
 1. Resolve missing clock-outs, end-breaks and scheduled-day records.
@@ -44,11 +44,12 @@ Choose the closing sequence/version, including an older version after re-closing
 
 | Item | Meaning |
 | --- | --- |
-| Format | New snapshots use `kumibase.seconds.v2`; legacy snapshots without a format retain v1. |
+| Format | New snapshots use `kumibase.seconds.v3`; legacy snapshots retain their recorded v1/v2. |
 | Unit | Integer seconds; reconcile rounding and conversion in payroll. |
 | Categories | Actual, statutory/scheduled regular, non-scheduled within statutory limits, overtime, over-60-hour overtime, night, statutory holiday and annual leave. |
 | Findings | Warnings present at closing remain. |
-| Other absences | v2 JSON includes type, period, day/hour unit, pay status and attendance-rate treatment. |
+| Flex settlement | v3 adds settlement-complete status, shortage seconds, within-statutory excess and overtime originating in earlier months. |
+| Other absences | v2/v3 JSON includes type, period, day/hour unit, pay status and attendance-rate treatment. |
 | Reconciliation | Closing sequence and file SHA-256 hash. |
 
 Night and other attributes overlap. Do not sum every column to obtain hours or pay. Absence JSON does not itself determine payable days/amounts: reconcile calendars/rules externally. Supply absence details separately for legacy v1. The same version is regenerated from its snapshot even if names later change. A filename's `v1` can denote a closing sequence rather than the internal CSV format version.
@@ -66,3 +67,8 @@ For an error after closing:
 5. Correct/reimport payroll and update the receipt declaration.
 
 Old receipts remain and require reconciliation after reopening/re-closing. The next 24 months of affected closings are conservatively guarded; this is not an automatic recalculation of every possible downstream effect. See [Registers](./records.md) and [Article 36](../legal/overtime.md).
+
+
+## Transfers and combined limits
+
+Separate workplace flex settlements do not replace the employee-wide cap: overtime plus statutory-holiday work must stay below 100 hours in a month and within an 80-hour average over two to six months across the same company’s workplaces. Workplace agreement limits, including 45/360 hours and the special annual 720-hour limit, remain workplace-specific. See [MHLW, December 28, 2018 interpretation, Q7 (Japanese)](https://www.mhlw.go.jp/web/t_doc?dataId=00tc3842&dataType=1&pageNo=1). A month without employment at the destination contributes zero only for that workplace; the combined check includes the actual source workplace. Missing required history blocks closing.

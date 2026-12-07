@@ -57,3 +57,6 @@ HR records these separately after checking eligibility, periods and company rule
 Paid/unpaid status differs from deemed attendance, denominator exclusion or ordinary absence for annual-leave attendance rates. Statutory deemed attendance is handled separately from company additions. These records do not consume annual-leave balances.
 
 The app does not fully determine every statutory eligibility, limit, application deadline, exclusion, pay or benefit amount. Payroll CSV v2 carries the closed version's absence types, periods, units and pay status in JSON for external reconciliation. See [Legal sources for leave](../legal/leave.md).
+
+
+See [individual work restrictions and maternity conditions](./work-protection.md) for birth-date changes, early return, requested restrictions and hourly absence contract treatment.

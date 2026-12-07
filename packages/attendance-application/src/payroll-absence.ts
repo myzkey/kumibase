@@ -8,6 +8,7 @@ export type PayrollAbsenceFact = {
   unit: "day" | "hours";
   secondsPerDay: number | null;
   paid: boolean;
+  contractTreatment?: "unchanged" | "exclude" | "credit" | null;
   attendanceTreatment: "deemed" | "exclude" | "ordinary_absence";
 };
 const object = (raw: unknown): Record<string, unknown> => {
@@ -64,14 +65,40 @@ export function payrollAbsenceFacts(rawInput: unknown, period: { start: string; 
         "absence_attendance_treatment",
       );
     if (end.isBefore(from) || start.isAfter(to)) continue;
+    let ownedStart = from.value,
+      ownedEnd = to.value;
+    if ("activeWorkplacePeriods" in input) {
+      if (!Array.isArray(input.activeWorkplacePeriods)) throw new P.ValidationError("invalid_payroll_absence");
+      const ranges = input.activeWorkplacePeriods
+        .map((periodValue) => {
+          const r = object(periodValue);
+          return { start: P.CalendarDate.of(text(r, "start")).value, end: P.CalendarDate.of(text(r, "end")).value };
+        })
+        .filter((range) => range.start <= end.value && range.end >= start.value);
+      if (ranges.length === 0) continue;
+      if (ranges.length !== 1 || ranges[0]!.start > ranges[0]!.end)
+        throw new P.ValidationError("invalid_payroll_absence");
+      ownedStart = ranges[0]!.start > ownedStart ? ranges[0]!.start : ownedStart;
+      ownedEnd = ranges[0]!.end < ownedEnd ? ranges[0]!.end : ownedEnd;
+    }
+    const treatment = raw.contractTreatment;
+    if (
+      treatment !== undefined &&
+      treatment !== null &&
+      treatment !== "unchanged" &&
+      treatment !== "exclude" &&
+      treatment !== "credit"
+    )
+      throw new P.ValidationError("invalid_payroll_absence");
     rows.push({
       id,
       kind,
-      start: start.isBefore(from) ? from.value : start.value,
-      end: end.isAfter(to) ? to.value : end.value,
+      start: start.value < ownedStart ? ownedStart : start.value,
+      end: end.value > ownedEnd ? ownedEnd : end.value,
       unit,
       secondsPerDay,
       paid: raw.paid,
+      ...(treatment === undefined ? {} : { contractTreatment: treatment }),
       attendanceTreatment,
     });
   }

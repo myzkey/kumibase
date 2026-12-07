@@ -35,4 +35,4 @@ Read [Scope and limitations](./scope.md). The initial supported operation is Jap
 
 Annual-leave cancellation and attendance CSV are currently API features. The non-annual absence UI records days; an hourly API contract does not automatically determine legal eligibility. Agreement warnings do not imply email or push notifications. Uncertain calendar/day attribution blocks closing instead of being treated as zero. A special daily activation alone does not count as a month exceeding 45 overtime hours. Filings, actual notice delivery and payroll import remain external processes.
 
-One-month flex supports restricted settings, self-service punches, numerical overtime forecasts and work-plan simulations from a monthly calendar. Automated closing and payroll CSV are excluded. Check the [instructions and limits](./punch.md#one-month-flex-overtime-forecast).
+One-to-three-month flex supports reviewed settings, punches, full-cycle overtime/shortage projections, calendar scenarios, closing and payroll CSV. Check the [instructions and limits](./punch.md#flex-overtime-forecast) and [individual work restrictions and maternity conditions](./work-protection.md).

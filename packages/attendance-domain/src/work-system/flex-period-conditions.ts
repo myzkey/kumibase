@@ -105,5 +105,6 @@ export interface FlexPeriodConditionsRepository {
     workplace: WorkplaceId,
     month: string,
   ): Promise<FlexPeriodConditionsRecord | null>;
+  listLatest(tenant: TenantId, employee: EmployeeId): Promise<FlexPeriodConditionsRecord[]>;
   add(record: FlexPeriodConditionsRecord): void;
 }

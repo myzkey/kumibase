@@ -191,12 +191,24 @@ export function ForecastOverview({
                       {!result.loading &&
                       summary?.workplaceId &&
                       (summary.status === "ready" || summary.status === "provisional") ? (
-                        <button
-                          type="button"
-                          onClick={() => onOpen({ employeeId: employee.id, workplaceId: summary.workplaceId!, month })}
-                        >
-                          {t("カレンダーを開く")}
-                        </button>
+                        <>
+                          {(
+                            summary.workplaces ?? [
+                              { workplaceId: summary.workplaceId, workplaceName: summary.workplaceName ?? "" },
+                            ]
+                          ).map((workplace) => (
+                            <button
+                              key={workplace.workplaceId}
+                              type="button"
+                              onClick={() =>
+                                onOpen({ employeeId: employee.id, workplaceId: workplace.workplaceId, month })
+                              }
+                            >
+                              {summary.workplaces ? workplace.workplaceName + " " : ""}
+                              {t("カレンダーを開く")}
+                            </button>
+                          ))}
+                        </>
                       ) : (
                         <span aria-label={t("未計算")}>—</span>
                       )}

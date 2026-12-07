@@ -10,6 +10,7 @@ export type FlexParams = {
   carriedShortageSeconds?: Seconds;
   /** 期間の暦日数 */
   calendarDays: number;
+  averageCalendarDays?: number;
   /** 期間の所定労働日数(frameBasis が scheduled_days のとき使う) */
   scheduledWorkdays: number;
   /** 週の法定労働時間(1か月清算の特例措置対象事業場は44時間) */
@@ -92,7 +93,9 @@ export function calculateFlexMonth(p: FlexParams): {
     }),
     { actual: 0, credited: 0, overtime: 0, contract: 0 },
   );
-  const averageFrame = multiple ? Math.floor((p.multiMonthWeeklyAverageLimit * p.calendarDays) / 7) : null;
+  const averageFrame = multiple
+    ? Math.floor((p.multiMonthWeeklyAverageLimit * (p.averageCalendarDays ?? p.calendarDays)) / 7)
+    : null;
   const thisMonthExcess = Math.max(0, p.actualSeconds - (averageFrame ?? monthFrame));
   const overtime =
     multiple && closed

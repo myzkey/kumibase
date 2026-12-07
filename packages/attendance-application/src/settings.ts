@@ -114,6 +114,12 @@ export type AttendanceSettingsDeps = {
   capabilities?: A.AttendanceCapabilities;
 };
 export function createAttendanceSettings(deps: AttendanceSettingsDeps) {
+  const checkOperational = (reviewedDefinition: A.WorkSystemDefinition, capabilities = deps.capabilities) => {
+    A.requireOperationalSystem(reviewedDefinition, capabilities);
+    const filed = reviewedDefinition.flex?.operationReview?.agreementFiledOn;
+    if (filed && filed > deps.time.dateAt(deps.clock.now(), "Asia/Tokyo"))
+      throw new P.ValidationError("flex_agreement_filing_in_future");
+  };
   const now = () => P.Timestamp.of(deps.clock.now());
   const workplace = async (actor: Actor, id: string) => {
     const w = await deps.uow.begin().workplaces.findById(actor.membership.tenantId, P.WorkplaceId.of(id));
@@ -191,7 +197,7 @@ export function createAttendanceSettings(deps: AttendanceSettingsDeps) {
     async createSystem(actor: Actor, input: { name: string; effectiveFrom: string; definition: DefinitionInput }) {
       actor.membership.authorize("attendance.manage");
       const parsedDefinition = definition(input.definition);
-      A.requireOperationalSystem(parsedDefinition, deps.capabilities);
+      checkOperational(parsedDefinition, deps.capabilities);
       const w = A.WorkSystem.create({
           id: A.WorkSystemId.of(deps.ids.next()),
           tenantId: actor.membership.tenantId,
@@ -226,7 +232,7 @@ export function createAttendanceSettings(deps: AttendanceSettingsDeps) {
       requireVersion(system.version.value, input.expectedVersion);
       const date = P.CalendarDate.of(input.effectiveFrom),
         value = definition(input.definition);
-      A.requireOperationalSystem(value, deps.capabilities);
+      checkOperational(value, deps.capabilities);
       const today = await guardSystem(tx, actor, date);
       await guardSystemContract(tx, actor, system, date, value);
       if (system.history.entries.some((entry) => entry.value.kind.value !== value.kind.value))
@@ -395,7 +401,7 @@ export function createAttendanceSettings(deps: AttendanceSettingsDeps) {
       const date = P.CalendarDate.of(input.effectiveFrom),
         d = system.definitionOn(date);
       if (!d) throw new P.ValidationError("work_system_not_effective");
-      A.requireOperationalSystem(d, deps.capabilities);
+      checkOperational(d, deps.capabilities);
       if (date.isBefore(e.hireDate) || (e.retireDate && date.isAfter(e.retireDate)))
         throw new P.ValidationError("assignment_date_outside_employment");
       const employment = await tx.employmentHistories.findByEmployee(t, eid),
@@ -407,6 +413,15 @@ export function createAttendanceSettings(deps: AttendanceSettingsDeps) {
       if (!r) throw new P.ConflictError("work_rule_not_configured");
       A.requireOperationalWorkplace(w);
       A.requireOperationalRule(r);
+      const anchor = d.flex?.operationReview?.settlementAnchorDate;
+      if (
+        anchor &&
+        !A.PayrollMonth.containing(P.CalendarDate.of(anchor), r.closingDay)
+          .period(r.closingDay)
+          .start.equals(P.CalendarDate.of(anchor))
+      )
+        throw new P.ValidationError("flex_anchor_not_period_start");
+      if (anchor && date.value < anchor) throw new P.ValidationError("flex_settlement_not_effective");
       const old = await tx.attendanceAssignments.findByEmployee(t, eid);
       tx.revision.expect(t, readGeneration);
       requireVersion(old?.version.value, input.expectedVersion);
@@ -420,7 +435,9 @@ export function createAttendanceSettings(deps: AttendanceSettingsDeps) {
         if (previousDefinition.kind.value !== d.kind.value)
           throw new P.ValidationError("work_system_kind_change_not_supported");
         if (previousDefinition.flex) {
-          const start = old.history.latest.effectiveFrom,
+          const start = previousDefinition.flex.operationReview?.settlementAnchorDate
+              ? P.CalendarDate.of(previousDefinition.flex.operationReview.settlementAnchorDate)
+              : old.history.latest.effectiveFrom,
             base = A.PayrollMonth.containing(start, r.closingDay),
             next = A.PayrollMonth.containing(date, r.closingDay),
             distance = (next.year - base.year) * 12 + next.month - base.month;
@@ -428,10 +445,7 @@ export function createAttendanceSettings(deps: AttendanceSettingsDeps) {
             throw new P.ValidationError("assignment_not_settlement_start");
         }
       }
-      if (
-        (old || d.kind.value !== "fixed") &&
-        !A.PayrollMonth.containing(date, r.closingDay).period(r.closingDay).start.equals(date)
-      )
+      if (old && !A.PayrollMonth.containing(date, r.closingDay).period(r.closingDay).start.equals(date))
         throw new P.ValidationError("assignment_not_period_start");
       const method =
         input.leaveGrantMethod === "hire_date"

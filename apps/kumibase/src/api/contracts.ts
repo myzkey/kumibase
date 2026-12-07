@@ -380,6 +380,47 @@ export const routes = {
     request: { headers: tenantHeaders, params, query: z.object({ workplaceId: s.id, month: s.month }) },
     responses: ok(s.monthly),
   }),
+  saveEmployeeRetirement: createRoute({
+    method: "post",
+    path: "/api/attendance/employees/{id}/retirement",
+    operationId: "saveEmployeeRetirement",
+    summary: "退職日を理由・期待版付きで記録",
+    security: [{ session: [] }, { secureSession: [] }],
+    request: {
+      headers: tenantHeaders,
+      params,
+      body: body(
+        z.strictObject({
+          date: s.date,
+          reference: z.string().min(1).max(1000),
+          expectedVersion: z.number().int().positive(),
+        }),
+      ),
+    },
+    responses: ok(z.strictObject({ employeeId: s.id, retireDate: s.date, version: z.number().int().positive() })),
+  }),
+  employeeWorkProtection: createRoute({
+    method: "get",
+    path: "/api/attendance/employees/{id}/work-protection",
+    operationId: "employeeWorkProtection",
+    summary: "個別就業制限と産休条件（労務・本人のみ）",
+    security: [{ session: [] }, { secureSession: [] }],
+    request: { headers: tenantHeaders, params },
+    responses: ok(s.employeeWorkProtection),
+  }),
+  saveEmployeeWorkProtection: createRoute({
+    method: "post",
+    path: "/api/attendance/employees/{id}/work-protection",
+    operationId: "saveEmployeeWorkProtection",
+    summary: "個別就業制限と産休条件を履歴付きで記録",
+    security: [{ session: [] }, { secureSession: [] }],
+    request: {
+      headers: tenantHeaders,
+      params,
+      body: body(z.strictObject({ expectedVersion: s.expectedVersion, conditions: s.workProtectionConditions })),
+    },
+    responses: ok(s.employeeWorkProtection),
+  }),
   flexPeriodConditions: createRoute({
     security: [{ session: [] }, { secureSession: [] }],
     method: "get",
@@ -438,7 +479,7 @@ export const routes = {
           plans: z
             .strictObject({ date: s.date, seconds: z.number().int().min(0).max(86400) })
             .array()
-            .max(31),
+            .max(93),
         }),
       ),
     },

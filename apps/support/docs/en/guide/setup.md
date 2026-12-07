@@ -28,4 +28,4 @@ Open **Employee register**, register a person and select them from the list. Sav
 
 Before production use, verify punches and actual breaks, monthly totals, independently approved corrections, cross-week calculations, leave grants/balances and backup restoration. See [Scope](./scope.md), [Settings](./settings.md) and [Permissions](./permissions.md).
 
-For one-month flex, use the [dedicated settings and forecast flow](./punch.md#one-month-flex-overtime-forecast) rather than registering it as fixed hours.
+For one-to-three-month flex, use the [dedicated settings and forecast flow](./punch.md#flex-overtime-forecast) rather than registering it as fixed hours.

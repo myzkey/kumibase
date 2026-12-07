@@ -5,7 +5,9 @@ import * as P from "@kumibase/platform-domain";
 
 import type { AttendanceDeps } from "./attendance.ts";
 import { guardOpenPeriod } from "./closing-guard.ts";
+import { flexAbsenceConditions } from "./flex-absence-conditions.ts";
 import type { ReportInput } from "./operations.ts";
+import { workplaceEmploymentPeriods } from "./workplace-employment-periods.ts";
 
 export function createFlexPeriodConditionsService(deps: AttendanceDeps) {
   const load = async (actor: Actor, input: ReportInput) => {
@@ -24,28 +26,80 @@ export function createFlexPeriodConditionsService(deps: AttendanceDeps) {
     if (!terms) throw new P.ConflictError("calendar_not_configured");
     const period = month.period(terms.closingDay),
       assignment = await tx.attendanceAssignments.findByEmployee(tenant, employeeId);
-    const assigned = assignment?.termsOn(period.start),
+    const employment = await tx.employmentHistories.findByEmployee(tenant, employeeId);
+    const owned = employment
+      ? workplaceEmploymentPeriods(employee, employment, workplaceId).filter(
+          (span) => span.start <= period.end.value && span.end >= period.start.value,
+        )
+      : [];
+    if (owned.length !== 1) throw new P.ConflictError("workplace_multiple_segments_require_review");
+    const span = owned[0]!;
+    const reference = P.CalendarDate.of(span.start > period.start.value ? span.start : period.start.value);
+    const assigned = assignment?.termsOn(reference),
       system = assigned ? await tx.workSystems.findById(tenant, assigned.workSystemId) : null;
-    const definition = system?.definitionOn(period.start);
+    const definition = system?.definitionOn(reference);
     if (definition?.kind.value !== "flex") throw new P.ValidationError("flex_forecast_not_flex");
     A.requireOperationalWorkplace(workplace);
     A.requireOperationalRule(terms);
     A.requireOperationalSystem(definition);
-    A.requireFlexForecastPeriod(definition, {
-      start: period.start.value,
-      end: period.end.value,
-      hireDate: employee.hireDate.value,
-      retireDate: employee.retireDate?.value ?? null,
-    });
-    const employment = await tx.employmentHistories.findByEmployee(tenant, employeeId);
+    const assignmentStart = assignment!.history.entries.findLast(
+      (entry) => !entry.effectiveFrom.isAfter(reference),
+    )!.effectiveFrom;
+    const systemStart = system!.history.entries.findLast(
+      (entry) => !entry.effectiveFrom.isAfter(reference),
+    )!.effectiveFrom;
+    const fallback = A.PayrollMonth.containing(
+      assignmentStart.isAfter(systemStart) ? assignmentStart : systemStart,
+      terms.closingDay,
+    ).period(terms.closingDay).start;
+    const window = A.flexSettlementWindow(
+      definition.flex!,
+      month,
+      terms.closingDay,
+      fallback,
+      P.CalendarDate.of(span.start),
+      span.end === "9999-12-31" ? null : P.CalendarDate.of(span.end),
+    );
+    const baseContract = window.contractContribution;
+    const calendar = await tx.holidayCalendars.findByWorkplace(tenant, workplaceId);
+    if (!calendar || !rule) throw new P.ConflictError("calendar_not_configured");
+    const workCalendar = new A.WorkCalendar(
+      rule,
+      calendar,
+      await tx.calendarOverrides.listByWorkplace(tenant, workplaceId, period.start, period.end),
+      deps.holidays,
+    );
+    const absences = await tx.absences.listByEmployee(tenant, employeeId);
+    // An unreviewed absence must remain visible as a review requirement, but must not prevent opening the correction form.
+    let defaultContract = baseContract;
     if (
-      eachDate(period.start.value, period.end.value).some(
-        (date) => !employment?.termsOn(P.CalendarDate.of(date))?.workplaceId.equals(workplaceId),
+      absences.every(
+        (absence) =>
+          !absence.isActive ||
+          absence.end.value < period.start.value ||
+          absence.start.value > period.end.value ||
+          absence.policy.contractTreatment != null,
       )
-    )
-      throw new P.ConflictError("workplace_change_requires_split");
+    ) {
+      defaultContract = flexAbsenceConditions(
+        baseContract,
+        null,
+        eachDate(period.start.value, period.end.value).map((date) => {
+          const day = workCalendar.dayOn(P.CalendarDate.of(date));
+          if (!day) throw new P.ConflictError("calendar_not_configured");
+          return {
+            date,
+            standardDaySeconds: definition.flex!.standardDaySeconds!.seconds,
+            legalHoliday: day.legalHoliday,
+            scheduledHoliday: day.scheduledHoliday,
+            employed: date >= span.start && date <= span.end,
+          };
+        }),
+        absences,
+      ).contractSeconds;
+    }
     const current = await tx.flexPeriodConditions.find(tenant, employeeId, workplaceId, month.value);
-    return { tx, tenant, employeeId, workplaceId, month, period, definition, current, revision };
+    return { tx, tenant, employeeId, workplaceId, month, period, definition, current, revision, defaultContract };
   };
   const dto = (state: Awaited<ReturnType<typeof load>>) => ({
     employeeId: state.employeeId.value,
@@ -57,7 +111,7 @@ export function createFlexPeriodConditionsService(deps: AttendanceDeps) {
       ? { ...state.current.conditions, segments: state.current.conditions.segments.map((s) => ({ ...s })) }
       : null,
     defaults: {
-      contractSeconds: state.definition.flex!.contractSeconds!.seconds,
+      contractSeconds: state.defaultContract,
       standardDaySeconds: state.definition.flex!.standardDaySeconds!.seconds,
     },
   });
@@ -76,6 +130,16 @@ export function createFlexPeriodConditionsService(deps: AttendanceDeps) {
       const conditions = input.conditions === null ? null : A.flexPeriodConditions(input.conditions);
       if (conditions && (conditions.start !== period.start.value || conditions.end !== period.end.value))
         throw new P.ValidationError("invalid_flex_period_conditions");
+      if (conditions) {
+        const suspended = (date: string) => A.flexSegmentOn(conditions, date)?.suspended ?? false;
+        const usages = await tx.leaveUsages.listByEmployee(tenant, employeeId);
+        const requests = await tx.requests.listByEmployee(tenant, employeeId);
+        if (
+          usages.some((u) => u.isActive && suspended(u.date.value)) ||
+          requests.some((r) => r.status.value === "pending" && r.payload.leave && suspended(r.payload.date.value))
+        )
+          throw new P.ConflictError("absence_leave_overlap");
+      }
       await guardOpenPeriod(tx, tenant, workplaceId, period.start, deps.ids);
       const version = (current?.version ?? 0) + 1,
         reviewedAt = P.Timestamp.of(deps.clock.now());

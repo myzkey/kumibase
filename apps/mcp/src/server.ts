@@ -113,7 +113,7 @@ export function createMcpServer(
     "simulate",
     "simulate_description",
     period.extend({
-      plans: z.array(z.strictObject({ date: apiSchema.date, seconds: z.number().int().min(0).max(86400) })).max(31),
+      plans: z.array(z.strictObject({ date: apiSchema.date, seconds: z.number().int().min(0).max(86400) })).max(93),
     }),
     (api, args, signal) => api.forecast(args.employeeId, args.workplaceId, args.month, signal, args.plans),
   );

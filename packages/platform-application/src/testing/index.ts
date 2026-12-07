@@ -4,12 +4,15 @@ import {
   AuditData,
   AuditSubject,
   auditRecordFromEvent,
+  auditHash,
+  ChainSequence,
   EnterpriseSize,
   SetupToken,
   Timestamp,
   EmployeeId,
   ForbiddenError,
   NotFoundError,
+  Sha256Hex,
   Tenant,
   TenantId,
   TenantName,
@@ -20,7 +23,7 @@ import {
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { type Actor, createPlatform, type Platform } from "../platform.ts";
-import type { AuthGateway, MailMessage, UnitOfWorkFactory } from "../ports.ts";
+import type { AuthGateway, MailMessage, PlatformDeps, UnitOfWorkFactory } from "../ports.ts";
 
 /**
  * リポジトリと作業単位の契約テスト(ADR-0003)。インフラ層は、自分の DB を作る harness を渡してこれを走らせる。
@@ -57,6 +60,7 @@ export function defineRepositoryContract(name: string, makeHarness: () => Promis
   describe(`リポジトリと作業単位の契約(${name})`, () => {
     let h: ContractHarness;
     let platform: Platform;
+    let deps: PlatformDeps;
     const mails: MailMessage[] = [];
     let now = 1_780_000_000;
     let tenantId = "";
@@ -64,7 +68,7 @@ export function defineRepositoryContract(name: string, makeHarness: () => Promis
 
     beforeAll(async () => {
       h = await makeHarness();
-      platform = createPlatform({
+      deps = {
         tokenHashes: { matches: (expected, supplied) => expected.value === supplied.value },
         uow: h.uow,
         auth: memoryAuth(),
@@ -76,7 +80,8 @@ export function defineRepositoryContract(name: string, makeHarness: () => Promis
           tenancy: h.multiTenant ? "multi" : "single",
           setupTokenHash: (await TokenHash.digest(SetupToken.of(SETUP_TOKEN))).value,
         },
-      });
+      };
+      platform = createPlatform(deps);
       // Establish the shared scenario in a hook, never in a preceding it().
       // Bootstrap's complete assertions are kept in their own independent harness below.
       const setup = await platform.setup.bootstrap({
@@ -98,6 +103,19 @@ export function defineRepositoryContract(name: string, makeHarness: () => Promis
     afterAll(async () => h?.close());
 
     const tokenOf = (url: string) => url.split("/invite/")[1]!;
+    const appendAuditFixtures = async (count: number) => {
+      const tx = h.uow.begin();
+      for (let index = 0; index < count; index++)
+        tx.audit.append(
+          auditRecordFromEvent(TenantId.of(tenantId), null, {
+            type: AuditAction.of("employee.register"),
+            subject: AuditSubject.of(`employee:${crypto.randomUUID()}`),
+            data: AuditData.of({ index }),
+            occurredAt: Timestamp.of(now),
+          }),
+        );
+      await tx.commit();
+    };
     const join = async (email: string, roles: string[], employeeId?: string) => {
       const { url } = await platform.invitations.issue(admin, {
         email,
@@ -394,6 +412,102 @@ export function defineRepositoryContract(name: string, makeHarness: () => Promis
       const text = JSON.stringify(records.map((r) => r.data));
       expect(text).not.toContain("山田");
       expect(text).not.toContain("@example.com");
+    });
+
+    it("監査封印: 別の処理が毎回先に進めても、正常な進捗を再試行上限の枯渇にしない", async () => {
+      await platform.audit.seal(tenantId);
+      const tenant = TenantId.of(tenantId),
+        before = await platform.audit.verify(tenantId);
+      await appendAuditFixtures(25);
+      let competingCommits = 0;
+      const competingPlatform = createPlatform({
+        ...deps,
+        uow: {
+          begin() {
+            const tx = h.uow.begin();
+            return {
+              ...tx,
+              async commit() {
+                // A real competing transaction commits after this sealer read
+                // its head, forcing the stale transaction's DB guard to fail.
+                if (competingCommits < 24) {
+                  const competing = h.uow.begin(),
+                    head = (await competing.audit.readHead(tenant))!,
+                    [record] = await competing.audit.listUnsealed(tenant, 1),
+                    seq = head.seq.next(),
+                    hash = await auditHash(record!, seq, head.hash);
+                  competing.audit.seal(tenant, record!.id, { seq, prevHash: head.hash, hash });
+                  competing.audit.advanceHead(tenant, head, { seq, hash });
+                  await competing.commit();
+                  competingCommits++;
+                }
+                await tx.commit();
+              },
+            };
+          },
+        },
+      });
+      expect(await competingPlatform.audit.seal(tenantId, { batchSize: 1 })).toBe(1);
+      expect(competingCommits).toBe(24);
+      expect(await platform.audit.verify(tenantId)).toEqual({ ok: true, sealed: before.sealed + 25, unsealed: 0 });
+    }, 30_000);
+
+    it("監査封印: 先頭が進まない競合は指定回数で失敗し、先頭と記録を原子的に戻す", async () => {
+      await platform.audit.seal(tenantId);
+      const before = await platform.audit.verify(tenantId),
+        tenant = TenantId.of(tenantId);
+      await appendAuditFixtures(1);
+      let attempts = 0;
+      const blocked = createPlatform({
+        ...deps,
+        uow: {
+          begin() {
+            const tx = h.uow.begin();
+            return {
+              ...tx,
+              async commit() {
+                attempts++;
+                const absentHead = { seq: ChainSequence.start(), hash: Sha256Hex.GENESIS };
+                // This real failed DB precondition rolls back both the earlier
+                // head claim and event seals on every adapter.
+                tx.audit.advanceHead(tenant, absentHead, absentHead);
+                await tx.commit();
+              },
+            };
+          },
+        },
+      });
+      await expect(blocked.audit.seal(tenantId, { maxAttempts: 3 })).rejects.toBeInstanceOf(ConflictError);
+      expect(attempts).toBe(3);
+      expect(await platform.audit.verify(tenantId)).toEqual({ ok: true, sealed: before.sealed, unsealed: 1 });
+      expect(await platform.audit.seal(tenantId)).toBe(1);
+    });
+
+    it("監査封印: DB障害は競合として再試行せず、元の失敗を伝える", async () => {
+      await platform.audit.seal(tenantId);
+      const before = await platform.audit.verify(tenantId);
+      await appendAuditFixtures(1);
+      const failure = new Error("injected_storage_failure");
+      let attempts = 0;
+      const unavailable = createPlatform({
+        ...deps,
+        uow: {
+          begin() {
+            const tx = h.uow.begin();
+            return {
+              ...tx,
+              async commit() {
+                attempts++;
+                throw failure;
+              },
+            };
+          },
+        },
+      });
+      await expect(unavailable.audit.seal(tenantId)).rejects.toBe(failure);
+      expect(attempts).toBe(1);
+      expect(await platform.audit.verify(tenantId)).toEqual({ ok: true, sealed: before.sealed, unsealed: 1 });
+      expect(await platform.audit.seal(tenantId)).toBe(1);
     });
 
     it("封印済みkeysetは100行以下で境界・tenant・未封印除外を守る", async () => {

@@ -238,6 +238,7 @@ function DepartmentForm({
 }
 function SystemForm({ workspace, refresh }: { workspace: Workspace; refresh: () => void }) {
   useTranslation();
+  const [months, setMonths] = useState(1);
   const [kind, setKind] = useState("fixed"),
     [weekdays, setWeekdays] = useState(false);
   const form = useForm(
@@ -272,6 +273,9 @@ function SystemForm({ workspace, refresh }: { workspace: Workspace; refresh: () 
                       rulesReference: value(data, "flexRules"),
                       autonomousStartEnd: true,
                       noCarry: true,
+                      ...(value(data, "anchor") ? { settlementAnchorDate: value(data, "anchor") } : {}),
+                      ...(value(data, "filedOn") ? { agreementFiledOn: value(data, "filedOn") } : {}),
+                      ...(checked(data, "calendarProration") ? { partialPeriodMethod: "calendar_days" as const } : {}),
                     },
                   }
                 : null,
@@ -307,7 +311,7 @@ function SystemForm({ workspace, refresh }: { workspace: Workspace; refresh: () 
         <Field label={t("勤務制度の種類")}>
           <select value={kind} onChange={(e) => setKind(e.currentTarget.value)}>
             <option value="fixed">{t("固定時間制")}</option>
-            <option value="flex">{t("フレックスタイム制（1か月清算）")}</option>
+            <option value="flex">{t("フレックスタイム制")}</option>
             <option value="monthly_variable" disabled>
               {t("1か月単位の変形労働時間制（運用要件を確認中）")}
             </option>
@@ -339,14 +343,50 @@ function SystemForm({ workspace, refresh }: { workspace: Workspace; refresh: () 
         <>
           <Notice>
             {t(
-              "1か月清算・週40時間の法定総枠・月ごとに一定の契約時間（160時間以下）に対応します。2〜3か月清算、完全週休2日制の特例総枠、時間休、時間単位の休業、期間途中の入退社、時間不足の繰越は対象外です。フレックスの自動締め・給与出力は未対応です。",
+              "1〜3か月の清算に対応します。契約時間・標準時間・清算の起算日を協定と照合してください。1か月を超える清算には労使協定の届出日が必要です。時間不足の翌清算期間への繰越は行いません。",
             )}
           </Notice>
-          <input type="hidden" name="months" value="1" />
+          <Field label={t("清算期間の月数")}>
+            <select name="months" value={months} onChange={(e) => setMonths(Number(e.currentTarget.value))}>
+              {[1, 2, 3].map((count) => (
+                <option key={count} value={count}>
+                  {count}
+                </option>
+              ))}
+            </select>
+          </Field>
+          {months > 1 && (
+            <div className="form-grid">
+              <Field
+                label={t("清算期間の起算日")}
+                help={t("給与月度の初日を指定します。入社日によって起算日をずらしません。")}
+              >
+                <input name="anchor" type="date" required />
+              </Field>
+              <Field label={t("フレックス労使協定の届出日")}>
+                <input name="filedOn" type="date" required max={today()} />
+              </Field>
+            </div>
+          )}
+          <label className="check-field">
+            <input name="calendarProration" type="checkbox" />
+            {t(
+              "途中入退社の契約時間を在籍暦日数で按分する会社規程を確認しました。未選択の場合は月ごとの個別条件を登録します。",
+            )}
+          </label>
           <input type="hidden" name="frameBasis" value="statutory" />
           <div className="form-grid">
             <Field label={t("清算期間の契約時間（時間）")}>
-              <input name="hours" type="number" min="1" max="160" step="1" defaultValue="160" required />
+              <input
+                key={months}
+                name="hours"
+                type="number"
+                min="1"
+                max={160 * months}
+                step="1"
+                defaultValue={160 * months}
+                required
+              />
             </Field>
             <Field label={t("契約時間の分")}>
               <input name="minutes" type="number" min="0" max="59" defaultValue="0" required />

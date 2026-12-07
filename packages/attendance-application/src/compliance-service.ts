@@ -19,6 +19,8 @@ import {
 import { agreementDayFigures } from "./agreement-day-figures.ts";
 import type { AttendanceDeps } from "./attendance.ts";
 import type { MonthlyAttendance, ReportInput } from "./operations.ts";
+import { workplaceEmploymentPeriods } from "./workplace-employment-periods.ts";
+import { createWorkplaceOvertimeReview } from "./workplace-overtime-review.ts";
 
 export type ComplianceInput = ReportInput & { laborHistoryReference?: string };
 export type ComplianceResult = ReportInput & {
@@ -73,8 +75,9 @@ export function createComplianceService(
       )
         return response("incomplete");
       const employment = await tx.employmentHistories.findByEmployee(t, employeeId);
-      const reference = employee.hireDate.isAfter(range.start) ? employee.hireDate : range.start;
-      if (!employment?.termsOn(reference)?.workplaceId.equals(workplaceId)) return response("incomplete");
+      const workplacePeriods = employment ? workplaceEmploymentPeriods(employee, employment, workplaceId) : [];
+      if (!workplacePeriods.some((period) => period.start <= range.end.value && period.end >= range.start.value))
+        return response("incomplete");
       const agreements = await tx.overtimeAgreements.listByWorkplace(t, workplaceId);
       const candidates = agreements.filter(
         (agreement) =>
@@ -116,7 +119,11 @@ export function createComplianceService(
           }
           let overtimeSeconds = 0,
             legalHolidaySeconds = 0;
-          if (end >= employee.hireDate.value && (!employee.retireDate || start <= employee.retireDate.value)) {
+          if (
+            end >= employee.hireDate.value &&
+            (!employee.retireDate || start <= employee.retireDate.value) &&
+            workplacePeriods.some((period) => period.start <= end && period.end >= start)
+          ) {
             const periodMonth = PayrollMonth.containing(CalendarDate.of(end), terms.closingDay);
             const report = await reports(actor, {
               employeeId: employeeId.value,
@@ -139,10 +146,13 @@ export function createComplianceService(
             overtimeSeconds = report.totals.overtimeSeconds;
             legalHolidaySeconds = report.totals.legalHolidaySeconds;
             if (
-              report.days.some(
-                (day) =>
-                  day.date < agreement.filedOn!.value && (day.overtimeSeconds > 0 || day.legalHolidaySeconds > 0),
-              ) &&
+              ((report.workSystem === "flex" &&
+                report.totals.overtimeSeconds > 0 &&
+                agreement.filedOn!.value > start) ||
+                report.days.some(
+                  (day) =>
+                    day.date < agreement.filedOn!.value && (day.overtimeSeconds > 0 || day.legalHolidaySeconds > 0),
+                )) &&
               start >= agreement.periodStart.value
             )
               incomplete = true;
@@ -179,6 +189,15 @@ export function createComplianceService(
           rules: provider,
           ...(inProgress ? { inProgress } : {}),
         });
+        if (currentReport)
+          findings.push(
+            ...(await createWorkplaceOvertimeReview(deps, reports)(
+              actor,
+              input,
+              currentReport,
+              input.laborHistoryReference,
+            )),
+          );
         const recorded = await tx.agreementConditions.latest(t, agreement.id);
         if (!recorded) {
           incomplete = true;
@@ -193,8 +212,9 @@ export function createComplianceService(
             throw new NotFoundError("agreement_conditions_not_found");
           if (!currentReport) throw new ConflictError("agreement_report_missing");
           if (
+            currentReport.workSystem !== "flex" &&
             currentReport.days.reduce((sum, day) => sum + day.overtimeSeconds, 0) !==
-            currentReport.totals.overtimeSeconds
+              currentReport.totals.overtimeSeconds
           )
             throw new RangeError("agreement_overtime_total_mismatch");
           const offset = deps.time.offsetAt(
@@ -219,6 +239,8 @@ export function createComplianceService(
             periodStart: range.start.value,
             days,
             useSpecialDaily: false,
+            dailyOvertimeApplicable: currentReport.workSystem !== "flex",
+            periodOvertimeSeconds: currentReport.totals.overtimeSeconds,
           });
           for (const finding of daily) {
             const special = recorded.conditions.specialDailyOvertimeSeconds;

@@ -69,6 +69,8 @@ export type WorkSystem =
       settlementContractSeconds?: Seconds;
       /** 前の清算期間から繰り越した不足時間(清算期間1か月のときだけ) */
       carriedShortageSeconds?: Seconds;
+      activeCalendarDays?: number;
+      averageCalendarDays?: number;
     };
 
 export type CalculationOptions = {
@@ -101,6 +103,7 @@ export type CalculationInput = {
   dayContext: (date: LocalDate) => DayContext;
   options?: CalculationOptions;
   paidLeave?: readonly PaidLeave[];
+  contractCredits?: readonly PaidLeave[];
   /** @deprecated 旧入力との互換用。申立ての有無によらず実労働を保持する */
   breakDeductionWaivers?: readonly LocalDate[];
 };
@@ -117,6 +120,15 @@ export type WarningCode =
   | "auto_break_deducted"
   | "flex_frame_exceeds_legal"
   | "variable_schedule_missing"
+  | "protected_work_prohibited"
+  | "protected_prescribed_overtime"
+  | "protected_statutory_overtime"
+  | "protected_holiday_work"
+  | "protected_night_work"
+  | "protected_monthly_overtime"
+  | "protected_annual_overtime"
+  | "work_protection_requires_review"
+  | "birth_date_confirmation_required"
   | "missing_work_record"
   | "leave_work_overlap"
   | "absence_work_overlap"
@@ -175,6 +187,8 @@ export type FlexResult = {
 };
 
 export type PeriodTotals = {
+  /** Overtime settled this month beyond this month's actual work, originating in earlier flex months. */
+  deferredOvertimeSeconds?: Seconds;
   workedSeconds: Seconds;
   /** 法定内の労働(実労働 − 法定休日労働 − 時間外) */
   statutorySeconds: Seconds;

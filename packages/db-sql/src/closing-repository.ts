@@ -26,6 +26,7 @@ const eventRows = (p: A.ClosingPeriod): Values[] =>
 function totals(row: Row): A.AttendanceTotals {
   const r = object(json(row, "totals"));
   return A.AttendanceTotals.of({
+    ...(r.deferredOvertimeSeconds === undefined ? {} : { deferredOvertimeSeconds: num(r, "deferredOvertimeSeconds") }),
     workedSeconds: num(r, "workedSeconds"),
     statutorySeconds: num(r, "statutorySeconds"),
     withinScheduledSeconds: num(r, "withinScheduledSeconds"),

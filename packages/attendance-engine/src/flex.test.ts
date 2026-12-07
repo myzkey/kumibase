@@ -261,3 +261,33 @@ describe("フレックスタイム制の境界", () => {
     expect(last.warnings.map((w) => w.code)).not.toContain("flex_frame_exceeds_legal");
   });
 });
+
+describe("partial settlement on retirement", () => {
+  it("keeps prior-month overtime settlement separate when there is no actual work in the final short month", () => {
+    const previous = {
+      legalFrameNumerator: 40 * HOUR * 30,
+      actualSeconds: 200 * HOUR,
+      leaveSeconds: 0,
+      legalFrameSeconds: Math.floor((40 * HOUR * 30) / 7),
+      contractSeconds: 160 * HOUR,
+      overtimeSeconds: 0,
+    };
+    const result = calc({
+      period: periodOf(2026, 5, 0),
+      profile: LARGE,
+      dayContext: calendar({}, null),
+      workSystem: {
+        kind: "flex",
+        settlement: { months: 2, index: 1, prior: [previous] },
+        frameBasis: "statutory",
+        contractSeconds: Math.floor((160 * HOUR) / 31),
+        activeCalendarDays: 1,
+        averageCalendarDays: 31,
+      },
+      punches: [],
+    });
+    expect(result.totals.overtimeSeconds).toBe(200 * HOUR - Math.floor((40 * HOUR * 31) / 7));
+    expect(result.totals.statutorySeconds).toBe(0);
+    expect(result.totals.deferredOvertimeSeconds).toBe(result.totals.overtimeSeconds);
+  });
+});

@@ -18,6 +18,8 @@ import {
   type SpecialClauseActivation,
   type SpecialClauseAssessment,
 } from "./special-clause-activation.ts";
+import { workplaceEmploymentPeriods } from "./workplace-employment-periods.ts";
+import { createWorkplaceOvertimeReview } from "./workplace-overtime-review.ts";
 
 type Profile = { sme: boolean; specialMeasureWorkplace: boolean };
 type ClosingOvertimeContext = {
@@ -36,13 +38,13 @@ type ClosingOvertimeContext = {
 
 /** Read and assess evidence only. The caller owns authorization, activation association, snapshots and commit. */
 export function createClosingOvertimeReview(
-  deps: Pick<AttendanceDeps, "clock" | "time">,
+  deps: Pick<AttendanceDeps, "clock" | "time" | "uow" | "operationRules">,
   reports: (actor: Actor, input: ReportInput) => Promise<MonthlyAttendance>,
   overtimeRules: (profile: Profile) => OvertimeLimitRuleProvider,
 ) {
   const now = () => P.Timestamp.of(deps.clock.now());
   return async (
-    tx: Pick<AttendanceUnitOfWork, "overtimeAgreements" | "agreementConditions">,
+    tx: Pick<AttendanceUnitOfWork, "overtimeAgreements" | "agreementConditions" | "employmentHistories">,
     actor: Actor,
     context: ClosingOvertimeContext,
   ) => {
@@ -52,6 +54,16 @@ export function createClosingOvertimeReview(
     const knownIssues: string[] = [];
     const agreements = await tx.overtimeAgreements.listByWorkplace(t, workplace.id);
     const offset = deps.time.offsetAt(now().value, workplace.timeZone.value);
+    const companyFindings = await createWorkplaceOvertimeReview(deps, reports)(
+      actor,
+      { employeeId: employee.id.value, workplaceId: workplace.id.value, month: month.value },
+      report,
+      input.laborHistoryReference,
+    );
+    knownIssues.push(...companyFindings.map((finding) => finding.code));
+    if (companyFindings.length && !reviewed) throw new P.ConflictError("overtime_limit_review_required");
+    const employment = await tx.employmentHistories.findByEmployee(t, employee.id);
+    const workplacePeriods = employment ? workplaceEmploymentPeriods(employee, employment, workplace.id) : [];
     let specialClauseAssessment: SpecialClauseAssessment | null = null;
     const agreement = agreements.find((a) => a.filedOn && a.covers(range.start) && a.covers(range.end));
     if ((report.totals.overtimeSeconds || report.totals.legalHolidaySeconds) && !agreement)
@@ -100,12 +112,17 @@ export function createClosingOvertimeReview(
         periodStart: range.start.value,
         days,
         useSpecialDaily: activation !== undefined,
+        dailyOvertimeApplicable: report.workSystem !== "flex",
+        periodOvertimeSeconds: report.totals.overtimeSeconds,
       });
       knownIssues.push(...conditionFindings.map((f) => f.code));
       if (conditionFindings.length && !reviewed) throw new P.ConflictError("agreement_conditions_review_required");
     }
     if (agreement) {
       if (
+        (report.workSystem === "flex" &&
+          report.totals.overtimeSeconds > 0 &&
+          agreement.filedOn!.value > range.start.value) ||
         report.days.some(
           (day) => day.date < agreement.filedOn!.value && (day.overtimeSeconds > 0 || day.legalHolidaySeconds > 0),
         )
@@ -128,7 +145,11 @@ export function createClosingOvertimeReview(
         const end = addDays(anniversaryAfterMonths(start, 1), -1);
         let overtimeSeconds = 0,
           legalHolidaySeconds = 0;
-        if (end >= employee.hireDate.value && (!employee.retireDate || start <= employee.retireDate.value)) {
+        if (
+          end >= employee.hireDate.value &&
+          (!employee.retireDate || start <= employee.retireDate.value) &&
+          workplacePeriods.some((period) => period.start <= end && period.end >= start)
+        ) {
           const m = A.PayrollMonth.containing(P.CalendarDate.of(end), closingDay);
           const r = m.equals(month)
             ? report
@@ -140,18 +161,26 @@ export function createClosingOvertimeReview(
           overtimeSeconds = r.totals.overtimeSeconds;
           legalHolidaySeconds = r.totals.legalHolidaySeconds;
           if (start >= agreement.periodStart.value) {
-            let monthOvertime = 0;
-            for (const day of r.days) {
-              monthOvertime += day.overtimeSeconds;
-              yearOvertime += day.overtimeSeconds;
-              if (
-                start === range.start.value &&
-                firstMonthlyExcessPeriod === undefined &&
-                monthOvertime > agreement.limits.generalMonthly.seconds
-              )
-                firstMonthlyExcessPeriod = excessPeriod(day);
-              if (firstAnnualExcessPeriod === undefined && yearOvertime > agreement.limits.generalAnnual.seconds)
-                firstAnnualExcessPeriod = excessPeriod(day);
+            if (r.workSystem === "flex") {
+              yearOvertime += overtimeSeconds;
+              if (start === range.start.value && overtimeSeconds > agreement.limits.generalMonthly.seconds)
+                firstMonthlyExcessPeriod = { start, end };
+              if (!firstAnnualExcessPeriod && yearOvertime > agreement.limits.generalAnnual.seconds)
+                firstAnnualExcessPeriod = { start, end };
+            } else {
+              let monthOvertime = 0;
+              for (const day of r.days) {
+                monthOvertime += day.overtimeSeconds;
+                yearOvertime += day.overtimeSeconds;
+                if (
+                  start === range.start.value &&
+                  firstMonthlyExcessPeriod === undefined &&
+                  monthOvertime > agreement.limits.generalMonthly.seconds
+                )
+                  firstMonthlyExcessPeriod = excessPeriod(day);
+                if (firstAnnualExcessPeriod === undefined && yearOvertime > agreement.limits.generalAnnual.seconds)
+                  firstAnnualExcessPeriod = excessPeriod(day);
+              }
             }
           }
         }

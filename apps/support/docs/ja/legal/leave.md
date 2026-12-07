@@ -43,7 +43,7 @@ Kumibaseは対象日の協定参照、年起算、1日相当の換算時間と�
 
 | 制度 | 主な一次資料 | Kumibaseの範囲 |
 | --- | --- | --- |
-| 産前産後休業 | [労基法65条](https://www.mhlw.go.jp/web/t_doc?dataId=73022000&dataType=0) | 資格・期間等を会社が確認したうえで別記録。対象者の個別時間規制の自動適用とは別 |
+| 産前産後休業 | [労基法65条](https://www.mhlw.go.jp/web/t_doc?dataId=73022000&dataType=0) | 予定日・出生日から期間を算出し、確認済みの申出・医師判断を記録。個別の就業制限は別に登録 |
 | 生理休暇 | 同法68条 | 年休を自動消費させず別記録。有給無給等を会社規程で確認 |
 | 育児・出生時育児・介護休業 | [育児・介護休業法と通達](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000130583.html) | 別の休業記録。資格・延長・分割・給付等の完全な自動認定はしない |
 | 子の看護等休暇 | [厚生労働省の制度説明](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/nursing/) | 2025年4月の対象拡大等を会社が確認。年休と別管理 |

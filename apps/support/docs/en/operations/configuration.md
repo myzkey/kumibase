@@ -33,6 +33,8 @@ This is an HTTP adapter contract for your SMTP/provider, not a universal direct 
 
 Configure `KUMIBASE_AUDIT_ALERT_EMAIL` and email. Maintenance seals/verifies audit chains, detects unsealed backlog and suppresses duplicate alerts. Monitor logs if mail fails. These alerts concern audit integrity, not Article 36 forecasts.
 
+When updates or maintenance seal concurrently, a conditional head update and event seals commit together. D1 uses [atomic batch commit/rollback](https://developers.cloudflare.com/d1/worker-api/d1-database/#batch). Conflicts involving progress by another sealer reread the head and retry with increasing delays. Conflicts without head progress fail after 20 attempts by default; other database failures also remain errors. Unsealed originals remain available for subsequent maintenance and integrity checks. Do not delete audit records or manually rewind the head to suppress an error.
+
 ## Workers R2 storage
 
 Connect a private R2 bucket through the `LOGS` binding to store audit archives and HTTP/scheduled execution summaries. It is a binding, not a string environment variable/public URL. Configure your bucket in `apps/kumibase/wrangler.jsonc`:

@@ -95,6 +95,8 @@ import type {
   EmployeeLeaveParams,
   EmployeeRetention200,
   EmployeeRetentionHeaders,
+  EmployeeWorkProtection,
+  EmployeeWorkProtectionHeaders,
   EmployeesHeaders,
   Employment,
   EmploymentHeaders,
@@ -204,6 +206,11 @@ import type {
   RevokeIntegrationTokenHeaders,
   SaveAgreementConditionsBody,
   SaveAgreementConditionsHeaders,
+  SaveEmployeeRetirement200,
+  SaveEmployeeRetirementBody,
+  SaveEmployeeRetirementHeaders,
+  SaveEmployeeWorkProtectionBody,
+  SaveEmployeeWorkProtectionHeaders,
   SaveFlexPeriodConditionsBody,
   SaveFlexPeriodConditionsHeaders,
   SaveFlexPeriodConditionsParams,
@@ -2778,6 +2785,83 @@ export const monthlyReport = async (id: string,
     method: 'GET',
     headers: getHeaders(headers, options?.headers)
 
+  }
+);}
+
+
+
+export const getSaveEmployeeRetirementUrl = (id: string,) => {
+
+
+
+
+  return `/api/attendance/employees/${encodeURIComponent(String(id))}/retirement`
+}
+
+/**
+ * @summary 退職日を理由・期待版付きで記録
+ */
+export const saveEmployeeRetirement = async (id: string,
+    saveEmployeeRetirementBody: SaveEmployeeRetirementBody,
+    headers?: SaveEmployeeRetirementHeaders, options?: Parameters<typeof customFetch>[1]): Promise<SaveEmployeeRetirement200> => {
+
+  return customFetch<SaveEmployeeRetirement200>(getSaveEmployeeRetirementUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, headers, options?.headers),
+    body: JSON.stringify(saveEmployeeRetirementBody)
+  }
+);}
+
+
+
+export const getEmployeeWorkProtectionUrl = (id: string,) => {
+
+
+
+
+  return `/api/attendance/employees/${encodeURIComponent(String(id))}/work-protection`
+}
+
+/**
+ * @summary 個別就業制限と産休条件（労務・本人のみ）
+ */
+export const employeeWorkProtection = async (id: string,
+    headers?: EmployeeWorkProtectionHeaders, options?: Parameters<typeof customFetch>[1]): Promise<EmployeeWorkProtection> => {
+
+  return customFetch<EmployeeWorkProtection>(getEmployeeWorkProtectionUrl(id),
+  {
+    ...options,
+    method: 'GET',
+    headers: getHeaders(headers, options?.headers)
+
+  }
+);}
+
+
+
+export const getSaveEmployeeWorkProtectionUrl = (id: string,) => {
+
+
+
+
+  return `/api/attendance/employees/${encodeURIComponent(String(id))}/work-protection`
+}
+
+/**
+ * @summary 個別就業制限と産休条件を履歴付きで記録
+ */
+export const saveEmployeeWorkProtection = async (id: string,
+    saveEmployeeWorkProtectionBody: SaveEmployeeWorkProtectionBody,
+    headers?: SaveEmployeeWorkProtectionHeaders, options?: Parameters<typeof customFetch>[1]): Promise<EmployeeWorkProtection> => {
+
+  return customFetch<EmployeeWorkProtection>(getSaveEmployeeWorkProtectionUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, headers, options?.headers),
+    body: JSON.stringify(saveEmployeeWorkProtectionBody)
   }
 );}
 

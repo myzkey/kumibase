@@ -1,4 +1,5 @@
 import {
+  flexAbsenceTreatment,
   AbsenceRecord,
   AbsenceRecordId,
   type AbsenceRepository,
@@ -40,6 +41,7 @@ export function absenceRepository(c: RepositoryContext): AbsenceRepository {
           secondsPerDay: numOrNull(r, "seconds_per_day"),
           policy: {
             kind: str(policy, "kind"),
+            contractTreatment: policy.contractTreatment == null ? null : flexAbsenceTreatment(policy.contractTreatment),
             attendanceTreatment,
             paid: policy.paid,
             reference: str(policy, "reference"),

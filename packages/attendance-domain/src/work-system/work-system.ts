@@ -3,7 +3,7 @@ import {
   AuditAction,
   AuditData,
   AuditSubject,
-  type CalendarDate,
+  CalendarDate,
   EffectiveHistory,
   type TenantId,
   type Timestamp,
@@ -29,6 +29,9 @@ export type FlexOperationReview = {
   rulesReference: string;
   autonomousStartEnd: true;
   noCarry: true;
+  settlementAnchorDate?: string | undefined;
+  agreementFiledOn?: string | undefined;
+  partialPeriodMethod?: "calendar_days" | undefined;
 };
 export function flexOperationReview(value: unknown): FlexOperationReview {
   if (
@@ -44,7 +47,24 @@ export function flexOperationReview(value: unknown): FlexOperationReview {
     throw new ValidationError("flex_operation_review_required");
   if (typeof value.agreementReference !== "string" || typeof value.rulesReference !== "string")
     throw new ValidationError("flex_operation_review_required");
+  const extras: { settlementAnchorDate?: string; agreementFiledOn?: string; partialPeriodMethod?: "calendar_days" } =
+    {};
+  if ("settlementAnchorDate" in value && value.settlementAnchorDate !== undefined) {
+    if (typeof value.settlementAnchorDate !== "string") throw new ValidationError("invalid_flex_operation_review");
+    extras.settlementAnchorDate = CalendarDate.of(value.settlementAnchorDate).value;
+  }
+  if ("agreementFiledOn" in value && value.agreementFiledOn !== undefined) {
+    if (typeof value.agreementFiledOn !== "string") throw new ValidationError("invalid_flex_operation_review");
+    extras.agreementFiledOn = CalendarDate.of(value.agreementFiledOn).value;
+  }
+  if ("partialPeriodMethod" in value && value.partialPeriodMethod !== undefined) {
+    if (value.partialPeriodMethod !== "calendar_days") throw new ValidationError("invalid_flex_operation_review");
+    extras.partialPeriodMethod = "calendar_days";
+  }
+  if (extras.agreementFiledOn && extras.settlementAnchorDate && extras.agreementFiledOn > extras.settlementAnchorDate)
+    throw new ValidationError("invalid_flex_operation_review");
   return Object.freeze({
+    ...extras,
     agreementReference: requireText(value.agreementReference, "flex_agreement_reference", 1000),
     rulesReference: requireText(value.rulesReference, "flex_rules_reference", 1000),
     autonomousStartEnd: true,

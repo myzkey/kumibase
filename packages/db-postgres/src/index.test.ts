@@ -122,6 +122,7 @@ describe.skipIf(!bin)("PostgreSQL の RLS(ADR-0004)", () => {
         "webhook_deliveries",
         "webhook_attempts",
         "flex_period_conditions",
+        "work_protections",
         "absence_records",
         "future_setting_revisions",
         "agreement_conditions",

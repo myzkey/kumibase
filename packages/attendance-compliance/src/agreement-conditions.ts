@@ -33,6 +33,9 @@ export type EvaluateAgreementConditionsParams = {
   periodStart: string;
   days: readonly AgreementDayFigures[];
   useSpecialDaily?: boolean;
+  /** Flex has monthly/annual overtime, not daily statutory extension. Holiday conditions still apply. */
+  dailyOvertimeApplicable?: boolean;
+  periodOvertimeSeconds?: number;
 };
 const fail = (field: string): never => {
   throw new RangeError(`invalid agreement conditions: ${field}`);
@@ -115,11 +118,29 @@ function union(intervals: readonly AgreementTimeWindow[]): AgreementTimeWindow[]
 
 /** Checks recorded work against company conditions; it neither authorises a special clause nor assesses statutory caps. */
 export function evaluateAgreementConditions(input: EvaluateAgreementConditionsParams): AgreementConditionFinding[] {
-  object(input, ["conditions", "employeeId", "periodStart", "days", "useSpecialDaily"], "evaluation");
+  object(
+    input,
+    [
+      "conditions",
+      "employeeId",
+      "periodStart",
+      "days",
+      "useSpecialDaily",
+      "dailyOvertimeApplicable",
+      "periodOvertimeSeconds",
+    ],
+    "evaluation",
+  );
   const conditions = validateAgreementConditions(input.conditions),
     employeeId = uuid(input.employeeId);
   if (typeof input.periodStart !== "string" || !isValidLocalDate(input.periodStart)) return fail("periodStart");
   if (input.useSpecialDaily !== undefined && typeof input.useSpecialDaily !== "boolean") return fail("useSpecialDaily");
+  if (input.dailyOvertimeApplicable !== undefined && typeof input.dailyOvertimeApplicable !== "boolean")
+    return fail("dailyOvertimeApplicable");
+  const periodOvertime =
+    input.periodOvertimeSeconds === undefined
+      ? 0
+      : integer(input.periodOvertimeSeconds, 0, 93 * 86400, "periodOvertimeSeconds");
   const end = anniversaryAfterMonths(input.periodStart, 1);
   if (!Array.isArray(input.days)) return fail("days");
   const days = input.days
@@ -147,14 +168,14 @@ export function evaluateAgreementConditions(input: EvaluateAgreementConditionsPa
   if (
     conditions.employeeIds !== null &&
     !conditions.employeeIds.includes(employeeId) &&
-    days.some((d) => d.overtimeSeconds > 0 || d.holidayIntervals.length > 0)
+    (periodOvertime > 0 || days.some((d) => d.overtimeSeconds > 0 || d.holidayIntervals.length > 0))
   )
     finding("agreement_employee_not_covered", { employeeId });
   const special = input.useSpecialDaily === true && conditions.specialDailyOvertimeSeconds !== null;
   const dailyLimit = special ? conditions.specialDailyOvertimeSeconds : conditions.generalDailyOvertimeSeconds;
   let holidayDays = 0;
   for (const day of days) {
-    if (day.overtimeSeconds > dailyLimit)
+    if (input.dailyOvertimeApplicable !== false && day.overtimeSeconds > dailyLimit)
       finding("daily_over_agreement", {
         date: day.date,
         overtimeSeconds: day.overtimeSeconds,

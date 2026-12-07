@@ -1,5 +1,6 @@
 import type {
   FlexPeriodConditionsRepository,
+  WorkProtectionRepository,
   AbsenceRepository,
   AgreementConditionsRepository,
   AttendanceAssignmentRepository,
@@ -28,6 +29,7 @@ export interface AttendanceUnitOfWork extends UnitOfWork {
   readonly shifts: ShiftAssignmentRepository;
   readonly punches: PunchEventRepository;
   readonly requests: AttendanceRequestRepository;
+  readonly workProtections: WorkProtectionRepository;
   readonly flexPeriodConditions: FlexPeriodConditionsRepository;
   readonly absences: AbsenceRepository;
   readonly leaveGrants: LeaveGrantRepository;

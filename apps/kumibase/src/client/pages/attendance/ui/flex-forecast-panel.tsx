@@ -140,6 +140,10 @@ export function FlexForecastPanel({
                   <dd>{duration(forecast.futurePaidLeaveSeconds)}</dd>
                 </div>
                 <div>
+                  <dt>{t("休業による契約の充足時間")}</dt>
+                  <dd>{duration(forecast.contractCreditSeconds + forecast.futureContractCreditSeconds)}</dd>
+                </div>
+                <div>
                   <dt>{t("法定内の契約超過見込み")}</dt>
                   <dd>{duration(forecast.projectedContractExcessSeconds)}</dd>
                 </div>

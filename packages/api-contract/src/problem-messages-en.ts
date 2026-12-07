@@ -2,6 +2,32 @@ import type { ProblemCode } from "./problem-messages.ts";
 
 /** Public English explanations. Keep the same codes as problem-messages.ts; never expose exception text. */
 export const problemMessagesEn = {
+  retirement_future_records:
+    "Resolve work records, annual-leave reservations and pending requests after the retirement date first. Actual records are never deleted automatically.",
+  retirement_period_requires_review:
+    "A retirement-date change affecting more than two years of past periods requires a controlled review of historical closings.",
+
+  invalid_flex_operation_review: "Check the settlement anchor, filing date and partial employment proration method.",
+  flex_multimonth_review_required:
+    "Record the settlement anchor and agreement filing date for a two- or three-month settlement.",
+  flex_anchor_not_period_start: "The settlement anchor must be the first day of a payroll month.",
+  flex_agreement_filing_in_future: "The flex agreement filing date must be an actual filing date, not a future date.",
+  workplace_multiple_segments_require_review:
+    "Returning to the same workplace within one payroll month needs separate segment settlements and is outside automatic settlement.",
+  workplace_transfer_requires_flex_review:
+    "This transfer workflow supports reviewed flex. Fixed-hour or other transfers require a separate review of combined weekly work.",
+  workplace_transfer_requires_matching_periods:
+    "Both workplaces must use the same payroll closing day and week start. Different boundaries need a separate settlement review.",
+
+  invalid_work_protection:
+    "Check the restriction periods, eligibility, request dates, maternity dates and medical confirmation.",
+  invalid_work_protection_reference: "Enter the reference for the reviewed individual conditions.",
+  work_protection_future_evidence:
+    "Birth, request and medical confirmation dates must be actual dates already confirmed.",
+  work_protection_period_limit: "Change working restrictions for no more than 36 payroll periods at a time.",
+  managed_maternity_absence:
+    "This absence is linked to maternity conditions. Change its period under individual work protection and maternity conditions.",
+
   invalid_flex_period_conditions:
     "Specify consecutive periods covering the entire settlement period, daily standard hours and an agreed contract total between 0 and 160 hours.",
   invalid_flex_period_reference: "Enter the reference for the agreed working conditions.",
@@ -26,7 +52,8 @@ export const problemMessagesEn = {
 
   flex_one_month_required:
     "Only one-month flex settlement with the 40-hour weekly statutory calendar frame is supported.",
-  flex_contract_profile_required: "Set a constant monthly contract greater than zero and no more than 160 hours.",
+  flex_contract_profile_required:
+    "Set the total contract for the settlement above zero and no more than 160 hours multiplied by the settlement months.",
   flex_operation_review_required:
     "Confirm the flex agreement, work rules, employee control of start/end times and no shortage carry-over.",
   flex_partial_period_requires_review:

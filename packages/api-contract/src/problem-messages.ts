@@ -1,5 +1,27 @@
 /** API と画面で共有する、公開してよい説明。例外の message や入力値は使わない。 */
 export const problemMessages = {
+  retirement_future_records:
+    "退職日より後の勤務記録・年休予約・未承認申請を先に確認・訂正してください。実績を自動で消すことはできません。",
+  retirement_period_requires_review:
+    "2年を超える過去の退職日の登録・変更は、確定済み履歴を含めて管理された移行で確認してください。",
+
+  invalid_flex_operation_review: "清算の起算日・届出日・途中入退社の按分方式を確認してください。",
+  flex_multimonth_review_required: "2〜3か月の清算には、清算の起算日と労使協定の届出日を記録してください。",
+  flex_anchor_not_period_start: "清算の起算日は給与月度の初日を指定してください。",
+  flex_agreement_filing_in_future: "フレックス労使協定の届出日は、実際に届出済みの日付を指定してください。",
+  workplace_multiple_segments_require_review:
+    "同じ給与月度内の同一事業場への再異動は、複数区間の清算が必要です。この自動清算の対象外です。",
+  workplace_transfer_requires_flex_review:
+    "この異動処理は確認済みのフレックスに対応しています。固定時間制等の異動は週の労働時間の通算を別途確認してください。",
+  workplace_transfer_requires_matching_periods:
+    "異動前後で給与締め日と週の起算曜日を一致させてください。異なる期間の異動は別途清算の確認が必要です。",
+
+  invalid_work_protection: "就業制限の期間・対象者・申出日、産休と医師確認の条件を確認してください。",
+  invalid_work_protection_reference: "個別条件の根拠・確認資料の参照を入力してください。",
+  work_protection_future_evidence: "出生日・申出日・医師確認日は実際に確認した日付を指定してください。",
+  work_protection_period_limit: "一度に変更する就業制限は36給与月以内に分けて登録してください。",
+  managed_maternity_absence: "産休条件から連動した休業です。個別就業制限・産休条件で期間を変更してください。",
+
   invalid_flex_period_conditions:
     "清算期間全体を隙間なくカバーする期間・標準時間と、合意済み契約時間（0〜160時間）を指定してください。",
   invalid_flex_period_reference: "合意した勤務条件の根拠・参照を入力してください。",
@@ -22,8 +44,8 @@ export const problemMessages = {
   webhook_delivery_not_found: "Webhookの配信履歴が見つかりません。",
   integration_rate_limited: "外部APIの利用回数が上限に達しました。次の分に再試行してください。",
 
-  flex_one_month_required: "1か月清算・週40時間と暦日数による法定総枠のみ対応しています。",
-  flex_contract_profile_required: "清算期間ごとに一定の契約時間を、0時間超・160時間以下で設定してください。",
+  flex_one_month_required: "この構成では週40時間の法定総枠と、運用設定で許可された清算月数を指定してください。",
+  flex_contract_profile_required: "清算期間全体の契約時間を、0時間超・160時間×清算月数以下で設定してください。",
   flex_operation_review_required:
     "フレックスの労使協定と就業規則、本人による始業・終業の決定、不足時間の繰越なしを確認してください。",
   flex_partial_period_requires_review:

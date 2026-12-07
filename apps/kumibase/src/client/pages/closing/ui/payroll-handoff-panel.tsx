@@ -154,6 +154,21 @@ export function PayrollHandoffPanel({
                   })}
                 </p>
                 <h4>{t("修正前の年休以外の休業")}</h4>
+                {(r.beforeFlex || r.afterFlex) && (
+                  <p>
+                    {t(
+                      "フレックス清算差分（秒）：不足 {{value1}}、法定内超過 {{value2}}、過去月由来の時間外 {{value3}}",
+                      {
+                        value1: (r.afterFlex?.shortageSeconds ?? 0) - (r.beforeFlex?.shortageSeconds ?? 0),
+                        value2:
+                          (r.afterFlex?.withinStatutoryExcessSeconds ?? 0) -
+                          (r.beforeFlex?.withinStatutoryExcessSeconds ?? 0),
+                        value3:
+                          (r.afterFlex?.deferredOvertimeSeconds ?? 0) - (r.beforeFlex?.deferredOvertimeSeconds ?? 0),
+                      },
+                    )}
+                  </p>
+                )}
                 {r.beforeAbsences.map((a) => (
                   <p key={a.id}>
                     {a.start}〜{a.end} ／ {a.kind} ／ {a.paid ? t("有給") : t("無給")} ／{" "}

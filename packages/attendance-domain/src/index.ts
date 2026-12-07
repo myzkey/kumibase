@@ -26,3 +26,6 @@ export * from "./closing/calculation-manifest.ts";
 export type { FutureSettingCorrection } from "./shared/future-setting-correction.ts";
 
 export * from "./overtime-agreement/agreement-conditions.ts";
+export * from "./leave/work-protection.ts";
+export * from "./leave/work-protection-assessment.ts";
+export * from "./work-system/flex-settlement.ts";

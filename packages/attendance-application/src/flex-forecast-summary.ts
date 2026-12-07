@@ -4,6 +4,7 @@ import * as P from "@kumibase/platform-domain";
 
 import type { AttendanceDeps } from "./attendance.ts";
 import type { ReportInput } from "./operations.ts";
+import { workplaceEmploymentPeriods } from "./workplace-employment-periods.ts";
 
 export type FlexForecastContext = {
   employee: P.Employee;
@@ -22,6 +23,7 @@ type Forecast = {
   projectedShortageSeconds: number;
 };
 type Summary = {
+  workplaces?: { workplaceId: string; workplaceName: string }[];
   employeeId: string;
   employeeCode: string;
   employeeName: string;
@@ -73,7 +75,13 @@ export function createFlexForecastSummary(
       const employment = await tx.employmentHistories.findByEmployee(tenant, id);
       if (!employment) return;
       const anchor = P.CalendarDate.of(`${month.value}-01`);
-      const candidates = [];
+      const candidates: {
+        workplace: P.Workplace;
+        rule: A.WorkRule | null;
+        terms: A.WorkRuleTerms | null | undefined;
+        period: ReturnType<A.PayrollMonth["period"]>;
+        reference: P.CalendarDate;
+      }[] = [];
       let activeInPeriod = false;
       let knownPeriod = false;
       for (const wid of new Set(employment.history.entries.map((entry) => entry.value.workplaceId.value))) {
@@ -89,77 +97,106 @@ export function createFlexForecastSummary(
         )
           continue;
         activeInPeriod = true;
-        const reference = employee.hireDate.isAfter(period.start) ? employee.hireDate : period.start;
-        if (employment.termsOn(reference)?.workplaceId.equals(workplace.id))
+        const owned = workplaceEmploymentPeriods(employee, employment, workplace.id).find(
+          (span) => span.start <= period.end.value && span.end >= period.start.value,
+        );
+        if (owned) {
+          const reference = P.CalendarDate.of(owned.start > period.start.value ? owned.start : period.start.value);
           candidates.push({ workplace, rule, terms, period, reference });
+        }
       }
       if (!activeInPeriod && knownPeriod) {
         row.status = "not_active";
         row.reasonCode = "employee_not_active_in_period";
         return;
       }
-      if (candidates.length !== 1) {
-        if (candidates.length > 1) {
-          row.status = "review_required";
-          row.reasonCode = "workplace_change_requires_split";
+      const evaluateCandidate = async (candidate: (typeof candidates)[number]): Promise<Summary> => {
+        const target: Summary = { ...row };
+        const { workplace, rule, terms, period, reference } = candidate;
+        target.workplaceId = workplace.id.value;
+        target.workplaceName = workplace.name.value;
+        target.period = { start: period.start.value, end: period.end.value };
+        if (!terms || !rule) {
+          target.reasonCode = "calendar_not_configured";
+          return target;
         }
-        return;
-      }
-      const { workplace, rule, terms, period, reference } = candidates[0]!;
-      row.workplaceId = workplace.id.value;
-      row.workplaceName = workplace.name.value;
-      row.period = { start: period.start.value, end: period.end.value };
-      if (!terms || !rule) {
-        row.reasonCode = "calendar_not_configured";
-        return;
-      }
-      const assignment = await tx.attendanceAssignments.findByEmployee(tenant, id);
-      const assigned = assignment?.termsOn(reference);
-      const system = assigned ? await tx.workSystems.findById(tenant, assigned.workSystemId) : null;
-      const definition = system?.definitionOn(reference);
-      if (!definition || !assignment || !system) return;
-      row.workSystem = definition.kind.value;
-      if (definition.kind.value !== "flex") {
-        row.status = "unsupported";
-        row.reasonCode = "flex_forecast_not_flex";
-        return;
-      }
-      try {
-        const forecast = await evaluate(
-          actor,
-          {
-            employeeId: id.value,
-            workplaceId: workplace.id.value,
-            month: month.value,
-          },
-          { employee, workplace, rule, assignment, system },
-        );
-        row.status = forecast.status;
-        row.reasonCode = null;
-        row.period = forecast.period;
-        row.asOf = forecast.asOf;
-        row.actualSeconds = forecast.actualSeconds;
-        row.projectedOvertimeSeconds = forecast.projectedOvertimeSeconds;
-        row.projectedShortageSeconds = forecast.projectedShortageSeconds;
-      } catch (error) {
-        if (
-          !(error instanceof P.ValidationError || error instanceof P.ConflictError || error instanceof P.NotFoundError)
-        )
-          throw error;
-        if (error.code === "calculation_inputs_changed") throw error;
-        row.status =
-          error.code === "flex_forecast_period_not_started"
-            ? "not_started"
-            : [
-                  "calendar_not_configured",
-                  "attendance_not_configured",
-                  "attendance_not_effective",
-                  "work_rule_not_effective",
-                  "work_system_not_effective",
-                ].includes(error.code)
-              ? "unconfigured"
-              : "review_required";
-        row.reasonCode = error.code;
+        const assignment = await tx.attendanceAssignments.findByEmployee(tenant, id);
+        const assigned = assignment?.termsOn(reference);
+        const system = assigned ? await tx.workSystems.findById(tenant, assigned.workSystemId) : null;
+        const definition = system?.definitionOn(reference);
+        if (!definition || !assignment || !system) return target;
+        target.workSystem = definition.kind.value;
+        if (definition.kind.value !== "flex") {
+          target.status = "unsupported";
+          target.reasonCode = "flex_forecast_not_flex";
+          return target;
+        }
+        try {
+          const forecast = await evaluate(
+            actor,
+            {
+              employeeId: id.value,
+              workplaceId: workplace.id.value,
+              month: month.value,
+            },
+            { employee, workplace, rule, assignment, system },
+          );
+          target.status = forecast.status;
+          target.reasonCode = null;
+          target.period = forecast.period;
+          target.asOf = forecast.asOf;
+          target.actualSeconds = forecast.actualSeconds;
+          target.projectedOvertimeSeconds = forecast.projectedOvertimeSeconds;
+          target.projectedShortageSeconds = forecast.projectedShortageSeconds;
+        } catch (error) {
+          if (
+            !(
+              error instanceof P.ValidationError ||
+              error instanceof P.ConflictError ||
+              error instanceof P.NotFoundError
+            )
+          )
+            throw error;
+          if (error.code === "calculation_inputs_changed") throw error;
+          target.status =
+            error.code === "flex_forecast_period_not_started"
+              ? "not_started"
+              : [
+                    "calendar_not_configured",
+                    "attendance_not_configured",
+                    "attendance_not_effective",
+                    "work_rule_not_effective",
+                    "work_system_not_effective",
+                  ].includes(error.code)
+                ? "unconfigured"
+                : "review_required";
+          target.reasonCode = error.code;
+        }
+        return target;
+      };
+      const results: Summary[] = [];
+      for (const candidate of candidates) results.push(await evaluateCandidate(candidate));
+      if (results.length === 0) return;
+      const unavailable = results.find((result) => result.status !== "ready" && result.status !== "provisional");
+      Object.assign(row, unavailable ?? results[0]);
+      if (results.length > 1) {
+        row.workplaces = results
+          .filter((result) => result.workplaceId !== null)
+          .map((result) => ({ workplaceId: result.workplaceId!, workplaceName: result.workplaceName! }));
+        row.workplaceName = row.workplaces.map((result) => result.workplaceName).join(" / ");
+        if (!unavailable) {
+          row.status = results.some((result) => result.status === "provisional") ? "provisional" : "ready";
+          row.actualSeconds = results.reduce((sum, result) => sum + result.actualSeconds!, 0);
+          row.projectedOvertimeSeconds = results.reduce((sum, result) => sum + result.projectedOvertimeSeconds!, 0);
+          row.projectedShortageSeconds = results.reduce((sum, result) => sum + result.projectedShortageSeconds!, 0);
+          row.period = {
+            start: results.map((result) => result.period!.start).toSorted()[0]!,
+            end: results
+              .map((result) => result.period!.end)
+              .toSorted()
+              .at(-1)!,
+          };
+        }
       }
     };
     await calculate();

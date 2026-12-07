@@ -149,7 +149,7 @@ export const integrationRoutes = {
       query: period,
       body: body(
         z.strictObject({
-          plans: z.array(z.strictObject({ date: s.date, seconds: z.number().int().min(0).max(86400) })).max(31),
+          plans: z.array(z.strictObject({ date: s.date, seconds: z.number().int().min(0).max(86400) })).max(93),
         }),
       ),
     },

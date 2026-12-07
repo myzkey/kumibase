@@ -51,7 +51,7 @@ describe("bilingual source coverage", () => {
         .map((file) => file.slice(dir.length + 1))
         .toSorted((a, b) => a.localeCompare(b));
     expect(pages(enRoot)).toEqual(pages(jaRoot));
-    expect(pages(jaRoot).length).toBe(24);
+    expect(pages(jaRoot).length).toBe(25);
     const urls = (body: string) => [...body.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map((match) => match[1]);
     for (const page of pages(jaRoot)) {
       const ja = readFileSync(join(jaRoot, page), "utf8"),

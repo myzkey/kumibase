@@ -1,6 +1,97 @@
 import { auditMessagesEn } from "./audit-messages-en.ts";
 import type { messagesJa } from "./messages-ja.ts";
 export const messagesEn = {
+  "過去月の労働に由来する清算時の時間外：{{value1}}。当月の実労働へ重ねて加算しません。":
+    "Overtime originating in earlier months, settled now: {{value1}}. It is not added again to this month’s actual work.",
+  " ／ 退職予定": " / Retirement scheduled",
+  "退職日を記録しました。": "Retirement date recorded.",
+  "退職日を登録・訂正": "Register or correct retirement date",
+  退職日設定: "Retirement date settings",
+  "本人の意思・手続と適用日を確認します。退職後の打刻や年休予約が残る場合は保存できません。確定済みの月に影響する変更は先に解除してください。":
+    "Review the employee request, procedure and effective date. Work records or annual-leave reservations after retirement must be resolved first. Reopen affected closed months before changing the date.",
+  "退職の申出・適用日の確認資料": "Evidence for the retirement request and effective date",
+  退職日を保存: "Save retirement date",
+
+  フレックスタイム制: "Flex time",
+  "フレックス清算差分（秒）：不足 {{value1}}、法定内超過 {{value2}}、過去月由来の時間外 {{value3}}":
+    "Flex settlement change (seconds): shortage {{value1}}, within-statutory excess {{value2}}, overtime from prior months {{value3}}",
+
+  "1〜3か月の清算に対応します。契約時間・標準時間・清算の起算日を協定と照合してください。1か月を超える清算には労使協定の届出日が必要です。時間不足の翌清算期間への繰越は行いません。":
+    "Settlement periods of one to three months are supported. Verify the contract total, standard day and anchor against the agreement. Multi-month settlements require a filing date. Shortage is not carried into the next settlement.",
+  清算期間の月数: "Settlement months",
+  清算期間の起算日: "Settlement anchor date",
+  "給与月度の初日を指定します。入社日によって起算日をずらしません。":
+    "Use the first day of a payroll month. Hiring dates do not reset the agreed anchor.",
+  フレックス労使協定の届出日: "Flex agreement filing date",
+  "途中入退社の契約時間を在籍暦日数で按分する会社規程を確認しました。未選択の場合は月ごとの個別条件を登録します。":
+    "Company rules prorate the contract by active calendar days for partial employment. Otherwise, record reviewed monthly individual conditions.",
+  "固定時間制または対応範囲内のフレックスで運用し、妊産婦・育児・介護の個別条件は登録する。管理監督者・裁量・みなし・高度プロ・年少者・農林水産等の適用除外の対象者はいない":
+    "Use fixed hours or supported flex, registering individual maternity, childcare and caregiving conditions. No managerial exemptions, discretionary or deemed work, highly skilled professional exemptions, minors, agriculture/fisheries exemptions or similar exclusions apply.",
+
+  全日: "Full day",
+  所定外労働の免除: "Exemption from prescribed overtime",
+  法定時間外労働の禁止: "No statutory overtime",
+  休日労働の禁止: "No statutory holiday work",
+  深夜業の禁止: "No night work",
+  "時間外労働の制限（月24時間・年150時間）": "Overtime limit (24 hours/month, 150 hours/year)",
+  就業禁止期間: "Prohibited work period",
+  妊産婦の保護: "Maternity protection",
+  育児による制限: "Childcare restrictions",
+  介護による制限: "Caregiving restrictions",
+  会社の上乗せ条件: "Additional company conditions",
+  "個別就業制限・産休条件": "Individual work restrictions and maternity conditions",
+  "本人の申出・資格・対象業務を確認して記録します。実際の打刻は残し、違反や判定資料の不足がある場合は締めを保留します。":
+    "Record the reviewed employee request, eligibility and applicable duties. Actual punches are retained; violations or missing assessment evidence prevent closing.",
+  "個別条件は未登録です。": "No individual conditions are registered.",
+  産休の期間: "Maternity leave period",
+  "申出・資格確認・会社規程の根拠": "Request, eligibility and company rule references",
+  "就業制限 {{value1}}": "Work restriction {{value1}}",
+  制限の種類: "Restriction type",
+  制限の根拠区分: "Restriction basis",
+  本人の申出日: "Employee request date",
+  対象の子の生年月日: "Child’s date of birth",
+  年150時間の集計開始日: "Start of the 150-hour annual period",
+  "対象資格・申出書の参照": "Eligibility and request references",
+  この就業制限を外す: "Remove this restriction",
+  就業制限を追加: "Add work restriction",
+  産前産後休業の期間を管理する: "Manage prenatal and postpartum leave dates",
+  "産休・復職の条件": "Maternity leave and return conditions",
+  出産予定日: "Expected birth date",
+  実際の出生日: "Actual birth date",
+  産前休業の申出開始日: "Requested prenatal leave start",
+  産後6週間経過後の早期復職日: "Early return after six postpartum weeks",
+  医師の確認日: "Medical confirmation date",
+  多胎妊娠: "Multiple pregnancy",
+  会社規程上の有給扱い: "Paid under company rules",
+  フレックス契約時間の取扱い: "Flex contract treatment",
+  合意した契約時間を維持: "Keep the agreed contract total",
+  休業の所定時間を契約時間から除外: "Exclude standard absence hours from the contract",
+  休業の所定時間を契約の充足時間へ算入: "Credit standard absence hours toward the contract",
+  医師判断を確認した資料の参照: "Reference for the medical assessment",
+  医師が認めた対象業務の参照: "Reference for medically permitted duties",
+  "診断書の本文や診断名は入力せず、確認済み資料の参照を記録してください。出生日が未確定の期間は予定として扱います。":
+    "Enter references to reviewed documents, not diagnoses or medical document text. Periods based on an unconfirmed birth date are provisional.",
+  個別条件を保存: "Save individual conditions",
+  休業の取得単位: "Absence unit",
+  "1所定日あたりの休業時間（時間）": "Absence hours per scheduled workday",
+  "未確認（フレックスの見込み・締めは保留）": "Not reviewed (flex forecast and closing remain on hold)",
+  休業による契約の充足時間: "Contract credit from nonannual absence",
+  "就業できない期間に実労働があります。労務担当者が事実と対応を確認してください。":
+    "Actual work occurred during a prohibited period. HR must review the facts and response.",
+  "個別の所定外労働制限に抵触する実労働があります。":
+    "Recorded work exceeds an individual restriction on prescribed overtime.",
+  "個別の時間外労働制限に抵触する実労働があります。": "Recorded statutory overtime exceeds an individual restriction.",
+  "個別の休日労働制限に抵触する実労働があります。": "Recorded holiday work conflicts with an individual restriction.",
+  "個別の深夜業制限に抵触する実労働があります。": "Recorded night work conflicts with an individual restriction.",
+  "育児・介護による時間外労働の月24時間制限を超えています。":
+    "Overtime exceeds the 24-hour monthly childcare or caregiving limit.",
+  "育児・介護による時間外労働の年150時間制限を超えています。":
+    "Overtime exceeds the 150-hour annual childcare or caregiving limit.",
+  "個別就業制限の判定に必要な期間配賦・過去実績を確認してください。":
+    "Review the period allocation and historical records needed to assess individual restrictions.",
+  "出産予定日を過ぎています。実際の出生日と産後休業期間を確認してください。":
+    "The expected birth date has passed. Confirm the actual birth date and postpartum leave.",
+
   "個別条件がある日は、その日の標準時間に合わせて実績ペースを補正します。休職中は予測の対象から除きます。":
     "On days with individual conditions, the observed pace is adjusted to that day’s standard hours. Leave of absence is excluded from the forecast.",
   "標準となる1日の時間：{{value1}}": "Standard daily hours: {{value1}}",

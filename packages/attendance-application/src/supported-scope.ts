@@ -32,7 +32,7 @@ export function createSupportedScope(deps: Deps) {
     ]);
     const confirmed =
       latest?.action.value === "attendance_scope.confirm" &&
-      latest.data.value.scopeVersion === 1 &&
+      latest.data.value.scopeVersion === 2 &&
       SCOPE_CONDITIONS.every((k) => latest.data.value[k] === true);
     return {
       workplaceId: id.value,
@@ -96,7 +96,7 @@ export function createSupportedScope(deps: Deps) {
             type: P.AuditAction.of(input.revoke ? "attendance_scope.revoke" : "attendance_scope.confirm"),
             subject: P.AuditSubject.ref("workplace", id),
             occurredAt: at,
-            data: P.AuditData.of({ scopeVersion: 1, reference, ...input.conditions }),
+            data: P.AuditData.of({ scopeVersion: 2, reference, ...input.conditions }),
           },
           actor.auditContext,
         ),

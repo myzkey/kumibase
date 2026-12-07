@@ -25,6 +25,7 @@ export type AttendanceTreatment = "deemed" | "exclude" | "ordinary_absence";
 /** A jurisdiction/organisation rule is injected; paid leave and deemed attendance are independent. */
 export type AbsencePolicy = {
   readonly kind: string;
+  readonly contractTreatment?: "unchanged" | "exclude" | "credit" | null;
   readonly attendanceTreatment: AttendanceTreatment;
   readonly paid: boolean;
   readonly reference: string;
@@ -55,6 +56,11 @@ export class AbsenceRecord extends AggregateRoot {
     return r;
   }
   static reconstitute(input: AbsenceRecordProps): AbsenceRecord {
+    if (
+      input.policy.contractTreatment != null &&
+      !["unchanged", "exclude", "credit"].includes(input.policy.contractTreatment)
+    )
+      throw new ValidationError("invalid_work_protection");
     if (input.end.isBefore(input.start)) throw new ValidationError("invalid_absence_period");
     if (
       input.start.isBefore(input.policy.effectiveFrom) ||

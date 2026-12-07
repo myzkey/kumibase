@@ -19,6 +19,7 @@ import { requireHourlyLeaveConversion } from "./hourly-leave-conversion.ts";
 import { payrollAbsenceFacts } from "./payroll-absence.ts";
 import type { AttendanceUnitOfWork } from "./ports.ts";
 import type { SpecialClauseActivation } from "./special-clause-activation.ts";
+import { workplaceEmploymentPeriods } from "./workplace-employment-periods.ts";
 
 export type ReportInput = { employeeId: string; workplaceId: string; month: string };
 export type MonthlyAttendance = CalculationResult & ReportInput & { isClosed: boolean };
@@ -99,6 +100,7 @@ const absenceDto = (a: A.AbsenceRecord) => ({
   kind: a.policy.kind,
   paid: a.policy.paid,
   attendanceTreatment: a.policy.attendanceTreatment,
+  contractTreatment: a.policy.contractTreatment ?? null,
   reference: a.policy.reference,
   cancelledAt: a.cancelledAt?.value ?? null,
 });
@@ -238,11 +240,33 @@ export function createAttendanceOperations(
       if (!standard) throw new P.ConflictError("leave_day_schedule_required");
       return standard;
     };
+    const periodProfiles = await tx.flexPeriodConditions.listLatest(t, e.id);
+    const employmentHistory = await tx.employmentHistories.findByEmployee(t, e.id);
+    const segmentOn = (raw: string) => {
+      const workplace = employmentHistory?.termsOn(P.CalendarDate.of(raw))?.workplaceId;
+      const periodProfile = periodProfiles.find(
+        (p) =>
+          p.workplaceId.equals(workplace ?? w.id) &&
+          p.conditions &&
+          p.conditions.start <= raw &&
+          p.conditions.end >= raw,
+      );
+      return A.flexSegmentOn(periodProfile?.conditions ?? null, raw);
+    };
+    const effectiveStandardOf = (raw: string) =>
+      segmentOn(raw)?.standardDaySeconds ?? standardOf(definitionOn(P.CalendarDate.of(raw)));
     const def = definitionOn(on),
-      standard = standardOf(def);
+      standard = effectiveStandardOf(on.value);
     const dates = [
       ...new Set([
         e.hireDate.value,
+        ...periodProfiles.flatMap((p) =>
+          p.conditions
+            ? p.conditions.segments
+                .map((s) => s.start)
+                .concat([p.conditions.start, P.CalendarDate.of(p.conditions.end).plusDays(1).value])
+            : [],
+        ),
         ...assignment.history.entries.map((entry) => entry.effectiveFrom.value),
         ...[...systems.values()].flatMap((system) => system.history.entries.map((entry) => entry.effectiveFrom.value)),
       ]),
@@ -254,8 +278,10 @@ export function createAttendanceOperations(
     for (const raw of dates) {
       const date = P.CalendarDate.of(raw),
         agreement = assignment.termsOn(date)?.hourlyLeaveAgreement;
-      requireHourlyLeaveConversion(definitionOn(date), agreement ?? null);
-      const hoursPerDay = agreement?.hoursPerDay ?? Math.ceil(standardOf(definitionOn(date)) / 3600);
+      requireHourlyLeaveConversion(definitionOn(date), agreement ?? null, segmentOn(raw)?.standardDaySeconds);
+      const hoursPerDay = segmentOn(raw)
+        ? Math.ceil(effectiveStandardOf(raw) / 3600)
+        : (agreement?.hoursPerDay ?? Math.ceil(standardOf(definitionOn(date)) / 3600));
       if (hoursPerDayHistory.at(-1)?.hoursPerDay !== hoursPerDay)
         hoursPerDayHistory.push({ effectiveFrom: raw, hoursPerDay });
       const unitHours = agreement?.unitHours ?? null;
@@ -269,7 +295,22 @@ export function createAttendanceOperations(
     const day = new A.WorkCalendar(rule, calendar, overrides, deps.holidays).dayOn(on);
     if (!day) throw new P.ConflictError("calendar_not_effective");
     const schedule = def.kind.value === "fixed" ? def.scheduleOn(on.weekday) : null;
-    const isWorkingDay = !day.scheduledHoliday && (def.kind.value === "flex" || schedule !== null);
+    const periodMonth = rule.payrollMonthOf(on);
+    const periodConditions =
+      def.kind.value === "flex" && periodMonth
+        ? ((await tx.flexPeriodConditions.find(t, e.id, w.id, periodMonth.value))?.conditions ?? null)
+        : null;
+    const segment = A.flexSegmentOn(periodConditions, on.value);
+    const protection = await tx.workProtections.latest(t, e.id);
+    const protectedNoWork =
+      protection?.conditions.restrictions.some(
+        (r) => r.kind === "no_work" && r.start <= on.value && r.end >= on.value,
+      ) ?? false;
+    const isWorkingDay =
+      !day.scheduledHoliday &&
+      !segment?.suspended &&
+      !protectedNoWork &&
+      (def.kind.value === "flex" || schedule !== null);
     const yearStarts: string[] = [];
     const monthDays = new Set(
       assignment.history.entries.flatMap((entry) =>
@@ -316,7 +357,9 @@ export function createAttendanceOperations(
       terms,
       standard,
       scheduledSeconds: schedule ? secondsOf(schedule) : standard,
-      hoursPerDay: terms.hourlyLeaveAgreement?.hoursPerDay ?? Math.ceil(standard / 3600),
+      hoursPerDay: segmentOn(on.value)
+        ? Math.ceil(standard / 3600)
+        : (terms.hourlyLeaveAgreement?.hoursPerDay ?? Math.ceil(standard / 3600)),
       hoursPerDayHistory,
       unitHours: terms.hourlyLeaveAgreement?.unitHours ?? null,
       unitHoursHistory,
@@ -467,6 +510,10 @@ export function createAttendanceOperations(
           input.hours == null ? null : A.LeaveHours.of(input.hours),
         );
       else payload = A.RequestPayload.breakWaiver(date);
+      if (payload.leave) {
+        const context = await leaveContext(tx, actor, e, date, payload.leave.unit.value === "hours");
+        if (!context.isWorkingDay) throw new P.ValidationError("leave_requires_scheduled_workday");
+      }
       if (payload.leave?.unit.value === "hours") {
         const context = await leaveContext(tx, actor, e, date, true);
         if (payload.leave.hours!.value % context.unitHours! !== 0)
@@ -783,7 +830,12 @@ export function createAttendanceOperations(
       const tx = deps.uow.begin(),
         e = await employee(tx, actor, employeeId);
       actor.membership.authorize("leave.view", { employeeId: e.id });
-      return (await tx.absences.listByEmployee(actor.membership.tenantId, e.id)).map(absenceDto);
+      const protection = await tx.workProtections.latest(actor.membership.tenantId, e.id);
+      return (await tx.absences.listByEmployee(actor.membership.tenantId, e.id)).map((record) =>
+        Object.assign(absenceDto(record), {
+          managedByWorkProtection: record.id.value === protection?.maternityAbsenceId?.value,
+        }),
+      );
     },
     async recordAbsence(
       actor: Actor,
@@ -797,6 +849,7 @@ export function createAttendanceOperations(
         reference: string;
         unit: "day" | "hours";
         secondsPerDay: number | null;
+        contractTreatment?: A.FlexAbsenceTreatment | null | undefined;
       },
     ) {
       actor.membership.authorize("leave.manage");
@@ -810,6 +863,7 @@ export function createAttendanceOperations(
         throw new P.ValidationError("invalid_absence_period");
       if (start.isBefore(e.hireDate) || (e.retireDate && end.isAfter(e.retireDate)))
         throw new P.ValidationError("outside_employment");
+      if (input.kind === "maternity" && input.unit !== "day") throw new P.ValidationError("invalid_absence_unit");
       const policy = rules().absence(input.kind, start.value, {
         paid: input.paid,
         companyDeemsAttendance: input.companyDeemsAttendance,
@@ -837,26 +891,62 @@ export function createAttendanceOperations(
       if (input.unit === "hours") {
         if (input.secondsPerDay === null) throw new P.ValidationError("invalid_absence_unit");
         const seconds = P.requireInteger(input.secondsPerDay, "absence_seconds_per_day", 3600, 86400);
+        const employment = await tx.employmentHistories.findByEmployee(t, e.id),
+          assignmentHistory = await tx.attendanceAssignments.findByEmployee(t, e.id);
+        const periodProfiles = await tx.flexPeriodConditions.listLatest(t, e.id),
+          systemCache = new Map<string, A.WorkSystem>(),
+          calendarCache = new Map<string, A.WorkCalendar>();
+        let workdays = 0;
         for (const raw of eachDate(start.value, end.value)) {
           const date = P.CalendarDate.of(raw),
-            workplace = await atWorkplace(tx, actor, e, date);
-          const assignment = (await tx.attendanceAssignments.findByEmployee(t, e.id))?.termsOn(date);
-          const definition = assignment
-            ? (await tx.workSystems.findById(t, assignment.workSystemId))?.definitionOn(date)
-            : null;
-          if (!definition || definition.kind.value !== "fixed")
+            term = employment?.termsOn(date),
+            assignment = assignmentHistory?.termsOn(date);
+          if (!term || !assignment) throw new P.ConflictError("attendance_not_effective");
+          let system = systemCache.get(assignment.workSystemId.value);
+          if (!system) {
+            system = (await tx.workSystems.findById(t, assignment.workSystemId)) ?? undefined;
+            if (!system) throw new P.ConflictError("work_system_not_configured");
+            systemCache.set(system.id.value, system);
+          }
+          const definition = system.definitionOn(date);
+          if (!definition || !["fixed", "flex"].includes(definition.kind.value))
             throw new P.ConflictError("partial_absence_schedule_requires_review");
-          const rule = await tx.workRules.findByWorkplace(t, workplace.id),
-            calendar = await tx.holidayCalendars.findByWorkplace(t, workplace.id);
-          if (!rule || !calendar) throw new P.ConflictError("calendar_not_configured");
-          const day = new A.WorkCalendar(
-            rule,
-            calendar,
-            await tx.calendarOverrides.listByWorkplace(t, workplace.id, date, date),
-            deps.holidays,
-          ).dayOn(date);
-          const schedule = day && !day.scheduledHoliday ? definition.scheduleOn(date.weekday) : null;
-          if (!schedule) throw new P.ValidationError("absence_requires_scheduled_workday");
+          let workCalendar = calendarCache.get(term.workplaceId.value);
+          if (!workCalendar) {
+            const rule = await tx.workRules.findByWorkplace(t, term.workplaceId),
+              calendar = await tx.holidayCalendars.findByWorkplace(t, term.workplaceId);
+            if (!rule || !calendar) throw new P.ConflictError("calendar_not_configured");
+            workCalendar = new A.WorkCalendar(
+              rule,
+              calendar,
+              await tx.calendarOverrides.listByWorkplace(t, term.workplaceId, start, end),
+              deps.holidays,
+            );
+            calendarCache.set(term.workplaceId.value, workCalendar);
+          }
+          const day = workCalendar.dayOn(date);
+          if (!day) throw new P.ConflictError("calendar_not_configured");
+          const fixedSchedule = definition.kind.value === "fixed" ? definition.scheduleOn(date.weekday) : null;
+          if (day.scheduledHoliday || (definition.kind.value === "fixed" && !fixedSchedule)) continue;
+          const periodProfile =
+            periodProfiles.find(
+              (p) =>
+                p.workplaceId.equals(term.workplaceId) &&
+                p.conditions &&
+                p.conditions.start <= raw &&
+                p.conditions.end >= raw,
+            )?.conditions ?? null;
+          const segment = A.flexSegmentOn(periodProfile, raw);
+          if (segment?.suspended) throw new P.ConflictError("overlapping_absence");
+          const capacity =
+            definition.kind.value === "flex"
+              ? (segment?.standardDaySeconds ?? definition.flex?.standardDaySeconds?.seconds)
+              : fixedSchedule?.workSeconds;
+          if (!capacity) throw new P.ConflictError("partial_absence_schedule_requires_review");
+          if (definition.kind.value === "flex" && input.contractTreatment == null && !periodProfile)
+            throw new P.ConflictError("flex_conditions_review_required");
+          workdays++;
+          const schedule = { workSeconds: capacity };
           const already = existing
             .filter((a) => a.isActive && a.unit === "hours" && a.covers(date))
             .reduce((sum, a) => sum + a.secondsPerDay!, 0);
@@ -873,6 +963,7 @@ export function createAttendanceOperations(
             );
           if (seconds + already + leave > schedule.workSeconds) throw new P.ConflictError("absence_leave_overlap");
         }
+        if (workdays === 0) throw new P.ValidationError("absence_requires_scheduled_workday");
       }
       const r = A.AbsenceRecord.record({
         id: A.AbsenceRecordId.of(deps.ids.next()),
@@ -884,6 +975,7 @@ export function createAttendanceOperations(
         secondsPerDay: input.secondsPerDay,
         policy: {
           ...policy,
+          contractTreatment: input.contractTreatment ?? null,
           reference: ref.value + " / " + policy.reference,
           effectiveFrom: start,
           effectiveTo: policy.effectiveTo ? P.CalendarDate.of(policy.effectiveTo) : null,
@@ -912,6 +1004,8 @@ export function createAttendanceOperations(
         e = await employee(tx, actor, input.employeeId);
       const r = (await tx.absences.listByEmployee(t, e.id)).find((a) => a.id.value === input.id);
       if (!r) throw new P.NotFoundError("absence_not_found");
+      const protection = await tx.workProtections.latest(t, e.id);
+      if (protection?.maternityAbsenceId?.value === r.id.value) throw new P.ConflictError("managed_maternity_absence");
       await guardDates(
         tx,
         actor,
@@ -1049,7 +1143,6 @@ export function createAttendanceOperations(
           (date) => employment?.termsOn(P.CalendarDate.of(date))?.workplaceId.value ?? null,
         );
         if (workplaces.includes(w.id.value)) {
-          if (workplaces.some((id) => id !== w.id.value)) throw new P.ConflictError("workplace_change_requires_split");
           people.push(e);
         }
       }
@@ -1127,9 +1220,18 @@ export function createAttendanceOperations(
           const system = await tx.workSystems.findById(t, entry.value.workSystemId);
           if (system) definitions.push({ id: system.id.value, entries: system.history.entries });
         }
+        const flexConditionVersions = await tx.flexPeriodConditions.listLatest(t, e.id);
+        const workProtection = await tx.workProtections.latest(t, e.id);
+        const protectionEvidence = workProtection
+          ? {
+              version: workProtection.version,
+              recordedAt: workProtection.recordedAt.value,
+              conditionsHash: (await hash(JSON.stringify(workProtection.conditions))).value,
+            }
+          : null;
         const inputData = JSON.stringify({
           schemaVersion: 1,
-          payrollFormatVersion: "kumibase.seconds.v2",
+          payrollFormatVersion: "kumibase.seconds.v3",
           scopeConfirmation,
           closingReview: { note: reviewed, issues: knownIssues },
           specialClauseAssessment,
@@ -1143,8 +1245,18 @@ export function createAttendanceOperations(
           rule: wr?.history.entries,
           calendar: calendar?.history.entries,
           employment: employment?.history.entries,
+          activeWorkplacePeriods: employment
+            ? workplaceEmploymentPeriods(e, employment, w.id)
+                .filter((span) => span.start <= range.end.value && span.end >= range.start.value)
+                .map((span) => ({
+                  start: span.start < range.start.value ? range.start.value : span.start,
+                  end: span.end > range.end.value ? range.end.value : span.end,
+                }))
+            : [],
           assignment: assignment?.history.entries,
           definitions,
+          flexConditionVersions,
+          workProtection: protectionEvidence,
           punches: punches.map((v) => ({
             id: v.id.value,
             at: v.occurredAt.value,
@@ -1165,7 +1277,7 @@ export function createAttendanceOperations(
           requests: (await tx.requests.listByEmployee(t, e.id)).map(requestDto),
         });
         const manifest = A.CalculationManifest.of({
-          ruleVersion: "jp-2026-12-01-audit.1",
+          ruleVersion: "jp-2026-12-07-attendance.1",
           inputHash: await hash(inputData),
           capturedAt: now(),
           inputVersions: [`tenant-revision:${revision}`, `employee:${e.id.value}:${e.version.value}`],
@@ -1176,7 +1288,7 @@ export function createAttendanceOperations(
             period,
             employeeId: e.id,
             totals: A.AttendanceTotals.of(report.totals),
-            engineVersion: A.EngineVersion.of("kumibase-0.5.1"),
+            engineVersion: A.EngineVersion.of("kumibase-0.0.1+att.20261207"),
             flex: report.flex ? A.FlexClosingSummary.of(report.flex) : null,
             manifest,
             report,
@@ -1268,7 +1380,11 @@ export function createAttendanceOperations(
         )
           throw new P.ConflictError("closing_manifest_required");
         const rowFormat = "payrollFormatVersion" in raw ? raw.payrollFormatVersion : "kumibase.seconds.v1";
-        if (rowFormat !== "kumibase.seconds.v1" && rowFormat !== "kumibase.seconds.v2")
+        if (
+          rowFormat !== "kumibase.seconds.v1" &&
+          rowFormat !== "kumibase.seconds.v2" &&
+          rowFormat !== "kumibase.seconds.v3"
+        )
           throw new P.ConflictError("unsupported_payroll_format");
         if (format !== null && format !== rowFormat) throw new P.ConflictError("mixed_payroll_format");
         if (format === null) {
@@ -1280,7 +1396,15 @@ export function createAttendanceOperations(
             "氏名",
             ...A.PAYROLL_TIME_COLUMNS,
             "確認事項",
-            ...(format === "kumibase.seconds.v2" ? ["年休以外の休業(JSON・給与側で勤務暦照合)"] : []),
+            ...(format !== "kumibase.seconds.v1" ? ["年休以外の休業(JSON・給与側で勤務暦照合)"] : []),
+            ...(format === "kumibase.seconds.v3"
+              ? [
+                  "flexSettlementClosed",
+                  "flexShortageSeconds",
+                  "flexWithinStatutoryExcessSeconds",
+                  "deferredOvertimeSeconds",
+                ]
+              : []),
           ]);
         }
         rows.push([
@@ -1296,7 +1420,15 @@ export function createAttendanceOperations(
           Array.isArray(raw.closingReview.issues)
             ? raw.closingReview.issues.filter((v: unknown) => typeof v === "string").join(" / ")
             : s.report!.warnings.map((v) => v.code).join(" / "),
-          ...(rowFormat === "kumibase.seconds.v2" ? [JSON.stringify(payrollAbsenceFacts(raw, s.report!.period))] : []),
+          ...(rowFormat !== "kumibase.seconds.v1" ? [JSON.stringify(payrollAbsenceFacts(raw, s.report!.period))] : []),
+          ...(rowFormat === "kumibase.seconds.v3"
+            ? [
+                s.flex?.settlementClosed ?? "",
+                s.flex?.shortage.seconds ?? 0,
+                s.flex?.withinStatutoryExcess.seconds ?? 0,
+                s.totals.get("deferredOvertimeSeconds").seconds,
+              ]
+            : []),
         ]);
       }
       const content = csv(rows),

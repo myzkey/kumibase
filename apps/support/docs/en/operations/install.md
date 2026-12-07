@@ -87,4 +87,7 @@ Consult [D1](https://developers.cloudflare.com/d1/) and [Wrangler D1 commands](h
 
 Next read [Configuration](./configuration.md), [Setup](../guide/setup.md) and [Backup](./backup.md), then reconcile existing formal attendance/payroll records.
 
-Versions with flex forecasts require database schema 14. Stop the local app, then run `pnpm --filter @kumibase/app exec wrangler d1 migrations apply DB --local`; use `pnpm seed:local` for the sample D1. Existing fixed-hour records and unreviewed legacy flex settings are preserved.
+Versions with flex forecasts require database schema 17. Stop the local app, then run `pnpm --filter @kumibase/app exec wrangler d1 migrations apply DB --local`; use `pnpm seed:local` for the sample D1. Existing fixed-hour records and unreviewed legacy flex settings are preserved.
+
+
+This release uses scope-confirmation version 2. After upgrading, an administrator must review the workplace scope in Settings, including individual restrictions. An old confirmation is not treated as consent to the expanded scope.

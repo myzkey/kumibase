@@ -586,6 +586,9 @@
               },
               "paidLeaveSeconds": {
                 "type": "number"
+              },
+              "deferredOvertimeSeconds": {
+                "type": "number"
               }
             },
             "required": [
@@ -777,6 +780,15 @@
           "code": {
             "type": "string",
             "enum": [
+              "protected_work_prohibited",
+              "protected_prescribed_overtime",
+              "protected_statutory_overtime",
+              "protected_holiday_work",
+              "protected_night_work",
+              "protected_monthly_overtime",
+              "protected_annual_overtime",
+              "work_protection_requires_review",
+              "birth_date_confirmation_required",
               "missing_work_record",
               "leave_work_overlap",
               "absence_work_overlap",
@@ -937,6 +949,14 @@
             "type": "integer",
             "minimum": 0
           },
+          "contractCreditSeconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "futureContractCreditSeconds": {
+            "type": "integer",
+            "minimum": 0
+          },
           "legalFrameSeconds": {
             "type": "integer",
             "minimum": 0
@@ -1022,6 +1042,14 @@
                 "suspended": {
                   "type": "boolean"
                 },
+                "absenceSeconds": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "contractCreditSeconds": {
+                  "type": "integer",
+                  "minimum": 0
+                },
                 "recordedSeconds": {
                   "type": "integer",
                   "minimum": 0
@@ -1062,6 +1090,8 @@
           "actualSeconds",
           "paidLeaveSeconds",
           "futurePaidLeaveSeconds",
+          "contractCreditSeconds",
+          "futureContractCreditSeconds",
           "legalFrameSeconds",
           "contractSeconds",
           "remainingContractSeconds",
@@ -1080,6 +1110,27 @@
       "FlexForecastSummary": {
         "type": "object",
         "properties": {
+          "workplaces": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "workplaceId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i"
+                },
+                "workplaceName": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "workplaceId",
+                "workplaceName"
+              ],
+              "additionalProperties": false
+            }
+          },
           "employeeId": {
             "type": "string",
             "format": "uuid",
@@ -1504,6 +1555,22 @@
                 "type": "boolean",
                 "enum": [
                   true
+                ]
+              },
+              "settlementAnchorDate": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "agreementFiledOn": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "partialPeriodMethod": {
+                "type": "string",
+                "enum": [
+                  "calendar_days"
                 ]
               }
             },
@@ -2522,6 +2589,275 @@
           "source",
           "occurredAt",
           "recordedAt"
+        ],
+        "additionalProperties": false
+      },
+      "EmployeeWorkProtection": {
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i"
+          },
+          "version": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          },
+          "recordedAt": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "conditions": {
+            "$ref": "#/components/schemas/WorkProtectionConditions"
+          },
+          "maternityPeriod": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "start": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "end": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "provisional": {
+                "type": "boolean"
+              },
+              "earliestReturnDate": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "ordinaryReturnDate": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              }
+            },
+            "required": [
+              "start",
+              "end",
+              "provisional",
+              "earliestReturnDate",
+              "ordinaryReturnDate"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "employeeId",
+          "version",
+          "recordedAt",
+          "conditions",
+          "maternityPeriod"
+        ],
+        "additionalProperties": false
+      },
+      "WorkProtectionConditions": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "reference": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "restrictions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "no_prescribed_overtime",
+                    "no_statutory_overtime",
+                    "no_holiday_work",
+                    "no_night_work",
+                    "overtime_24_150",
+                    "no_work"
+                  ]
+                },
+                "basis": {
+                  "type": "string",
+                  "enum": [
+                    "maternity",
+                    "childcare",
+                    "caregiving",
+                    "company"
+                  ]
+                },
+                "start": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "end": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "requestedOn": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "reference": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                "childBirthDate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "annualStart": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                }
+              },
+              "required": [
+                "kind",
+                "basis",
+                "start",
+                "end",
+                "requestedOn",
+                "reference",
+                "childBirthDate",
+                "annualStart"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "maternity": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "dueDate": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "birthDate": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "multipleBirths": {
+                "type": "boolean"
+              },
+              "prenatalStart": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "requestedOn": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "earlyReturnDate": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "medicalDate": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "medicalReference": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "dutiesReference": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "paid": {
+                "type": "boolean"
+              },
+              "contractTreatment": {
+                "type": "string",
+                "enum": [
+                  "unchanged",
+                  "exclude",
+                  "credit"
+                ]
+              }
+            },
+            "required": [
+              "dueDate",
+              "birthDate",
+              "multipleBirths",
+              "prenatalStart",
+              "requestedOn",
+              "earlyReturnDate",
+              "medicalDate",
+              "medicalReference",
+              "dutiesReference",
+              "paid",
+              "contractTreatment"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "reference",
+          "restrictions",
+          "maternity"
         ],
         "additionalProperties": false
       },
@@ -4823,7 +5159,7 @@
                       ],
                       "additionalProperties": false
                     },
-                    "maxItems": 31
+                    "maxItems": 93
                   }
                 },
                 "required": [
@@ -10256,6 +10592,66 @@
                             "format": "uuid",
                             "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i"
                           },
+                          "beforeFlex": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "properties": {
+                              "settlementClosed": {
+                                "type": "boolean"
+                              },
+                              "shortageSeconds": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "withinStatutoryExcessSeconds": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "deferredOvertimeSeconds": {
+                                "type": "integer",
+                                "minimum": 0
+                              }
+                            },
+                            "required": [
+                              "settlementClosed",
+                              "shortageSeconds",
+                              "withinStatutoryExcessSeconds",
+                              "deferredOvertimeSeconds"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "afterFlex": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "properties": {
+                              "settlementClosed": {
+                                "type": "boolean"
+                              },
+                              "shortageSeconds": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "withinStatutoryExcessSeconds": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "deferredOvertimeSeconds": {
+                                "type": "integer",
+                                "minimum": 0
+                              }
+                            },
+                            "required": [
+                              "settlementClosed",
+                              "shortageSeconds",
+                              "withinStatutoryExcessSeconds",
+                              "deferredOvertimeSeconds"
+                            ],
+                            "additionalProperties": false
+                          },
                           "beforeIdentity": {
                             "type": [
                               "object",
@@ -10331,6 +10727,18 @@
                             "items": {
                               "type": "object",
                               "properties": {
+                                "contractTreatment": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "enum": [
+                                    "unchanged",
+                                    "exclude",
+                                    "credit",
+                                    null
+                                  ]
+                                },
                                 "id": {
                                   "type": "string",
                                   "format": "uuid",
@@ -10392,6 +10800,18 @@
                             "items": {
                               "type": "object",
                               "properties": {
+                                "contractTreatment": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "enum": [
+                                    "unchanged",
+                                    "exclude",
+                                    "credit",
+                                    null
+                                  ]
+                                },
                                 "id": {
                                   "type": "string",
                                   "format": "uuid",
@@ -10681,6 +11101,8 @@
                         },
                         "required": [
                           "employeeId",
+                          "beforeFlex",
+                          "afterFlex",
                           "beforeIdentity",
                           "afterIdentity",
                           "beforeReviewIssues",
@@ -12070,6 +12492,9 @@
                   "items": {
                     "type": "object",
                     "properties": {
+                      "managedByWorkProtection": {
+                        "type": "boolean"
+                      },
                       "id": {
                         "type": "string",
                         "format": "uuid",
@@ -12113,6 +12538,18 @@
                       "attendanceTreatment": {
                         "type": "string"
                       },
+                      "contractTreatment": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "enum": [
+                          "unchanged",
+                          "exclude",
+                          "credit",
+                          null
+                        ]
+                      },
                       "reference": {
                         "type": "string"
                       },
@@ -12134,6 +12571,7 @@
                       "kind",
                       "paid",
                       "attendanceTreatment",
+                      "contractTreatment",
                       "reference",
                       "cancelledAt"
                     ],
@@ -12323,6 +12761,18 @@
                       "null"
                     ],
                     "minimum": 0
+                  },
+                  "contractTreatment": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "unchanged",
+                      "exclude",
+                      "credit",
+                      null
+                    ]
                   }
                 },
                 "required": [
@@ -12348,6 +12798,9 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "managedByWorkProtection": {
+                      "type": "boolean"
+                    },
                     "id": {
                       "type": "string",
                       "format": "uuid",
@@ -12391,6 +12844,18 @@
                     "attendanceTreatment": {
                       "type": "string"
                     },
+                    "contractTreatment": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "unchanged",
+                        "exclude",
+                        "credit",
+                        null
+                      ]
+                    },
                     "reference": {
                       "type": "string"
                     },
@@ -12412,6 +12877,7 @@
                     "kind",
                     "paid",
                     "attendanceTreatment",
+                    "contractTreatment",
                     "reference",
                     "cancelledAt"
                   ],
@@ -12580,6 +13046,9 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "managedByWorkProtection": {
+                      "type": "boolean"
+                    },
                     "id": {
                       "type": "string",
                       "format": "uuid",
@@ -12623,6 +13092,18 @@
                     "attendanceTreatment": {
                       "type": "string"
                     },
+                    "contractTreatment": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "unchanged",
+                        "exclude",
+                        "credit",
+                        null
+                      ]
+                    },
                     "reference": {
                       "type": "string"
                     },
@@ -12644,6 +13125,7 @@
                     "kind",
                     "paid",
                     "attendanceTreatment",
+                    "contractTreatment",
                     "reference",
                     "cancelledAt"
                   ],
@@ -22360,6 +22842,505 @@
         }
       }
     },
+    "/api/attendance/employees/{id}/retirement": {
+      "post": {
+        "operationId": "saveEmployeeRetirement",
+        "summary": "退職日を理由・期待版付きで記録",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "secureSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Cookie を送る変更リクエストでは公開 URL の origin が必須。ブラウザは自動送信"
+            },
+            "required": false,
+            "description": "Cookie を送る変更リクエストでは公開 URL の origin が必須。ブラウザは自動送信",
+            "name": "origin",
+            "in": "header"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i",
+              "description": "複数所属時に操作対象の会社を指定"
+            },
+            "required": false,
+            "description": "複数所属時に操作対象の会社を指定",
+            "name": "x-kumibase-tenant",
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "reference": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "date",
+                  "reference",
+                  "expectedVersion"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "employeeId": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i"
+                    },
+                    "retireDate": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "employeeId",
+                    "retireDate",
+                    "version"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "入力が不正",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "ログインが必要",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "権限・Origin が不適切",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "対象が見つからない",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "版・締め・冪等キーなどの競合",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "本文が64 KiBを超過",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "操作回数の上限",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "内部エラー",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/attendance/employees/{id}/work-protection": {
+      "get": {
+        "operationId": "employeeWorkProtection",
+        "summary": "個別就業制限と産休条件（労務・本人のみ）",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "secureSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Cookie を送る変更リクエストでは公開 URL の origin が必須。ブラウザは自動送信"
+            },
+            "required": false,
+            "description": "Cookie を送る変更リクエストでは公開 URL の origin が必須。ブラウザは自動送信",
+            "name": "origin",
+            "in": "header"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i",
+              "description": "複数所属時に操作対象の会社を指定"
+            },
+            "required": false,
+            "description": "複数所属時に操作対象の会社を指定",
+            "name": "x-kumibase-tenant",
+            "in": "header"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmployeeWorkProtection"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "入力が不正",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "ログインが必要",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "権限・Origin が不適切",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "対象が見つからない",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "版・締め・冪等キーなどの競合",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "本文が64 KiBを超過",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "操作回数の上限",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "内部エラー",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "saveEmployeeWorkProtection",
+        "summary": "個別就業制限と産休条件を履歴付きで記録",
+        "security": [
+          {
+            "session": []
+          },
+          {
+            "secureSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Cookie を送る変更リクエストでは公開 URL の origin が必須。ブラウザは自動送信"
+            },
+            "required": false,
+            "description": "Cookie を送る変更リクエストでは公開 URL の origin が必須。ブラウザは自動送信",
+            "name": "origin",
+            "in": "header"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i",
+              "description": "複数所属時に操作対象の会社を指定"
+            },
+            "required": false,
+            "description": "複数所属時に操作対象の会社を指定",
+            "name": "x-kumibase-tenant",
+            "in": "header"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "expectedVersion": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "exclusiveMinimum": 0
+                  },
+                  "conditions": {
+                    "$ref": "#/components/schemas/WorkProtectionConditions"
+                  }
+                },
+                "required": [
+                  "expectedVersion",
+                  "conditions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmployeeWorkProtection"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "入力が不正",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "ログインが必要",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "権限・Origin が不適切",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "対象が見つからない",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "版・締め・冪等キーなどの競合",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "本文が64 KiBを超過",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "操作回数の上限",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "内部エラー",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/attendance/employees/{id}/flex-conditions": {
       "get": {
         "security": [
@@ -23103,7 +24084,7 @@
                       ],
                       "additionalProperties": false
                     },
-                    "maxItems": 31
+                    "maxItems": 93
                   }
                 },
                 "required": [

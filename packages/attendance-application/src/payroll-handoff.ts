@@ -138,6 +138,17 @@ function amounts(
   };
 }
 
+function flexFacts(snapshot: A.ClosingSnapshot | undefined) {
+  const flex = snapshot?.flex;
+  return flex
+    ? {
+        settlementClosed: flex.settlementClosed,
+        shortageSeconds: flex.shortage.seconds,
+        withinStatutoryExcessSeconds: flex.withinStatutoryExcess.seconds,
+        deferredOvertimeSeconds: snapshot.totals.get("deferredOvertimeSeconds").seconds,
+      }
+    : null;
+}
 /** Time-only payroll handoff. Receipts are operator declarations, not proof of a remote import. */
 export function createPayrollHandoff(deps: PayrollHandoffDeps) {
   const period = async (tx: HandoffUnitOfWork, actor: Actor, input: { workplaceId: string; month: string }) => {
@@ -190,7 +201,10 @@ export function createPayrollHandoff(deps: PayrollHandoffDeps) {
           beforeAbsences = beforeAbsence.rows,
           afterAbsences = afterAbsence.rows;
         const timeChanged = A.PAYROLL_TIME_COLUMNS.some((key) => seconds[key].delta !== 0);
+        const beforeFlex = flexFacts(from),
+          afterFlex = flexFacts(to);
         const metadataChanged =
+          JSON.stringify(beforeFlex) !== JSON.stringify(afterFlex) ||
           previous?.code !== current?.code ||
           previous?.name !== current?.name ||
           JSON.stringify(beforeReviewIssues) !== JSON.stringify(afterReviewIssues) ||
@@ -205,6 +219,8 @@ export function createPayrollHandoff(deps: PayrollHandoffDeps) {
               : "unchanged";
         rows.push({
           employeeId: id,
+          beforeFlex,
+          afterFlex,
           beforeIdentity: previous,
           afterIdentity: current,
           beforeReviewIssues,

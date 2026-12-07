@@ -52,4 +52,4 @@ History retains earlier values, original references, reasons, actors and times. 
 
 These versions differ from future effective-date settings above. A change affecting a closed period is rejected until affected closings are reopened. Then review/re-close. See [Legal basis and evaluation scope](../legal/overtime.md).
 
-For one-month flex settings, evidence and supported limits, see [Flex forecasts](./punch.md#one-month-flex-overtime-forecast).
+For one-to-three-month flex settings, evidence and supported limits, see [Flex forecasts](./punch.md#flex-overtime-forecast).

@@ -14,12 +14,18 @@ export function validateCalculationInput(input: CalculationInput): void {
   if (!Number.isSafeInteger(input.timeZoneOffset)) throw new RangeError("time zone offset must be integer seconds");
   integer(input.weekStart);
   if (input.weekStart > 6) throw new RangeError("invalid week start");
-  for (const leave of input.paidLeave ?? []) {
+  for (const leave of [...(input.paidLeave ?? []), ...(input.contractCredits ?? [])]) {
     parseLocalDate(leave.date);
     integer(leave.seconds);
   }
   if (input.workSystem.kind === "flex") {
     const s = input.workSystem.settlement;
+    for (const count of [input.workSystem.activeCalendarDays, input.workSystem.averageCalendarDays]) {
+      if (count !== undefined) {
+        integer(count, 1);
+        if (count > 93) throw new RangeError("invalid flex calendar days");
+      }
+    }
     integer(s.months, 1);
     integer(s.index);
     for (const prior of s.prior) {

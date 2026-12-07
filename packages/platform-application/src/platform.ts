@@ -1,6 +1,9 @@
 import {
   type AggregateRoot,
   type AuditContext,
+  type AuditHead,
+  type AuditRecordId,
+  type AuditSeal,
   auditHash,
   auditRecordFromEvent,
   CalendarDate,
@@ -407,33 +410,52 @@ export function createPlatform(deps: PlatformDeps) {
     audit: {
       /**
        * 未封印の監査記録に、追記された順でチェーンを付ける(ADR-0006)。封印した件数を返す。
-       * 封印処理が同時に走っても、先頭の条件付き更新で一方だけが成功するので、競合したら読み直して続ける。
+       * 先頭の条件付き更新で同時実行の一方だけが成功する。別処理の進捗は失敗に数えない。
+       * maxAttempts は同じチェーン先頭で進捗がない競合の上限。成功したバッチごとにもリセットする。
        */
       async seal(tenantId: string, opts: { batchSize?: number; maxAttempts?: number } = {}): Promise<number> {
         const id = TenantId.of(tenantId);
-        let sealed = 0;
-        for (let attempt = 1; ;) {
+        let sealed = 0,
+          attempt = 1,
+          contention = 0;
+        let observedHead: AuditHead | null = null;
+        for (;;) {
           const uow = deps.uow.begin();
           const head = await uow.audit.readHead(id);
           if (!head) throw new Error(`audit chain is not started for tenant ${tenantId}`);
+          if (observedHead && head.seq.value > observedHead.seq.value) attempt = 1;
+          observedHead = head;
           const records = await uow.audit.listUnsealed(id, opts.batchSize ?? 100);
           if (records.length === 0) return sealed;
           let seq = head.seq;
           let prev = head.hash;
+          const seals: { id: AuditRecordId; value: AuditSeal }[] = [];
           for (const r of records) {
             seq = seq.next();
             const hash = await auditHash(r, seq, prev);
-            uow.audit.seal(id, r.id, { seq, prevHash: prev, hash });
+            seals.push({ id: r.id, value: { seq, prevHash: prev, hash } });
             prev = hash;
           }
+          // Claim the observed head before assigning event sequence numbers.
+          // The head and all event seals still commit or roll back together.
           uow.audit.advanceHead(id, head, { seq, hash: prev });
+          for (const seal of seals) uow.audit.seal(id, seal.id, seal.value);
           try {
             await uow.commit();
             sealed += records.length;
+            attempt = 1;
+            contention = 0;
           } catch (e) {
-            if (!(e instanceof ConflictError) || attempt >= (opts.maxAttempts ?? 20)) throw e;
-            attempt += 1;
-            await new Promise((r) => setTimeout(r, Math.random() * 20));
+            if (!(e instanceof ConflictError)) throw e;
+            if (attempt >= (opts.maxAttempts ?? 20)) {
+              const current = await deps.uow.begin().audit.readHead(id);
+              if (!current || current.seq.value <= head.seq.value) throw e;
+              attempt = 1;
+            } else attempt += 1;
+            // Keep losing sealers from immediately colliding with the next
+            // batch again, even when another sealer is making progress.
+            contention = Math.min(contention + 1, 6);
+            await new Promise((r) => setTimeout(r, Math.random() * Math.min(1000, 20 * 2 ** contention)));
           }
         }
       },

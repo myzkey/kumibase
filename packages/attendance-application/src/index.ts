@@ -7,3 +7,5 @@ export * from "./operations.ts";
 export * from "./payroll-handoff.ts";
 export * from "./labor-records.ts";
 export * from "./supported-scope.ts";
+
+export { createWorkplaceTransferValidation } from "./workplace-transfer.ts";

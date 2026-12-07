@@ -8,12 +8,15 @@ import { attendanceHistoryRepositories, schedule, scheduleValues } from "./atten
 import { closingRepository } from "./closing-repository.ts";
 import type { Row } from "./executor.ts";
 import { flexPeriodConditionsRepository } from "./flex-period-conditions-repository.ts";
+import type { PersonnelCipher } from "./personnel-cipher.ts";
 import { insert, read, type RepositoryContext, type Values } from "./repository-context.ts";
 import { requestRepository } from "./request-repository.ts";
 import { bool, num, numOrNull, str, strOrNull, ts, tsOrNull } from "./row.ts";
+import { workProtectionRepository } from "./work-protection-repository.ts";
 
 type Repositories = Pick<
   AttendanceUnitOfWork,
+  | "workProtections"
   | "flexPeriodConditions"
   | "absences"
   | "workSystems"
@@ -153,8 +156,9 @@ const toFinding = (r: Row) =>
     notifiedAt: tsOrNull(r, "notified_at"),
   });
 
-export function attendanceRepositories(c: RepositoryContext): Repositories {
+export function attendanceRepositories(c: RepositoryContext, cipher?: PersonnelCipher): Repositories {
   return {
+    workProtections: workProtectionRepository(c, cipher),
     flexPeriodConditions: flexPeriodConditionsRepository(c),
     absences: absenceRepository(c),
     agreementConditions: agreementConditionsRepository(c),

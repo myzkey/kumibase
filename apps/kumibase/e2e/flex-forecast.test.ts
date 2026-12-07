@@ -131,6 +131,79 @@ test("1か月フレックスを設定し、本人の打刻・数値見込み・�
     expectedVersion: null,
   });
   await send("POST", "/api/employees", { employeeCode: "F003", name: "未設定 次郎", hireDate: first });
+  // Exercise the actual personnel form before opening a separate employee session.
+  await page.goto("/leave");
+  await page.locator("summary").filter({ hasText: "個別就業制限・産休条件" }).click();
+  const protection = page.getByRole("form", { name: "個別就業制限・産休条件", exact: true });
+  await protection
+    .getByLabel("申出・資格確認・会社規程の根拠", { exact: true })
+    .fill("架空の申出書・会社規程・労務保管庫");
+  await protection.getByRole("button", { name: "就業制限を追加", exact: true }).click();
+  const restriction = protection.getByRole("group", { name: "就業制限 1", exact: true });
+  await restriction.getByLabel("制限の種類", { exact: true }).selectOption("no_night_work");
+  await restriction.getByLabel("制限の根拠区分", { exact: true }).selectOption("company");
+  const nextMonth = addDays(first, 35).slice(0, 7) + "-01";
+  await restriction.getByLabel("開始日", { exact: true }).fill(nextMonth);
+  await restriction.getByLabel("終了日", { exact: true }).fill(addDays(nextMonth, 14));
+  await restriction
+    .getByLabel("本人の申出日", { exact: true })
+    .fill(new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date()));
+  await restriction.getByLabel("対象資格・申出書の参照", { exact: true }).fill("架空の本人申出書");
+  await protection.getByLabel("産前産後休業の期間を管理する", { exact: true }).check();
+  const due = addDays(first, 100);
+  await protection.getByLabel("出産予定日", { exact: true }).fill(due);
+  await protection.getByLabel("産前休業の申出開始日", { exact: true }).fill(addDays(due, -41));
+  await protection
+    .locator('[name="maternityRequestedOn"]')
+    .fill(new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date()));
+  await protection.getByLabel("フレックス契約時間の取扱い", { exact: true }).selectOption("exclude");
+  const protectionSaved = page.waitForResponse(
+    (r) => r.url().endsWith(`/employees/${employee.id}/work-protection`) && r.request().method() === "POST",
+  );
+  await protection.getByRole("button", { name: "個別条件を保存", exact: true }).click();
+  expect((await protectionSaved).status()).toBe(200);
+  await expect(protection.getByText(/産休の期間/)).toBeVisible();
+  await expect(protection.getByLabel("出産予定日", { exact: true })).toHaveValue(due);
+  const captureProtection = async (language: "ja" | "en", fileName = "work-protection.png") => {
+    const directory =
+      process.env.KUMIBASE_CAPTURE_SUPPORT === "1"
+        ? join(import.meta.dirname, "../../support/docs/public/screenshots", language)
+        : testInfo.outputPath(language);
+    await mkdir(directory, { recursive: true });
+    const form = page.getByRole("form", {
+      name: language === "ja" ? "個別就業制限・産休条件" : "Individual work restrictions and maternity conditions",
+      exact: true,
+    });
+    await form.screenshot({
+      path: join(directory, fileName),
+      animations: "disabled",
+      // Keep the viewport's offscreen skip link out of tall element captures.
+      style: ".skip-link:not(:focus) { visibility: hidden; }",
+    });
+  };
+  await captureProtection("ja");
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await captureProtection("ja", "work-protection-mobile.png");
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.getByRole("button", { name: "アカウントメニュー" }).click();
+  await page.getByRole("link", { name: "マイページ", exact: true }).click();
+  await page.getByLabel("表示言語", { exact: true }).selectOption("en");
+  await page.getByRole("link", { name: "Back to previous screen", exact: true }).click();
+  const englishSummary = page
+    .locator("summary")
+    .filter({ hasText: "Individual work restrictions and maternity conditions" });
+  if ((await englishSummary.locator("..").getAttribute("open")) === null) await englishSummary.click();
+  await captureProtection("en", "work-protection-mobile.png");
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await captureProtection("en");
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.getByRole("button", { name: "Account menu" }).click();
+  await page.getByRole("link", { name: "My account", exact: true }).click();
+  await page.getByLabel("Language", { exact: true }).selectOption("ja");
+  await page.getByRole("link", { name: "元の画面へ戻る", exact: true }).click();
+  await page.setViewportSize({ width: 1440, height: 1000 });
   const invitation = (await (
     await send("POST", "/api/invitations", {
       email: "flex@example.test",
@@ -456,4 +529,139 @@ test("1か月フレックスを設定し、本人の打刻・数値見込み・�
   } finally {
     await context.close();
   }
+});
+
+test("3か月フレックスの届出と起算日を画面で登録し、清算期間全体のカレンダーを開ける", async ({ page }, testInfo) => {
+  await createCompany(page);
+  const first = firstOfMonth();
+  const origin = new URL(page.url()).origin;
+  const send = async (method: string, path: string, data: unknown) => {
+    const response = await page.request.fetch(path, { method, data, headers: { origin } });
+    expect(response.ok(), path + ": " + (await response.text())).toBe(true);
+    return response;
+  };
+  const workplace = (await (
+    await send("POST", "/api/workplaces", {
+      name: "複数月フレックス本社",
+      timeZone: "Asia/Tokyo",
+      specialMeasure: false,
+    })
+  ).json()) as { id: string };
+  await page.goto("/settings");
+  const form = page.getByRole("form", { name: "勤務制度作成", exact: true });
+  await form.getByLabel("制度名", { exact: true }).fill("3か月清算");
+  await form.getByLabel("適用開始日", { exact: true }).fill(first);
+  await form.getByLabel("勤務制度の種類", { exact: true }).selectOption("flex");
+  await form.getByLabel("清算期間の月数", { exact: true }).selectOption("3");
+  await expect(form.getByLabel("清算期間の契約時間（時間）", { exact: true })).toHaveValue("480");
+  await form.getByLabel("清算期間の起算日", { exact: true }).fill(first);
+  await form.getByLabel("フレックス労使協定の届出日", { exact: true }).fill(first);
+  await form.getByLabel("フレックス労使協定の名称・版・保存場所", { exact: true }).fill("架空の届出済み労使協定");
+  await form.getByLabel("始業・終業の自主決定を定めた就業規則の参照", { exact: true }).fill("架空の就業規則");
+  for (const checkbox of await form.getByRole("checkbox").all()) await checkbox.check();
+  const created = page.waitForResponse(
+    (response) => response.url().endsWith("/api/attendance/work-systems") && response.request().method() === "POST",
+  );
+  await form.getByRole("button", { name: "勤務制度を作成", exact: true }).click();
+  const response = await created;
+  expect(response.status()).toBe(201);
+  const system = (await response.json()) as { id: string };
+  const employee = (await (
+    await send("POST", "/api/employees", { employeeCode: "F301", name: "複数月 太郎", hireDate: first })
+  ).json()) as { id: string };
+  for (const [path, data] of [
+    [
+      `/api/workplaces/${workplace.id}/work-rule`,
+      {
+        effectiveFrom: first,
+        weekStart: 1,
+        closingDay: 0,
+        autoDeductBreak: false,
+        legalHoliday: { kind: "weekday", day: 0 },
+        expectedVersion: null,
+      },
+    ],
+    [
+      `/api/workplaces/${workplace.id}/holiday-calendar`,
+      { effectiveFrom: first, weekdays: [0, 6], includeNationalHolidays: false, expectedVersion: null },
+    ],
+    [
+      `/api/employees/${employee.id}/employment`,
+      {
+        effectiveFrom: first,
+        workplaceId: workplace.id,
+        departmentId: null,
+        jobTitle: null,
+        employmentType: "regular",
+        expectedVersion: null,
+      },
+    ],
+    [
+      `/api/employees/${employee.id}/attendance-assignment`,
+      {
+        effectiveFrom: first,
+        workSystemId: system.id,
+        weeklyWorkdays: 5,
+        leaveGrantClass: "full",
+        leaveGrantMethod: "hire_date",
+        expectedVersion: null,
+      },
+    ],
+  ] as const)
+    await send("PUT", path, data);
+  await page.goto("/attendance");
+  const overview = page.getByRole("region", { name: "全従業員の見込み一覧", exact: true });
+  await overview
+    .getByRole("row")
+    .filter({ hasText: "F301" })
+    .getByRole("button", { name: "カレンダーを開く", exact: true })
+    .click();
+  const calendar = page.getByRole("region", { name: "勤怠カレンダー", exact: true });
+  const end = new Date(first + "T00:00:00Z");
+  end.setUTCMonth(end.getUTCMonth() + 3);
+  end.setUTCDate(0);
+  const final = end.toISOString().slice(0, 10),
+    days = eachDate(first, final).length;
+  await expect(calendar.getByRole("button")).toHaveCount(days);
+  await expect(calendar).toContainText(first + " 〜 " + final);
+  await page.locator("details.flex-calculation-details > summary").click();
+  await expect(
+    page
+      .locator(".data-list > div")
+      .filter({ has: page.locator("dt", { hasText: "清算期間の契約時間" }) })
+      .locator("dd"),
+  ).toHaveText("480:00:00");
+  const directory =
+    process.env.KUMIBASE_CAPTURE_SUPPORT === "1"
+      ? join(import.meta.dirname, "../../support/docs/public/screenshots/ja")
+      : testInfo.outputPath("ja");
+  await mkdir(directory, { recursive: true });
+  await calendar.screenshot({ path: join(directory, "multi-month-flex.png"), animations: "disabled" });
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.getByRole("button", { name: "アカウントメニュー" }).click();
+  await page.getByRole("link", { name: "マイページ", exact: true }).click();
+  await page.getByLabel("表示言語", { exact: true }).selectOption("en");
+  await page.getByRole("link", { name: "Back to previous screen", exact: true }).click();
+  const enDirectory =
+    process.env.KUMIBASE_CAPTURE_SUPPORT === "1"
+      ? join(import.meta.dirname, "../../support/docs/public/screenshots/en")
+      : testInfo.outputPath("en");
+  await mkdir(enDirectory, { recursive: true });
+  await page
+    .getByRole("region", { name: "Attendance calendar", exact: true })
+    .screenshot({ path: join(enDirectory, "multi-month-flex.png"), animations: "disabled" });
+  await page.goto("/employees");
+  await page.getByRole("button", { name: /F301/ }).click();
+  await page.locator("summary").filter({ hasText: "Register or correct retirement date" }).click();
+  const retirement = page.getByRole("form", { name: "Retirement date settings", exact: true });
+  await retirement.getByLabel("Employment end date", { exact: true }).fill(addDays(first, 14));
+  await retirement
+    .getByLabel("Evidence for the retirement request and effective date", { exact: true })
+    .fill("Synthetic employee request and effective date review");
+  const retired = page.waitForResponse(
+    (result) => result.url().endsWith(`/employees/${employee.id}/retirement`) && result.request().method() === "POST",
+  );
+  await retirement.getByRole("button", { name: "Save retirement date", exact: true }).click();
+  expect((await retired).status()).toBe(200);
+  await expect(retirement.getByRole("status")).toContainText("Retirement date recorded.");
 });

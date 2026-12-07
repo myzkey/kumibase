@@ -136,6 +136,7 @@ export class ClosingPeriod extends AggregateRoot {
 }
 
 const TOTAL_KEYS = [
+  "deferredOvertimeSeconds",
   "workedSeconds",
   "statutorySeconds",
   "withinScheduledSeconds",
@@ -151,8 +152,9 @@ const TOTAL_KEYS = [
 export class AttendanceTotals {
   private constructor(private readonly values: Readonly<Record<(typeof TOTAL_KEYS)[number], WorkDuration>>) {}
   static of(totals: PeriodTotals): AttendanceTotals {
-    const w = (k: (typeof TOTAL_KEYS)[number]) => WorkDuration.ofSeconds(totals[k]);
+    const w = (k: (typeof TOTAL_KEYS)[number]) => WorkDuration.ofSeconds(totals[k] ?? 0);
     const values = {
+      deferredOvertimeSeconds: w("deferredOvertimeSeconds"),
       workedSeconds: w("workedSeconds"),
       statutorySeconds: w("statutorySeconds"),
       withinScheduledSeconds: w("withinScheduledSeconds"),
@@ -165,7 +167,7 @@ export class AttendanceTotals {
     };
     if (
       values.statutorySeconds.seconds + values.overtimeSeconds.seconds + values.legalHolidaySeconds.seconds !==
-        values.workedSeconds.seconds ||
+        values.workedSeconds.seconds + values.deferredOvertimeSeconds.seconds ||
       values.withinScheduledSeconds.seconds + values.extraWithinStatutorySeconds.seconds >
         values.statutorySeconds.seconds ||
       values.lateNightSeconds.isGreaterThan(values.workedSeconds) ||
@@ -179,7 +181,12 @@ export class AttendanceTotals {
     return this.values[key];
   }
   toJSON(): Record<string, number> {
-    return Object.fromEntries(TOTAL_KEYS.map((k) => [k, this.values[k].seconds]));
+    return Object.fromEntries(
+      TOTAL_KEYS.filter((k) => k !== "deferredOvertimeSeconds" || this.values[k].seconds > 0).map((k) => [
+        k,
+        this.values[k].seconds,
+      ]),
+    );
   }
 }
 

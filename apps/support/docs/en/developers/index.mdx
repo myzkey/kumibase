@@ -132,7 +132,7 @@ See [MHLW agreement guidance](https://www.mhlw.go.jp/content/001202904.pdf) and 
 
 `GET /api/attendance/employees/{id}/flex-forecast?workplaceId=...&month=YYYY-MM` estimates from current records. `POST` to the same URL accepts `{ plans: [{ date: "YYYY-MM-DD", seconds: 28800 }] }` for future-work scenarios. Both are read-only and require attendance-view authorization; employees can access only their own records. POST still requires Origin and a session.
 
-`asOf` is server time; `status: provisional` indicates missing scheduled-day records. Statutory frame, contract, actual work, leave credit and projected overtime are separate fields. Today’s plans mean additional work from now. Past/duplicate dates, statutory holidays, full-day leave overlaps and totals over 24 hours per day are rejected. Changing input generations require reloading. See the [instructions and scope](../guide/punch.md#one-month-flex-overtime-forecast).
+`asOf` is server time; `status: provisional` indicates missing scheduled-day records. Statutory frame, contract, actual work, leave credit and projected overtime are separate fields. Today’s plans mean additional work from now. Past/duplicate dates, statutory holidays, full-day leave overlaps and totals over 24 hours per day are rejected. Changing input generations require reloading. See the [instructions and scope](../guide/punch.md#flex-overtime-forecast).
 
 For the calendar, `days[].recordedSeconds` is calendar-day actual work including statutory holidays. `actualSeconds` excludes statutory holidays for overtime forecasting. `missingRecord` marks elapsed scheduled days with insufficient records. Use the server’s `editable` flag to prevent editing past dates, full-day leave, absences and statutory holidays in the UI.
 
@@ -206,7 +206,7 @@ Log in again when the session expires. The file is reloaded for every tool call,
 | `get_attendance_context`  | Workplace, period and work system needed for attendance queries                                |
 | `get_monthly_attendance`  | Monthly attendance and warnings                                                                |
 | `get_daily_attendance`    | Daily work intervals, breaks and warnings                                                      |
-| `get_flex_forecast`       | Initial forecast for supported one-month flex arrangements                                     |
+| `get_flex_forecast`       | Initial forecast for supported one-to-three-month flex arrangements                            |
 | `simulate_flex_forecast`  | Recalculate with hypothetical future work, without saving plans or results                     |
 | `list_forecast_summaries` | Company-wide initial forecasts and sorting for administrators, HR and other authorized viewers |
 
@@ -233,7 +233,7 @@ Simulation plans and results are not saved in the Kumibase business database or 
 
 The session file contains an ordinary user session, not a token restricted to read-only access across the entire API. Do not attach it to an AI conversation, commit it to Git or place it in a shared directory. Cookies and passwords are not MCP tool arguments. This version provides local stdio only, without a public HTTP endpoint or OAuth registration.
 
-Simulations retain the [one-month flex scope and legal references](../guide/punch.md#one-month-flex-overtime-forecast). They do not establish final statutory overtime, compliance with an Article 36 agreement or final payroll amounts. See the [primary legal sources](../legal/sources.md).
+Simulations retain the [one-to-three-month flex scope and legal references](../guide/punch.md#flex-overtime-forecast). They do not establish final statutory overtime, compliance with an Article 36 agreement or final payroll amounts. See the [primary legal sources](../legal/sources.md).
 
 Tests use a real API with temporary SQLite and actual stdio communication through the official SDK. They cover permissions, self-only access, revocation, absence of business writes and input validation. `pnpm lint:i18n` also checks the Japanese and English MCP tool descriptions and error dictionaries.
 
@@ -287,7 +287,7 @@ curl 'https://your-kumibase.example/api/external/v1/employees?limit=50' \
 
 The example assumes a securely managed environment variable. Do not log commands after credentials have been expanded. Check the versioned API path against the running server's `/api/openapi.json`. Errors support Japanese and English.
 
-Punching, employee creation/updates, approvals, closing and creation of payroll exports are not exposed. Simulation POSTs save neither plans nor results in the business database and create no webhook events. Authentication/rate-limit metadata and ordinary HTTP execution logs still occur. The [flex scope and legal references](../guide/punch.md#one-month-flex-overtime-forecast) remain unchanged; external access cannot bypass business restrictions.
+Punching, employee creation/updates, approvals, closing and creation of payroll exports are not exposed. Simulation POSTs save neither plans nor results in the business database and create no webhook events. Authentication/rate-limit metadata and ordinary HTTP execution logs still occur. The [flex scope and legal references](../guide/punch.md#flex-overtime-forecast) remain unchanged; external access cannot bypass business restrictions.
 
 ### Register a webhook
 
@@ -348,3 +348,7 @@ This version does not provide public HTTP MCP, generic inbound webhooks or busin
 ### Individual flex period conditions
 
 `GET /api/attendance/employees/{id}/flex-conditions?workplaceId=...&month=YYYY-MM` returns the current version, period, defaults and nullable conditions. `POST` accepts `{ expectedVersion, conditions }`, where conditions contain `start`, `end`, `contractSeconds`, `reference` and consecutive `segments: [{ start, end, standardDaySeconds, suspended }]`. `conditions: null` restores the shared defaults with an appended version. Reads require attendance viewing rights (self-only for employees), writes require `attendance.manage`, a session and Origin. Conditions are retained as immutable versions with the reviewer and time; writes use tenant revision and closing guards. API and MCP estimates use the same period-specific contract total and day-specific standards. Database schema version 16 adds `flex_period_conditions` for SQLite, D1 and PostgreSQL.
+
+## Work protection API
+
+`GET/POST /api/attendance/employees/{id}/work-protection` use the shared typed contract. POST requires `expectedVersion` and `conditions`. Schema 17 stores immutable versions; maternity and absence updates commit atomically. Individual evidence references are limited to the employee, administrators and HR; payroll calculation manifests retain the version and hash. Flex scenario plans support up to 93 dates.

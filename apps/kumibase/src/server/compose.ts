@@ -1,3 +1,4 @@
+import { createWorkplaceTransferValidation } from "@kumibase/attendance-application";
 import { createAttendance, createSupportedScope } from "@kumibase/attendance-application";
 import { createBetterAuth } from "@kumibase/auth-better-auth";
 import { createSqlUnitOfWorkFactory, singleTenantExecutor, type SqlExecutor } from "@kumibase/db-sql";
@@ -65,6 +66,7 @@ export async function compose(input: ComposeInput) {
     ids,
     time: civilTime,
     personnelEnabled: personnelCipher !== undefined,
+    validateWorkplaceTransfer: createWorkplaceTransferValidation({ uow }),
   });
   const attendance = createAttendance({
     uow,

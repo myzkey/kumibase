@@ -91,6 +91,21 @@ export function EmployeeDetail({
 }
 function Basic({ workspace, employee }: { workspace: Workspace; employee: Employee }) {
   useTranslation();
+  const retirement = useForm(
+    async (data) => {
+      await workspace.request(endpoints.saveEmployeeRetirement, [
+        employee.id,
+        {
+          date: value(data, "retireDate"),
+          reference: value(data, "retirementReference"),
+          expectedVersion: employee.version,
+        },
+        undefined,
+      ]);
+      workspace.reloadEmployees();
+    },
+    { message: t("退職日を記録しました。") },
+  );
   const form = useForm(async (data) => {
     await workspace.request(endpoints.renameEmployee, [
       employee.id,
@@ -141,6 +156,32 @@ function Basic({ workspace, employee }: { workspace: Workspace; employee: Employ
             <dd>{employee.nameKana ?? t("未登録")}</dd>
           </div>
         </dl>
+      )}
+      {workspace.canManage && workspace.membership.employeeId !== employee.id && (
+        <details>
+          <summary>{t("退職日を登録・訂正")}</summary>
+          <form key={employee.version} aria-label={t("退職日設定")} onSubmit={retirement.onSubmit}>
+            <p className="field-help">
+              {t(
+                "本人の意思・手続と適用日を確認します。退職後の打刻や年休予約が残る場合は保存できません。確定済みの月に影響する変更は先に解除してください。",
+              )}
+            </p>
+            <Field label={t("退職日")}>
+              <input
+                name="retireDate"
+                type="date"
+                required
+                min={employee.hireDate}
+                defaultValue={employee.retireDate ?? ""}
+              />
+            </Field>
+            <Field label={t("退職の申出・適用日の確認資料")}>
+              <input name="retirementReference" required maxLength={1000} />
+            </Field>
+            <Submit busy={retirement.busy}>{t("退職日を保存")}</Submit>
+            <FormStatus form={retirement} />
+          </form>
+        </details>
       )}
     </Panel>
   );
@@ -205,7 +246,7 @@ function EmploymentEditor({
       employee.id,
       {
         effectiveFrom: record ? value(data, "effectiveFrom") : employee.hireDate,
-        workplaceId: last?.workplaceId ?? value(data, "workplaceId"),
+        workplaceId: value(data, "workplaceId"),
         departmentId: optional(data, "departmentId"),
         jobTitle: optional(data, "jobTitle"),
         employmentType: choice(value(data, "employmentType"), ...EmploymentType.VALUES),
@@ -235,7 +276,7 @@ function EmploymentEditor({
                     />
                   </Field>
                   <Field label={t("事業場")}>
-                    <select name="workplaceId" defaultValue={last?.workplaceId ?? ""} required disabled={Boolean(last)}>
+                    <select name="workplaceId" defaultValue={last?.workplaceId ?? ""} required>
                       <option value="">{t("事業場を選択")}</option>
                       {workplaces.map((w) => (
                         <option key={w.id} value={w.id}>

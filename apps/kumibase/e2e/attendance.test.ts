@@ -558,7 +558,7 @@ test("本人の訂正申請から別担当の承認・休業記録・締め・�
     expect(file.suggestedFilename()).toBe(`payroll-${month}-v1.csv`);
     await file.saveAs(testInfo.outputPath(file.suggestedFilename()));
     const csv = await readFile(testInfo.outputPath(file.suggestedFilename()), "utf8");
-    expect(csv).toContain("kumibase.seconds.v2");
+    expect(csv).toContain("kumibase.seconds.v3");
     expect(csv).toContain("28800");
     expect(csv).toContain("company_shutdown");
     await page.screenshot({ path: testInfo.outputPath("closing-desktop.png"), fullPage: true });

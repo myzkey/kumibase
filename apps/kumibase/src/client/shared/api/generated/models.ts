@@ -248,6 +248,7 @@ export type MonthlyReportTotals = {
   lateNightSeconds: number;
   legalHolidaySeconds: number;
   paidLeaveSeconds: number;
+  deferredOvertimeSeconds?: number;
 };
 
 export type MonthlyReportFlexSummary = {
@@ -301,6 +302,15 @@ export type WarningCode = typeof WarningCode[keyof typeof WarningCode];
 
 
 export const WarningCode = {
+  protected_work_prohibited: 'protected_work_prohibited',
+  protected_prescribed_overtime: 'protected_prescribed_overtime',
+  protected_statutory_overtime: 'protected_statutory_overtime',
+  protected_holiday_work: 'protected_holiday_work',
+  protected_night_work: 'protected_night_work',
+  protected_monthly_overtime: 'protected_monthly_overtime',
+  protected_annual_overtime: 'protected_annual_overtime',
+  work_protection_requires_review: 'work_protection_requires_review',
+  birth_date_confirmation_required: 'birth_date_confirmation_required',
   missing_work_record: 'missing_work_record',
   leave_work_overlap: 'leave_work_overlap',
   absence_work_overlap: 'absence_work_overlap',
@@ -403,6 +413,10 @@ export type FlexForecastDaysItem = {
   standardDaySeconds: number;
   suspended: boolean;
   /** @minimum 0 */
+  absenceSeconds?: number;
+  /** @minimum 0 */
+  contractCreditSeconds?: number;
+  /** @minimum 0 */
   recordedSeconds: number;
   missingRecord: boolean;
   editable: boolean;
@@ -428,6 +442,10 @@ export type FlexForecast = {
   /** @minimum 0 */
   futurePaidLeaveSeconds: number;
   /** @minimum 0 */
+  contractCreditSeconds: number;
+  /** @minimum 0 */
+  futureContractCreditSeconds: number;
+  /** @minimum 0 */
   legalFrameSeconds: number;
   /** @minimum 0 */
   contractSeconds: number;
@@ -449,6 +467,12 @@ export type FlexForecast = {
   /** @minimum 0 */
   remainingWorkdays: number;
   days: FlexForecastDaysItem[];
+};
+
+export type FlexForecastSummaryWorkplacesItem = {
+  /** @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i */
+  workplaceId: string;
+  workplaceName: string;
 };
 
 /**
@@ -487,6 +511,7 @@ export const FlexForecastSummaryStatus = {
 } as const;
 
 export type FlexForecastSummary = {
+  workplaces?: FlexForecastSummaryWorkplacesItem[];
   /** @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i */
   employeeId: string;
   employeeCode: string;
@@ -634,6 +659,13 @@ export const FlexDefinitionFrameBasis = {
   scheduled_days: 'scheduled_days',
 } as const;
 
+export type FlexDefinitionOperationReviewPartialPeriodMethod = typeof FlexDefinitionOperationReviewPartialPeriodMethod[keyof typeof FlexDefinitionOperationReviewPartialPeriodMethod];
+
+
+export const FlexDefinitionOperationReviewPartialPeriodMethod = {
+  calendar_days: 'calendar_days',
+} as const;
+
 /**
  * @nullable
  */
@@ -650,6 +682,11 @@ export type FlexDefinitionOperationReview = {
   rulesReference: string;
   autonomousStartEnd: true;
   noCarry: true;
+  /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+  settlementAnchorDate?: string;
+  /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+  agreementFiledOn?: string;
+  partialPeriodMethod?: FlexDefinitionOperationReviewPartialPeriodMethod;
 } | null;
 
 /**
@@ -1188,6 +1225,162 @@ export type Punch = {
   recordedAt: number;
 };
 
+/**
+ * @nullable
+ */
+export type EmployeeWorkProtectionMaternityPeriod = {
+  /**
+     * @nullable
+     * @pattern ^\d{4}-\d{2}-\d{2}$
+     */
+  start: string | null;
+  /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+  end: string;
+  provisional: boolean;
+  /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+  earliestReturnDate: string;
+  /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+  ordinaryReturnDate: string;
+} | null;
+
+export type WorkProtectionConditionsRestrictionsItemKind = typeof WorkProtectionConditionsRestrictionsItemKind[keyof typeof WorkProtectionConditionsRestrictionsItemKind];
+
+
+export const WorkProtectionConditionsRestrictionsItemKind = {
+  no_prescribed_overtime: 'no_prescribed_overtime',
+  no_statutory_overtime: 'no_statutory_overtime',
+  no_holiday_work: 'no_holiday_work',
+  no_night_work: 'no_night_work',
+  overtime_24_150: 'overtime_24_150',
+  no_work: 'no_work',
+} as const;
+
+export type WorkProtectionConditionsRestrictionsItemBasis = typeof WorkProtectionConditionsRestrictionsItemBasis[keyof typeof WorkProtectionConditionsRestrictionsItemBasis];
+
+
+export const WorkProtectionConditionsRestrictionsItemBasis = {
+  maternity: 'maternity',
+  childcare: 'childcare',
+  caregiving: 'caregiving',
+  company: 'company',
+} as const;
+
+export type WorkProtectionConditionsMaternityContractTreatment = typeof WorkProtectionConditionsMaternityContractTreatment[keyof typeof WorkProtectionConditionsMaternityContractTreatment];
+
+
+export const WorkProtectionConditionsMaternityContractTreatment = {
+  unchanged: 'unchanged',
+  exclude: 'exclude',
+  credit: 'credit',
+} as const;
+
+export type WorkProtectionConditionsRestrictionsItem = {
+  kind: WorkProtectionConditionsRestrictionsItemKind;
+  basis: WorkProtectionConditionsRestrictionsItemBasis;
+  /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+  start: string;
+  /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+  end: string;
+  /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+  requestedOn: string;
+  /**
+     * @minLength 1
+     * @maxLength 1000
+     */
+  reference: string;
+  /**
+     * @nullable
+     * @pattern ^\d{4}-\d{2}-\d{2}$
+     */
+  childBirthDate: string | null;
+  /**
+     * @nullable
+     * @pattern ^\d{4}-\d{2}-\d{2}$
+     */
+  annualStart: string | null;
+};
+
+/**
+ * @nullable
+ */
+export type WorkProtectionConditionsMaternity = {
+  /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+  dueDate: string;
+  /**
+     * @nullable
+     * @pattern ^\d{4}-\d{2}-\d{2}$
+     */
+  birthDate: string | null;
+  multipleBirths: boolean;
+  /**
+     * @nullable
+     * @pattern ^\d{4}-\d{2}-\d{2}$
+     */
+  prenatalStart: string | null;
+  /**
+     * @nullable
+     * @pattern ^\d{4}-\d{2}-\d{2}$
+     */
+  requestedOn: string | null;
+  /**
+     * @nullable
+     * @pattern ^\d{4}-\d{2}-\d{2}$
+     */
+  earlyReturnDate: string | null;
+  /**
+     * @nullable
+     * @pattern ^\d{4}-\d{2}-\d{2}$
+     */
+  medicalDate: string | null;
+  /**
+     * @minLength 1
+     * @maxLength 1000
+     * @nullable
+     */
+  medicalReference: string | null;
+  /**
+     * @minLength 1
+     * @maxLength 1000
+     * @nullable
+     */
+  dutiesReference: string | null;
+  paid: boolean;
+  contractTreatment: WorkProtectionConditionsMaternityContractTreatment;
+} | null;
+
+/**
+ * @nullable
+ */
+export type WorkProtectionConditions = {
+  /**
+     * @minLength 1
+     * @maxLength 1000
+     */
+  reference: string;
+  /** @maxItems 50 */
+  restrictions: WorkProtectionConditionsRestrictionsItem[];
+  /** @nullable */
+  maternity: WorkProtectionConditionsMaternity;
+} | null;
+
+export type EmployeeWorkProtection = {
+  /** @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i */
+  employeeId: string;
+  /**
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  version: number | null;
+  /**
+     * @minimum 0
+     * @nullable
+     */
+  recordedAt: number | null;
+  conditions: WorkProtectionConditions | null;
+  /** @nullable */
+  maternityPeriod: EmployeeWorkProtectionMaternityPeriod;
+};
+
 export type FlexPeriodConditionsPeriod = {
   /** @pattern ^\d{4}-\d{2}-\d{2}$ */
   start: string;
@@ -1552,7 +1745,7 @@ export type ExternalSimulateBodyPlansItem = {
 };
 
 export type ExternalSimulateBody = {
-  /** @maxItems 31 */
+  /** @maxItems 93 */
   plans: ExternalSimulateBodyPlansItem[];
 };
 
@@ -2850,6 +3043,32 @@ export const PayrollDiff200Unit = {
 /**
  * @nullable
  */
+export type PayrollDiff200RowsItemBeforeFlex = {
+  settlementClosed: boolean;
+  /** @minimum 0 */
+  shortageSeconds: number;
+  /** @minimum 0 */
+  withinStatutoryExcessSeconds: number;
+  /** @minimum 0 */
+  deferredOvertimeSeconds: number;
+} | null;
+
+/**
+ * @nullable
+ */
+export type PayrollDiff200RowsItemAfterFlex = {
+  settlementClosed: boolean;
+  /** @minimum 0 */
+  shortageSeconds: number;
+  /** @minimum 0 */
+  withinStatutoryExcessSeconds: number;
+  /** @minimum 0 */
+  deferredOvertimeSeconds: number;
+} | null;
+
+/**
+ * @nullable
+ */
 export type PayrollDiff200RowsItemBeforeIdentity = {
   /** @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i */
   employeeId: string;
@@ -2869,6 +3088,18 @@ export type PayrollDiff200RowsItemAfterIdentity = {
   inputHash: string;
 } | null;
 
+/**
+ * @nullable
+ */
+export type PayrollDiff200RowsItemBeforeAbsencesItemContractTreatment = typeof PayrollDiff200RowsItemBeforeAbsencesItemContractTreatment[keyof typeof PayrollDiff200RowsItemBeforeAbsencesItemContractTreatment] | null;
+
+
+export const PayrollDiff200RowsItemBeforeAbsencesItemContractTreatment = {
+  unchanged: 'unchanged',
+  exclude: 'exclude',
+  credit: 'credit',
+} as const;
+
 export type PayrollDiff200RowsItemBeforeAbsencesItemUnit = typeof PayrollDiff200RowsItemBeforeAbsencesItemUnit[keyof typeof PayrollDiff200RowsItemBeforeAbsencesItemUnit];
 
 
@@ -2887,6 +3118,8 @@ export const PayrollDiff200RowsItemBeforeAbsencesItemAttendanceTreatment = {
 } as const;
 
 export type PayrollDiff200RowsItemBeforeAbsencesItem = {
+  /** @nullable */
+  contractTreatment?: PayrollDiff200RowsItemBeforeAbsencesItemContractTreatment;
   /** @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i */
   id: string;
   kind: string;
@@ -2900,6 +3133,18 @@ export type PayrollDiff200RowsItemBeforeAbsencesItem = {
   paid: boolean;
   attendanceTreatment: PayrollDiff200RowsItemBeforeAbsencesItemAttendanceTreatment;
 };
+
+/**
+ * @nullable
+ */
+export type PayrollDiff200RowsItemAfterAbsencesItemContractTreatment = typeof PayrollDiff200RowsItemAfterAbsencesItemContractTreatment[keyof typeof PayrollDiff200RowsItemAfterAbsencesItemContractTreatment] | null;
+
+
+export const PayrollDiff200RowsItemAfterAbsencesItemContractTreatment = {
+  unchanged: 'unchanged',
+  exclude: 'exclude',
+  credit: 'credit',
+} as const;
 
 export type PayrollDiff200RowsItemAfterAbsencesItemUnit = typeof PayrollDiff200RowsItemAfterAbsencesItemUnit[keyof typeof PayrollDiff200RowsItemAfterAbsencesItemUnit];
 
@@ -2919,6 +3164,8 @@ export const PayrollDiff200RowsItemAfterAbsencesItemAttendanceTreatment = {
 } as const;
 
 export type PayrollDiff200RowsItemAfterAbsencesItem = {
+  /** @nullable */
+  contractTreatment?: PayrollDiff200RowsItemAfterAbsencesItemContractTreatment;
   /** @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i */
   id: string;
   kind: string;
@@ -3030,6 +3277,10 @@ export type PayrollDiff200RowsItemSeconds = {
 export type PayrollDiff200RowsItem = {
   /** @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i */
   employeeId: string;
+  /** @nullable */
+  beforeFlex: PayrollDiff200RowsItemBeforeFlex;
+  /** @nullable */
+  afterFlex: PayrollDiff200RowsItemAfterFlex;
   /** @nullable */
   beforeIdentity: PayrollDiff200RowsItemBeforeIdentity;
   /** @nullable */
@@ -3398,7 +3649,20 @@ export const EmployeeAbsences200ItemUnit = {
   hours: 'hours',
 } as const;
 
+/**
+ * @nullable
+ */
+export type EmployeeAbsences200ItemContractTreatment = typeof EmployeeAbsences200ItemContractTreatment[keyof typeof EmployeeAbsences200ItemContractTreatment] | null;
+
+
+export const EmployeeAbsences200ItemContractTreatment = {
+  unchanged: 'unchanged',
+  exclude: 'exclude',
+  credit: 'credit',
+} as const;
+
 export type EmployeeAbsences200Item = {
+  managedByWorkProtection?: boolean;
   /** @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i */
   id: string;
   /** @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i */
@@ -3416,6 +3680,8 @@ export type EmployeeAbsences200Item = {
   kind: string;
   paid: boolean;
   attendanceTreatment: string;
+  /** @nullable */
+  contractTreatment: EmployeeAbsences200ItemContractTreatment;
   reference: string;
   /**
      * @minimum 0
@@ -3455,6 +3721,18 @@ export const RecordEmployeeAbsenceBodyUnit = {
   hours: 'hours',
 } as const;
 
+/**
+ * @nullable
+ */
+export type RecordEmployeeAbsenceBodyContractTreatment = typeof RecordEmployeeAbsenceBodyContractTreatment[keyof typeof RecordEmployeeAbsenceBodyContractTreatment] | null;
+
+
+export const RecordEmployeeAbsenceBodyContractTreatment = {
+  unchanged: 'unchanged',
+  exclude: 'exclude',
+  credit: 'credit',
+} as const;
+
 export type RecordEmployeeAbsenceBody = {
   /** @pattern ^\d{4}-\d{2}-\d{2}$ */
   start: string;
@@ -3474,6 +3752,8 @@ export type RecordEmployeeAbsenceBody = {
      * @nullable
      */
   secondsPerDay: number | null;
+  /** @nullable */
+  contractTreatment?: RecordEmployeeAbsenceBodyContractTreatment;
 };
 
 export type RecordEmployeeAbsence200Unit = typeof RecordEmployeeAbsence200Unit[keyof typeof RecordEmployeeAbsence200Unit];
@@ -3484,7 +3764,20 @@ export const RecordEmployeeAbsence200Unit = {
   hours: 'hours',
 } as const;
 
+/**
+ * @nullable
+ */
+export type RecordEmployeeAbsence200ContractTreatment = typeof RecordEmployeeAbsence200ContractTreatment[keyof typeof RecordEmployeeAbsence200ContractTreatment] | null;
+
+
+export const RecordEmployeeAbsence200ContractTreatment = {
+  unchanged: 'unchanged',
+  exclude: 'exclude',
+  credit: 'credit',
+} as const;
+
 export type RecordEmployeeAbsence200 = {
+  managedByWorkProtection?: boolean;
   /** @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i */
   id: string;
   /** @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i */
@@ -3502,6 +3795,8 @@ export type RecordEmployeeAbsence200 = {
   kind: string;
   paid: boolean;
   attendanceTreatment: string;
+  /** @nullable */
+  contractTreatment: RecordEmployeeAbsence200ContractTreatment;
   reference: string;
   /**
      * @minimum 0
@@ -3534,7 +3829,20 @@ export const CancelEmployeeAbsence200Unit = {
   hours: 'hours',
 } as const;
 
+/**
+ * @nullable
+ */
+export type CancelEmployeeAbsence200ContractTreatment = typeof CancelEmployeeAbsence200ContractTreatment[keyof typeof CancelEmployeeAbsence200ContractTreatment] | null;
+
+
+export const CancelEmployeeAbsence200ContractTreatment = {
+  unchanged: 'unchanged',
+  exclude: 'exclude',
+  credit: 'credit',
+} as const;
+
 export type CancelEmployeeAbsence200 = {
+  managedByWorkProtection?: boolean;
   /** @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i */
   id: string;
   /** @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i */
@@ -3552,6 +3860,8 @@ export type CancelEmployeeAbsence200 = {
   kind: string;
   paid: boolean;
   attendanceTreatment: string;
+  /** @nullable */
+  contractTreatment: CancelEmployeeAbsence200ContractTreatment;
   reference: string;
   /**
      * @minimum 0
@@ -5131,6 +5441,66 @@ export type MonthlyReportHeaders = {
   'x-kumibase-tenant'?: string;
 };
 
+export type SaveEmployeeRetirementHeaders = {
+  /** Cookie を送る変更リクエストでは公開 URL の origin が必須。ブラウザは自動送信 */
+  origin?: string;
+  /**
+   * 複数所属時に操作対象の会社を指定
+   * @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+   */
+  'x-kumibase-tenant'?: string;
+};
+
+export type SaveEmployeeRetirementBody = {
+  /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+  date: string;
+  /**
+     * @minLength 1
+     * @maxLength 1000
+     */
+  reference: string;
+  /** @exclusiveMinimum 0 */
+  expectedVersion: number;
+};
+
+export type SaveEmployeeRetirement200 = {
+  /** @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i */
+  employeeId: string;
+  /** @pattern ^\d{4}-\d{2}-\d{2}$ */
+  retireDate: string;
+  /** @exclusiveMinimum 0 */
+  version: number;
+};
+
+export type EmployeeWorkProtectionHeaders = {
+  /** Cookie を送る変更リクエストでは公開 URL の origin が必須。ブラウザは自動送信 */
+  origin?: string;
+  /**
+   * 複数所属時に操作対象の会社を指定
+   * @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+   */
+  'x-kumibase-tenant'?: string;
+};
+
+export type SaveEmployeeWorkProtectionHeaders = {
+  /** Cookie を送る変更リクエストでは公開 URL の origin が必須。ブラウザは自動送信 */
+  origin?: string;
+  /**
+   * 複数所属時に操作対象の会社を指定
+   * @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+   */
+  'x-kumibase-tenant'?: string;
+};
+
+export type SaveEmployeeWorkProtectionBody = {
+  /**
+     * @exclusiveMinimum 0
+     * @nullable
+     */
+  expectedVersion: number | null;
+  conditions: WorkProtectionConditions | null;
+};
+
 export type FlexPeriodConditionsParams = {
   /** @pattern ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i */
   workplaceId: string;
@@ -5234,7 +5604,7 @@ export type SimulateFlexForecastBodyPlansItem = {
 };
 
 export type SimulateFlexForecastBody = {
-  /** @maxItems 31 */
+  /** @maxItems 93 */
   plans: SimulateFlexForecastBodyPlansItem[];
 };
 

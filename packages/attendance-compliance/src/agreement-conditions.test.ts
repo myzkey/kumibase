@@ -353,3 +353,28 @@ describe("会社が定めた36協定の日別・休日条件", () => {
     expect(JSON.stringify(input)).toBe(before);
   });
 });
+
+describe("flex has monthly extension limits while holiday and employee coverage remain applicable", () => {
+  it("skips daily statutory extension for flex but rejects an employee outside the recorded agreement", () => {
+    const input = base();
+    const conditions = { ...input.conditions, generalDailyOvertimeSeconds: 0 };
+    expect(
+      evaluateAgreementConditions({
+        ...input,
+        conditions,
+        dailyOvertimeApplicable: false,
+        periodOvertimeSeconds: 3600,
+        days: [{ date: "2026-04-01", overtimeSeconds: 0, holidayIntervals: [] }],
+      }),
+    ).toEqual([]);
+    expect(
+      evaluateAgreementConditions({
+        ...input,
+        conditions: { ...conditions, employeeIds: [other] },
+        dailyOvertimeApplicable: false,
+        periodOvertimeSeconds: 3600,
+        days: [{ date: "2026-04-01", overtimeSeconds: 0, holidayIntervals: [] }],
+      }),
+    ).toEqual([expect.objectContaining({ code: "agreement_employee_not_covered" })]);
+  });
+});

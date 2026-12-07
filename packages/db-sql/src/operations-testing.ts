@@ -1476,7 +1476,7 @@ export function defineAttendanceOperationsContract(name: string, makeHarness: ()
       finishPeriod();
       await attendance.operations.close(f.hr, f.input);
       const first = await attendance.operations.payroll(f.hr, { ...f.input, closingSeq: 1 });
-      expect(first.content).toContain('"kumibase.seconds.v2"');
+      expect(first.content).toContain('"kumibase.seconds.v3"');
       expect(first.content).toContain('"年休以外の休業(JSON・給与側で勤務暦照合)"');
       expect(first.content).toContain('""kind"":""child_nursing""');
       expect(first.content).toContain('""paid"":true');
@@ -2108,8 +2108,8 @@ export function defineAttendanceOperationsContract(name: string, makeHarness: ()
       const period = (await factory.begin().closingPeriods.find(tenant, f.workplace.id, A.PayrollMonth.of("2026-04")))!;
       const snapshots = await factory.begin().closingPeriods.listSnapshots(tenant, period.id, 1);
       expect(snapshots).toHaveLength(1);
-      expect(snapshots[0]!.engineVersion.value).toBe("kumibase-0.5.1");
-      expect(snapshots[0]!.manifest!.data.ruleVersion).toBe("jp-2026-12-01-audit.1");
+      expect(snapshots[0]!.engineVersion.value).toBe("kumibase-0.0.1+att.20261207");
+      expect(snapshots[0]!.manifest!.data.ruleVersion).toBe("jp-2026-12-07-attendance.1");
       expect(JSON.parse(snapshots[0]!.manifest!.data.inputData!)).toMatchObject({
         closingReview: { note: reviewedViolationReason, issues: ["insufficient_break"] },
       });

@@ -15,6 +15,7 @@ export const auditMessagesEn = {
   "audit.action.membership.reactivate": "Access restored",
   "audit.action.membership.change_roles": "Roles changed",
   "audit.action.membership.link_employee": "Employee link changed",
+  "audit.action.employee.work_protection": "Individual work restrictions and maternity conditions recorded",
   "audit.action.employee.flex_conditions": "Individual flex working conditions recorded",
   "audit.action.employee.register": "Employee registered",
   "audit.action.employee.rename": "Employee name changed",

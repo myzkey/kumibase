@@ -7,9 +7,10 @@ import { useGet } from "../../../shared/api/index.ts";
 import { t, useTranslation } from "../../../shared/i18n/index.ts";
 import { downloadCsv as download } from "../../../shared/lib/download/index.ts";
 import { today } from "../../../shared/lib/format/index.ts";
-import { choice, useForm, value } from "../../../shared/lib/forms/index.ts";
+import { number, choice, useForm, value } from "../../../shared/lib/forms/index.ts";
 import { Link } from "../../../shared/lib/navigation/index.ts";
 import { Field, FormStatus, LoadState, Notice, PageTitle, Panel, Submit } from "../../../shared/ui/index.ts";
+import { WorkProtectionPanel } from "./work-protection-panel.tsx";
 
 export function LeavePage({
   workspace,
@@ -32,6 +33,7 @@ export function LeavePage({
 function Leave({ workspace: w, employee }: { workspace: Workspace; employee: string }) {
   useTranslation();
   const [date, setDate] = useState(today);
+  const [absenceRevision, setAbsenceRevision] = useState(0);
   const leave = useGet(w.request, ep.employeeLeave, [employee, { asOf: date }, undefined]);
   const setupPage = [
     "employment_not_effective",
@@ -80,6 +82,16 @@ function Leave({ workspace: w, employee }: { workspace: Workspace; employee: str
   });
   return (
     <>
+      {(w.canManage || w.membership.employeeId === employee) && (
+        <WorkProtectionPanel
+          workspace={w}
+          employeeId={employee}
+          onSaved={() => {
+            leave.reload();
+            setAbsenceRevision((n) => n + 1);
+          }}
+        />
+      )}
       <Field label={t("確認する日")}>
         <input type="date" value={date} required onChange={(e) => setDate(e.currentTarget.value)} />
       </Field>
@@ -196,7 +208,7 @@ function Leave({ workspace: w, employee }: { workspace: Workspace; employee: str
           </form>
         </Panel>
       )}
-      <AbsencesPanel workspace={w} employee={employee} />
+      <AbsencesPanel key={absenceRevision} workspace={w} employee={employee} onSaved={leave.reload} />
       <Notice>
         {t("産休・育児介護等の休業は年休残高とは別の記録です。年休の申請で代用せず、労務担当者に届け出てください。")}
       </Notice>
@@ -216,8 +228,17 @@ const absenceLabels = (): Record<string, string> => ({
   company_shutdown: t("会社都合の休業"),
   personal_sickness: t("私傷病による欠勤"),
 });
-function AbsencesPanel({ workspace: w, employee }: { workspace: Workspace; employee: string }) {
+function AbsencesPanel({
+  workspace: w,
+  employee,
+  onSaved,
+}: {
+  workspace: Workspace;
+  employee: string;
+  onSaved: () => void;
+}) {
   useTranslation();
+  const [absenceUnit, setAbsenceUnit] = useState<"day" | "hours">("day");
   const records = useGet(
     w.request,
     ep.employeeAbsences,
@@ -247,12 +268,17 @@ function AbsencesPanel({ workspace: w, employee }: { workspace: Workspace; emplo
           paid: value(d, "paid") === "paid",
           companyDeemsAttendance: value(d, "deemed") === "on",
           reference: value(d, "reference"),
-          unit: "day",
-          secondsPerDay: null,
+          unit: absenceUnit,
+          secondsPerDay: absenceUnit === "hours" ? number(d, "absenceHours") * 3600 : null,
+          contractTreatment:
+            value(d, "contractTreatment") === "review"
+              ? null
+              : choice(value(d, "contractTreatment"), "unchanged", "exclude", "credit"),
         },
         undefined,
       ]);
       records.reload();
+      onSaved();
     },
     { message: t("休業を年休とは別に記録しました。") },
   );
@@ -264,6 +290,7 @@ function AbsencesPanel({ workspace: w, employee }: { workspace: Workspace; emplo
         undefined,
       ]);
       records.reload();
+      onSaved();
     },
     { message: t("取消しを記録しました。") },
   );
@@ -284,6 +311,31 @@ function AbsencesPanel({ workspace: w, employee }: { workspace: Workspace; emplo
       {w.canManage && (
         <>
           <form aria-label={t("休業記録")} onSubmit={form.onSubmit}>
+            <div className="form-grid">
+              <Field label={t("休業の取得単位")}>
+                <select
+                  name="absenceUnit"
+                  value={absenceUnit}
+                  onChange={(e) => setAbsenceUnit(choice(e.currentTarget.value, "day", "hours"))}
+                >
+                  <option value="day">{t("全日")}</option>
+                  <option value="hours">{t("時間単位")}</option>
+                </select>
+              </Field>
+              {absenceUnit === "hours" && (
+                <Field label={t("1所定日あたりの休業時間（時間）")}>
+                  <input name="absenceHours" type="number" min="1" max="24" step="1" defaultValue="1" required />
+                </Field>
+              )}
+              <Field label={t("フレックス契約時間の取扱い")}>
+                <select name="contractTreatment" defaultValue="review">
+                  <option value="review">{t("未確認（フレックスの見込み・締めは保留）")}</option>
+                  <option value="unchanged">{t("合意した契約時間を維持")}</option>
+                  <option value="exclude">{t("休業の所定時間を契約時間から除外")}</option>
+                  <option value="credit">{t("休業の所定時間を契約の充足時間へ算入")}</option>
+                </select>
+              </Field>
+            </div>
             <div className="form-grid">
               <Field label={t("休暇・休業の種類")}>
                 <select name="kind">
@@ -320,12 +372,12 @@ function AbsencesPanel({ workspace: w, employee }: { workspace: Workspace; emplo
             <Submit busy={form.busy}>{t("確認して休業を記録")}</Submit>
             <FormStatus form={form} />
           </form>
-          {records.data?.some((a) => !a.cancelledAt) && (
+          {records.data?.some((a) => !a.cancelledAt && !a.managedByWorkProtection) && (
             <form onSubmit={cancel.onSubmit}>
               <Field label={t("取消す記録")}>
                 <select name="id">
                   {records.data
-                    .filter((a) => !a.cancelledAt)
+                    .filter((a) => !a.cancelledAt && !a.managedByWorkProtection)
                     .map((a) => (
                       <option key={a.id} value={a.id}>
                         {a.start}〜{a.end}　{absenceLabels()[a.kind] ?? t("休業")}

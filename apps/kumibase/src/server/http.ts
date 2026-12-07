@@ -127,7 +127,8 @@ export function createHttpApp(deps: HttpDeps) {
         platform.audit.seal(tenantId),
         ...(deps.webhookDispatchOnChange ? [deps.integrations.dispatch(2, tenantId)] : []),
       ]);
-      if (results.some((result) => result.status === "rejected")) throw new Error("background_maintenance_failed");
+      const failure = results.find((result) => result.status === "rejected");
+      if (failure) throw new Error("background_maintenance_failed", { cause: failure.reason });
     });
 
   const publicPaths = new Set(["/api/setup", "/api/invitations/accept", "/api/health", "/api/openapi.json"]);

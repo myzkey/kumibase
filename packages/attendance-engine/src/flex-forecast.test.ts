@@ -176,3 +176,33 @@ describe("one-month flex forecast", () => {
     expect(() => forecastFlexMonth(duplicate)).toThrow(/flex_forecast/);
   });
 });
+
+describe("multi-month projection", () => {
+  it("keeps monthly 50-hour excess when the full settlement is below 40 hours", () => {
+    const start = "2026-04-01",
+      end = "2026-06-30";
+    const days = eachDate(start, end).map((date) => ({
+      date,
+      actualSeconds: date <= "2026-04-30" ? 8 * 3600 : 0,
+      paidLeaveSeconds: 0,
+      legalHoliday: false,
+      scheduledHoliday: false,
+      absent: false,
+    }));
+    const result = forecastFlexMonth({
+      period: { start, end },
+      today: "2026-07-01",
+      legalFrameSeconds: 40 * 3600 * 13,
+      contractSeconds: 480 * 3600,
+      standardDaySeconds: 8 * 3600,
+      days,
+      monthlyFrames: [
+        { start, end: "2026-04-30", averageFrameSeconds: Math.floor((50 * 3600 * 30) / 7) },
+        { start: "2026-05-01", end: "2026-05-31", averageFrameSeconds: Math.floor((50 * 3600 * 31) / 7) },
+        { start: "2026-06-01", end, averageFrameSeconds: Math.floor((50 * 3600 * 30) / 7) },
+      ],
+    });
+    expect(result.projectedOvertimeSeconds).toBe(240 * 3600 - Math.floor((50 * 3600 * 30) / 7));
+    expect(result.projectedShortageSeconds).toBe(240 * 3600);
+  });
+});

@@ -53,11 +53,11 @@ Do not add all columns to obtain actual hours or wages. Reconcile overlapping at
 
 Choose a month and select a date button to open daily details. Close the dialog with its close button or `Esc`. Review missing scheduled-day records and other warnings as well as the totals; open requests/approvals when a correction is needed.
 
-## One-month flex overtime forecast
+## Flex overtime forecast
 
-In **Settings → Work system type → Flex time (one-month settlement)**, enter contract hours, standard daily hours and references to the agreement and work rules. Confirm eligibility, employee control of start/end times, and no shortage carry-over. Assign the system from the first day of a payroll period. Switching an employee already assigned to fixed hours to another system kind is not currently supported.
+In **Settings → Work system type → Flex time**, enter contract hours, standard daily hours and references to the agreement and work rules. Confirm eligibility, employee control of start/end times, and no shortage carry-over. Assign the system from the first day of a payroll period. Switching an employee already assigned to fixed hours to another system kind is not currently supported.
 
-Initial scope is JST, the 40-hour statutory weekly calendar frame, one-month settlement, an agreed contract total per period (shared systems require more than zero and at most 160 hours; individual conditions also allow zero), and standard daily hours in whole minutes. The 160-hour maximum is a **product restriction** that also covers shorter periods. Multi-month settlement, the special scheduled-days frame, hourly leave/absence, joining or leaving mid-period and shortage carry-over are excluded. Administer core-time and other company rules separately. **Automated flex closing and payroll CSV export remain unavailable**, including a workplace closing that contains a flex employee.
+JST flex with a statutory 40-hour calendar frame supports one to three settlement months. Shared contract totals must exceed zero and stay within 160 hours × months; daily standards use whole minutes. These are product restrictions. Multi-month agreements require an anchor on the first payroll day and an actual agreement filing date. Enter the contract total for the entire settlement. Each month’s 50-hour weekly-average excess is retained; final 40-hour settlement excess excludes overtime already counted. The calendar covers the whole settlement. The scheduled-days exception, shortage carry-over and automated core-time checks remain outside scope. Reviewed actual records support closing and payroll CSV.
 
 Employees open **My attendance**; HR opens **Attendance** and chooses the employee and payroll month. The forecast appears above the monthly table for flex employees.
 
@@ -80,7 +80,7 @@ Calendar cells show hours:minutes (or less than one minute); day details show se
 
 Today’s ongoing work is included through server time; an ongoing break adds no work after its start. Temporary clock-outs are never saved. A missing clock-out from an earlier day or inconsistent sequence stops the forecast instead of inventing work. Missing scheduled-day records mark it provisional. Full-day annual leave, full-day absences and statutory holidays cannot receive work plans; the remaining work on half-day annual leave can be entered.
 
-Statutory-holiday work and annual-leave credit are excluded from projected statutory overtime. Holiday work and Article 36 compliance require separate review; a zero forecast does not certify compliance. See MHLW’s [Flexitime explanation and implementation guide (Japanese PDF)](https://www.mhlw.go.jp/content/001140964.pdf), especially pages 9–10 and 13, for settlement, contract hours and annual-leave principles. Screens and implementation verified December 5, 2026.
+Statutory-holiday work and annual-leave credit are excluded from projected statutory overtime. Holiday work and Article 36 compliance require separate review; a zero forecast does not certify compliance. See MHLW’s [Flexitime explanation and implementation guide (Japanese PDF)](https://www.mhlw.go.jp/content/001140964.pdf), especially pages 9–10 and 13, for settlement, contract hours and annual-leave principles. Screens and implementation verified December 7, 2026.
 
 ## Forecast overview for administrators and HR
 
@@ -95,7 +95,7 @@ Administrators and HR open **Attendance → All-employee forecasts** to review a
 
 The overview uses default forecasts based on recorded pace; it does not include personal work-plan simulations. Rows have their own calculation timestamps and are not a simultaneous confirmed snapshot. **Calculated** means that a calculation was possible. **Provisional (missing records)**, **Unsupported (fixed hours or another system)**, **Setup incomplete**, **Review required**, **Not employed in this period**, **Settlement period not started** and **Failed to load** are distinct. Unsupported, unknown and failed calculations show `—`, separately from an actual calculated `0:00:00`.
 
-These forecasts currently cover the [supported one-month flex profile](#one-month-flex-overtime-forecast). Employees on fixed hours and other systems remain listed, but do not receive this flex-specific prediction.
+These forecasts cover the [supported one-to-three-month flex profile](#flex-overtime-forecast). Fixed-hour employees remain listed without flex projections. Workplace transfers aggregate separate forecasts without offsetting shortages against overtime, with a calendar link for each workplace.
 
 | Warning | Action |
 | --- | --- |
@@ -123,3 +123,14 @@ For example, April 1–14 can use an eight-hour standard, April 15–20 can be s
 Observed work pace is normalised by each day's standard hours before projecting reduced-hours days. Suspension is excluded from pace, plans and missing-punch warnings. Full- and half-day annual leave credits use the standard hours effective on the leave date. Conflicting work or annual leave during suspension stops the forecast. Absence records without a reviewed individual contract total also require review.
 
 **Reduced hours or suspension do not automatically reduce the statutory frame.** Contract excess/shortage and statutory overtime remain separate. See the [MHLW flex guide](https://www.mhlw.go.jp/content/001140964.pdf) and [MHLW reduced-hours employment benefit guidance](https://www.mhlw.go.jp/content/11600000/001395102.pdf). This configuration does not determine eligibility for a benefit. Hourly annual leave, hourly absence, mid-period changes between fixed and flex systems, joining/leaving mid-period and two- or three-month settlement remain outside the supported scope.
+
+
+## Partial employment and workplace transfer
+
+Shortened employment periods use a reviewed monthly contract or the explicitly selected company rule for calendar-day proration. The agreement anchor never moves with the hire date. Future transfers between reviewed flex workplaces sharing payroll and week boundaries settle each workplace separately. Returning to the same workplace within one payroll month, fixed-hour transfers and changing work-system kind are outside this automatic transfer workflow. Reduced daily standards, hourly annual leave/absence and multi-month absences are explained in [individual conditions](./work-protection.md). A reduced schedule or absence alone does not reduce the statutory frame. See MHLW’s [flex guide, pages 13 and 22 (Japanese PDF)](https://www.mhlw.go.jp/content/11200000/001138969.pdf).
+
+
+![Flex calendar spanning a full three-month settlement](/screenshots/en/multi-month-flex.png)
+
+
+For mid-period retirement, open **Employee register → Basic information → Register or correct retirement date** and record the date and evidence. Subsequent punches, booked annual leave and pending requests must be resolved without deleting actual facts. Reopen earlier months from the settlement start when multi-month contract proration changes them. This records an employment fact and does not certify the legal validity of a termination.

@@ -16,6 +16,12 @@ export function mountAttendanceRoutes(
 ): void {
   const { attendance, organization } = deps;
   const changed = (a: Actor) => deps.sealLater(a.membership.tenantId.value);
+  app.openapi(routes.saveEmployeeRetirement, async (c) => {
+    const actor = await deps.actor(c.req.raw);
+    const result = await attendance.employeeRetirement.save(actor, c.req.valid("param").id, c.req.valid("json"));
+    changed(actor);
+    return c.json(result, 200);
+  });
   app.openapi(routes.organization, async (c) => c.json(await organization.list(await deps.actor(c.req.raw)), 200));
   app.openapi(routes.createWorkplace, async (c) => {
     const a = await deps.actor(c.req.raw),
@@ -246,6 +252,15 @@ export function mountAttendanceRoutes(
       200,
     ),
   );
+  app.openapi(routes.employeeWorkProtection, async (c) =>
+    c.json(await attendance.workProtections.get(await deps.actor(c.req.raw), c.req.valid("param").id), 200),
+  );
+  app.openapi(routes.saveEmployeeWorkProtection, async (c) => {
+    const actor = await deps.actor(c.req.raw);
+    const result = await attendance.workProtections.save(actor, c.req.valid("param").id, c.req.valid("json"));
+    changed(actor);
+    return c.json(result, 200);
+  });
   app.openapi(routes.flexPeriodConditions, async (c) =>
     c.json(
       await attendance.flexConditions.get(await deps.actor(c.req.raw), {

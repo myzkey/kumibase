@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { drizzlePostgres, pgExecutor } from "@kumibase/db-postgres";
 import * as pgSchema from "@kumibase/db-postgres/schema";
 import { findPgBin, startPgTestCluster } from "@kumibase/db-postgres/test-setup";
+import type { SqlExecutor } from "@kumibase/db-sql";
 import { d1Executor } from "@kumibase/db-sqlite/d1";
 import { readMigrationStatements } from "@kumibase/db-sqlite/node";
 import { openSqlite } from "@kumibase/db-sqlite/node";
@@ -25,6 +26,7 @@ export const SETUP_TOKEN = "setup-token-0123456789";
 export const PASSWORD = "correct horse battery staple";
 
 export type Harness = {
+  readSql: SqlExecutor["read"];
   app: Awaited<ReturnType<typeof compose>>;
   mails: MailMessage[];
   settle(): Promise<void>;
@@ -38,7 +40,15 @@ async function build(
   integrations: Pick<ComposeInput, "webhookHosts" | "webhookSender" | "webhookDispatchOnChange"> = {},
 ): Promise<Harness> {
   const mails: MailMessage[] = [];
-  const tasks: Promise<unknown>[] = [];
+  const tasks: Promise<PromiseSettledResult<unknown>>[] = [];
+  const settle = async () => {
+    const failures: unknown[] = [];
+    while (tasks.length) {
+      const results = await Promise.all(tasks.splice(0));
+      for (const result of results) if (result.status === "rejected") failures.push(result.reason);
+    }
+    if (failures.length) throw new AggregateError(failures, "test_background_tasks_failed");
+  };
   let current = Date.UTC(2026, 3, 1, 0, 0, 0) / 1000;
   const app = await compose({
     ...executorAndAuth,
@@ -50,19 +60,33 @@ async function build(
     setupToken: SETUP_TOKEN,
     mail: { send: async (m) => void mails.push(m) },
     ipAddressHeaders: ["x-forwarded-for"],
-    background: (task) => void tasks.push(task()),
+    background: (task) => {
+      tasks.push(
+        Promise.resolve()
+          .then(task)
+          .then(
+            (value): PromiseFulfilledResult<unknown> => ({ status: "fulfilled", value }),
+            (reason: unknown): PromiseRejectedResult => ({ status: "rejected", reason }),
+          ),
+      );
+    },
     version: "test",
   });
   return {
+    readSql: executorAndAuth.executor.read.bind(executorAndAuth.executor),
     app,
     mails,
     setTime(seconds) {
       current = seconds;
     },
-    async settle() {
-      while (tasks.length) await tasks.shift();
+    settle,
+    async close() {
+      try {
+        await settle();
+      } finally {
+        await close();
+      }
     },
-    close,
   };
 }
 

@@ -275,6 +275,13 @@ function Monthly({ result, onDay }: { result: MonthlyReport; onDay: (date: strin
           <b>{duration(totals.paidLeaveSeconds)}</b>
         </span>
       </div>
+      {(totals.deferredOvertimeSeconds ?? 0) > 0 && (
+        <Notice>
+          {t("過去月の労働に由来する清算時の時間外：{{value1}}。当月の実労働へ重ねて加算しません。", {
+            value1: duration(totals.deferredOvertimeSeconds ?? 0),
+          })}
+        </Notice>
+      )}
       {result.flex && (
         <Notice>
           <strong>{t("フレックス清算")}</strong>

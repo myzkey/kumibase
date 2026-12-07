@@ -8,6 +8,10 @@ export type OrganizationDeps = {
   clock: Clock;
   ids: IdGenerator;
   personnelEnabled: boolean;
+  validateWorkplaceTransfer?: (
+    actor: Actor,
+    input: { employeeId: string; fromWorkplaceId: string; toWorkplaceId: string; effectiveFrom: string },
+  ) => Promise<void>;
   time: CivilTime;
 };
 export function requireVersion(actual: number | undefined, expected: number | null): void {
@@ -132,11 +136,19 @@ export function createOrganization(deps: OrganizationDeps) {
         jobTitle: input.jobTitle === null ? null : D.JobTitle.of(input.jobTitle),
         employmentType: D.EmploymentType.of(input.employmentType),
       };
+      const revision = await tx.revision.read(t);
       const existing = await tx.employmentHistories.findByEmployee(t, e.id);
       requireVersion(existing?.version.value, input.expectedVersion);
       if (existing) {
-        if (!existing.history.latest.value.workplaceId.equals(workplace.id))
-          throw new D.ValidationError("employment_workplace_change_not_supported");
+        if (!existing.history.latest.value.workplaceId.equals(workplace.id)) {
+          if (!deps.validateWorkplaceTransfer) throw new D.ValidationError("employment_workplace_change_not_supported");
+          await deps.validateWorkplaceTransfer(actor, {
+            employeeId: e.id.value,
+            fromWorkplaceId: existing.history.latest.value.workplaceId.value,
+            toWorkplaceId: workplace.id.value,
+            effectiveFrom: effective.value,
+          });
+        }
         if (!effective.isAfter(D.CalendarDate.of(deps.time.dateAt(deps.clock.now(), workplace.timeZone.value))))
           throw new D.ValidationError("revision_must_be_future");
         existing.change(effective, terms, now());
@@ -148,6 +160,7 @@ export function createOrganization(deps: OrganizationDeps) {
         tx.employmentHistories.add(h);
         recordChanges(tx, actor, h);
       }
+      tx.revision.expect(t, revision);
       await tx.commit();
       return this.getEmployment(actor, id);
     },
