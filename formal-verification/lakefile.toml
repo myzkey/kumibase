@@ -1,0 +1,13 @@
+name = "kumibaseVerification"
+version = "0.1.0"
+defaultTargets = ["KumiBase", "kumibase-check"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "KumiBase"
+
+[[lean_exe]]
+name = "kumibase-check"
+root = "Main"

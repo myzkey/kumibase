@@ -49,3 +49,6 @@ apps/kumibase/data
 **/.pnpm-store
 **/.vite
 docs/reviews/attendance/evidence
+
+# Development-only Lean proofs and native build cache
+formal-verification

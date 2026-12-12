@@ -134,6 +134,10 @@ pnpm --filter @kumibase/app exec playwright install chromium # 初回だけ
 pnpm --filter @kumibase/app test:e2e # アプリ・サポートサイトのビルド後、一時DBとローカルサーバーで検証
 ```
 
+### 形式検証PoC
+
+月60時間超の算術と法令の施行日選択を、開発・CI専用のLean 4とPBTで検証する。`pnpm formal:verify` の準備・再現手順と保証範囲は [formal-verification/README.md](formal-verification/README.md)、調査・方式比較は [導入調査報告](docs/reviews/formal-verification/report.md)を参照。通常の `pnpm check` はLeanを要求しない。
+
 ### ローカル用Seeder（D1）
 
 ```sh
