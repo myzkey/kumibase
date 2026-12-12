@@ -51,6 +51,14 @@ compose.local.yml
 compose.override.yaml
 compose.override.yml
 
+# Node runtime output, private bootstrap credential and local audit archives
+.kumibase/
+logs/
+log-archive/
+audit-checkpoints/
+runtime-*.jsonl
+setup-token
+
 .DS_Store
 references/
 .claude/settings.local.json

@@ -31,7 +31,7 @@ type ArchiveObject = {
     };
   };
 };
-/** Minimum conditional-only object capability, shared by Workers and the local R2 runtime. */
+/** Conditional object capability shared by R2 and the single-writer Node filesystem adapter. */
 export type AuditArchiveBucket = {
   get(key: string): Promise<ArchiveObject | null>;
   put(
@@ -96,8 +96,8 @@ async function createOnce(bucket: AuditArchiveBucket, key: string, body: string)
   const written = await bucket.get(key);
   if (!written || (await textBounded(written, MAX_BATCH_BYTES)) !== body) return archiveFailure("object_collision");
 }
-/** One bounded sealed-only page per existing Cron invocation; all durable cursor state lives in R2. */
-export function createR2AuditArchive(bucket: AuditArchiveBucket, options: { batchSize?: number } = {}): AuditArchiver {
+/** One bounded sealed-only page per maintenance invocation; the store keeps durable cursor state. */
+export function createAuditArchive(bucket: AuditArchiveBucket, options: { batchSize?: number } = {}): AuditArchiver {
   const limit = options.batchSize ?? MAX_RECORDS;
   if (!Number.isInteger(limit) || limit < 1 || limit > MAX_RECORDS) return archiveFailure("invalid_page_limit");
   return async ({ tenantId, audit }) => {
@@ -147,3 +147,5 @@ export function createR2AuditArchive(bucket: AuditArchiveBucket, options: { batc
       : { archived: 0, seq: cursor.seq, pending: true };
   };
 }
+
+export const createR2AuditArchive = createAuditArchive;

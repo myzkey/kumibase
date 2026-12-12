@@ -14,6 +14,8 @@ description: Configure the company, workplace, rules, employee history and indep
 6. **Configure hourly annual leave where applicable.** Record the labour-management agreement reference, year origin, hours equivalent to one day and acquisition increment. Proportionate entitlement depends on scheduled hours/days, not merely the job label.
 7. **Invite users and independent approvers.** Link employees for self-service. Provide enough distinct eligible approvers; a read-only adviser cannot substitute for an approver.
 
+Node automatically generated setup tokens are private files, not log entries. Read `/data/setup-token` with `docker exec kumibase cat /data/setup-token`, or `docker compose -f apps/kumibase/compose.yaml exec app cat /data/setup-token`. An explicitly configured `KUMIBASE_SETUP_TOKEN` takes precedence. Workers uses its configured secret.
+
 ## Create the company
 
 ![Company setup form with the company name and administrator email](/screenshots/en/company-setup.png)

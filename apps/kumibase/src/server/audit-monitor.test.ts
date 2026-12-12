@@ -2,9 +2,11 @@ import { createSqlUnitOfWorkFactory } from "@kumibase/db-sql";
 import { openSqlite } from "@kumibase/db-sqlite/node";
 import { createPlatform } from "@kumibase/platform-application";
 import { SetupToken, TokenHash } from "@kumibase/platform-domain";
+import { vi } from "vitest";
 import { expect, it } from "vitest";
 
 import { monitorAudit } from "./audit-monitor.ts";
+import type { RuntimeDiagnosticReporter } from "./runtime-diagnostic.ts";
 import { tokenHashVerifier } from "./token-verifier.ts";
 
 it("改変を定期検知し、同じ状態の二重通知をDBのclaimで抑える", async () => {
@@ -43,7 +45,15 @@ it("改変を定期検知し、同じ状態の二重通知をDBのclaimで抑え
     await platform.audit.seal(setup.tenantId);
     db.client.exec("DROP TRIGGER audit_events_seal_only");
     db.client.prepare("UPDATE audit_events SET data='{}' WHERE seq=1").run();
-    const input = { platform, uow, db: db.executor, mail, alertEmail: "admin@example.test", now: 1000 };
+    const input = {
+      diagnostic: vi.fn<RuntimeDiagnosticReporter>(),
+      platform,
+      uow,
+      db: db.executor,
+      mail,
+      alertEmail: "admin@example.test",
+      now: 1000,
+    };
     await expect(monitorAudit(input)).rejects.toThrow("audit_health_check_failed");
     await expect(monitorAudit(input)).rejects.toThrow("audit_health_check_failed");
     expect(sent).toHaveLength(1);
@@ -99,6 +109,7 @@ it.each(["seal", "verify", "invalid", "stale"] as const)(
       if (mode === "invalid") audit.verify = async () => ({ ok: false, sealed: 0, unsealed: 0 });
       if (mode === "stale") audit.seal = async () => 0;
       const input = {
+        diagnostic: vi.fn<RuntimeDiagnosticReporter>(),
         platform: { ...f.platform, audit },
         uow: f.uow,
         db: f.db.executor,
@@ -123,6 +134,7 @@ it("R2失敗を健康異常とし、メール失敗claimを解除して次回に
   let attempts = 0;
   try {
     const input = {
+      diagnostic: vi.fn<RuntimeDiagnosticReporter>(),
       platform: f.platform,
       uow: f.uow,
       db: f.db.executor,

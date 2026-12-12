@@ -3,6 +3,7 @@ import type { Platform, UnitOfWorkFactory, MailSender } from "@kumibase/platform
 import { TenantId } from "@kumibase/platform-domain";
 
 import type { AuditArchiver } from "./audit-archive.ts";
+import type { RuntimeDiagnosticReporter } from "./runtime-diagnostic.ts";
 
 /** 定期検証・滞留検知。通知のclaimをDBに保持しCron重複起動を抑制する。 */
 export async function monitorAudit(input: {
@@ -13,6 +14,7 @@ export async function monitorAudit(input: {
   alertEmail?: string;
   now: number;
   archive?: AuditArchiver;
+  diagnostic: RuntimeDiagnosticReporter;
 }): Promise<void> {
   let healthFailures = 0;
   for (const tenant of await input.uow.begin().tenants.listAll()) {
@@ -20,23 +22,25 @@ export async function monitorAudit(input: {
     let failed = false;
     try {
       await input.platform.audit.seal(id.value);
-    } catch {
+    } catch (error) {
       failed = true;
+      input.diagnostic({ event: "audit_sealing_failed", level: "error", error });
     }
     let verification;
     try {
       verification = await input.platform.audit.verify(id.value);
-    } catch {
+    } catch (error) {
       failed = true;
+      input.diagnostic({ event: "audit_verification_failed", level: "error", error });
     }
     let archiveFailed = false;
     if (input.archive && !failed && verification?.ok) {
       try {
         await input.archive({ tenantId: id, audit: input.uow.begin().audit });
-      } catch {
+      } catch (error) {
         failed = true;
         archiveFailed = true;
-        console.error("[kumibase] audit_archive_failed");
+        input.diagnostic({ event: "audit_archive_failed", level: "error", error });
       }
     }
     const oldest = (await input.uow.begin().audit.listUnsealed(id, 1))[0];
@@ -69,17 +73,14 @@ export async function monitorAudit(input: {
           subject: "Kumibase 監査ログの確認が必要です",
           text: `テナント ${id.value} の監査の封印・検証または保存が完了していません。管理画面の監査検証とサーバーの状態を確認してください。`,
         });
-      } catch {
+      } catch (error) {
         // 失敗時は次回再送できるようclaimを解除する。
         await input.db.commit(scope, [
           { sql: "DELETE FROM operational_alerts WHERE tenant_id = ? AND alert_key = ?", params: [id.value, key] },
         ]);
-        console.error("[kumibase] audit_alert_delivery_failed");
+        input.diagnostic({ event: "audit_alert_delivery_failed", level: "error", error });
       }
-    } else
-      console.error(
-        `[kumibase] audit_attention_required tenant=${id.value}; configure KUMIBASE_AUDIT_ALERT_EMAIL and mail`,
-      );
+    } else input.diagnostic({ event: "audit_attention_required", level: "error" });
   }
   if (healthFailures) throw new Error("audit_health_check_failed");
 }

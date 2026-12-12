@@ -2,13 +2,19 @@ import { ForbiddenError } from "@kumibase/platform-domain";
 import { describe, expect, it, vi, afterEach } from "vitest";
 
 import { error as problemSchema } from "../api/schemas.ts";
+import { createConsoleDiagnosticReporter } from "./console-runtime-log.ts";
 import { createHttpApp, type HttpDeps } from "./http.ts";
 import { makeProblem, normalizeAuthError } from "./problem.ts";
 
 const BASE = "https://kumibase.test";
 afterEach(() => vi.restoreAllMocks());
 const app = (platform: unknown = {}, auth: unknown = { authenticate: async () => null }) =>
-  createHttpApp({ baseUrl: BASE, platform, auth } as unknown as HttpDeps);
+  createHttpApp({
+    baseUrl: BASE,
+    platform,
+    auth,
+    diagnostic: createConsoleDiagnosticReporter(),
+  } as unknown as HttpDeps);
 async function inspect(response: Response, status: number, code: string) {
   expect(response.status).toBe(status);
   expect(response.headers.get("content-type")).toMatch(/^application\/problem\+json/);

@@ -3,12 +3,18 @@ import { describe, expect, expectTypeOf, it, vi } from "vitest";
 
 import { problemMessagesEn } from "../api/problem-messages-en.ts";
 import type { Language } from "../i18n/locale.ts";
+import { createConsoleDiagnosticReporter } from "./console-runtime-log.ts";
 import { createHttpApp, type HttpDeps } from "./http.ts";
 import { describeProblem, makeProblem, normalizeAuthError } from "./problem.ts";
 
 const baseUrl = "https://kumibase.test";
 const app = () =>
-  createHttpApp({ baseUrl, platform: {}, auth: { authenticate: async () => null } } as unknown as HttpDeps);
+  createHttpApp({
+    baseUrl,
+    platform: {},
+    auth: { authenticate: async () => null },
+    diagnostic: createConsoleDiagnosticReporter(),
+  } as unknown as HttpDeps);
 describe("localized Problem Details", () => {
   it("requires an explicit language at every serializer and auth adapter call", () => {
     expectTypeOf<typeof makeProblem>().parameters.toEqualTypeOf<[string, number, string, Language]>();
@@ -146,6 +152,7 @@ describe("localized Problem Details", () => {
           baseUrl,
           platform: {},
           auth: { authenticate: async () => null },
+          diagnostic: createConsoleDiagnosticReporter(),
           ...dependencies,
         } as unknown as HttpDeps);
         const response = await server.request(baseUrl + path, {

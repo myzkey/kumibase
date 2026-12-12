@@ -17,7 +17,10 @@ RUN mkdir /runtime && cd /runtime \
 FROM node:26.14.0-slim
 ENV NODE_ENV=production \
     DATABASE_URL=file:/data/kumibase.db \
-    PORT=8080
+    PORT=8080 \
+    KUMIBASE_LOG_DIR=/data/logs/runtime \
+    KUMIBASE_AUDIT_ARCHIVE_DIR=/data/log-archive \
+    KUMIBASE_SETUP_TOKEN_FILE=/data/setup-token
 WORKDIR /app
 COPY --from=build /runtime/node_modules ./node_modules
 COPY --from=build /src/apps/kumibase/dist ./dist

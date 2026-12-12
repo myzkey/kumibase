@@ -1,8 +1,13 @@
-# PostgreSQL で動かす構成(ADR-0007)。初回は `docker compose logs app` に表示されるセットアップトークンで初期登録する。
+# PostgreSQL で動かす構成。初回の自動生成トークンは app の /data/setup-token から取得する。
 # 必要な環境変数: KUMIBASE_DB_ADMIN_PASSWORD・KUMIBASE_DB_OWNER_PASSWORD・KUMIBASE_DB_APP_PASSWORD・BETTER_AUTH_SECRET
 services:
   db:
     image: postgres:18
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "5"
     environment:
       # 公式イメージの POSTGRES_USER はスーパーユーザーになる。初期化にだけ使う(init-roles.sh)
       POSTGRES_USER: kumibase_admin
@@ -27,6 +32,14 @@ services:
       db:
         condition: service_healthy
     restart: unless-stopped
+    stop_grace_period: 15s
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "5"
+    volumes:
+      - app-data:/data
     ports: ["${KUMIBASE_PORT:-8080}:8080"]
     environment:
       DATABASE_URL: postgres://kumibase_app:${KUMIBASE_DB_APP_PASSWORD:?set KUMIBASE_DB_APP_PASSWORD}@db:5432/kumibase
@@ -38,5 +51,12 @@ services:
       # Exact trusted HTTPS receiver hosts, comma separated. Empty disables webhook registration/delivery.
       KUMIBASE_WEBHOOK_HOSTS: ${KUMIBASE_WEBHOOK_HOSTS:-}
       KUMIBASE_TENANCY: single
+      KUMIBASE_LOG_DIR: ${KUMIBASE_LOG_DIR:-/data/logs/runtime}
+      KUMIBASE_LOG_MAX_BYTES: ${KUMIBASE_LOG_MAX_BYTES:-10485760}
+      KUMIBASE_LOG_MAX_FILES: ${KUMIBASE_LOG_MAX_FILES:-10}
+      KUMIBASE_LOG_RETENTION_DAYS: ${KUMIBASE_LOG_RETENTION_DAYS:-30}
+      KUMIBASE_AUDIT_ARCHIVE_DIR: ${KUMIBASE_AUDIT_ARCHIVE_DIR:-/data/log-archive}
+      KUMIBASE_SETUP_TOKEN_FILE: /data/setup-token
 volumes:
   db:
+  app-data:

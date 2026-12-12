@@ -11,7 +11,7 @@ description: 会社登録から事業場・制度・従業員・勤怠割り当�
 
 ## 1. 会社と管理者を登録する
 
-1. 起動ログに表示されたセットアップトークンを使い、アプリの `/setup` を開きます。
+1. サーバーに設定したセットアップトークンを使い、アプリの `/setup` を開きます。Node版の自動生成時は `docker exec kumibase cat /data/setup-token`、Composeでは `docker compose -f apps/kumibase/compose.yaml exec app cat /data/setup-token` で取得します。通常ログにはトークンを出しません。Workers版は設定済みのsecretを使います。
 2. 会社名と管理者メールアドレスを登録します。
 3. 管理者の招待を受諾し、氏名とパスワードを設定します。
 

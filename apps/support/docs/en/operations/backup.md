@@ -68,6 +68,14 @@ The archive itself is unencrypted; protect storage/transport. Hashes detect corr
 
 Use [official D1 export commands](https://developers.cloudflare.com/d1/wrangler-commands/) and encrypt/version backups in separately managed storage. [Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/) alone is not statutory long-term retention. The Node portable CLI does not directly connect to remote D1. Rehearse restoration in a test DB with matching Worker/schema versions.
 
+## Node runtime files and audit archives
+
+Docker persists runtime JSONL under `/data/logs/runtime` and audit batches/checkpoints under `/data/log-archive`. Preserve and back up Compose's `app-data` separately from PostgreSQL's `db` volume. The SQLite container keeps both under its persistent `/data` volume. Stop the app and let writes drain before file copying, or use a consistent storage snapshot rather than copying partially written files.
+
+Keep audit batches and `audit-checkpoints/v1/` from the same point in time. Restoring an older database can put the checkpoint ahead; archiving then stops. Reconcile the database's sealed tail, cursor and stored JSONL. Do not delete or rewind just the checkpoint to suppress failures. Filesystem permissions restrict access but do not provide administrator-proof WORM storage.
+
+Automatic runtime pruning excludes audit archives, database originals, encryption keys and the private generated bootstrap credential. Define their retention separately and protect/encrypt backups. Off-host/S3 transfer requires your own backup or log collection infrastructure. See [Node log configuration](./configuration.md#node-on-premises-logs).
+
 ## R2 audit archives and runtime logs
 
 `LOGS` uses a [private bucket](./configuration.md#workers-r2-storage). Audit archives copy sealed events; D1 retains originals/search/verification. R2 alone cannot restore the business database. Continue separate D1/key/secret/version/config backups.

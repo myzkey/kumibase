@@ -140,6 +140,31 @@ For the calendar, `days[].recordedSeconds` is calendar-day actual work including
 
 Single-tenant D1 reads use a read-only batch with the tenant guard first, then the query. Empty, multiple or mismatched tenants fail before later statements execute; eligibility is never cached between requests. See [D1 batch semantics](https://developers.cloudflare.com/d1/worker-api/d1-database/) and [invocation limits](https://developers.cloudflare.com/d1/platform/limits/). The local sample summary used 38 binding calls including authentication; this measurement does not guarantee every configuration or dataset.
 
+## Dependency injection for logging
+
+Runtime logs and error diagnostics use `RuntimeLogSink` in `apps/kumibase/src/server/runtime-log-sink.ts`. HTTP handling and audit monitoring receive their reporting dependencies from composition instead of creating storage. The port receives structured identifiers, events and statuses; request bodies, credentials and raw errors never cross it.
+
+The Node entry composes `createNodeRuntimeLog(await createNodeLogSink(options))`, injecting the file and standard-output adapter. The Worker entry creates `createR2RuntimeLogSink(env.LOGS)` for each request or scheduled execution. HTTP/scheduled records and diagnostics use the same port: diagnostics go to console, while HTTP/scheduled records are eligible for R2 persistence. Each execution supplies its own `ctx.waitUntil`; contexts are never shared across requests.
+
+Tests can inject in-memory storage. This example is composed inside the server:
+
+```ts
+import { createNodeRuntimeLog } from "./node-runtime-log.ts";
+import type { RuntimeLogRecord, RuntimeLogSink } from "./runtime-log-sink.ts";
+
+const records: RuntimeLogRecord[] = [];
+const sink: RuntimeLogSink = {
+  async write(record) {
+    records.push(structuredClone(record));
+  },
+};
+const logger = createNodeRuntimeLog(sink);
+```
+
+Only asynchronous `write(record, level)` is required. Buffered/storage adapters can also implement `flush` (returning the cumulative failure count), `cleanup` and `close`. Node drains pending writes during shutdown. S3 or OpenTelemetry destinations require an additional adapter; they are not built in. Custom adapters must not add sensitive data and should use the shared `encodeRuntimeLog` serializer.
+
+Original business audit records are separate from runtime logs. They are persisted in the same Unit of Work as the business update; subsequent archiving uses a separately injected archiver. Changing runtime-log destinations must not separate the audit transaction from its business update.
+
 ## Development
 
 ### Unused file detection

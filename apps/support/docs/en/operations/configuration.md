@@ -35,6 +35,50 @@ Configure `KUMIBASE_AUDIT_ALERT_EMAIL` and email. Maintenance seals/verifies aud
 
 When updates or maintenance seal concurrently, a conditional head update and event seals commit together. D1 uses [atomic batch commit/rollback](https://developers.cloudflare.com/d1/worker-api/d1-database/#batch). Conflicts involving progress by another sealer reread the head and retry with increasing delays. Conflicts without head progress fail after 20 attempts by default; other database failures also remain errors. Unsealed originals remain available for subsequent maintenance and integrity checks. Do not delete audit records or manually rewind the head to suppress an error.
 
+## Node on-premises logs
+
+The Docker image writes JSON Lines to stdout/stderr and `/data/logs/runtime`. Compose persists `/data` in `app-data` and configures the Docker `local` logging driver for five 10MiB files. For a single container, use the logging flags in [Installation](./install.md). Docker-managed logs disappear when the container is removed; application JSONL files have a separate lifecycle. Database and reverse-proxy logs are separate from these application JSON events; manage their sensitive fields, permissions and retention in their own infrastructure.
+
+| Environment variable | Docker default | Purpose |
+| --- | --- | --- |
+| `KUMIBASE_LOG_DIR` | `/data/logs/runtime` | Dedicated runtime directory; `stdout` disables file storage |
+| `KUMIBASE_LOG_MAX_BYTES` | `10485760` | Maximum file size, 10MiB |
+| `KUMIBASE_LOG_MAX_FILES` | `10` | Maximum retained runtime files |
+| `KUMIBASE_LOG_RETENTION_DAYS` | `30` | Delete runtime files older than this age |
+| `KUMIBASE_AUDIT_ARCHIVE_DIR` | `/data/log-archive` | Dedicated audit archive/checkpoint directory; `off` disables it |
+| `KUMIBASE_SETUP_TOKEN_FILE` | `/data/setup-token` | Private automatically generated bootstrap credential |
+
+For direct Node startup, an unset runtime directory means stdout-only and an unset archive directory disables archiving. File destinations must be absolute. Use **one application process per directory**, with distinct destinations for replicas. Shared multi-process destinations are unsupported. New directories/files use modes 700/600. Symlink destinations and existing directories accessible to other users are rejected; prepare a dedicated directory owned by the application user.
+
+### Correlation and error diagnosis
+
+Each HTTP response has a server-generated `X-Request-ID`, also recorded as `executionId`. Incoming request IDs are not trusted. Problem Details `instance` becomes the error's `correlationId`. Business audit records use the same HTTP ID in `auditRequestId`. Background events carry `parentExecutionId`; background and minutely maintenance record completion and failure.
+
+Records include UTC start/end, duration, allowlisted method, canonical route classification, status, known Problem code and outcome. They exclude full URLs, queries, bodies, cookies, authorization, names, email addresses and employee/tenant IDs. Exceptions retain only permitted kinds/codes, approved source basenames/line numbers and `errorFingerprint`. Messages, SQL, absolute paths and raw stacks are omitted. Match the fingerprint/location against the same build's bundle. Authentication-library diagnostics also discard message text.
+
+```sh
+docker logs kumibase
+docker exec kumibase ls /data/logs/runtime
+docker compose -f apps/kumibase/compose.yaml logs app
+docker compose -f apps/kumibase/compose.yaml exec app ls /data/logs/runtime
+```
+
+### Retention and failures
+
+Runtime files are named `runtime-<UTC date>-<creation time>-<UUID>.jsonl`. They roll at UTC midnight or the size limit. Startup, rotation and maintenance prune files by age, count and total capacity. The first reached limit removes oldest files, so this does not guarantee 30 days of history. Business audit originals and audit archives are excluded from runtime pruning.
+
+Each record is at most 4,096 bytes and the file-write queue is bounded at 1,024 records. Filesystem failure, disk exhaustion or queue overflow emits `runtime_log_write_failed` to stderr without changing the business response. Monitor this and `runtime_log_cleanup_failed`: they indicate missing durable logs and require storage/collector recovery. Monitor stdout and files; deployment-platform monitoring must cover Node startup failures or periods when the container is down.
+
+SIGTERM/SIGINT stop new connections and periodic work and drain pending tasks/log writes, with a ten-second deadline. Compose allows fifteen seconds before forced termination. SIGKILL, power loss and hard timeouts can lose unfinished records.
+
+### Local audit archives
+
+Existing minutely maintenance copies at most 100 sealed events per tenant into v1 JSONL under `audit/v1/`, with durable cursors under `audit-checkpoints/v1/`. Hashes, sequence continuity and the database's sealed tail are verified on resume. Batches are immutable to the writer; checkpoints are atomically replaced. A restored database behind the checkpoint or tampered stored bytes fails without rewinding history.
+
+This is separate file storage, not automatic off-host/S3 transfer or a replacement for database backups. Operators configure archive backup, permissions and retention separately; see [Backup](./backup.md).
+
+Bootstrap tokens are never runtime-log entries. Read `/data/setup-token` with `docker exec kumibase cat /data/setup-token`, or supply `KUMIBASE_SETUP_TOKEN`. Unfinished setup reuses the generated private file after restart. Do not copy it into shared logging or screenshots.
+
 ## Workers R2 storage
 
 Connect a private R2 bucket through the `LOGS` binding to store audit archives and HTTP/scheduled execution summaries. It is a binding, not a string environment variable/public URL. Configure your bucket in `apps/kumibase/wrangler.jsonc`:
