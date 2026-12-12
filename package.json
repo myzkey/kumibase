@@ -26,13 +26,15 @@
     "mcp:build": "pnpm --filter @kumibase/mcp run build",
     "mcp:login": "pnpm --filter @kumibase/mcp run login",
     "mcp:logout": "pnpm --filter @kumibase/mcp run logout",
-    "mcp:start": "pnpm --filter @kumibase/mcp run start"
+    "mcp:start": "pnpm --filter @kumibase/mcp run start",
+    "formal:verify": "node formal-verification/scripts/verify.ts"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "3.2.7",
+    "fast-check": "4.11.0",
     "husky": "^9.1.7",
     "knip": "6.50.0",
     "oxc-parser": "0.161.0",

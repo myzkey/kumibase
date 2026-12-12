@@ -1,0 +1,80 @@
+name: Formal verification PoC
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - formal-verification/**
+      - packages/attendance-*/**
+      - packages/jp/**
+      - packages/datetime/**
+      - tools/test/contracts/labor-law.json
+      - docs/reviews/formal-verification/**
+      - docs/adr/lean4-verification-poc.md
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - .node-version
+      - tsconfig.json
+      - .github/workflows/formal-verification.yaml
+  push:
+    branches: [main]
+    paths:
+      - formal-verification/**
+      - packages/attendance-*/**
+      - packages/jp/**
+      - packages/datetime/**
+      - tools/test/contracts/labor-law.json
+      - docs/reviews/formal-verification/**
+      - docs/adr/lean4-verification-poc.md
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - .node-version
+      - tsconfig.json
+      - .github/workflows/formal-verification.yaml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: formal-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  poc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HUSKY: "0"
+      CI: "true"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa # v4
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Install pinned elan
+        shell: bash
+        run: |
+          installer=$(mktemp -d)
+          curl --fail --location --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$installer/elan.tar.gz"
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $installer/elan.tar.gz" | sha256sum --check
+          tar -xzf "$installer/elan.tar.gz" -C "$installer"
+          "$installer/elan-init" -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: |
+            ~/.elan/toolchains
+            formal-verification/.lake
+          key: formal-${{ runner.os }}-${{ hashFiles('formal-verification/lean-toolchain', 'formal-verification/lakefile.toml') }}-${{ hashFiles('formal-verification/**/*.lean') }}
+          restore-keys: |
+            formal-${{ runner.os }}-${{ hashFiles('formal-verification/lean-toolchain', 'formal-verification/lakefile.toml') }}-
+      - run: pnpm exec tsc -p formal-verification/tsconfig.json --noEmit
+      - run: pnpm formal:verify
+      - run: pnpm exec vitest run packages/attendance-engine packages/jp packages/datetime
