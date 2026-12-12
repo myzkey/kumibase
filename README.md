@@ -27,17 +27,20 @@
 
 ```sh
 docker build -f apps/kumibase/Dockerfile -t kumibase .
-docker run -d -p 8080:8080 -v kumibase:/data \
+docker run -d -p 8080:8080 -v kumibase:/data --stop-timeout 15 \
+  --log-driver local --log-opt max-size=10m --log-opt max-file=5 \
   -e BETTER_AUTH_SECRET="$(openssl rand -base64 32)" \
   -e KUMIBASE_BASE_URL=http://localhost:8080 \
   -e KUMIBASE_PERSONNEL_KEY \
   --name kumibase kumibase
-docker logs kumibase   # 表示されたセットアップトークンを http://localhost:8080/setup で入力する
+docker exec kumibase cat /data/setup-token   # 自動生成トークンを http://localhost:8080/setup で入力する
 ```
 
 ### Docker Compose(PostgreSQL)
 
 [apps/kumibase/compose.yaml](apps/kumibase/compose.yaml) を参照。必要な環境変数は `KUMIBASE_DB_ADMIN_PASSWORD`(初期化用のスーパーユーザー)・`KUMIBASE_DB_OWNER_PASSWORD`(テーブルの所有者)・`KUMIBASE_DB_APP_PASSWORD`(アプリ)・`BETTER_AUTH_SECRET`。
+
+オンプレ版はJSONの実行・エラーログを標準出力と `/data/logs/runtime` に保存する。既定は1ファイル10MiB・最大10ファイル・30日で、容量・世代数・日数のいずれかの上限で整理する。監査アーカイブと進捗は `/data/log-archive` に保存し、運用ログの削除対象に含めない。[ログの設定と保持](apps/support/docs/ja/operations/configuration.md#nodeオンプレ版のログ)を参照。
 
 ### Cloudflare Workers + D1
 

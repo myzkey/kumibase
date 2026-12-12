@@ -1,6 +1,7 @@
 import { Miniflare } from "miniflare";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { createR2RuntimeLogSink } from "./r2-runtime-log-sink.ts";
 import {
   beginRuntimeExecution,
   MAX_RUNTIME_LOG_BYTES,
@@ -34,7 +35,7 @@ async function http(
   threw = false,
 ) {
   const execution = beginRuntimeExecution("http");
-  await recordHttpExecution({ bucket, execution, request, response, threw });
+  await recordHttpExecution({ sink: createR2RuntimeLogSink(bucket), execution, request, response, threw });
   return { execution, ...(await stored(execution)) };
 }
 beforeAll(async () => {
@@ -170,7 +171,7 @@ describe("bounded private R2 execution events", () => {
   });
   it.each([false, true])("records scheduled execution, failed=%s", async (threw) => {
     const execution = beginRuntimeExecution("scheduled");
-    await recordScheduledExecution({ bucket, execution, threw });
+    await recordScheduledExecution({ sink: createR2RuntimeLogSink(bucket), execution, threw });
     expect(JSON.parse((await stored(execution)).text)).toMatchObject({
       event: "scheduled",
       outcome: threw ? "exception" : "ok",
@@ -181,14 +182,18 @@ describe("bounded private R2 execution events", () => {
   it("does not require an R2 binding", async () => {
     await expect(
       recordHttpExecution({
-        bucket: undefined,
+        sink: createR2RuntimeLogSink(undefined),
         execution: beginRuntimeExecution("http"),
         request: new Request("https://test/"),
         response: new Response(),
       }),
     ).resolves.toBeUndefined();
     await expect(
-      recordScheduledExecution({ bucket: undefined, execution: beginRuntimeExecution("scheduled"), threw: true }),
+      recordScheduledExecution({
+        sink: createR2RuntimeLogSink(undefined),
+        execution: beginRuntimeExecution("scheduled"),
+        threw: true,
+      }),
     ).resolves.toBeUndefined();
   });
   it("concurrent executions have unique immutable keys; duplicate execution cannot overwrite", async () => {
@@ -198,7 +203,7 @@ describe("bounded private R2 execution events", () => {
     const original = (await stored(execution)).text;
     await expect(
       recordHttpExecution({
-        bucket,
+        sink: createR2RuntimeLogSink(bucket),
         execution,
         request: new Request("https://test/"),
         response: new Response("replacement", { status: 201 }),
@@ -214,7 +219,11 @@ describe("bounded private R2 execution events", () => {
       },
     };
     await expect(
-      recordScheduledExecution({ bucket: failing, execution: beginRuntimeExecution("scheduled"), threw: false }),
+      recordScheduledExecution({
+        sink: createR2RuntimeLogSink(failing),
+        execution: beginRuntimeExecution("scheduled"),
+        threw: false,
+      }),
     ).rejects.toThrow("runtime_log_write_failed");
     expect(console.error).toHaveBeenCalledWith(expect.stringContaining("r2_put_failed"));
     expect(JSON.stringify(vi.mocked(console.error).mock.calls)).not.toContain("secret-token");
@@ -229,7 +238,7 @@ describe("bounded private R2 execution events", () => {
     };
     await expect(
       recordHttpExecution({
-        bucket: failing,
+        sink: createR2RuntimeLogSink(failing),
         execution: beginRuntimeExecution("http"),
         request: new Request("https://test/api/setup"),
         response,
@@ -252,7 +261,7 @@ describe("bounded private R2 execution events", () => {
     const put = vi.fn<RuntimeLogBucket["put"]>();
     await expect(
       recordScheduledExecution({
-        bucket: { put },
+        sink: createR2RuntimeLogSink({ put }),
         execution: { ...beginRuntimeExecution("scheduled"), startedAt: "x".repeat(5000) },
         threw: false,
       }),

@@ -142,6 +142,31 @@ API結合テストでは、失敗した要求ごとに `Accept-Language` から�
 
 D1の単一テナント読取りは、会社チェックを先頭に置いた読取り専用batchで照合と問合せを一緒に実行します。空・複数・別会社ではチェックが失敗して後続文を止め、会社判定をリクエスト間でキャッシュしません。[D1のbatch仕様](https://developers.cloudflare.com/d1/worker-api/d1-database/)と[呼出し上限](https://developers.cloudflare.com/d1/platform/limits/)を参照してください。ローカルD1の1人分の一覧用取得は、認証を含め38回のbinding呼出しを確認しました（サンプルデータ。全構成・全データ量の保証ではありません）。
 
+## ログ出力の依存性注入（DI）
+
+実行ログ・エラー通知は `apps/kumibase/src/server/runtime-log-sink.ts` の `RuntimeLogSink` を通じて出力します。HTTP処理や監査監視は保存先を生成せず、起動時に組み立てた記録処理を受け取ります。ポートに渡す値は相関ID、イベント、状態などの構造化データで、リクエスト本文・認証情報・生のエラーは渡しません。
+
+Nodeの入口では `createNodeRuntimeLog(await createNodeLogSink(options))` として、ファイルと標準出力への実装を注入します。Workersの入口ではリクエスト・定期実行ごとに `createR2RuntimeLogSink(env.LOGS)` を作り、同じポートでHTTP・定期実行の記録と診断を出力します。診断は標準出力、HTTP・定期実行の記録はR2保存の対象です。`ctx.waitUntil` は実行単位で渡し、別リクエストのコンテキストを共有しません。
+
+テストでは保存先をメモリに差し替えられます。次はサーバー内部で組み立てる例です。
+
+```ts
+import { createNodeRuntimeLog } from "./node-runtime-log.ts";
+import type { RuntimeLogRecord, RuntimeLogSink } from "./runtime-log-sink.ts";
+
+const records: RuntimeLogRecord[] = [];
+const sink: RuntimeLogSink = {
+  async write(record) {
+    records.push(structuredClone(record));
+  },
+};
+const logger = createNodeRuntimeLog(sink);
+```
+
+必要な実装は非同期の `write(record, level)` です。バッファや保存領域を持つ実装は `flush`（累積失敗数を返す）、`cleanup`、`close` も実装できます。Nodeは終了時に記録中の書込みを待ちます。S3やOpenTelemetry等への出力は、このポートのアダプターを追加する拡張で、標準搭載ではありません。独自アダプターでも機密情報を付加せず、シリアライズには共通の `encodeRuntimeLog` を使います。
+
+業務の監査原本は実行ログとは別です。業務更新と同じUnit of WorkでDBへ保存し、その後のアーカイブ処理は別の注入済みアーカイバーを使います。実行ログの保存先を変更しても、監査原本のトランザクションを分離しないでください。
+
 ## 開発・検証
 
 ### 未使用ファイルの検出

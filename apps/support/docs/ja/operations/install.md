@@ -52,16 +52,18 @@ export BETTER_AUTH_SECRET="$(openssl rand -base64 32)"
 export KUMIBASE_PERSONNEL_KEY="$(node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))")"
 
 docker build -f apps/kumibase/Dockerfile -t kumibase:local .
-docker run -d --name kumibase -p 8080:8080 \
+docker run -d --name kumibase -p 8080:8080 --stop-timeout 15 \
+  --log-driver local --log-opt max-size=10m --log-opt max-file=5 \
   -v kumibase:/data \
   -e BETTER_AUTH_SECRET \
   -e KUMIBASE_PERSONNEL_KEY \
   -e KUMIBASE_BASE_URL=http://localhost:8080 \
   kumibase:local
 docker logs kumibase
+docker exec kumibase cat /data/setup-token
 ```
 
-Dockerビルドの中ではNodeを用意しますが、上の鍵生成例はホストのNodeを使います。初回ログのセットアップトークンを使い、ブラウザーで `http://localhost:8080/setup` を開きます。続いて [初期設定](../guide/setup.md) を行います。
+Dockerビルドの中ではNodeを用意しますが、上の鍵生成例はホストのNodeを使います。自動生成トークンは非公開の `/data/setup-token` から取得し、ブラウザーで `http://localhost:8080/setup` を開きます。続いて [初期設定](../guide/setup.md) を行います。
 
 本番公開ではHTTPSの公開URL、永続ボリューム、メール、バックアップと復元先を設定します。ボリュームを削除するとDBを失うため、更新はバックアップを確認して行います。
 
@@ -88,6 +90,8 @@ services:
 docker compose -f apps/kumibase/compose.yaml -f compose.local.yaml up -d
 docker compose -f apps/kumibase/compose.yaml -f compose.local.yaml logs app
 ```
+
+Composeでは `docker compose -f apps/kumibase/compose.yaml -f compose.local.yaml exec app cat /data/setup-token` で自動生成トークンを取得します。`app-data` ボリュームはログ・監査アーカイブ・生成トークン、`db` はPostgreSQLの原本です。更新時に両方を保持してください。
 
 アプリ用接続とmigration用接続を分離し、通常のアプリをスーパーユーザーで動かさない構成です。PostgreSQLのRLSは追加の防御層として使用します。
 

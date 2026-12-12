@@ -17,6 +17,7 @@ import { mountIntegrationRoutes } from "./integration-http.ts";
 import { mountOperationRoutes } from "./operations-http.ts";
 import { problem, describeProblem, normalizeAuthError, type ProblemStatus } from "./problem.ts";
 import { validateResponses } from "./response-validation.ts";
+import type { RuntimeDiagnosticReporter } from "./runtime-diagnostic.ts";
 
 /**
  * HTTP の API(プレゼンテーション層)。ユースケースを呼び、DTO を JSON で返す。
@@ -35,6 +36,8 @@ export type HttpDeps = {
   background: (task: () => Promise<unknown>) => void;
   /** API の版(/.well-known/kumibase で返す) */
   version: string;
+  diagnostic: RuntimeDiagnosticReporter;
+  requestId?: () => string;
 };
 
 const STATUS_BY_ERROR: Record<string, ProblemStatus> = {
@@ -56,13 +59,14 @@ export function createHttpApp(deps: HttpDeps) {
     },
   });
   registerSecurity(app);
-  app.use("*", validateResponses(deps.baseUrl));
+  app.use("*", validateResponses(deps.baseUrl, deps.diagnostic));
 
-  app.onError((err, c) => {
+  app.onError(async (err, c) => {
     if (err instanceof DomainError) return problem(c, deps.baseUrl, STATUS_BY_ERROR[err.name] ?? 400, err.code);
     if (err instanceof HTTPException && err.status === 400) return problem(c, deps.baseUrl, 400, "invalid_json");
     const response = problem(c, deps.baseUrl, 500, "internal_error");
-    console.error(`[kumibase] internal_error: ${response.status}`);
+    const body: { instance: string } = await response.clone().json();
+    deps.diagnostic({ event: "http_exception", level: "error", error: err, correlationId: body.instance });
     return response;
   });
 
@@ -119,7 +123,7 @@ export function createHttpApp(deps: HttpDeps) {
         .find((v) => v !== null)
         ?.split(",")[0]
         ?.trim() ?? null;
-    return { ...resolved, auditContext: { requestId: crypto.randomUUID(), ip } };
+    return { ...resolved, auditContext: { requestId: deps.requestId?.() ?? crypto.randomUUID(), ip } };
   };
   const sealLater = (tenantId: string) =>
     deps.background(async () => {

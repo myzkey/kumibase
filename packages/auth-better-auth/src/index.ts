@@ -25,6 +25,7 @@ export type BetterAuthDeps = {
   ipAddressHeaders: string[];
   /** 応答の後に走らせる処理(Workers では waitUntil) */
   backgroundTask?: (promise: Promise<unknown>) => void;
+  diagnostic?: (level: "warn" | "error") => void;
 };
 
 export type KumibaseAuth = {
@@ -39,6 +40,16 @@ export type KumibaseAuth = {
 
 export function createBetterAuth(deps: BetterAuthDeps): KumibaseAuth {
   const auth = betterAuth({
+    ...(deps.diagnostic
+      ? {
+          logger: {
+            level: "warn" as const,
+            log: (level: string) => {
+              if (level === "warn" || level === "error") deps.diagnostic!(level);
+            },
+          },
+        }
+      : {}),
     baseURL: deps.baseUrl,
     secret: deps.secret,
     trustedOrigins: [new URL(deps.baseUrl).origin],

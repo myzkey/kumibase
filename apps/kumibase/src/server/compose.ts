@@ -22,8 +22,10 @@ import {
 
 import type { AuditArchiver } from "./audit-archive.ts";
 import { monitorAudit } from "./audit-monitor.ts";
+import { createConsoleDiagnosticReporter } from "./console-runtime-log.ts";
 import { createHttpApp } from "./http.ts";
 import { personnelCipherFromConfig } from "./personnel-key.ts";
+import type { RuntimeDiagnosticReporter } from "./runtime-diagnostic.ts";
 import { civilTime } from "./timezone.ts";
 import { tokenHashVerifier } from "./token-verifier.ts";
 import { createWebhookSender } from "./webhook-sender.ts";
@@ -52,9 +54,12 @@ export type ComposeInput = {
   version: string;
   auditAlertEmail?: string;
   auditArchive?: AuditArchiver;
+  diagnostic?: RuntimeDiagnosticReporter;
+  requestId?: () => string;
 };
 
 export async function compose(input: ComposeInput) {
+  const diagnostic = input.diagnostic ?? createConsoleDiagnosticReporter();
   const personnelCipher = await personnelCipherFromConfig(input.personnelKey);
   const executor = input.tenancy === "single" ? singleTenantExecutor(input.executor) : input.executor;
   const uow = createSqlUnitOfWorkFactory(executor, personnelCipher ? { personnelCipher } : {});
@@ -138,6 +143,7 @@ export async function compose(input: ComposeInput) {
     allowsUserCreation: (email) => platform.invitations.allowsUserCreation(email),
     ipAddressHeaders: input.ipAddressHeaders,
     backgroundTask: (p) => input.background(() => p),
+    diagnostic: (level: "warn" | "error") => diagnostic({ event: "authentication_diagnostic", level }),
   });
   gateway = auth.gateway;
   const integrations = createIntegrations({
@@ -164,6 +170,8 @@ export async function compose(input: ComposeInput) {
     background: input.background,
     version: input.version,
     ipAddressHeaders: input.ipAddressHeaders,
+    diagnostic,
+    ...(input.requestId ? { requestId: input.requestId } : {}),
   });
   const monitorAuditOnly = () =>
     monitorAudit({
@@ -174,10 +182,12 @@ export async function compose(input: ComposeInput) {
       ...(input.auditAlertEmail ? { alertEmail: input.auditAlertEmail } : {}),
       now: clock.now(),
       ...(input.auditArchive ? { archive: input.auditArchive } : {}),
+      diagnostic,
     });
   const monitor = async () => {
     const results = await Promise.allSettled([monitorAuditOnly(), integrations.dispatch()]);
-    for (const result of results) if (result.status === "rejected") throw new Error("maintenance_failed");
+    for (const result of results)
+      if (result.status === "rejected") throw new Error("maintenance_failed", { cause: result.reason });
   };
   return { http, platform, organization, attendance, auth, uow, monitor, integrations };
 }

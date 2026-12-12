@@ -5,8 +5,9 @@ import { error as problemSchema } from "../api/schemas.ts";
 import { requestLanguage } from "../i18n/locale.ts";
 import { describeProblem, problem } from "./problem.ts";
 import { findRouteContract } from "./route-contract.ts";
+import type { RuntimeDiagnosticReporter } from "./runtime-diagnostic.ts";
 /** 成功応答・エラー応答を検証し、契約違反の本文を返す前に止める。ログに利用者のデータを含めない。 */
-export function validateResponses(baseUrl: string): MiddlewareHandler {
+export function validateResponses(baseUrl: string, diagnostic: RuntimeDiagnosticReporter): MiddlewareHandler {
   return async (c, next) => {
     await next();
     const contract = findRouteContract(c.req.method, c.req.path);
@@ -47,8 +48,9 @@ export function validateResponses(baseUrl: string): MiddlewareHandler {
       /* 読めない本文も契約違反として扱う */
     }
     if (!valid) {
-      console.error(`[kumibase] response contract mismatch: ${contract?.operationId ?? "unregistered"}`);
       c.res = problem(c, baseUrl, 500, "internal_error");
+      const body: { instance: string } = await c.res.clone().json();
+      diagnostic({ event: "response_contract_mismatch", level: "error", correlationId: body.instance });
     }
   };
 }

@@ -49,16 +49,18 @@ export BETTER_AUTH_SECRET="$(openssl rand -base64 32)"
 export KUMIBASE_PERSONNEL_KEY="$(node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))")"
 
 docker build -f apps/kumibase/Dockerfile -t kumibase:local .
-docker run -d --name kumibase -p 8080:8080 \
+docker run -d --name kumibase -p 8080:8080 --stop-timeout 15 \
+  --log-driver local --log-opt max-size=10m --log-opt max-file=5 \
   -v kumibase:/data \
   -e BETTER_AUTH_SECRET \
   -e KUMIBASE_PERSONNEL_KEY \
   -e KUMIBASE_BASE_URL=http://localhost:8080 \
   kumibase:local
 docker logs kumibase
+docker exec kumibase cat /data/setup-token
 ```
 
-Use the first-start setup token at `http://localhost:8080/setup`, then follow [Initial setup](../guide/setup.md). Production also needs HTTPS, persistent storage, email, backups and a tested restore destination. Deleting the volume loses the database; verify backups before upgrades.
+Read the automatically generated token from the private `/data/setup-token` file and use it at `http://localhost:8080/setup`, then follow [Initial setup](../guide/setup.md). Production also needs HTTPS, persistent storage, email, backups and a tested restore destination. Deleting the volume loses the database; verify backups before upgrades.
 
 ## PostgreSQL Compose
 
@@ -76,6 +78,8 @@ services:
 docker compose -f apps/kumibase/compose.yaml -f compose.local.yaml up -d
 docker compose -f apps/kumibase/compose.yaml -f compose.local.yaml logs app
 ```
+
+For Compose, retrieve the generated credential with `docker compose -f apps/kumibase/compose.yaml -f compose.local.yaml exec app cat /data/setup-token`. Keep both volumes: `app-data` holds runtime logs, audit archives and the generated token; `db` holds PostgreSQL originals.
 
 The normal connection is separated from migrations and does not run as superuser. PostgreSQL RLS adds another protection layer.
 

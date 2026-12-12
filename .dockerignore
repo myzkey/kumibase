@@ -52,3 +52,11 @@ docs/reviews/attendance/evidence
 
 # Development-only Lean proofs and native build cache
 formal-verification
+
+# Private Node runtime output must never enter the build context.
+**/.kumibase
+**/logs
+**/log-archive
+**/audit-checkpoints
+**/runtime-*.jsonl
+**/setup-token
